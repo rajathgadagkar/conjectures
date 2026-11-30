@@ -133,13 +133,13 @@ def checkTreeCert (S : Nat → Bool) (edges : List (Nat × Nat)) (seen : Nat) : 
       (false, seen)
 
 /-- Soundness of `checkTreeCert`: if every bit set in `seen` is `DualReach S root`,
-    and `checkTreeCert S edges seen = (true, finalSeen)`, then every bit set in
-    `finalSeen` is `DualReach S root`. -/
+    and `(checkTreeCert S edges seen).1 = true`, then every bit set in
+    `(checkTreeCert S edges seen).2` is `DualReach S root`. -/
 theorem checkTreeCert_sound (S : Nat → Bool) (root : Nat)
     (edges : List (Nat × Nat)) (seen : Nat)
     (hinv : ∀ v, hasBit seen v = true → DualReach S root v) :
-    let res := checkTreeCert S edges seen
-    res.1 = true → ∀ v, hasBit res.2 v = true → DualReach S root v := by
+    (checkTreeCert S edges seen).1 = true →
+    ∀ v, hasBit (checkTreeCert S edges seen).2 v = true → DualReach S root v := by
   induction edges generalizing seen with
   | nil =>
     intro _ v hv
@@ -148,13 +148,12 @@ theorem checkTreeCert_sound (S : Nat → Bool) (root : Nat)
     cases e with
     | mk c p =>
       intro hok v hv
-      unfold checkTreeCert at hok
       cases hcond : (S c && hasBit seen p && dualAdj0 p c) with
       | false =>
-        rw [hcond] at hok
+        simp only [checkTreeCert, hcond, Bool.false_eq_true, ↓reduceIte] at hok
         exact False.elim (Bool.noConfusion hok)
       | true =>
-        rw [hcond] at hok
+        simp only [checkTreeCert, hcond, ↓reduceIte] at hok hv
         have hSc : S c = true := by
           cases h1 : S c <;> rw [h1] at hcond <;> first | rfl | exact False.elim (Bool.noConfusion hcond)
         have hp_seen : hasBit seen p = true := by
@@ -173,31 +172,26 @@ theorem checkTreeCert_sound (S : Nat → Bool) (root : Nat)
               rw [Nat.testBit_or, testBit_one_shiftLeft_ne hwc, Bool.or_false] at hw
               exact hw
             exact hinv w hw_seen
-        have hrec := ih (seen ||| (1 <<< c)) hinv_next hok
-        have hres_eq : (checkTreeCert S ((c, p) :: rest) seen).2 =
-                       (checkTreeCert S rest (seen ||| (1 <<< c))).2 := by
-          unfold checkTreeCert
-          rw [hcond]
-        rw [hres_eq] at hv
-        exact hrec v hv
+        exact ih (seen ||| (1 <<< c)) hinv_next hok v hv
 
 /-- Complete star-connectivity verifier for a facet predicate `S`: checks that
     `S root = true`, the spanning-tree certificate is valid, and every facet
     `i < 81` with `S i = true` is covered by the resulting bitmask. -/
 def verifyStarConnected (S : Nat → Bool) (root : Nat) (edges : List (Nat × Nat)) : Bool :=
   if S root then
-    let res := checkTreeCert S edges (1 <<< root)
-    res.1 && (List.range 81).all (fun i => !S i || hasBit res.2 i)
+    (checkTreeCert S edges (1 <<< root)).1 &&
+    (List.range 81).all (fun i => !S i || hasBit (checkTreeCert S edges (1 <<< root)).2 i)
   else false
 
 theorem verifyStarConnected_sound (S : Nat → Bool) (root : Nat) (edges : List (Nat × Nat))
     (h : verifyStarConnected S root edges = true) :
     ∀ i, i < 81 → S i = true → DualReach S root i := by
-  unfold verifyStarConnected at h
   cases hroot : S root with
-  | false => rw [hroot] at h; exact False.elim (Bool.noConfusion h)
+  | false =>
+    simp only [verifyStarConnected, hroot, Bool.false_eq_true, ↓reduceIte] at h
+    exact False.elim (Bool.noConfusion h)
   | true =>
-    rw [hroot] at h
+    simp only [verifyStarConnected, hroot, ↓reduceIte] at h
     have hinv0 : ∀ v, hasBit (1 <<< root) v = true → DualReach S root v := by
       intro v hv
       by_cases hvr : v = root
@@ -209,7 +203,7 @@ theorem verifyStarConnected_sound (S : Nat → Bool) (root : Nat) (edges : List 
       cases h1 : (checkTreeCert S edges (1 <<< root)).1 <;> rw [h1] at h <;>
         first | rfl | exact False.elim (Bool.noConfusion h)
     have hall : (List.range 81).all (fun i => !S i || hasBit (checkTreeCert S edges (1 <<< root)).2 i) = true := by
-      simp only [↓reduceIte, hres1, Bool.true_and] at h
+      simp only [hres1, Bool.true_and] at h
       exact h
     have hsound := checkTreeCert_sound S root edges (1 <<< root) hinv0 hres1
     intro i hi hSi
