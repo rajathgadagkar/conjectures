@@ -1,77 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <rect width="880" height="320" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 326" width="940" height="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="940" height="326" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 
   <!-- Title -->
-  <text x="440" y="32" text-anchor="middle" fill="#f0f6fc" font-size="15.5" font-weight="700">
+  <text x="470" y="32" text-anchor="middle" fill="#f0f6fc" font-size="15.5" font-weight="700">
     Exact Slices &amp; Matching Lower Bounds for Open Ramsey Conjectures (arXiv:2611.08375)
   </text>
-  <text x="440" y="51" text-anchor="middle" fill="#8b949e" font-size="12">
+  <text x="470" y="51" text-anchor="middle" fill="#8b949e" font-size="12">
     Three infinite families covering all three remaining open conjectures (4.13, 4.22, 4.32) in Table 1
   </text>
 
   <!-- Card 1: Theorem 1 -->
-  <rect x="20" y="68" width="268" height="232" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="20" y="68" width="288" height="236" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
   <text x="36" y="92" fill="#58a6ff" font-size="13" font-weight="700">Theorem 1 · Conjecture 4.32</text>
-  <text x="36" y="112" fill="#f0f6fc" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R_cyc(NM₄, MP_ℓ) = ℓ + 1</text>
+  <text x="36" y="112" fill="#f0f6fc" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R_cyc(NM₄, MP_ℓ) = ℓ + 1</text>
   <text x="36" y="130" fill="#8b949e" font-size="11">All ℓ ≥ 3 (k = 2 exact)</text>
   <!-- Cycle diagram -->
-  <circle cx="154" cy="196" r="44" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
-  <path d="M 154 152 A 44 44 0 0 1 198 196" fill="none" stroke="#f85149" stroke-width="3.5"/>
-  <path d="M 110 196 A 44 44 0 0 1 154 152" fill="none" stroke="#f85149" stroke-width="3.5"/>
-  <circle cx="154" cy="152" r="5.5" fill="#f85149"/>
-  <text x="154" y="142" text-anchor="middle" fill="#f85149" font-size="10.5" font-weight="700">delete v</text>
-  <circle cx="198" cy="196" r="4" fill="#c9d1d9"/>
-  <circle cx="154" cy="240" r="4" fill="#c9d1d9"/>
-  <circle cx="110" cy="196" r="4" fill="#c9d1d9"/>
-  <text x="154" y="264" text-anchor="middle" fill="#c9d1d9" font-size="11">No disjoint red edges on C_N</text>
-  <text x="154" y="280" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">⇒ 1 vertex covers all red ⇒ blue MP_ℓ</text>
+  <circle cx="164" cy="196" r="44" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+  <path d="M 164 152 A 44 44 0 0 1 208 196" fill="none" stroke="#f85149" stroke-width="3.5"/>
+  <path d="M 120 196 A 44 44 0 0 1 164 152" fill="none" stroke="#f85149" stroke-width="3.5"/>
+  <circle cx="164" cy="152" r="5.5" fill="#f85149"/>
+  <text x="164" y="142" text-anchor="middle" fill="#f85149" font-size="10.5" font-weight="700">delete v</text>
+  <circle cx="208" cy="196" r="4" fill="#c9d1d9"/>
+  <circle cx="164" cy="240" r="4" fill="#c9d1d9"/>
+  <circle cx="120" cy="196" r="4" fill="#c9d1d9"/>
+  <text x="164" y="266" text-anchor="middle" fill="#c9d1d9" font-size="11">No disjoint red edges on C_N</text>
+  <text x="164" y="284" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">⇒ 1 vertex covers all red ⇒ blue MP_ℓ</text>
 
   <!-- Card 2: Theorem 2 -->
-  <rect x="306" y="68" width="268" height="232" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <text x="322" y="92" fill="#3fb950" font-size="13" font-weight="700">Theorem 2 · Conj. 4.13 &amp; 4.22</text>
-  <text x="322" y="112" fill="#f0f6fc" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R_ord(MC_k, AP₃) = 2k − 1</text>
-  <text x="322" y="130" fill="#8b949e" font-size="11">All k ≥ 3 (also R_ord(K_k, AP₃))</text>
+  <rect x="326" y="68" width="288" height="236" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="342" y="92" fill="#3fb950" font-size="13" font-weight="700">Theorem 2 · Conj. 4.13 &amp; 4.22</text>
+  <text x="342" y="112" fill="#f0f6fc" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R_ord(MC_k, AP₃) = 2k − 1</text>
+  <text x="342" y="130" fill="#8b949e" font-size="11">All k ≥ 3 (also R_ord(K_k, AP₃))</text>
   <!-- 2-coloring forest diagram -->
-  <line x1="344" y1="196" x2="394" y2="196" stroke="#58a6ff" stroke-width="2.5"/>
-  <line x1="394" y1="196" x2="444" y2="196" stroke="#58a6ff" stroke-width="2.5"/>
-  <line x1="494" y1="196" x2="544" y2="196" stroke="#58a6ff" stroke-width="2.5"/>
-  <circle cx="344" cy="196" r="7" fill="#d2a8ff"/>
-  <circle cx="394" cy="196" r="7" fill="#ffa657"/>
-  <circle cx="444" cy="196" r="7" fill="#d2a8ff"/>
-  <circle cx="494" cy="196" r="7" fill="#d2a8ff"/>
-  <circle cx="544" cy="196" r="7" fill="#ffa657"/>
-  <text x="344" y="180" text-anchor="middle" fill="#d2a8ff" font-size="10">0</text>
-  <text x="394" y="180" text-anchor="middle" fill="#ffa657" font-size="10">1</text>
-  <text x="444" y="180" text-anchor="middle" fill="#d2a8ff" font-size="10">0</text>
-  <text x="494" y="180" text-anchor="middle" fill="#d2a8ff" font-size="10">0</text>
-  <text x="544" y="180" text-anchor="middle" fill="#ffa657" font-size="10">1</text>
-  <text x="440" y="232" text-anchor="middle" fill="#c9d1d9" font-size="11">Blue left-deg ≤ 1 ⇒ 1-degenerate</text>
-  <text x="440" y="250" text-anchor="middle" fill="#c9d1d9" font-size="11">Greedy 2-coloring on 2k−1 vertices</text>
-  <text x="440" y="280" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">⇒ larger class ≥ k is a red K_k</text>
+  <line x1="370" y1="196" x2="420" y2="196" stroke="#58a6ff" stroke-width="2.5"/>
+  <line x1="420" y1="196" x2="470" y2="196" stroke="#58a6ff" stroke-width="2.5"/>
+  <line x1="520" y1="196" x2="570" y2="196" stroke="#58a6ff" stroke-width="2.5"/>
+  <circle cx="370" cy="196" r="7" fill="#d2a8ff"/>
+  <circle cx="420" cy="196" r="7" fill="#ffa657"/>
+  <circle cx="470" cy="196" r="7" fill="#d2a8ff"/>
+  <circle cx="520" cy="196" r="7" fill="#d2a8ff"/>
+  <circle cx="570" cy="196" r="7" fill="#ffa657"/>
+  <text x="370" y="180" text-anchor="middle" fill="#d2a8ff" font-size="10">0</text>
+  <text x="420" y="180" text-anchor="middle" fill="#ffa657" font-size="10">1</text>
+  <text x="470" y="180" text-anchor="middle" fill="#d2a8ff" font-size="10">0</text>
+  <text x="520" y="180" text-anchor="middle" fill="#d2a8ff" font-size="10">0</text>
+  <text x="570" y="180" text-anchor="middle" fill="#ffa657" font-size="10">1</text>
+  <text x="470" y="234" text-anchor="middle" fill="#c9d1d9" font-size="11">Blue left-deg ≤ 1 ⇒ 1-degenerate</text>
+  <text x="470" y="252" text-anchor="middle" fill="#c9d1d9" font-size="11">Greedy 2-coloring on 2k−1 vertices</text>
+  <text x="470" y="284" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">⇒ larger class ≥ k is a red K_k</text>
 
   <!-- Card 3: Theorem 3 -->
-  <rect x="592" y="68" width="268" height="232" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <text x="608" y="92" fill="#d2a8ff" font-size="13" font-weight="700">Theorem 3 · Conj. 4.22 (ℓ = 4)</text>
-  <text x="608" y="112" fill="#f0f6fc" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R_ord(K_k, AP₄) ≥ ⌈7k/2⌉−3</text>
-  <text x="608" y="130" fill="#8b949e" font-size="11">First general matching LB (all k ≥ 2)</text>
+  <rect x="632" y="68" width="288" height="236" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="648" y="92" fill="#d2a8ff" font-size="13" font-weight="700">Theorem 3 · Conj. 4.22 (ℓ = 4)</text>
+  <text x="648" y="112" fill="#f0f6fc" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">R_ord(K_k, AP₄) ≥ ⌈7k/2⌉−3</text>
+  <text x="648" y="130" fill="#8b949e" font-size="11">First general matching LB (all k ≥ 2)</text>
   <!-- Block blowup diagram -->
-  <rect x="610" y="162" width="54" height="44" rx="6" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
-  <text x="637" y="182" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="700">G₇</text>
-  <text x="637" y="198" text-anchor="middle" fill="#8b949e" font-size="9.5">ω_red=2</text>
+  <rect x="646" y="162" width="58" height="46" rx="6" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="675" y="182" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="700">G₇</text>
+  <text x="675" y="198" text-anchor="middle" fill="#8b949e" font-size="9.2">ω_red=2</text>
 
-  <line x1="664" y1="184" x2="684" y2="184" stroke="#f85149" stroke-width="2.5"/>
+  <line x1="704" y1="185" x2="722" y2="185" stroke="#f85149" stroke-width="2.5"/>
 
-  <rect x="684" y="162" width="54" height="44" rx="6" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
-  <text x="711" y="182" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="700">G₇</text>
-  <text x="711" y="198" text-anchor="middle" fill="#8b949e" font-size="9.5">ω_red=2</text>
+  <rect x="722" y="162" width="58" height="46" rx="6" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="751" y="182" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="700">G₇</text>
+  <text x="751" y="198" text-anchor="middle" fill="#8b949e" font-size="9.2">ω_red=2</text>
 
-  <text x="752" y="188" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700">···</text>
+  <text x="796" y="189" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700">···</text>
 
-  <rect x="768" y="162" width="74" height="44" rx="6" fill="#0d1117" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 2"/>
-  <text x="805" y="182" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700">Blue K₃</text>
-  <text x="805" y="198" text-anchor="middle" fill="#8b949e" font-size="9.5">even k only</text>
+  <rect x="814" y="162" width="90" height="46" rx="6" fill="#0d1117" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="859" y="182" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700">Blue K₃</text>
+  <text x="859" y="198" text-anchor="middle" fill="#8b949e" font-size="9">even k only</text>
 
-  <text x="726" y="232" text-anchor="middle" fill="#f85149" font-size="11">All cross-block edges RED</text>
-  <text x="726" y="250" text-anchor="middle" fill="#c9d1d9" font-size="11">m = ⌊(k−1)/2⌋ blocks of G₇ (N = ⌈7k/2⌉−4)</text>
-  <text x="726" y="280" text-anchor="middle" fill="#d2a8ff" font-size="11" font-weight="600">⇒ zero blue AP₄ &amp; ω_red = k − 1</text>
+  <text x="776" y="234" text-anchor="middle" fill="#f85149" font-size="11">All cross-block edges RED</text>
+  <text x="776" y="252" text-anchor="middle" fill="#c9d1d9" font-size="10.5">m = ⌊(k−1)/2⌋ blocks of G₇ (N = ⌈7k/2⌉−4)</text>
+  <text x="776" y="284" text-anchor="middle" fill="#d2a8ff" font-size="11" font-weight="600">⇒ zero blue AP₄ &amp; ω_red = k − 1</text>
 </svg>

@@ -1,51 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <rect width="880" height="310" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="320" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 
   <!-- Title -->
-  <text x="440" y="34" text-anchor="middle" fill="#f0f6fc" font-size="16" font-weight="700">
+  <text x="480" y="34" text-anchor="middle" fill="#f0f6fc" font-size="16" font-weight="700">
     Sharp Diagonal Composition Bounds over ℚ (arXiv:2611.11750, Section 5)
   </text>
-  <text x="440" y="54" text-anchor="middle" fill="#8b949e" font-size="12">
+  <text x="480" y="54" text-anchor="middle" fill="#8b949e" font-size="12">
     Universal identities (∑ Xᵢᵈ)(∑ Yⱼᵈ) = ∑ Zₖᵈ improving Theorem 3.2's [r, s, 2ᵈ⁻¹] bound
   </text>
 
   <!-- Left Panel: d = 3 -->
-  <rect x="24" y="72" width="404" height="214" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <text x="42" y="98" fill="#58a6ff" font-size="14" font-weight="700">Degree d = 3 — Rational Composition over ℚ(X, Y)</text>
+  <rect x="24" y="72" width="444" height="224" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="42" y="98" fill="#58a6ff" font-size="13.5" font-weight="700">Degree d = 3 — Rational Composition over ℚ(X, Y)</text>
 
   <!-- Bars d = 3 -->
-  <text x="42" y="126" fill="#c9d1d9" font-size="12">Theorem 3.2 (2²)</text>
-  <rect x="176" y="112" width="160" height="20" rx="4" fill="#30363d"/>
-  <text x="344" y="126" fill="#8b949e" font-size="12" font-weight="600">n = 4 summands</text>
+  <text x="42" y="126" fill="#c9d1d9" font-size="11.5">Theorem 3.2 (2²)</text>
+  <rect x="166" y="112" width="150" height="20" rx="4" fill="#30363d"/>
+  <text x="326" y="126" fill="#8b949e" font-size="11.5" font-weight="600">n = 4 summands</text>
 
-  <text x="42" y="156" fill="#f0f6fc" font-size="12" font-weight="600">This work (Ryley)</text>
-  <rect x="176" y="142" width="120" height="20" rx="4" fill="#238636"/>
-  <text x="304" y="156" fill="#3fb950" font-size="12" font-weight="700">n = 3 summands</text>
+  <text x="42" y="156" fill="#f0f6fc" font-size="11.5" font-weight="600">This work (Ryley)</text>
+  <rect x="166" y="142" width="112" height="20" rx="4" fill="#238636"/>
+  <text x="288" y="156" fill="#3fb950" font-size="11.5" font-weight="700">n = 3 summands</text>
 
   <!-- Formula box d = 3 -->
-  <rect x="42" y="176" width="368" height="94" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
-  <text x="54" y="196" fill="#8b949e" font-size="11">With p = N² + 3,  q = N² − 3,  r = 36N²:</text>
-  <text x="54" y="218" fill="#f0f6fc" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(p³ + qr)³ + (−p³ + pr)³ + (−qr)³ = N·(6Np²)³</text>
-  <text x="54" y="240" fill="#c9d1d9" font-size="11">Set N = S₃(X)S₃(Y) and divide by (6Np²)³ → size [r, s, 3]</text>
-  <text x="54" y="258" fill="#3fb950" font-size="11" font-weight="600">Refutes Becker's conjecture at [2, 2, 3] (minimal nontrivial!)</text>
+  <rect x="40" y="176" width="412" height="102" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="54" y="197" fill="#8b949e" font-size="10.8">With p = N² + 3,  q = N² − 3,  r = 36N²:</text>
+  <text x="54" y="219" fill="#f0f6fc" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(p³ + qr)³ + (−p³ + pr)³ + (−qr)³ = N·(6Np²)³</text>
+  <text x="54" y="241" fill="#c9d1d9" font-size="10.5">Set N = S₃(X)S₃(Y) and divide by (6Np²)³ → size [r, s, 3]</text>
+  <text x="54" y="261" fill="#3fb950" font-size="10.5" font-weight="600">Refutes Becker's conjecture at [2, 2, 3] (minimal nontrivial)</text>
 
   <!-- Right Panel: d = 5 -->
-  <rect x="452" y="72" width="404" height="214" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <text x="470" y="98" fill="#d2a8ff" font-size="14" font-weight="700">Degree d = 5 — Polynomial Composition over ℚ[X, Y]</text>
+  <rect x="492" y="72" width="444" height="224" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="510" y="98" fill="#d2a8ff" font-size="13.5" font-weight="700">Degree d = 5 — Polynomial Composition over ℚ[X, Y]</text>
 
   <!-- Bars d = 5 -->
-  <text x="470" y="126" fill="#c9d1d9" font-size="12">Theorem 3.2 (2⁴)</text>
-  <rect x="604" y="112" width="176" height="20" rx="4" fill="#30363d"/>
-  <text x="788" y="126" fill="#8b949e" font-size="12" font-weight="600">n = 16</text>
+  <text x="510" y="126" fill="#c9d1d9" font-size="11.5">Theorem 3.2 (2⁴)</text>
+  <rect x="636" y="112" width="168" height="20" rx="4" fill="#30363d"/>
+  <text x="814" y="126" fill="#8b949e" font-size="11.5" font-weight="600">n = 16</text>
 
-  <text x="470" y="156" fill="#f0f6fc" font-size="12" font-weight="600">This work (6-term)</text>
-  <rect x="604" y="142" width="66" height="20" rx="4" fill="#8957e5"/>
-  <text x="678" y="156" fill="#d2a8ff" font-size="12" font-weight="700">n = 6 summands (−62.5%)</text>
+  <text x="510" y="156" fill="#f0f6fc" font-size="11.5" font-weight="600">This work (6-term)</text>
+  <rect x="636" y="142" width="64" height="20" rx="4" fill="#8957e5"/>
+  <text x="710" y="156" fill="#d2a8ff" font-size="11.5" font-weight="700">n = 6 summands (−62.5%)</text>
 
   <!-- Formula box d = 5 -->
-  <rect x="470" y="176" width="368" height="94" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
-  <text x="482" y="196" fill="#8b949e" font-size="11">Weighted multigrade cancellation (k = 0, 1, 2, 3, 5):</text>
-  <text x="482" y="218" fill="#f0f6fc" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(T+a)⁵+(T+b)⁵+(2T+2c)⁵−(T+d)⁵−(T+e)⁵−(2T+2f)⁵ = C₁T</text>
-  <text x="482" y="240" fill="#c9d1d9" font-size="11">Set T = S₅(X)S₅(Y) / C₁ (C₁ ≠ 0) → polynomial size [r, s, 6]</text>
-  <text x="482" y="258" fill="#d2a8ff" font-size="11" font-weight="600">Refutes Becker's conjecture over ℚ for all rs ≥ 7 ([3,3,6], [2,4,6])</text>
+  <rect x="508" y="176" width="412" height="102" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="522" y="197" fill="#8b949e" font-size="10.8">Weighted multigrade cancellation (k = 0, 1, 2, 3, 5):</text>
+  <text x="522" y="219" fill="#f0f6fc" font-size="10.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(T+a)⁵+(T+b)⁵+(2T+2c)⁵−(T+d)⁵−(T+e)⁵−(2T+2f)⁵ = C₁T</text>
+  <text x="522" y="241" fill="#c9d1d9" font-size="10.5">Set T = S₅(X)S₅(Y) / C₁ (C₁ ≠ 0) → polynomial [r, s, 6]</text>
+  <text x="522" y="261" fill="#d2a8ff" font-size="10.5" font-weight="600">Refutes Becker's conjecture over ℚ for all rs ≥ 7</text>
 </svg>

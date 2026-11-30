@@ -27,12 +27,11 @@
 
   <!-- Left Card: T* (8,3)-D-tree -->
   <rect x="28" y="84" width="424" height="222" rx="10" fill="#161b22" stroke="#2ea043" stroke-width="1.5"/>
-  <rect x="42" y="96" width="168" height="22" rx="11" fill="#1b3a24"/>
-  <text x="126" y="111" fill="#3fb950" font-size="11.5" font-weight="600" text-anchor="middle">COUNTEREXAMPLE T* (8, 3)</text>
+  <rect x="42" y="96" width="194" height="22" rx="11" fill="#1b3a24"/>
+  <text x="139" y="111" fill="#3fb950" font-size="11" font-weight="600" text-anchor="middle">COUNTEREXAMPLE T* (8, 3)</text>
   <text x="436" y="111" fill="#3fb950" font-size="13" font-weight="700" text-anchor="end">max σ = 201,252</text>
 
   <!-- Tree T* edges -->
-  <!-- Internal segments -->
   <line x1="115" y1="195" x2="225" y2="195" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
   <text x="170" y="185" fill="#79c0ff" font-size="12" font-weight="700" text-anchor="middle">100</text>
   <line x1="225" y1="195" x2="365" y2="195" stroke="#a371f7" stroke-width="4.5" stroke-linecap="round"/>
@@ -82,8 +81,8 @@
 
   <!-- Right Card: Optimal (Delta, 2)-D-tree -->
   <rect x="468" y="84" width="424" height="222" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <rect x="482" y="96" width="182" height="22" rx="11" fill="#342615"/>
-  <text x="573" y="111" fill="#f0883e" font-size="11.5" font-weight="600" text-anchor="middle">BEST (Δ, 2)-TREE (OF 242)</text>
+  <rect x="482" y="96" width="194" height="22" rx="11" fill="#342615"/>
+  <text x="579" y="111" fill="#f0883e" font-size="11" font-weight="600" text-anchor="middle">BEST (Δ, 2)-TREE (OF 242)</text>
   <text x="876" y="111" fill="#f0883e" font-size="13" font-weight="700" text-anchor="end">max σ = 201,282</text>
 
   <!-- Internal edge 500 -->
@@ -130,12 +129,12 @@
   <text x="46" y="346" fill="#c9d1d9" font-size="12.5" font-weight="600">Maximum Transmission Comparison (lower is better; remoteness ρ = max σ / 657)</text>
 
   <!-- Bar 1: T* -->
-  <text x="46" y="370" fill="#3fb950" font-size="12" font-weight="600">T* (3 branch vertices)</text>
-  <rect x="235" y="359" width="380" height="13" rx="6" fill="url(#accentGreen)"/>
-  <text x="625" y="370" fill="#3fb950" font-size="12" font-weight="700">201,252  (ρ ≈ 306.3196)</text>
+  <text x="46" y="370" fill="#3fb950" font-size="11.5" font-weight="600">T* (3 branch vertices)</text>
+  <rect x="215" y="359" width="320" height="13" rx="6" fill="url(#accentGreen)"/>
+  <text x="546" y="370" fill="#3fb950" font-size="11.5" font-weight="700">201,252  (ρ ≈ 306.3196)</text>
 
   <!-- Bar 2: Best (Delta, 2) -->
-  <text x="46" y="392" fill="#f0883e" font-size="12" font-weight="600">Best (Δ, 2)-D-tree</text>
-  <rect x="235" y="381" width="405" height="13" rx="6" fill="url(#accentAmber)"/>
-  <text x="650" y="392" fill="#f0883e" font-size="12" font-weight="700">201,282  (+30)  ·  Starlike: 209,082 (+7,830)</text>
+  <text x="46" y="392" fill="#f0883e" font-size="11.5" font-weight="600">Best (Δ, 2)-D-tree</text>
+  <rect x="215" y="381" width="345" height="13" rx="6" fill="url(#accentAmber)"/>
+  <text x="571" y="392" fill="#f0883e" font-size="11.5" font-weight="700">201,282 (+30) · Starlike: 209,082 (+7,830)</text>
 </svg>
