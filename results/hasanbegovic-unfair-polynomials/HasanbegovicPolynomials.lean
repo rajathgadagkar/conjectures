@@ -701,24 +701,24 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
   have hconv_v : ∀ k, conv g h0 k = v k := by
     intro k
     by_cases hk : k < s
-    · have h1 := hf.2.2.2.2.2.2 k
-      rw [conv_congr_right hh_decomp k, conv_add_right, conv_shift_lt g h1 hk, add_zero] at h1
-      unfold twoBlock at h1
-      rw [if_pos hk] at h1
-      exact h1
+    · have hfk := hf.2.2.2.2.2.2 k
+      rw [conv_congr_right hh_decomp k, conv_add_right, conv_shift_lt g h1 hk, add_zero] at hfk
+      unfold twoBlock at hfk
+      rw [if_pos hk] at hfk
+      exact hfk
     · rw [hzero_overlap k (by omega)]
       exact (hdv.2 k (by omega)).symm
   have hconv_w : ∀ k, conv g h1 k = w k := by
     intro k
-    have h1 := hf.2.2.2.2.2.2 (s + k)
+    have hfk := hf.2.2.2.2.2.2 (s + k)
     rw [conv_congr_right hh_decomp (s + k), conv_add_right,
         hzero_overlap (s + k) (by omega), OrdSemiring.zero_add,
-        conv_shift_ge g h1 (by omega)] at h1
+        conv_shift_ge g h1 (by omega)] at hfk
     have hsub : s + k - s = k := by omega
-    rw [hsub] at h1
-    unfold twoBlock at h1
-    rw [if_neg (by omega), hsub] at h1
-    exact h1
+    rw [hsub] at hfk
+    unfold twoBlock at hfk
+    rw [if_neg (by omega), hsub] at hfk
+    exact hfk
   exact ⟨hr_le_min, hh0_nn, hh1_nn, hh0_zero, hconv_v, hconv_w⟩
 
 /-- **Theorem 1 (Sharp Two-Block Factorization Splitting Theorem).**
@@ -834,11 +834,11 @@ theorem improved_large_gap_fairness {v w : Nat → R} {dv dw n : Nat}
         quotient_hasDeg hg'_nn hh0_nn hdv hdg' (by omega) hcv
       exact (hfv g' h0 r' (dv - r') ⟨hg'_nn, hh0_nn, hg'0, hh00, hdg', hdh0, hcv⟩).1
     · have hh10 : h1 0 = 𝟏 := by
-        have h0 := hcw 0
-        unfold conv at h0
-        simp only [sumFin] at h0
-        rw [OrdSemiring.zero_add, hg'0, OrdSemiring.one_mul] at h0
-        rw [h0, hw0]
+        have hcw0 := hcw 0
+        unfold conv at hcw0
+        simp only [sumFin] at hcw0
+        rw [OrdSemiring.zero_add, hg'0, OrdSemiring.one_mul] at hcw0
+        rw [hcw0, hw0]
       have hdh1 : HasDeg h1 (dw - r') :=
         quotient_hasDeg hg'_nn hh1_nn hdw hdg' (by omega) hcw
       exact (hfw g' h1 r' (dw - r') ⟨hg'_nn, hh1_nn, hg'0, hh10, hdg', hdh1, hcw⟩).1
@@ -989,7 +989,6 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
         intro i hi
         have hsub : m + 1 - i = (m - i) + 1 := by omega
         rw [hsub]
-        -- Distribute `a i *ₛ _` into `sumFin`
         have hdist : ∀ (u : Nat → R) (x : R) (n : Nat),
             x *ₛ sumFin u n = sumFin (fun j => x *ₛ u j) n := by
           intro u x n
@@ -998,6 +997,7 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
           | succ p ihp =>
             simp only [sumFin]
             rw [OrdSemiring.left_distrib, ihp]
+        unfold conv
         rw [hdist]
       have hrhs : conv (conv a b) c m =
           sumFin (fun s => sumFin (fun i => a i *ₛ (b (s - i) *ₛ c (m - s))) (s + 1)) (m + 1) := by
@@ -1011,8 +1011,9 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
           | zero => exact OrdSemiring.zero_mul x
           | succ p ihp =>
             simp only [sumFin]
-            rw [OrdSemiring.mul_comm _ x, OrdSemiring.left_distrib,
-                OrdSemiring.mul_comm x _, OrdSemiring.mul_comm x _, ihp]
+            rw [OrdSemiring.mul_comm (sumFin u p +ₛ u p) x, OrdSemiring.left_distrib,
+                OrdSemiring.mul_comm x (sumFin u p), OrdSemiring.mul_comm x (u p), ihp]
+        unfold conv
         rw [hdistR]
         apply sumFin_congr
         intro i _
@@ -1022,8 +1023,8 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
       intro s _
       apply sumFin_congr
       intro i hi
-      congr 2
-      omega
+      have hsub : m - i - (s - i) = m - s := by omega
+      rw [hsub]
     rw [hassoc_gen g h0 q k]
     unfold conv
     apply sumFin_congr
@@ -1112,14 +1113,18 @@ theorem sharpness_witness_product :
   | k + 11 => omega
 
 /-- `gWitness` cannot divide `vWitness` with any nonnegative quotient `q` over `Nat`:
-    evaluating at `x = 1` would require `2 * (q 0 + q 1 + q 2) = 3`, impossible. -/
+    evaluating at degrees `0, 2, 4, 6` forces `q 0 = 1`, `q 2 = 0`, `q 4 = 1`, and `q 6 + q 4 = 0`, impossible. -/
 theorem sharpness_witness_no_split :
-    ¬ ∃ q : Nat → Nat, ∀ k, k ≤ 4 → conv gWitness q k = vWitness k := by
+    ¬ ∃ q : Nat → Nat, ∀ k, conv gWitness q k = vWitness k := by
   intro ⟨q, hq⟩
-  have h0 := hq 0 (by omega)
-  have h2 := hq 2 (by omega)
-  have h4 := hq 4 (by omega)
-  simp only [conv, sumFin, gWitness, vWitness, OrdSemiring.zero, OrdSemiring.add, OrdSemiring.mul] at h0 h2 h4
+  have h0 := hq 0
+  have h2 := hq 2
+  have h4 := hq 4
+  have h6 := hq 6
+  change 0 + 1 * q 0 = 1 at h0
+  change 0 + 1 * q 2 + 0 * q 1 + 1 * q 0 = 1 at h2
+  change 0 + 1 * q 4 + 0 * q 3 + 1 * q 2 + 0 * q 1 + 0 * q 0 = 1 at h4
+  change 0 + 1 * q 6 + 0 * q 5 + 1 * q 4 + 0 * q 3 + 0 * q 2 + 0 * q 1 + 0 * q 0 = 0 at h6
   omega
 
 #print axioms factorization_splitting
