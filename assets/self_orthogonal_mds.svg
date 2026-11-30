@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ea043"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+    <linearGradient id="accentRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f85149"/>
+      <stop offset="100%" stop-color="#ff7b72"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#388bfd"/>
+      <stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="560" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1118" height="558" rx="15" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="560" y="42" text-anchor="middle" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Refutation &amp; Exact Threshold for [q+2, 3] Self-Orthogonal MDS Codes</text>
+  <text x="560" y="68" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Shu Liu, arXiv:2611.30048v1 (Conjecture 1)  |  Exact Dichotomy via Hyperoval Geometry in PG(2, q), q = 2^m</text>
+
+  <!-- Phase 1: Regular Hyperovals (q = 4, 8) -->
+  <rect x="30" y="96" width="335" height="310" rx="12" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <rect x="30" y="96" width="335" height="40" rx="12" fill="#2d1418"/>
+  <rect x="30" y="124" width="335" height="12" fill="#2d1418"/>
+  <text x="197.5" y="121" text-anchor="middle" fill="#ff7b72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Theorem 1: q = 4, 8 (TRUE)</text>
+
+  <text x="50" y="162" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Regular Hyperovals Only (Segre 1957)</text>
+  <text x="50" y="184" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Conic + nucleus: (1,0,0), (0,1,0), (0,0,1)</text>
+  <text x="50" y="204" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">and d_t (t^2, t, 1) for t in GF(q)*</text>
+
+  <rect x="44" y="222" width="307" height="92" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="56" y="246" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">(GG^T)_22 = d_1^2 + sum d_t^2 t^2 = 0</text>
+  <text x="56" y="270" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">(GG^T)_13 =         sum d_t^2 t^2 = 0</text>
+  <text x="56" y="298" fill="#ff7b72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">=&gt; d_1^2 = 0 =&gt; d_1 = 0 (NOT MDS)</text>
+
+  <text x="50" y="342" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Holds over EVERY char-2 field F.</text>
+  <text x="50" y="364" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Explains why Conjecture 1 holds for</text>
+  <text x="50" y="384" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">q = 4 (Liu Prop. 4.7) and q = 8 (new).</text>
+
+  <!-- Phase 2: Minimal Counterexample (q = 16) -->
+  <rect x="385" y="96" width="345" height="310" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="385" y="96" width="345" height="40" rx="12" fill="#12261e"/>
+  <rect x="385" y="124" width="345" height="12" fill="#12261e"/>
+  <text x="557.5" y="121" text-anchor="middle" fill="#3fb950" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Theorem 2: q = 16 (REFUTED!)</text>
+
+  <text x="405" y="162" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">First Irregular Hyperoval: Lunelli-Sce</text>
+  <text x="405" y="184" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Explicit [18, 3, 16] code over GF(16)</text>
+  <text x="405" y="204" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Breaks quadratic relation x*z = y^2</text>
+
+  <rect x="399" y="222" width="317" height="92" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="412" y="246" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Gram system: rank 6, nullity 12</text>
+  <text x="412" y="270" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">G_16 * G_16^T = 0 (self-orthogonal)</text>
+  <text x="412" y="294" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">All C(18,3) = 816 minors != 0 (MDS)</text>
+
+  <text x="405" y="342" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Exact weight distribution (4095 words):</text>
+  <text x="405" y="364" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">A_16 = 2295,  A_17 = 0,  A_18 = 1800</text>
+  <text x="405" y="386" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Sharp threshold: first failure at q = 16.</text>
+
+  <!-- Phase 3: Infinite Family (odd m >= 5) -->
+  <rect x="750" y="96" width="340" height="310" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="750" y="96" width="340" height="40" rx="12" fill="#122136"/>
+  <rect x="750" y="124" width="340" height="12" fill="#122136"/>
+  <text x="920" y="121" text-anchor="middle" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Theorem 3: Odd m &gt;= 5 (Infinite)</text>
+
+  <text x="770" y="162" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Translation Hyperoval (t^4, t, 1)</text>
+  <text x="770" y="184" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Closed-form [2^m+2, 3, 2^m] codes</text>
+  <text x="770" y="204" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">for q = 32, 128, 512, 2048, ...</text>
+
+  <rect x="764" y="222" width="312" height="92" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="776" y="246" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">w_0=w_1=w_2=1, w_t = 1+t^-8+t^-2</text>
+  <text x="776" y="270" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Tr(1+u^4+u) = Tr(1) = 1 =&gt; w_t!=0</text>
+  <text x="776" y="294" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">q-1 &gt;= 31 &gt; 8 =&gt; all S(r) vanish!</text>
+
+  <text x="770" y="342" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">MDS determinant factorization:</text>
+  <text x="770" y="364" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">det = xy(x+y)(x^2 + xy + y^2) != 0</text>
+  <text x="770" y="386" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Since m is odd, GF(4) is not in GF(2^m).</text>
+
+  <!-- Bottom Timeline / Threshold Bar -->
+  <rect x="30" y="428" width="1060" height="106" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="560" y="454" text-anchor="middle" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Exact Existence Threshold Across Even Prime Powers q = 2^m</text>
+
+  <!-- Nodes on threshold line -->
+  <line x1="95" y1="490" x2="1025" y2="490" stroke="#30363d" stroke-width="3"/>
+  <line x1="95" y1="490" x2="290" y2="490" stroke="#f85149" stroke-width="3"/>
+  <line x1="420" y1="490" x2="1025" y2="490" stroke="#3fb950" stroke-width="3"/>
+
+  <circle cx="130" cy="490" r="10" fill="#f85149"/>
+  <text x="130" y="518" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">q = 4 (NO)</text>
+
+  <circle cx="280" cy="490" r="10" fill="#f85149"/>
+  <text x="280" y="518" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">q = 8 (NO)</text>
+
+  <line x1="355" y1="468" x2="355" y2="512" stroke="#d29922" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <circle cx="445" cy="490" r="11" fill="#3fb950" stroke="#f0f6fc" stroke-width="2"/>
+  <text x="445" y="518" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">q = 16 (YES)</text>
+
+  <circle cx="620" cy="490" r="10" fill="#58a6ff"/>
+  <text x="620" y="518" text-anchor="middle" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">q = 32 (YES)</text>
+
+  <circle cx="795" cy="490" r="10" fill="#58a6ff"/>
+  <text x="795" y="518" text-anchor="middle" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">q = 128 (YES)</text>
+
+  <circle cx="970" cy="490" r="10" fill="#58a6ff"/>
+  <text x="970" y="518" text-anchor="middle" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">q = 512 ... (YES)</text>
+</svg>

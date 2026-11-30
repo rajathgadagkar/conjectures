@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Refutation and Exact Threshold for Even-Characteristic $[q+2, 3]$ Self-Orthogonal MDS Codes}
+\author{Rajath Gadagkar \\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{On Self-orthogonal MDS Codes} (\texttt{arXiv:2611.30048v1}, November 2026), Shu Liu conjectured (Conjecture~1) that for every even prime power $q \ge 4$, no $q$-ary $[q+2, 3]$ Euclidean self-orthogonal MDS code exists, verifying only $q=4$. We resolve this conjecture completely by establishing the exact threshold $q=16$ and its geometric mechanism:
+\begin{enumerate}
+  \item \textbf{Regular Hyperoval Obstruction ($q \in \{4, 8\}$):} Over every finite field $\mathbb{F}_q$ of characteristic $2$, no $[q+2, 3]$ self-orthogonal MDS code can arise from a regular hyperoval (conic plus nucleus). By Segre's classification of hyperovals in $\operatorname{PG}(2, 4)$ and $\operatorname{PG}(2, 8)$, Conjecture~1 holds for $q = 4$ and $q = 8$.
+  \item \textbf{Minimal Counterexample at $q = 16$:} At the first field admitting an irregular hyperoval, we construct an explicit $16$-ary $[18, 3, 16]$ self-orthogonal MDS code from the Lunelli--Sce hyperoval, refuting Conjecture~1 at the sharp threshold $q = 16$.
+  \item \textbf{Explicit Infinite Family (all odd $m \ge 5$, $q = 2^m$):} Using the translation hyperoval $\{(1,0,0),(0,1,0),(0,0,1)\} \cup \{(t^4, t, 1) : t \in \mathbb{F}_q^*\}$ with closed-form squared column weights $w_0 = w_1 = w_2 = 1$ and $w_t = 1 + t^{-8} + t^{-2}$, we prove that $[q+2, 3, q]$ self-orthogonal MDS codes exist for every $q = 2^m$ with odd $m \ge 5$ ($q = 32, 128, 512, \dots$).
+\end{enumerate}
+All three results are formally verified in pure Lean~4 core (\texttt{SelfOrthogonalMDS.lean}) and independently checked in Python (\texttt{verify.py}).
+\end{abstract}
+
+\section{Introduction}
+Let $q = 2^m \ge 4$ be an even prime power. A $q$-ary $[n, k, d]$ linear code $\mathcal{C} \subseteq \mathbb{F}_q^n$ is \emph{Maximum Distance Separable} (MDS) if $d = n - k + 1$, and \emph{Euclidean self-orthogonal} if $\mathcal{C} \subseteq \mathcal{C}^\perp$, equivalently $G G^T = 0$ for any generator matrix $G \in \mathbb{F}_q^{k \times n}$.
+
+By the geometry of projective arcs, a $3 \times (q+2)$ matrix $G$ generates a $q$-ary $[q+2, 3, q]$ MDS code if and only if its $q+2$ columns are nonzero scalar multiples of the homogeneous coordinates of a \emph{hyperoval} $\mathcal{O} \subset \operatorname{PG}(2, q)$ (a set of $q+2$ points, no three collinear). Since left multiplication $G \mapsto A G$ by $A \in \operatorname{GL}(3, q)$ preserves both the code $\mathcal{C}$ and the self-orthogonality condition $(AG)(AG)^T = A(G G^T)A^T = 0$, the existence of a $[q+2, 3]$ self-orthogonal MDS code supported on $\mathcal{O}$ is a $\operatorname{PGL}(3, q)$-invariant of $\mathcal{O}$: it holds if and only if there exist nonzero weights $w_0, \dots, w_{q+1} \in \mathbb{F}_q^*$ (with unique square roots $d_j = w_j^{q/2} \in \mathbb{F}_q^*$ in characteristic $2$) such that
+\begin{equation}\label{eq:gram}
+  \sum_{j=0}^{q+1} w_j \, \mathbf{p}_j \mathbf{p}_j^T = 0 \in \mathbb{F}_q^{3 \times 3},
+\end{equation}
+where $\mathbf{p}_j \in \mathbb{F}_q^3 \setminus \{0\}$ represent the points of $\mathcal{O}$.
+
+In \cite{Liu2026}, Shu Liu proved that no $[6, 3]$ self-orthogonal MDS code exists over $\mathbb{F}_4$ (Proposition~4.7) and posed Conjecture~1: that no $[q+2, 3]$ self-orthogonal MDS code exists for any even $q \ge 4$. We show that Conjecture~1 fails precisely because irregular hyperovals exist for all $q = 2^m \ge 16$.
+
+\section{Theorem 1: Regular Hyperovals Always Fail ($q \in \{4, 8\}$)}
+
+\begin{theorem}[Regular Hyperoval Obstruction]\label{thm:regular}
+Let $F$ be any field of characteristic $2$. No $[q+2, 3]$ Euclidean self-orthogonal MDS code over $F$ can have columns supported on a regular hyperoval (conic plus nucleus).
+\end{theorem}
+
+\begin{proof}
+Up to $\operatorname{GL}(3, F)$ row operations (which preserve $G G^T = 0$), any generator matrix supported on a regular hyperoval has columns
+\[
+  d_0(1, 0, 0)^T,\quad d_1(0, 1, 0)^T,\quad d_2(0, 0, 1)^T,\quad \text{and}\quad d_t(t^2, t, 1)^T \quad (t \in \mathbb{F}_q^*),
+\]
+with all $d_j \in F^*$ (necessary for every $3 \times 3$ minor to be nonzero). The $(2,2)$ and $(1,3)$ entries of $G G^T = 0$ are
+\[
+  (G G^T)_{2,2} = d_1^2 + \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0, \qquad
+  (G G^T)_{1,3} = \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0.
+\]
+Adding the two equations in characteristic $2$ gives $d_1^2 = 0$, hence $d_1 = 0$, contradicting the MDS property.
+\end{proof}
+
+\begin{corollary}
+Conjecture~1 of \cite{Liu2026} holds for $q = 4$ and $q = 8$.
+\end{corollary}
+\begin{proof}
+By Segre's theorem (1957), every hyperoval in $\operatorname{PG}(2, 4)$ and $\operatorname{PG}(2, 8)$ is regular. Apply Theorem~\ref{thm:regular}.
+\end{proof}
+
+\section{Theorem 2: Minimal Counterexample at $q = 16$}
+
+In $\operatorname{PG}(2, 16)$, there is a unique projective equivalence class of irregular hyperovals: the Lunelli--Sce hyperoval (1958). Realize $\mathbb{F}_{16} = \mathbb{F}_2[\alpha]/(\alpha^4 + \alpha + 1)$ and encode $c_0 + c_1 \alpha + c_2 \alpha^2 + c_3 \alpha^3$ as the integer $c_0 + 2c_1 + 4c_2 + 8c_3 \in \{0, \dots, 15\}$.
+
+\begin{theorem}[Sharp Counterexample at $q = 16$]\label{thm:gf16}
+The $3 \times 18$ matrix $G_{16}$ over $\mathbb{F}_{16}$ given by
+\[
+\begin{aligned}
+  \text{Row } 1 &= [3, 0, 0, 12, 10, 1, 2, 10, 3, 8, 15, 13, 15, 4, 3, 10, 5, 2], \\
+  \text{Row } 2 &= [0, 14, 0, 12, 14, 9, 5, 1, 13, 11, 5, 9, 10, 1, 11, 9, 8, 10], \\
+  \text{Row } 3 &= [0, 0, 6, 12, 7, 7, 12, 11, 5, 15, 6, 1, 1, 5, 2, 2, 11, 15]
+\end{aligned}
+\]
+generates a $16$-ary $[18, 3, 16]$ Euclidean self-orthogonal MDS code. Consequently, Conjecture~1 of \cite{Liu2026} is false at $q = 16$.
+\end{theorem}
+
+\begin{proof}
+Constructed from the Subiaco representation of the Lunelli--Sce hyperoval ($d = \alpha$, $\operatorname{Tr}(1/\alpha) = 1$) with squared weights $w = [5, 11, 7, 15, 6, 6, 15, 9, 2, 10, 7, 1, 1, 2, 4, 4, 9, 10] \in (\mathbb{F}_{16}^*)^{18}$ and $d_j = w_j^8$. Direct verification (certified in the Lean~4 kernel in \texttt{SelfOrthogonalMDS.lean}) confirms $G_{16} G_{16}^T = 0$ and $\det((G_{16})_{\cdot, i, j, k}) \neq 0$ for all $\binom{18}{3} = 816$ column triples. The weight distribution over all $16^3 - 1 = 4095$ nonzero codewords is $A_{16} = 2295$, $A_{17} = 0$, $A_{18} = 1800$.
+\end{proof}
+
+\section{Theorem 3: Explicit Infinite Family for All Odd $m \ge 5$}
+
+\begin{theorem}[Infinite Family of Counterexamples]\label{thm:infinite}
+For every odd integer $m \ge 5$ and $q = 2^m$ ($q \in \{32, 128, 512, \dots\}$), define the $3 \times (q+2)$ matrix $G$ over $\mathbb{F}_q$ with columns
+\[
+  (1, 0, 0)^T,\quad (0, 1, 0)^T,\quad (0, 0, 1)^T,\quad \text{and}\quad d_t(t^4, t, 1)^T \quad (t \in \mathbb{F}_q^*),
+\]
+where $w_t := 1 + t^{-8} + t^{-2} \in \mathbb{F}_q$ and $d_t := w_t^{q/2}$ is its unique square root in $\mathbb{F}_q$. Then $G$ generates a $q$-ary $[q+2, 3, q]$ Euclidean self-orthogonal MDS code.
+\end{theorem}
+
+\begin{proof}
+\textbf{1. Non-vanishing weights ($w_t \neq 0$ for all $t \in \mathbb{F}_q^*$):}
+Set $u = t^{-2} \in \mathbb{F}_q^*$, so $w_t = 1 + u^4 + u$. Let $\operatorname{Tr} : \mathbb{F}_{2^m} \to \mathbb{F}_2$ be the absolute trace $\operatorname{Tr}(z) = \sum_{j=0}^{m-1} z^{2^j}$. Since $\operatorname{Tr}(z^2) = \operatorname{Tr}(z)$ and $m$ is odd, $\operatorname{Tr}(1) = m \bmod 2 = 1$, whereas
+\[
+  \operatorname{Tr}(1 + u^4 + u) = \operatorname{Tr}(1) + \operatorname{Tr}(u^4) + \operatorname{Tr}(u) = 1 + \operatorname{Tr}(u) + \operatorname{Tr}(u) = 1 \neq 0.
+\]
+Hence $w_t \neq 0$ and $d_t = w_t^{q/2} \neq 0$ for every $t \in \mathbb{F}_q^*$.
+
+\textbf{2. MDS property (translation hyperoval):}
+Since $m$ is odd, $\mathbb{F}_4 \not\subseteq \mathbb{F}_{2^m}$, so $x^2 + xy + y^2 \neq 0$ for all $x, y \in \mathbb{F}_q^*$. For any three distinct $t_1, t_2, t_3 \in \mathbb{F}_q^*$, setting $x = t_1 + t_3 \neq 0$ and $y = t_1 + t_2 \neq 0$ (so $x + y = t_2 + t_3 \neq 0$) yields in characteristic $2$:
+\[
+  \det\begin{pmatrix} t_1^4 & t_2^4 & t_3^4 \\ t_1 & t_2 & t_3 \\ 1 & 1 & 1 \end{pmatrix}
+  = x y (x + y)(x^2 + xy + y^2) \neq 0.
+\]
+Determinants involving one or two coordinate-axis columns are nonzero multiples of $t_i$, $t_i^4$, $t_i + t_j$, $t_i^4 + t_j^4 = (t_i + t_j)^4$, or $t_i t_j (t_i^3 + t_j^3) = t_i t_j (t_i + t_j)(t_i^2 + t_i t_j + t_j^2)$, all of which are nonzero.
+
+\textbf{3. Self-orthogonality ($G G^T = 0$):}
+Let $S(r) := \sum_{t \in \mathbb{F}_q^*} t^r$. Over $\mathbb{F}_q$, $S(r) = 1$ if $(q - 1) \mid r$ and $S(r) = 0$ otherwise. Since $m \ge 5$, we have $q - 1 = 2^m - 1 \ge 31 > 8$, so $S(0) = 1$ and $S(r) = 0$ for all $0 < |r| \le 8$. Substituting $d_t^2 = w_t = 1 + t^{-8} + t^{-2}$ into each of the six entries of $G G^T$:
+\begin{align*}
+  (G G^T)_{1,1} &= 1 + S(8) + S(0) + S(6) = 1 + 0 + 1 + 0 = 0, \\
+  (G G^T)_{2,2} &= 1 + S(2) + S(-6) + S(0) = 1 + 0 + 0 + 1 = 0, \\
+  (G G^T)_{3,3} &= 1 + S(0) + S(-8) + S(-2) = 1 + 1 + 0 + 0 = 0, \\
+  (G G^T)_{1,2} &= S(5) + S(-3) + S(3) = 0, \\
+  (G G^T)_{1,3} &= S(4) + S(-4) + S(2) = 0, \\
+  (G G^T)_{2,3} &= S(1) + S(-7) + S(-1) = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Liu2026}
+Shu Liu, \emph{On Self-orthogonal MDS Codes}, \texttt{arXiv:2611.30048v1} [cs.IT], November 23, 2026.
+\end{thebibliography}
+
+\end{document}

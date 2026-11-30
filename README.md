@@ -18,6 +18,7 @@ This repository collects self-contained resolutions of open problems across math
 | 4 | Combinatorics | [Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32](results/ordered-cyclic-ramsey/) | [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (Nov 2026) | **Proved (3 infinite families)** — `R_cyc(NM_4, MP_ℓ) = ℓ + 1` (`ℓ ≥ 3`), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` (`k ≥ 3`), and first general matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` (`k ≥ 2`) via `G_7` blow-ups | [Lean 4](results/ordered-cyclic-ramsey/OrderedCyclicRamsey.lean) · [Python](results/ordered-cyclic-ramsey/verify.py) · [LaTeX](results/ordered-cyclic-ramsey/paper.tex) |
 | 5 | Polynomials / Probability | [Hasanbegović, Section 4 Open Questions (Unfair 0–1 Polynomials)](results/hasanbegovic-unfair-polynomials/) | [arXiv:2611.14596](https://arxiv.org/abs/2611.14596) (Nov 2026) | **Proved (sharp splitting + both questions)** — slashes two-block threshold to sharp `N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))` (up to 20% degree reduction), proves unconditional fairness for factor-disjoint blocks, and establishes converse lifting | [Lean 4](results/hasanbegovic-unfair-polynomials/HasanbegovicPolynomials.lean) · [Python](results/hasanbegovic-unfair-polynomials/verify.py) · [LaTeX](results/hasanbegovic-unfair-polynomials/paper.tex) |
 | 6 | Semigroups / Commutative Algebra | [Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded `S_T^d`](results/bhardwaj-generalized-wilf/) | [arXiv:2611.20086](https://arxiv.org/abs/2611.20086) (Nov 2026) | **Proved unconditionally** — proves `h_i ≤ s_i + 1` for all `T ⊊ ℕ`, sharp `g(S_T^d) ≤ d·n(S_T^d)`, and Generalized & Extended Wilf for **all** `d ≥ 1` and **all** symmetric `T` (removing every restriction of Theorems 5.5 & 5.6) | [Lean 4](results/bhardwaj-generalized-wilf/GeneralizedWilfGraded.lean) · [Python](results/bhardwaj-generalized-wilf/verify.py) · [LaTeX](results/bhardwaj-generalized-wilf/paper.tex) |
+| 7 | Coding Theory / Finite Geometry | [Shu Liu, Conjecture 1 (Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes)](results/liu-self-orthogonal-mds/) | [arXiv:2611.30048](https://arxiv.org/abs/2611.30048) (Nov 2026) | **Refuted (exact threshold `q = 16` + infinite family)** — proves regular hyperovals always fail (settling `q ∈ {4, 8}`), constructs an explicit `[18, 3, 16]` code over `GF(16)` from the Lunelli–Sce hyperoval, and constructs an infinite family of `[2^m+2, 3, 2^m]` codes for all odd `m ≥ 5` | [Lean 4](results/liu-self-orthogonal-mds/SelfOrthogonalMDS.lean) · [Python](results/liu-self-orthogonal-mds/verify.py) · [LaTeX](results/liu-self-orthogonal-mds/paper.tex) |
 
 ---
 
@@ -71,6 +72,14 @@ Bhardwaj, Cisto, and Deshpande proved the generalized Wilf's conjecture `(e(S) -
   <img src="assets/generalized_wilf_graded.svg" alt="Unconditional Generalized Wilf Conjecture for Symmetric-Graded Semigroups" width="880" />
 </p>
 
+### 7. Refutation & Exact Threshold for `[q+2, 3]` Self-Orthogonal MDS Codes (`arXiv:2611.30048`)
+
+Shu Liu proved that no `[6, 3]` self-orthogonal MDS code exists over `GF(4)` and conjectured (Conjecture 1) that no `[q + 2, 3]` self-orthogonal MDS code exists for any even prime power `q ≥ 4`. We establish the exact threshold and its geometric mechanism: (1) no regular hyperoval (conic + nucleus) can support a self-orthogonal MDS code over any characteristic-2 field because `(G Gᵀ)_{2,2} + (G Gᵀ)_{1,3} = d₁² = 0`, which settles `q ∈ {4, 8}` by Segre's theorem; (2) at `q = 16` (the first field with an irregular hyperoval), the Lunelli–Sce hyperoval yields an explicit `[18, 3, 16]` self-orthogonal MDS code (`G₁₆ G₁₆ᵀ = 0`, all `816` minors nonzero, weight distribution `A₁₆ = 2295, A₁₇ = 0, A₁₈ = 1800`); and (3) for every odd `m ≥ 5` (`q = 32, 128, 512, ...`), the translation hyperoval `(t⁴, t, 1)` with closed-form weights `w_t = 1 + t⁻⁸ + t⁻²` (`Tr(w_t) = 1 ≠ 0`) produces an infinite family of `[2^m + 2, 3, 2^m]` self-orthogonal MDS codes.
+
+<p align="center">
+  <img src="assets/self_orthogonal_mds.svg" alt="Exact Threshold Dichotomy for Even-Characteristic [q+2, 3] Self-Orthogonal MDS Codes" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -106,9 +115,14 @@ conjectures/
 │   │   ├── HasanbegovicPolynomials.lean
 │   │   ├── verify.py
 │   │   └── paper.tex
-│   └── bhardwaj-generalized-wilf/
+│   ├── bhardwaj-generalized-wilf/
+│   │   ├── README.md
+│   │   ├── GeneralizedWilfGraded.lean
+│   │   ├── verify.py
+│   │   └── paper.tex
+│   └── liu-self-orthogonal-mds/
 │       ├── README.md
-│       ├── GeneralizedWilfGraded.lean
+│       ├── SelfOrthogonalMDS.lean
 │       ├── verify.py
 │       └── paper.tex
 ├── LICENSE                        # MIT License
