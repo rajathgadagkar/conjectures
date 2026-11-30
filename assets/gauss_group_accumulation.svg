@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111824"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="500" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Title Header -->
+  <text x="460" y="34" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">Group-Theoretical Gauss Function: Accumulation Points &amp; Infinite CB Rank</text>
+  <text x="460" y="55" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">f(Z_{p^a} x Z_{p^b}) = L(p, b) - C(p, b) / p^(a+b)   |   arXiv:2611.34371v1 Remark 3.4 Resolved</text>
+
+  <!-- Left Panel: Convergence plot on [1, 3.2] -->
+  <rect x="24" y="74" width="440" height="250" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="42" y="98" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#58a6ff">Non-Discreteness: f(Z_{2^a} x Z_2) = 3 - 2^(-a) -&gt; 3</text>
+
+  <!-- Number line / convergence chart -->
+  <!-- Horizontal axis from x=60 (val=1.0) to x=430 (val=3.2): scale = 370 / 2.2 = 168.18 px/unit -->
+  <!-- y=155: Gap diagram on [1, 3] -->
+  <line x1="60" y1="158" x2="432" y2="158" stroke="#484f58" stroke-width="2"/>
+  <!-- Shaded forbidden gap (2, 2.5) -> x=228.2 to x=312.3 -->
+  <rect x="228" y="144" width="84" height="28" rx="4" fill="#f85149" fill-opacity="0.18" stroke="#f85149" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="270" y="136" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ff7b72">Empty gap</text>
+
+  <!-- Isolated point f=1 (cyclic) at x=60 -->
+  <circle cx="60" cy="158" r="5" fill="#8b949e"/>
+  <text x="60" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">1</text>
+  <text x="60" y="195" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8b949e">cyclic</text>
+
+  <!-- Isolated point f=2 (S_3 x Z_m) at x=228 -->
+  <circle cx="228" cy="158" r="5" fill="#d2a8ff"/>
+  <text x="228" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#d2a8ff">2</text>
+  <text x="228" y="195" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8b949e">S_3</text>
+
+  <!-- Sequence 3 - 2^(-a) approaching 3 (x=396) -->
+  <!-- a=1: 2.5 -> x=312 -->
+  <circle cx="312" cy="158" r="4.5" fill="#58a6ff"/>
+  <text x="312" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#58a6ff">5/2</text>
+  <!-- a=2: 2.75 -> x=354 -->
+  <circle cx="354" cy="158" r="4.5" fill="#58a6ff"/>
+  <text x="354" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#58a6ff">11/4</text>
+  <!-- a=3: 2.875 -> x=375 -->
+  <circle cx="375" cy="158" r="4" fill="#58a6ff"/>
+  <!-- a=4: 2.9375 -> x=385.5 -->
+  <circle cx="385" cy="158" r="3.5" fill="#58a6ff"/>
+  <!-- a=5: 2.96875 -> x=391 -->
+  <circle cx="391" cy="158" r="3" fill="#58a6ff"/>
+  <!-- Limit point 3 at x=396 -->
+  <circle cx="396" cy="158" r="6" fill="none" stroke="#3fb950" stroke-width="2.2"/>
+  <circle cx="396" cy="158" r="2.5" fill="#3fb950"/>
+  <text x="396" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#3fb950">3</text>
+  <text x="396" y="195" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#3fb950">limit</text>
+
+  <!-- Table of values inside left panel -->
+  <rect x="40" y="212" width="408" height="96" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="52" y="232" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">Group G</text>
+  <text x="182" y="232" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">|G|</text>
+  <text x="232" y="232" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">S(G)</text>
+  <text x="294" y="232" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">f(G) = 3 - 2^(-a)</text>
+  <line x1="50" y1="239" x2="438" y2="239" stroke="#21262d" stroke-width="1"/>
+
+  <text x="52" y="256" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_2 x Z_2</text>
+  <text x="182" y="256" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">4</text>
+  <text x="232" y="256" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">10</text>
+  <text x="294" y="256" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#58a6ff">5/2  = 2.5000</text>
+
+  <text x="52" y="274" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_4 x Z_2</text>
+  <text x="182" y="274" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">8</text>
+  <text x="232" y="274" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">22</text>
+  <text x="294" y="274" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#58a6ff">11/4 = 2.7500</text>
+
+  <text x="52" y="292" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_8 x Z_2, M_16</text>
+  <text x="182" y="292" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">16</text>
+  <text x="232" y="292" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">46</text>
+  <text x="294" y="292" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3fb950">23/8 = 2.8750 -&gt; 3</text>
+
+  <!-- Right Panel: Exact Closed Form & Layer Cancellation -->
+  <rect x="480" y="74" width="416" height="250" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="498" y="98" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#f0883e">Exact Closed Form: Z_{p^a} x Z_{p^b} (a &gt;= b &gt;= 1)</text>
+
+  <rect x="496" y="112" width="384" height="72" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="510" y="134" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#f0f6fc">S(Z_{p^a} x Z_{p^b}) = p^(a+b) L(p,b) - C(p,b)</text>
+  <text x="510" y="154" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3fb950">L(p, b) = 1 + p(p^(2b) - 1) / (p + 1)  in Z_+</text>
+  <text x="510" y="172" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0883e">C(p, b) = p(p^(4b) - 1) / ((p+1)(p^2+1)) in Z_+</text>
+
+  <!-- Sample L(p,b) grid -->
+  <rect x="496" y="196" width="384" height="112" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="510" y="216" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">Family</text>
+  <text x="645" y="216" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">L(p,b)</text>
+  <text x="728" y="216" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">C(p,b)</text>
+  <text x="802" y="216" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8b949e">Status</text>
+  <line x1="506" y1="223" x2="870" y2="223" stroke="#21262d" stroke-width="1"/>
+
+  <text x="510" y="241" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_{2^a} x Z_2</text>
+  <text x="645" y="241" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3fb950">3</text>
+  <text x="728" y="241" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0883e">2</text>
+  <text x="802" y="241" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#58a6ff">in Im(f)'</text>
+
+  <text x="510" y="259" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_{2^a} x Z_4</text>
+  <text x="645" y="259" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3fb950">11</text>
+  <text x="728" y="259" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0883e">34</text>
+  <text x="802" y="259" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#58a6ff">in Im(f)'</text>
+
+  <text x="510" y="277" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_{3^a} x Z_3</text>
+  <text x="645" y="277" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#3fb950">7</text>
+  <text x="728" y="277" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0883e">6</text>
+  <text x="802" y="277" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#58a6ff">in Im(f)'</text>
+
+  <text x="510" y="295" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#c9d1d9">Z_2^2 x Z_{3^a} x Z_3</text>
+  <text x="645" y="295" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#d2a8ff">35/2</text>
+  <text x="728" y="295" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#8b949e">coprime</text>
+  <text x="802" y="295" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#d2a8ff">non-int</text>
+
+  <!-- Bottom Panel: Infinite Cantor-Bendixson Rank Tower -->
+  <rect x="24" y="340" width="872" height="140" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="42" y="364" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#d2a8ff">Infinite Cantor-Bendixson Rank (&gt;= omega) via Coprime Direct Products</text>
+
+  <!-- Boxes for r=1, r=2, r=3, r=4, general r -->
+  <rect x="42" y="380" width="144" height="62" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="114" y="400" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#58a6ff">Im(f)^(1)</text>
+  <text x="114" y="418" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0f6fc">3 = L(2, 1)</text>
+  <text x="114" y="434" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8b949e">1 prime: {2}</text>
+
+  <line x1="188" y1="411" x2="210" y2="411" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="214" y="380" width="148" height="62" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="288" y="400" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#3fb950">Im(f)^(2)</text>
+  <text x="288" y="418" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0f6fc">21 = 3 x 7</text>
+  <text x="288" y="434" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8b949e">2 primes: {2, 3}</text>
+
+  <line x1="364" y1="411" x2="386" y2="411" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+  <rect x="390" y="380" width="152" height="62" rx="8" fill="#0d1117" stroke="#f0883e" stroke-width="1.2"/>
+  <text x="466" y="400" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#f0883e">Im(f)^(3)</text>
+  <text x="466" y="418" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0f6fc">441 = 3 x 7 x 21</text>
+  <text x="466" y="434" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8b949e">3 primes: {2, 3, 5}</text>
+
+  <line x1="544" y1="411" x2="566" y2="411" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+  <rect x="570" y="380" width="308" height="62" rx="8" fill="#0d1117" stroke="#d2a8ff" stroke-width="1.2"/>
+  <text x="724" y="400" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#d2a8ff">Im(f)^(r)  for EVERY r &gt;= 1</text>
+  <text x="724" y="418" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f0f6fc">prod_{i=1}^r L(p_i, b_i) in Im(f)^(r)</text>
+  <text x="724" y="434" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8b949e">distinct primes p_1,...,p_r  =&gt;  rank_CB &gt;= omega</text>
+
+  <!-- Footer -->
+  <text x="460" y="466" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#8b949e">Formally verified in pure Lean 4 core (zero Mathlib, zero sorry) &amp; brute-force Python Cayley-table checks</text>
+</svg>

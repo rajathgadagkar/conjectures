@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{Accumulation Points and Infinite Cantor--Bendixson Rank of the Group-Theoretical Gauss Function}
+\author{Rajath Gadagkar\\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite group $G$, Fasol\u{a} and T\u{a}rn\u{a}uceanu introduced the group-theoretical Gauss function
+\[
+  f(G) = \frac{1}{|G|} \sum_{H \le G} |\Aut(H)|.
+\]
+In a recent preprint (\href{https://arxiv.org/abs/2611.34371}{arXiv:2611.34371v1}), T\u{a}rn\u{a}uceanu resolved three open problems on $f$ and left open the problem of determining the accumulation points of $\im(f)$ and deciding whether $\im(f)$ is closed and discrete in $[1,\infty)$. We resolve the discreteness question in the negative and establish an infinite hierarchy of accumulation points. For every prime $p$ and all integers $a \ge b \ge 1$, we prove the exact closed-form evaluation
+\[
+  f(\Z_{p^a} \times \Z_{p^b}) = L(p,b) - \frac{C(p,b)}{p^{a+b}},
+\]
+where $L(p,b) = 1 + \frac{p(p^{2b}-1)}{p+1}$ and $C(p,b) = \frac{p(p^{4b}-1)}{(p+1)(p^2+1)}$ are explicit positive integers. Consequently, $f(\Z_{p^a}\times\Z_{p^b})$ increases strictly to $L(p,b)$ as $a\to\infty$; in particular, $f(\Z_{2^a}\times\Z_2) = 3 - 2^{-a} \to 3$, showing that $3 \in \im(f)'$ and $\im(f)$ is not discrete. Combining this closed form with coprime multiplicativity yields infinitely many integer and non-integer rational accumulation points, and proves that for every $r \ge 1$ and any $r$ distinct primes $p_1,\dots,p_r$, the product $\prod_{i=1}^r L(p_i, b_i)$ lies in the $r$-th Cantor--Bendixson derived set $\im(f)^{(r)}$. Thus $\im(f)$ has Cantor--Bendixson rank at least $\omega$. Every closed-form identity, monotonicity bound, and derived-set theorem is formally verified in pure Lean~4 core.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite group $G$, let
+\[
+  S(G) = \sum_{H \le G} |\Aut(H)| \qquad\text{and}\qquad f(G) = \frac{S(G)}{|G|}.
+\]
+Because every element $g \in G$ generates a unique cyclic subgroup $\langle g \rangle$ and a cyclic subgroup $H$ has $\varphi(|H|) = |\Aut(H)|$ generators, summing over the poset $C(G)$ of cyclic subgroups recovers the Gauss totient identity $\sum_{H \in C(G)} |\Aut(H)| = |G|$. Hence
+\begin{equation}\label{eq:noncyc}
+  f(G) = 1 + \frac{1}{|G|} \sum_{H \le G,\; H \notin C(G)} |\Aut(H)|,
+\end{equation}
+so $f(G) \ge 1$ with equality if and only if $G$ is cyclic, and $f(G_1 \times G_2) = f(G_1) f(G_2)$ whenever $\gcd(|G_1|, |G_2|) = 1$ (see \cite{FT23}).
+
+In \cite{Tar26}, T\u{a}rn\u{a}uceanu proved that $\min \{f(G) : G \text{ noncyclic } p\text{-group}\} = \frac{5}{2}$ (attained uniquely at $\Z_2 \times \Z_2$), classified all groups with $f(G) = 2$, and showed $\im(f) \cap (2, \frac{5}{2}) = \emptyset$. At the close of Remark~3.4 of \cite{Tar26}, he posed the following open problem:
+\begin{quote}
+  \emph{It remains an open problem to determine the accumulation points of $\im(f)$ (or to decide whether $\im(f)$ is closed and discrete in $[1,\infty)$).}
+\end{quote}
+
+We settle the discreteness question negatively and construct rich infinite families of accumulation points across all finite Cantor--Bendixson levels.
+
+\begin{theorem}[Exact closed form for rank-$2$ abelian $p$-groups]\label{thm:closed-form}
+For every prime $p$ and all integers $a \ge b \ge 1$,
+\[
+  S(\Z_{p^a} \times \Z_{p^b}) = p^{a+b} L(p,b) - C(p,b),
+  \qquad
+  f(\Z_{p^a} \times \Z_{p^b}) = L(p,b) - \frac{C(p,b)}{p^{a+b}},
+\]
+where
+\[
+  L(p,b) = 1 + (p-1)\sum_{s=1}^{b} p^{2s-1} = 1 + \frac{p(p^{2b}-1)}{p+1} \in \Z_{>0},
+\]
+\[
+  C(p,b) = (p-1)\sum_{s=1}^{b} p^{4s-3} = \frac{p(p^{4b}-1)}{(p+1)(p^2+1)} \in \Z_{>0}.
+\]
+In particular, for $b=1$ we have $f(\Z_{p^a} \times \Z_p) = (p^2 - p + 1) - (p - 1)/p^a$, and for $p=2, b=1$,
+\[
+  f(\Z_{2^a} \times \Z_2) = 3 - \frac{1}{2^a} \qquad (a \ge 1).
+\]
+\end{theorem}
+
+\begin{corollary}[Non-discreteness and accumulation points]\label{cor:acc}
+For every prime $p$ and every $b \ge 1$, the sequence $a \mapsto f(\Z_{p^a} \times \Z_{p^b})$ ($a \ge b$) is strictly increasing and converges to $L(p,b)$. Hence:
+\begin{enumerate}
+  \item $3 \in \im(f)'$, so $\im(f)$ is \emph{not} discrete in $[1,\infty)$.
+  \item Every integer $L(p,b) = 1 + p(p^{2b}-1)/(p+1)$ lies in $\im(f)'$.
+  \item For every finite group $H$ with $p \nmid |H|$, $L(p,b)\,f(H) \in \im(f)'$. In particular, taking $H = \Z_2 \times \Z_2$ ($f(H) = \frac{5}{2}$) and odd primes $p$ produces infinitely many non-integer rational accumulation points $\frac{5}{2} L(p,b) \in \im(f)'$ (beginning at $\frac{35}{2}$).
+\end{enumerate}
+\end{corollary}
+
+Recall that for a subset $X \subseteq \mathbb{R}$, the \emph{Cantor--Bendixson derived set} $X'$ is the set of accumulation points of $X$, and the iterated derived sets are defined inductively by $X^{(0)} = X$ and $X^{(r+1)} = (X^{(r)})'$.
+
+\begin{theorem}[Infinite Cantor--Bendixson rank]\label{thm:cb}
+For every integer $r \ge 1$, any $r$ pairwise distinct primes $p_1,\dots,p_r$, and any integers $b_1,\dots,b_r \ge 1$,
+\[
+  \prod_{i=1}^{r} L(p_i, b_i) \in \im(f)^{(r)}.
+\]
+In particular, $\im(f)^{(r)}$ is infinite for every $r \ge 1$, so the Cantor--Bendixson rank of $\im(f)$ is at least $\omega$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:closed-form}}
+
+Fix a prime $p$ and integers $a \ge b \ge 1$, and set $G = \Z_{p^a} \times \Z_{p^b}$ (of order $p^{a+b}$). Every noncyclic subgroup $H \le G$ has rank $2$, so $H \cong \Z_{p^r} \times \Z_{p^s}$ for unique integers $1 \le s \le b$ and $s \le r \le a$.
+
+\begin{lemma}[Automorphism group orders]\label{lem:aut}
+For every prime $p$ and all integers $r \ge s \ge 1$,
+\[
+  |\Aut(\Z_{p^r} \times \Z_{p^s})| =
+  \begin{cases}
+    p^{4r-3}(p-1)^2(p+1), & r = s,\\
+    p^{r+3s-2}(p-1)^2, & r > s.
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+An endomorphism $\phi$ of $\Z_{p^r} \times \Z_{p^s}$ is uniquely determined by $\phi(1,0) = (u, w)$ and $\phi(0,1) = (p^{r-s}v, t)$ with $u \in \Z_{p^r}$ and $v, w, t \in \Z_{p^s}$ (since $\phi(0,1)$ has order dividing $p^s$). Such $\phi$ is an automorphism if and only if its reduction modulo $p$ is invertible in $M_2(\mathbb{F}_p)$.
+\begin{itemize}
+  \item If $r = s$, reduction modulo $p$ maps onto $\mathrm{GL}_2(\mathbb{F}_p)$ with kernel of size $p^{4(r-1)}$, yielding $p^{4(r-1)}(p^2-1)(p^2-p) = p^{4r-3}(p-1)^2(p+1)$.
+  \item If $r > s$, the upper-right entry $p^{r-s}v$ vanishes modulo $p$, so the reduced matrix is lower-triangular and invertible if and only if $p \nmid u$ and $p \nmid t$. There are $p^{r-1}(p-1)$ choices for $u$, $p^s$ for $w$, $p^s$ for $v$, and $p^{s-1}(p-1)$ for $t$, giving $p^{r+3s-2}(p-1)^2$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Subgroup type counts]\label{lem:sub}
+For $a \ge b \ge 1$ and $1 \le s \le b$, $0 \le d \le a-s$, let $N_{a,b}(s+d, s)$ denote the number of subgroups of $G = \Z_{p^a} \times \Z_{p^b}$ isomorphic to $\Z_{p^{s+d}} \times \Z_{p^s}$. Setting $B = b - s$, we have
+\[
+  N_{a,b}(s+d, s) =
+  \begin{cases}
+    1, & d = 0,\\
+    p^{d-1}(p+1), & 1 \le d \le B,\\
+    p^{B}, & B < d \le a - s.
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Because $G$ has rank $2$, its $p^s$-torsion subgroup $\Omega_s(G) = \{x \in G : p^s x = 0\} \cong \Z_{p^s} \times \Z_{p^s}$ has order $p^{2s}$. Any subgroup $H \le G$ isomorphic to $\Z_{p^{s+d}} \times \Z_{p^s}$ also satisfies $|\Omega_s(H)| = p^{2s}$, forcing $\Omega_s(H) = \Omega_s(G)$ and hence $\Omega_s(G) \le H$. Under the correspondence theorem, subgroups $H \le G$ of type $(s+d, s)$ are in bijection with cyclic subgroups of order $p^d$ in the quotient $G / \Omega_s(G) \cong \Z_{p^{a-s}} \times \Z_{p^{b-s}}$.
+
+For $d = 0$, the trivial subgroup is unique. For $1 \le d \le a - s$, the number of elements of order $p^d$ in $\Z_{p^{a-s}} \times \Z_{p^{b-s}}$ is
+\[
+  p^{\min(d, a-s) + \min(d, B)} - p^{\min(d-1, a-s) + \min(d-1, B)}
+  = \begin{cases}
+    p^{2d} - p^{2d-2} = p^{2d-2}(p^2-1), & 1 \le d \le B,\\
+    p^{d+B} - p^{d-1+B} = p^{d-1+B}(p-1), & B < d \le a-s.
+  \end{cases}
+\]
+Dividing by $\varphi(p^d) = p^{d-1}(p-1)$ yields $p^{d-1}(p+1)$ for $1 \le d \le B$ and $p^B$ for $B < d \le a - s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closed-form}]
+Fix $1 \le s \le b$, set $B = b - s$, and split the layer sum $\Sigma_s := \sum_{d=0}^{a-s} N_{a,b}(s+d, s)\,|\Aut(\Z_{p^{s+d}} \times \Z_{p^s})|$ at $d = B$.
+
+For $0 \le d \le B$, Lemmas~\ref{lem:aut} and \ref{lem:sub} give the uniform summand
+\[
+  N_{a,b}(s+d, s)\,|\Aut(\Z_{p^{s+d}} \times \Z_{p^s})| = (p-1)^2(p+1)\, p^{4s-3+2d}
+  = (p-1)(p^2-1)\, p^{4s-3+2d}.
+\]
+Summing this geometric progression over $d = 0, \dots, B$ yields
+\[
+  \Sigma_s^{(1)} = (p-1)\bigl(p^{4s-3 + 2(B+1)} - p^{4s-3}\bigr) = (p-1)\bigl(p^{2b+2s-1} - p^{4s-3}\bigr).
+\]
+For $B + 1 \le d \le a - s$, writing $d = B + 1 + i$ ($0 \le i < a - b$), we have
+\[
+  N_{a,b}(s+d, s)\,|\Aut(\Z_{p^{s+d}} \times \Z_{p^s})| = p^B \cdot p^{4s + B + 1 + i - 2}(p-1)^2 = (p-1)^2\, p^{2b+2s-1+i}.
+\]
+Summing over $i = 0, \dots, a - b - 1$ gives
+\[
+  \Sigma_s^{(2)} = (p-1)\bigl(p^{2b+2s-1+(a-b)} - p^{2b+2s-1}\bigr) = (p-1)\bigl(p^{a+b+2s-1} - p^{2b+2s-1}\bigr).
+\]
+Adding $\Sigma_s^{(1)}$ and $\Sigma_s^{(2)}$, the boundary term $(p-1)p^{2b+2s-1}$ cancels identically:
+\[
+  \Sigma_s = (p-1)\bigl(p^{a+b+2s-1} - p^{4s-3}\bigr).
+\]
+Summing $\Sigma_s$ over $s = 1, \dots, b$ and adding the cyclic contribution $|G| = p^{a+b}$ from \eqref{eq:noncyc}, we obtain
+\[
+  S(\Z_{p^a} \times \Z_{p^b}) = p^{a+b}\left(1 + (p-1)\sum_{s=1}^{b} p^{2s-1}\right) - (p-1)\sum_{s=1}^{b} p^{4s-3}
+  = p^{a+b} L(p,b) - C(p,b).
+\]
+Evaluating the two finite geometric sums gives $L(p,b) = 1 + \frac{p(p^{2b}-1)}{p+1}$ and $C(p,b) = \frac{p(p^{4b}-1)}{(p+1)(p^2+1)}$. Dividing by $p^{a+b}$ completes the proof.
+\end{proof}
+
+\section{Proof of Corollary~\ref{cor:acc} and Theorem~\ref{thm:cb}}
+
+\begin{proof}[Proof of Corollary~\ref{cor:acc}]
+Since $C(p,b) \ge (p-1)p \ge 2 > 0$ and $p \ge 2$, the sequence $f(\Z_{p^a} \times \Z_{p^b}) = L(p,b) - C(p,b)p^{-(a+b)}$ ($a \ge b$) is strictly increasing and converges to $L(p,b)$ as $a \to \infty$. Thus $L(p,b) \in \im(f)'$ for every prime $p$ and $b \ge 1$. Taking $p = 2, b = 1$ gives $f(\Z_{2^a} \times \Z_2) = 3 - 2^{-a} \to 3$, proving that $\im(f)$ is not discrete. If $H$ is any finite group with $p \nmid |H|$, then $\gcd(|\Z_{p^a}\times\Z_{p^b}|, |H|) = 1$ for all $a \ge b$, so $f((\Z_{p^a}\times\Z_{p^b}) \times H) = f(\Z_{p^a}\times\Z_{p^b})f(H) \to L(p,b)f(H)$ strictly from below, hence $L(p,b)f(H) \in \im(f)'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cb}]
+For any finite set $F$ of primes, let $I_F \subseteq \im(f)$ denote the set of values $f(G)$ over finite groups $G$ whose order is coprime to every prime in $F$. We prove by induction on $r \ge 0$ that for any finite set $F$ of primes, any $r$ pairwise distinct primes $p_1,\dots,p_r \notin F$, and any $b_1,\dots,b_r \ge 1$,
+\[
+  \prod_{i=1}^{r} L(p_i, b_i) \in I_F^{(r)}.
+\]
+For $r = 0$, the empty product is $1 = f(\{1\}) \in I_F = I_F^{(0)}$. For the inductive step ($r \ge 1$), set $F' = F \cup \{p_1\}$ and $P = \prod_{i=2}^{r} L(p_i, b_i)$. By the inductive hypothesis, $P \in I_{F'}^{(r-1)}$.
+
+For every $a \ge b_1$, let $c_a = f(\Z_{p_1^a} \times \Z_{p_1^{b_1}}) = L(p_1, b_1) - C(p_1, b_1)p_1^{-(a+b_1)} > 0$. Because $\gcd(p_1^{a+b_1}, |H|) = 1$ for every group $H$ contributing to $I_{F'}$, coprime multiplicativity gives $c_a \cdot I_{F'} \subseteq I_F$. Since multiplication by a positive constant is a homeomorphism of $\mathbb{R}$, it commutes with the derived-set operator, whence
+\[
+  c_a \cdot P \in (c_a \cdot I_{F'})^{(r-1)} \subseteq I_F^{(r-1)} \qquad \text{for all } a \ge b_1.
+\]
+As $a \to \infty$, the sequence $c_a P$ increases strictly to $L(p_1, b_1) P = \prod_{i=1}^r L(p_i, b_i)$. Therefore $\prod_{i=1}^r L(p_i, b_i) \in (I_F^{(r-1)})' = I_F^{(r)}$. Taking $F = \emptyset$ yields $\prod_{i=1}^r L(p_i, b_i) \in \im(f)^{(r)}$.
+\end{proof}
+
+\begin{remark}[Non-abelian witnesses and a minor Table~1 correction]
+The non-abelian modular $2$-groups $M_{2^{a+1}} = \langle x, y \mid x^{2^a} = y^2 = 1,\, yxy = x^{1+2^{a-1}} \rangle$ ($a \ge 3$) have the same subgroup lattice and automorphism orders as $\Z_{2^a} \times \Z_2$, so $f(M_{2^{a+1}}) = 3 - 2^{-a} \to 3$ as well. We also note a minor arithmetic slip in Table~1 (and the base case of Theorem~3.1) of \cite{Tar26}: for $D_8$, summing the displayed terms $1 + 5\cdot 1 + (2 + 2\cdot 6) + 8$ gives $S(D_8) = 28$ and $f(D_8) = \frac{7}{2}$ rather than $\frac{11}{4}$ (while $f(\Z_4 \times \Z_2) = \frac{11}{4}$ remains exact).
+\end{remark}
+
+\section{Formal Verification}
+
+All algebraic identities, monotonicity inequalities, $\varepsilon$-$\delta$ convergence proofs, and the Cantor--Bendixson derived-set theorem (Theorem~\ref{thm:cb}) are formally verified in pure Lean~4 core (\texttt{GaussGroupAccumulation.lean}, zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}). An independent Python script (\texttt{verify.py}) additionally verifies Theorem~\ref{thm:closed-form}, $M_{16}, M_{32}, D_8$, and coprime multiplicativity directly from brute-force Cayley-table subgroup and automorphism enumerations.
+
+\begin{thebibliography}{9}
+\bibitem{FT23}
+G.~Fasol\u{a} and M.~T\u{a}rn\u{a}uceanu, \emph{On a group-theoretical generalization of the Gauss formula}, Czechoslovak Math.\ J.\ \textbf{73} (148) (2023), 311--317.
+
+\bibitem{Tar26}
+M.~T\u{a}rn\u{a}uceanu, \emph{On some problems regarding a group-theoretical generalization of the Gauss formula}, arXiv:2611.34371v1 [math.GR], November 2026.
+\end{thebibliography}
+
+\end{document}

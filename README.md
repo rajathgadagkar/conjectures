@@ -21,6 +21,7 @@ This repository collects self-contained resolutions of open problems across math
 | 7 | Coding Theory / Finite Geometry | [Shu Liu, Conjecture 1 (Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes)](results/liu-self-orthogonal-mds/) | [arXiv:2611.30048](https://arxiv.org/abs/2611.30048) (Nov 2026) | **Refuted (exact threshold `q = 16` + infinite family)** — proves regular hyperovals always fail (settling `q ∈ {4, 8}`), constructs an explicit `[18, 3, 16]` code over `GF(16)` from the Lunelli–Sce hyperoval, and constructs an infinite family of `[2^m+2, 3, 2^m]` codes for all odd `m ≥ 5` | [Proof](results/liu-self-orthogonal-mds/proof.md) · [Audit](results/liu-self-orthogonal-mds/audit.md) · [PDF](results/liu-self-orthogonal-mds/paper.pdf) · [Lean 4](results/liu-self-orthogonal-mds/SelfOrthogonalMDS.lean) · [Python](results/liu-self-orthogonal-mds/verify.py) |
 | 8 | Discrete Geometry / Simplicial Complexes | [Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)](results/benedetti-flag-completion/) | [arXiv:2611.08071](https://arxiv.org/abs/2611.08071) (Nov 2026) | **Refuted for all `k ≥ 2`** — constructs a 32-vertex, 81-facet pure normal 3-ball `Δ₀` whose flag completion `Δ̂₀` is pure 3-dimensional yet disconnected (`3` dual components: `81, 1, 1`), and lifts via `(k-2)`-fold cones to all `k ≥ 2` | [Proof](results/benedetti-flag-completion/proof.md) · [Audit](results/benedetti-flag-completion/audit.md) · [PDF](results/benedetti-flag-completion/paper.pdf) · [Lean 4](results/benedetti-flag-completion/FlagCompletionNormality.lean) · [Python](results/benedetti-flag-completion/verify.py) |
 | 9 | Partitions / Analytic Combinatorics | [Coons / Calkin–Wilf, Open Problem CW2 & Limit-Inferior Monotonicity](results/coons-calkin-wilf-max-growth/) | [arXiv:2611.08109](https://arxiv.org/abs/2611.08109) (Nov 2026) | **CW2 Proved & Liminf Refuted (all `ℓ ≥ 2`)** — proves exact finite-interval maxima `max_{n < ℓ^{m+1}} b_{ℓ²-2, ℓ}(n) = A_ℓ(m)` attained at alternating-digit `n_m = ℓ q_m`, exact maximal order `log_ℓ((ℓ-1+√(ℓ²+2ℓ-3))/2) < 1`, and `b_{k,ℓ}(ℓ^m - 1) = 1` for all `ℓ - 1 ≤ k ≤ 2ℓ - 2` | [Proof](results/coons-calkin-wilf-max-growth/proof.md) · [Audit](results/coons-calkin-wilf-max-growth/audit.md) · [PDF](results/coons-calkin-wilf-max-growth/paper.pdf) · [Lean 4](results/coons-calkin-wilf-max-growth/CalkinWilfMaxGrowth.lean) · [Python](results/coons-calkin-wilf-max-growth/verify.py) |
+| 10 | Group Theory | [Tărnăuceanu, Remark 3.4 Open Problem (Accumulation Points of `Im(f)`)](results/tarnauceanu-gauss-group-accumulation/) | [arXiv:2611.34371](https://arxiv.org/abs/2611.34371) (Nov 2026) | **Discreteness Refuted & CB Rank ≥ ω Proved** — proves exact closed form `f(Z_{p^a} × Z_{p^b}) = L(p,b) - C(p,b)/p^{a+b}`, `f(Z_{2^a} × Z_2) = 3 - 2^{-a} → 3 ∈ Im(f)'`, infinitely many integer & non-integer rational accumulation points, and `∏_{i=1}^r L(p_i, b_i) ∈ Im(f)^{(r)}` for all `r ≥ 1` | [Proof](results/tarnauceanu-gauss-group-accumulation/proof.md) · [Audit](results/tarnauceanu-gauss-group-accumulation/audit.md) · [PDF](results/tarnauceanu-gauss-group-accumulation/paper.pdf) · [Lean 4](results/tarnauceanu-gauss-group-accumulation/GaussGroupAccumulation.lean) · [Python](results/tarnauceanu-gauss-group-accumulation/verify.py) |
 
 ---
 
@@ -98,6 +99,14 @@ In their 1998 preprint, Calkin and Wilf posed nine open problems on restricted `
   <img src="assets/calkin_wilf_max_growth.svg" alt="Calkin-Wilf CW2 exact maximal growth exponent and alternating-digit maximizers" width="880" />
 </p>
 
+### 10. Accumulation Points & Infinite Cantor–Bendixson Rank of the Group-Theoretical Gauss Function (`arXiv:2611.34371`)
+
+For a finite group `G`, Fasolă and Tărnăuceanu defined `f(G) = (1/|G|) ∑_{H ≤ G} |Aut(H)|`. In Remark 3.4 of `arXiv:2611.34371v1` (November 2026), Tărnăuceanu asked to determine the accumulation points of `Im(f)` and to decide whether `Im(f)` is closed and discrete in `[1, ∞)`. We refute discreteness unconditionally by proving the exact closed-form evaluation `f(Z_{p^a} × Z_{p^b}) = L(p, b) - C(p, b)/p^{a+b}` for every prime `p` and all `a ≥ b ≥ 1`, where `L(p, b) = 1 + p(p^{2b} - 1)/(p + 1)` and `C(p, b) = p(p^{4b} - 1)/((p + 1)(p² + 1))`. Setting `p = 2, b = 1` gives `f(Z_{2^a} × Z_2) = 3 - 2^{-a} → 3` (also attained by the non-abelian modular `2`-groups `M_{2^{a+1}}`), so `3 ∈ Im(f)'`. Combining this closed form with coprime multiplicativity yields infinitely many integer and non-integer rational accumulation points (`(5/2) L(p, b) ∈ Im(f)'` for odd `p`) and proves `∏_{i=1}^r L(p_i, b_i) ∈ Im(f)^{(r)}` for every `r ≥ 1`, showing `rank_CB(Im(f)) ≥ ω`.
+
+<p align="center">
+  <img src="assets/gauss_group_accumulation.svg" alt="Group-Theoretical Gauss Function Accumulation Points and Infinite Cantor-Bendixson Rank" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -108,7 +117,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 9 self-contained results (one per conjecture)
+│   └── <slug>/                        # 10 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit
