@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Maximal Order of $b_{\ell^2-2,\ell}(n)$ and the Resolution of Calkin--Wilf Open Problem CW2}
+\author{Rajath Gadagkar \\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $\ell \ge 2$ and $k \ge 0$, let $b_{k,\ell}(n)$ denote the number of partitions of $n$ into powers of $\ell$ in which each part appears at most $k$ times. In their 1998 preprint, Calkin and Wilf posed nine open problems on $b_{k,\ell}(n)$; Michael Coons (\texttt{arXiv:2611.08109v1}, November 2026) resolved five of the eight remaining problems, leaving open Problem~CW2---whether $k = \ell^2 - 1$ is the first threshold at which $b_{k,\ell}(n)$ attains linear maximum growth---together with a question on the strict monotonicity of $\liminf_{n\to\infty} \frac{\log b_{k,\ell}(n)}{\log n}$ in $k$. We resolve both questions completely for every base $\ell \ge 2$. First, we prove an exact finite-interval maximum theorem:
+\[
+  \max_{0 \le n < \ell^{m+1}} b_{\ell^2 - 2, \ell}(n) = A_\ell(m) \qquad (m \ge 0),
+\]
+where $A_\ell(0) = 1$, $A_\ell(1) = \ell$, and $A_\ell(m+2) = (\ell-1)\bigl(A_\ell(m+1) + A_\ell(m)\bigr)$, with exact attainment at the alternating-digit indices $n_m = \ell q_m$, where $q_m$ has base-$\ell$ expansion $(\ell-1, \ell-2, \ell-1, \ell-2, \dots)_\ell$. Consequently,
+\[
+  \limsup_{n\to\infty} \frac{\log b_{\ell^2 - 2, \ell}(n)}{\log n}
+  = \log_\ell\!\left(\frac{\ell - 1 + \sqrt{\ell^2 + 2\ell - 3}}{2}\right) < 1,
+\]
+resolving CW2 affirmatively for all $\ell \ge 2$ and generalizing the Stern--Fibonacci theorem of Coons and Tyler ($\ell=2$). Second, we refute strict monotonicity of the limit inferior by proving $b_{k,\ell}(\ell^m - 1) = 1$ for all $\ell - 1 \le k \le 2\ell - 2$ and $m \ge 0$. All theorems are formally verified in pure Lean~4 core with zero external dependencies.
+\end{abstract}
+
+\section{Introduction}
+For integers $\ell \ge 2$ and $k \ge 0$, the restricted $\ell$-ary partition function $b_{k,\ell}(n)$ counts representations
+\[
+  n = \sum_{j \ge 0} a_j \ell^j, \qquad a_j \in \{0, 1, \dots, k\},
+\]
+with generating function $B_{k,\ell}(z) = \sum_{n \ge 0} b_{k,\ell}(n) z^n = \prod_{j \ge 0} (1 + z^{\ell^j} + \dots + z^{k\ell^j})$ satisfying the $\ell$-Mahler functional equation
+\[
+  B_{k,\ell}(z) = (1 + z + \dots + z^k) B_{k,\ell}(z^\ell).
+\]
+Extracting the coefficient of $z^n$ yields $b_{k,\ell}(0) = 1$ and, for every $n \ge 1$,
+\begin{equation}\label{eq:rec}
+  b_{k,\ell}(n) = \sum_{j = \max(0, \lceil (n-k)/\ell \rceil)}^{\lfloor n/\ell \rfloor} b_{k,\ell}(j).
+\end{equation}
+In their 1998 precursor to \emph{Recounting the rationals}, Calkin and Wilf observed that $b_{\ell^2 - 1, \ell}(n) = \lfloor n/\ell \rfloor + 1$ grows linearly and posed nine open problems. After Coons and Tyler (2014) settled the ninth problem (the maximal order of Stern's diatomic sequence $b_{2,2}(n)$) and Coons~\cite{Coons2026} (\texttt{arXiv:2611.08109v1}, November 2026) resolved CW1, CW3, CW4, CW5, and CW8, three Calkin--Wilf problems remained open, notably:
+\begin{itemize}
+  \item \textbf{CW2:} Is $k = \ell^2 - 1$ the first time we get linear maximum growth?
+  \item \textbf{Coons (Section~3):} Is $\liminf_{n\to\infty} \frac{\log b_{k,\ell}(n)}{\log n} < \liminf_{n\to\infty} \frac{\log b_{k+1,\ell}(n)}{\log n}$ for all $k \ge \ell - 1$?
+\end{itemize}
+
+\begin{theorem}[Exact Finite-Interval Maximum and Resolution of CW2]\label{thm:main}
+Let $\ell \ge 2$ and define $(A_\ell(m))_{m \ge 0}$ by $A_\ell(0) = 1$, $A_\ell(1) = \ell$, and
+\[
+  A_\ell(m+2) = (\ell - 1)\bigl(A_\ell(m+1) + A_\ell(m)\bigr) \qquad (m \ge 0).
+\]
+Define the alternating-digit sequence $(q_m)_{m \ge 0}$ by $q_0 = 0$, $q_1 = \ell - 1$, and
+\[
+  q_{m+1} = \begin{cases}
+    \ell q_m + (\ell - 2) & \text{if } m \text{ is odd}, \\
+    \ell q_m + (\ell - 1) & \text{if } m \text{ is even}.
+  \end{cases}
+\]
+Then for every $m \ge 0$:
+\begin{enumerate}
+  \item $\max_{0 \le n < \ell^{m+1}} b_{\ell^2 - 2, \ell}(n) = A_\ell(m)$, attained at $n_m = \ell q_m < \ell^{m+1}$.
+  \item $(\ell + 1)^m A_\ell(m) \le 2(\ell^2 + \ell - 1)^m$, where $\ell^2 + \ell - 1 < \ell(\ell + 1)$.
+  \item Writing $\rho_\ell = \frac{\ell - 1 + \sqrt{\ell^2 + 2\ell - 3}}{2} \in (\ell - 1, \ell)$, the exact maximal order of $b_{\ell^2 - 2, \ell}(n)$ is
+  \[
+    \limsup_{n \to \infty} \frac{\log b_{\ell^2 - 2, \ell}(n)}{\log n} = \log_\ell \rho_\ell < 1.
+  \]
+  In particular, for every $k \le \ell^2 - 2$, $b_{k,\ell}(n) \le b_{\ell^2 - 2, \ell}(n) = O(n^{\log_\ell \rho_\ell}) = o(n)$, whereas $b_{\ell^2 - 1, \ell}(n) = \lfloor n/\ell \rfloor + 1 = \Theta(n)$. Thus CW2 holds affirmatively for every $\ell \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Refutation of Strict Limit-Inferior Monotonicity]\label{thm:liminf}
+For every $\ell \ge 2$, every $\ell - 1 \le k \le 2\ell - 2$, and every $m \ge 0$, we have $b_{k,\ell}(\ell^m - 1) = 1$. Consequently,
+\[
+  \liminf_{n \to \infty} \frac{\log b_{k,\ell}(n)}{\log n} = 0 \qquad \text{for all } \ell - 1 \le k \le 2\ell - 2,
+\]
+disproving strict monotonicity of the limit inferior for every base $\ell \ge 2$.
+\end{theorem}
+
+\section{Block Constancy and Exact Transitions for $k = \ell^2 - 2$}
+Throughout this section, fix $\ell \ge 2$ and write $b(n) := b_{\ell^2 - 2, \ell}(n)$. For $q \ge 0$ and $0 \le r \le \ell - 1$, put $n = \ell q + r$. By \eqref{eq:rec}, $\lfloor n/\ell \rfloor = q$, while the condition $n \le j\ell + (\ell^2 - 2)$ is equivalent to:
+\begin{itemize}
+  \item $j \ge q + 1 - \ell$ whenever $0 \le r \le \ell - 2$ (since $\ell q + r \le \ell(j+\ell) - 2 \iff q + 1 \le j + \ell$);
+  \item $j \ge q + 2 - \ell$ when $r = \ell - 1$ (since $\ell q + \ell - 1 \le \ell(j+\ell) - 2 \iff q + 2 \le j + \ell$).
+\end{itemize}
+This yields an immediate collapse: $b(\ell q + r)$ is independent of $r$ for all $0 \le r \le \ell - 2$. Defining
+\[
+  x(q) := b(\ell q), \qquad y(q) := b(\ell q + \ell - 1) \qquad (q \ge 0),
+\]
+we have $b(\ell q + r) = x(q)$ for every $0 \le r \le \ell - 2$, with $x(0) = y(0) = 1$, $b(j) = 1$ for $0 \le j < \ell$, $x(r) = r+1$ for $0 \le r < \ell$, and $y(r) = r+1$ for $0 \le r \le \ell - 2$.
+
+\begin{lemma}[Exact Block Transitions]\label{lem:trans}
+For every $q \ge 0$:
+\begin{align*}
+  x(\ell(q+1) + r) &= (r + 1) x(q + 1) + (\ell - 2 - r) x(q) + y(q) && (0 \le r \le \ell - 2), \\
+  x(\ell q + \ell - 1) &= (\ell - 1) x(q) + y(q), \\
+  y(\ell(q+1) + r) &= (r + 1) x(q + 1) + (\ell - 3 - r) x(q) + y(q) && (0 \le r \le \ell - 3), \\
+  y(\ell q + \ell - 2) &= (\ell - 1) x(q), \\
+  y(\ell q + \ell - 1) &= (\ell - 2) x(q) + y(q).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Each identity follows by splitting the summation window in \eqref{eq:rec} at multiples of $\ell$ and substituting $b(\ell u + v) = x(u)$ for $0 \le v \le \ell - 2$ and $b(\ell u + \ell - 1) = y(u)$. For instance, $x(\ell(q+1)+r) = \sum_{j = \ell q + r + 1}^{\ell(q+1) + r} b(j)$ splits into $\ell - 2 - r$ terms equal to $x(q)$, the single term $b(\ell q + \ell - 1) = y(q)$, and $r + 1$ terms equal to $x(q+1)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Define $B_\ell(0) = 1$ and $B_\ell(m+1) = (\ell - 1) A_\ell(m)$ for $m \ge 0$. Then $A_\ell(m+1) = (\ell - 1) A_\ell(m) + B_\ell(m)$ and $B_\ell(m) \le A_\ell(m)$ for all $m \ge 0$.
+
+\begin{proposition}[Upper Bound]\label{prop:ub}
+For every $m \ge 0$ and every $0 \le q < \ell^m$, we have $x(q) \le A_\ell(m)$ and $y(q) \le B_\ell(m)$. Consequently, $b(n) \le A_\ell(m)$ for all $0 \le n < \ell^{m+1}$.
+\end{proposition}
+
+\begin{proof}
+We induct on $m$. For $m = 0$, $q = 0$ and $x(0) = y(0) = 1 = A_\ell(0) = B_\ell(0)$. Assume the claim holds for $m$, and let $0 \le q' < \ell^{m+1}$. Write $q' = \ell q + r$ with $0 \le q < \ell^m$ and $0 \le r < \ell$. By Lemma~\ref{lem:trans} (and the small-$q$ formulas when $q = 0$, where $x(r) = r+1 \le \ell - 1 \le A_\ell(m+1)$ and $y(r) = r+1 \le \ell - 1 \le B_\ell(m+1)$ for $r \le \ell - 2$):
+\begin{itemize}
+  \item Every $x(\ell q + r)$ is a sum of $\ell - 1$ values of $x$ at indices $< \ell^m$ plus one value of $y$ at an index $< \ell^m$, hence $x(q') \le (\ell - 1) A_\ell(m) + B_\ell(m) = A_\ell(m+1)$.
+  \item For $r = \ell - 2$, $y(\ell q + \ell - 2) = (\ell - 1) x(q) \le (\ell - 1) A_\ell(m) = B_\ell(m+1)$; for all other $r$, $y(\ell q + r)$ is a sum of $\ell - 2$ values of $x$ plus one value of $y$ at indices $< \ell^m$, hence at most $(\ell - 2) A_\ell(m) + B_\ell(m) \le (\ell - 1) A_\ell(m) = B_\ell(m+1)$ using $B_\ell(m) \le A_\ell(m)$.
+\end{itemize}
+Finally, any $n < \ell^{m+1}$ satisfies $n = \ell q + r$ with $q < \ell^m$, so $b(n) \in \{x(q), y(q)\} \le A_\ell(m)$.
+\end{proof}
+
+\begin{proposition}[Exact Attainment]\label{prop:att}
+For every $m \ge 1$, $q_m < \ell^m$, $x(q_m) = A_\ell(m)$, and
+\[
+  \begin{cases}
+    y(q_m - 1) = B_\ell(m) & \text{if } m \text{ is odd}, \\
+    y(q_m) = B_\ell(m) & \text{if } m \text{ is even}.
+  \end{cases}
+\]
+Hence $n_m = \ell q_m < \ell^{m+1}$ satisfies $b(n_m) = A_\ell(m)$ for all $m \ge 0$.
+\end{proposition}
+
+\begin{proof}
+For $m = 1$ (odd), $q_1 = \ell - 1 < \ell$, $x(\ell - 1) = \ell = A_\ell(1)$, and $y(\ell - 2) = \ell - 1 = B_\ell(1)$.
+\begin{itemize}
+  \item If $m$ is odd, then $q_{m+1} = \ell q_m + (\ell - 2)$ (with $q_m \ge 1$). By Lemma~\ref{lem:trans},
+  \[
+    x(q_{m+1}) = (\ell - 1) x(q_m) + y(q_m - 1) = (\ell - 1) A_\ell(m) + B_\ell(m) = A_\ell(m+1),
+  \]
+  and $y(q_{m+1}) = (\ell - 1) x(q_m) = (\ell - 1) A_\ell(m) = B_\ell(m+1)$.
+  \item If $m$ is even, then $q_{m+1} = \ell q_m + (\ell - 1)$. By Lemma~\ref{lem:trans},
+  \[
+    x(q_{m+1}) = (\ell - 1) x(q_m) + y(q_m) = (\ell - 1) A_\ell(m) + B_\ell(m) = A_\ell(m+1),
+  \]
+  and $y(q_{m+1} - 1) = y(\ell q_m + \ell - 2) = (\ell - 1) x(q_m) = B_\ell(m+1)$.
+\end{itemize}
+At $m = 0$, $q_0 = 0$ and $b(0) = 1 = A_\ell(0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)--(3)]
+Set $P = \ell^2 + \ell - 1$ and $Q = \ell + 1$, so $P < \ell Q$. Direct expansion gives the exact polynomial identity
+\[
+  P^2 - (\ell - 1) Q (P + Q) = (\ell^2 + \ell - 1)^2 - (\ell - 1)(\ell + 1)(\ell^2 + 2\ell) = 1 > 0.
+\]
+We prove $Q^m A_\ell(m) \le 2 P^m$ by strong induction on $m$: for $m = 0$, $1 \le 2$; for $m = 1$, $(\ell + 1)\ell = \ell^2 + \ell \le 2(\ell^2 + \ell - 1)$; and for $m + 2$,
+\begin{align*}
+  Q^{m+2} A_\ell(m+2)
+  &= (\ell - 1) Q \cdot Q^{m+1} A_\ell(m+1) + (\ell - 1) Q^2 \cdot Q^m A_\ell(m) \\
+  &\le 2 P^m (\ell - 1) Q (P + Q) \le 2 P^{m+2}.
+\end{align*}
+More sharply, the linear recurrence $A_\ell(m+2) = (\ell - 1)(A_\ell(m+1) + A_\ell(m))$ has characteristic polynomial $t^2 - (\ell-1)t - (\ell-1)$ with roots $\rho_\ell = \frac{\ell - 1 + \sqrt{\ell^2 + 2\ell - 3}}{2} \in (\ell - 1, \ell)$ and $\bar{\rho}_\ell \in (-1, 0)$, so $A_\ell(m) = \Theta(\rho_\ell^m)$. For $\ell^m \le n < \ell^{m+1}$, Proposition~\ref{prop:ub} gives $b(n) \le A_\ell(m) = O(\rho_\ell^m) = O(n^{\log_\ell \rho_\ell})$, while Proposition~\ref{prop:att} gives $b(n_m) = A_\ell(m) = \Theta(\rho_\ell^m) = \Theta(n_m^{\log_\ell \rho_\ell})$ since $\frac{\ell - 1}{\ell} \ell^{m+1} \le n_m < \ell^{m+1}$ for $m \ge 1$. Therefore $\limsup_{n\to\infty} \frac{\log b_{\ell^2-2,\ell}(n)}{\log n} = \log_\ell \rho_\ell < 1$. By monotonicity in $k$, $b_{k,\ell}(n) \le b_{\ell^2-2,\ell}(n) = o(n)$ for every $k \le \ell^2 - 2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:liminf}}
+Fix $\ell \ge 2$ and $\ell - 1 \le k \le 2\ell - 2$. We prove $b_{k,\ell}(\ell^m - 1) = 1$ by induction on $m$. For $m = 0$, $b_{k,\ell}(0) = 1$. For $m + 1$, write $\ell^{m+1} - 1 = \ell(\ell^m - 1) + (\ell - 1)$, so $\lfloor (\ell^{m+1} - 1)/\ell \rfloor = \ell^m - 1$. In \eqref{eq:rec}, any $j \le \ell^m - 2$ satisfies
+\[
+  j \ell + k \le (\ell^m - 2)\ell + (2\ell - 2) = \ell^{m+1} - 2 < \ell^{m+1} - 1,
+\]
+whereas $j = \ell^m - 1$ satisfies $(\ell^m - 1)\ell + k \ge \ell^{m+1} - \ell + (\ell - 1) = \ell^{m+1} - 1$. Thus the sum in \eqref{eq:rec} collapses to the single term $b_{k,\ell}(\ell^{m+1} - 1) = b_{k,\ell}(\ell^m - 1) = 1$. Hence $\liminf_{n\to\infty} \frac{\log b_{k,\ell}(n)}{\log n} = 0$ for all $\ell - 1 \le k \le 2\ell - 2$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\ell$ & $k = \ell^2 - 2$ & $\rho_\ell$ & $\log_\ell \rho_\ell$ & $A_\ell(0), \dots, A_\ell(5)$ & Liminf plateau $[\ell-1, 2\ell-2]$ \\
+\midrule
+2 & 2 & $1.618034$ & $0.694242$ & $1, 2, 3, 5, 8, 13$ & $[1, 2]$ \\
+3 & 7 & $2.732051$ & $0.914838$ & $1, 3, 8, 22, 60, 164$ & $[2, 4]$ \\
+4 & 14 & $3.791288$ & $0.961344$ & $1, 4, 15, 57, 216, 819$ & $[3, 6]$ \\
+5 & 23 & $4.828427$ & $0.978305$ & $1, 5, 24, 116, 560, 2704$ & $[4, 8]$ \\
+6 & 34 & $5.854102$ & $0.986261$ & $1, 6, 35, 205, 1200, 7025$ & $[5, 10]$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact maximal growth constants $\rho_\ell$, exponents $\log_\ell \rho_\ell < 1$, finite-interval maxima $A_\ell(m)$, and $\liminf = 0$ plateaus for $\ell = 2, \dots, 6$.}
+\end{table}
+
+\begin{remark}
+In Theorem~4 of~\cite{Coons2026}, for $k + 1 = a\ell$, the factorization $1 + z + \dots + z^{a\ell - 1} = (1 + \dots + z^{\ell-1})(1 + z^\ell + \dots + z^{(a-1)\ell})$ yields $G(z) = B_{a-1,\ell}(z^\ell)$ (rather than $B_{a,\ell}(z^\ell)$), so the growth exponent at $k = a\ell - 1$ is $\log_\ell a$. In particular, at $k = 2\ell - 1$ ($a = 2$), $b_{2\ell-1,\ell}(\ell^{m+1}-1) = 2^m$ and the limit inferior jumps sharply from $0$ to $\log_\ell 2$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Coons2026}
+M.~Coons, \emph{The Calkin--Wilf problems on $\ell$-ary partition functions}, \href{https://arxiv.org/abs/2611.08109}{\texttt{arXiv:2611.08109v1}}, November 5, 2026.
+\bibitem{CoonsTyler2014}
+M.~Coons and J.~Tyler, \emph{The maximal order of Stern's diatomic sequence}, Mosc. J. Comb. Number Theory \textbf{4} (2014), no.~3, 3--13.
+\end{thebibliography}
+
+\end{document}

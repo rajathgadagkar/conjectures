@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="580" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Title & Subtitle -->
+  <text x="36" y="42" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Calkin–Wilf Open Problem CW2: Exact Maximal Order of l-ary Partitions</text>
+  <text x="36" y="66" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Exact finite-interval maximum max_{n &lt; l^{m+1}} b_{l²−2, l}(n) = A_l(m) &lt; l^m  (Coons, arXiv:2611.08109v1)</text>
+
+  <!-- Left Panel: Exact Growth Exponent log_l(rho_l) < 1 -->
+  <rect x="30" y="88" width="510" height="360" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="50" y="116" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">Exact Maximal Growth Exponent α(l) = log_l(ρ_l) &lt; 1</text>
+  <text x="50" y="136" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">ρ_l = ((l − 1) + √(l² + 2l − 3)) / 2  &lt;  l − 1/(l+1)  &lt;  l</text>
+
+  <!-- Plot axes -->
+  <line x1="90" y1="395" x2="510" y2="395" stroke="#30363d" stroke-width="1.2"/>
+  <line x1="90" y1="165" x2="90" y2="395" stroke="#30363d" stroke-width="1.2"/>
+
+  <!-- Gridlines -->
+  <line x1="90" y1="344" x2="510" y2="344" stroke="#21262d" stroke-width="1"/>
+  <line x1="90" y1="293" x2="510" y2="293" stroke="#21262d" stroke-width="1"/>
+  <line x1="90" y1="242" x2="510" y2="242" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Linear threshold y = 1.00 -->
+  <line x1="90" y1="191" x2="510" y2="191" stroke="#f87171" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="242" y="168" width="268" height="20" rx="4" fill="#2d161b" stroke="#f87171" stroke-width="0.8"/>
+  <text x="376" y="182" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Linear threshold: k = l²−1 (α = 1)</text>
+
+  <!-- Y axis labels -->
+  <text x="82" y="399" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0.60</text>
+  <text x="82" y="348" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0.70</text>
+  <text x="82" y="297" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0.80</text>
+  <text x="82" y="246" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0.90</text>
+  <text x="82" y="195" text-anchor="end" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">1.00</text>
+
+  <!-- Curve -->
+  <polyline fill="none" stroke="url(#accentCyan)" stroke-width="2.8" points="120,347 192,234 264,210 336,202 408,198 480,195"/>
+
+  <!-- Data points & labels -->
+  <circle cx="120" cy="347" r="5" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="120" y="370" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.694</text>
+
+  <circle cx="192" cy="234" r="5" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="192" y="256" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.915</text>
+
+  <circle cx="264" cy="210" r="5" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="264" y="232" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.961</text>
+
+  <circle cx="336" cy="202" r="5" fill="#60a5fa" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="336" y="224" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.978</text>
+
+  <circle cx="408" cy="198" r="5" fill="#818cf8" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="408" y="220" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.986</text>
+
+  <circle cx="480" cy="195" r="5" fill="#818cf8" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="480" y="217" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.991</text>
+
+  <!-- X axis labels -->
+  <text x="120" y="416" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">l=2</text>
+  <text x="192" y="416" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">l=3</text>
+  <text x="264" y="416" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">l=4</text>
+  <text x="336" y="416" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">l=5</text>
+  <text x="408" y="416" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">l=6</text>
+  <text x="480" y="416" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">l=7</text>
+
+  <text x="285" y="438" text-anchor="middle" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Strictly sublinear for all l ≥ 2 (l = 2 recovers Stern / Fibonacci φ)</text>
+
+  <!-- Right Panel: Exact Maximizer Table & Recurrence -->
+  <rect x="560" y="88" width="490" height="360" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="580" y="116" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600">Exact Attainment: Alternating-Digit Maximizers</text>
+  <text x="580" y="136" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">A_l(m+2) = (l−1)(A_l(m+1)+A_l(m)), q_m = (l−1,l−2,...)_l</text>
+
+  <!-- Table Header -->
+  <rect x="578" y="152" width="454" height="28" rx="5" fill="#21262d"/>
+  <text x="596" y="170" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">m</text>
+  <text x="646" y="170" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">q_m (base 3)</text>
+  <text x="786" y="170" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">n_m = 3·q_m</text>
+  <text x="914" y="170" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">b_{7,3}(n_m)</text>
+
+  <!-- Table Rows for l = 3, k = 7 -->
+  <text x="596" y="200" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">0</text>
+  <text x="646" y="200" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">0</text>
+  <text x="786" y="200" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">0</text>
+  <text x="914" y="200" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">1   (= A_3(0))</text>
+  <line x1="580" y1="210" x2="1030" y2="210" stroke="#21262d" stroke-width="1"/>
+
+  <text x="596" y="229" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">1</text>
+  <text x="646" y="229" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">2</text>
+  <text x="786" y="229" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">6</text>
+  <text x="914" y="229" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">3   (= A_3(1))</text>
+  <line x1="580" y1="239" x2="1030" y2="239" stroke="#21262d" stroke-width="1"/>
+
+  <text x="596" y="258" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">2</text>
+  <text x="646" y="258" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">21</text>
+  <text x="786" y="258" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">21</text>
+  <text x="914" y="258" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">8   (= A_3(2))</text>
+  <line x1="580" y1="268" x2="1030" y2="268" stroke="#21262d" stroke-width="1"/>
+
+  <text x="596" y="287" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">3</text>
+  <text x="646" y="287" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">212</text>
+  <text x="786" y="287" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">69</text>
+  <text x="914" y="287" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">22  (= A_3(3))</text>
+  <line x1="580" y1="297" x2="1030" y2="297" stroke="#21262d" stroke-width="1"/>
+
+  <text x="596" y="316" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">4</text>
+  <text x="646" y="316" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">2121</text>
+  <text x="786" y="316" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">210</text>
+  <text x="914" y="316" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">60  (= A_3(4))</text>
+  <line x1="580" y1="326" x2="1030" y2="326" stroke="#21262d" stroke-width="1"/>
+
+  <text x="596" y="345" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">5</text>
+  <text x="646" y="345" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">21212</text>
+  <text x="786" y="345" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">636</text>
+  <text x="914" y="345" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">164 (= A_3(5))</text>
+  <line x1="580" y1="355" x2="1030" y2="355" stroke="#21262d" stroke-width="1"/>
+
+  <text x="596" y="374" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">6</text>
+  <text x="646" y="374" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">212121</text>
+  <text x="786" y="374" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">1911</text>
+  <text x="914" y="374" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">448 (= A_3(6))</text>
+
+  <!-- Key algebraic box inside right panel -->
+  <rect x="578" y="392" width="454" height="44" rx="6" fill="#0d2238" stroke="#38bdf8" stroke-width="1"/>
+  <text x="805" y="411" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">Certificate: (l²+l−1)² − (l−1)(l+1)(l²+2l) = 1</text>
+  <text x="805" y="428" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">⇒ (l+1)^m·b_{k,l}(n) ≤ 2·(l²+l−1)^m  (k ≤ l²−2, n &lt; l^{m+1})</text>
+
+  <!-- Bottom Banner: Two Results Side by Side -->
+  <rect x="30" y="466" width="510" height="88" rx="10" fill="#13221a" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="50" y="492" fill="#3fb950" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">1. CW2 Resolved Affirmatively (All l ≥ 2)</text>
+  <text x="50" y="514" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">For all k ≤ l²−2, b_{k,l}(n) = O(n^{log_l ρ_l}) = o(n);</text>
+  <text x="50" y="534" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">linear growth first occurs at k = l²−1: b_{l²−1,l}(n) = ⌊n/l⌋ + 1.</text>
+
+  <rect x="560" y="466" width="490" height="88" rx="10" fill="#25171c" stroke="#f85149" stroke-width="1.2"/>
+  <text x="580" y="492" fill="#ff7b72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">2. Liminf Strict Monotonicity Refuted (All l ≥ 2)</text>
+  <text x="580" y="514" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">For all l−1 ≤ k ≤ 2l−2 and m ≥ 0, b_{k,l}(l^m − 1) = 1,</text>
+  <text x="580" y="534" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">so liminf (log b_{k,l}(n)/log n) = 0 on the plateau [l−1, 2l−2].</text>
+</svg>

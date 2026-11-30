@@ -20,6 +20,7 @@ This repository collects self-contained resolutions of open problems across math
 | 6 | Semigroups / Commutative Algebra | [Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded `S_T^d`](results/bhardwaj-generalized-wilf/) | [arXiv:2611.20086](https://arxiv.org/abs/2611.20086) (Nov 2026) | **Proved unconditionally** — proves `h_i ≤ s_i + 1` for all `T ⊊ ℕ`, sharp `g(S_T^d) ≤ d·n(S_T^d)`, and Generalized & Extended Wilf for **all** `d ≥ 1` and **all** symmetric `T` (removing every restriction of Theorems 5.5 & 5.6) | [Proof](results/bhardwaj-generalized-wilf/proof.md) · [Audit](results/bhardwaj-generalized-wilf/audit.md) · [PDF](results/bhardwaj-generalized-wilf/paper.pdf) · [Lean 4](results/bhardwaj-generalized-wilf/GeneralizedWilfGraded.lean) · [Python](results/bhardwaj-generalized-wilf/verify.py) |
 | 7 | Coding Theory / Finite Geometry | [Shu Liu, Conjecture 1 (Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes)](results/liu-self-orthogonal-mds/) | [arXiv:2611.30048](https://arxiv.org/abs/2611.30048) (Nov 2026) | **Refuted (exact threshold `q = 16` + infinite family)** — proves regular hyperovals always fail (settling `q ∈ {4, 8}`), constructs an explicit `[18, 3, 16]` code over `GF(16)` from the Lunelli–Sce hyperoval, and constructs an infinite family of `[2^m+2, 3, 2^m]` codes for all odd `m ≥ 5` | [Proof](results/liu-self-orthogonal-mds/proof.md) · [Audit](results/liu-self-orthogonal-mds/audit.md) · [PDF](results/liu-self-orthogonal-mds/paper.pdf) · [Lean 4](results/liu-self-orthogonal-mds/SelfOrthogonalMDS.lean) · [Python](results/liu-self-orthogonal-mds/verify.py) |
 | 8 | Discrete Geometry / Simplicial Complexes | [Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)](results/benedetti-flag-completion/) | [arXiv:2611.08071](https://arxiv.org/abs/2611.08071) (Nov 2026) | **Refuted for all `k ≥ 2`** — constructs a 32-vertex, 81-facet pure normal 3-ball `Δ₀` whose flag completion `Δ̂₀` is pure 3-dimensional yet disconnected (`3` dual components: `81, 1, 1`), and lifts via `(k-2)`-fold cones to all `k ≥ 2` | [Proof](results/benedetti-flag-completion/proof.md) · [Audit](results/benedetti-flag-completion/audit.md) · [PDF](results/benedetti-flag-completion/paper.pdf) · [Lean 4](results/benedetti-flag-completion/FlagCompletionNormality.lean) · [Python](results/benedetti-flag-completion/verify.py) |
+| 9 | Partitions / Analytic Combinatorics | [Coons / Calkin–Wilf, Open Problem CW2 & Limit-Inferior Monotonicity](results/coons-calkin-wilf-max-growth/) | [arXiv:2611.08109](https://arxiv.org/abs/2611.08109) (Nov 2026) | **CW2 Proved & Liminf Refuted (all `ℓ ≥ 2`)** — proves exact finite-interval maxima `max_{n < ℓ^{m+1}} b_{ℓ²-2, ℓ}(n) = A_ℓ(m)` attained at alternating-digit `n_m = ℓ q_m`, exact maximal order `log_ℓ((ℓ-1+√(ℓ²+2ℓ-3))/2) < 1`, and `b_{k,ℓ}(ℓ^m - 1) = 1` for all `ℓ - 1 ≤ k ≤ 2ℓ - 2` | [Proof](results/coons-calkin-wilf-max-growth/proof.md) · [Audit](results/coons-calkin-wilf-max-growth/audit.md) · [PDF](results/coons-calkin-wilf-max-growth/paper.pdf) · [Lean 4](results/coons-calkin-wilf-max-growth/CalkinWilfMaxGrowth.lean) · [Python](results/coons-calkin-wilf-max-growth/verify.py) |
 
 ---
 
@@ -89,6 +90,14 @@ Benedetti and Menara proved (Proposition 3.5) that for `k ≤ 1`, normality of a
   <img src="assets/flag_completion_normality.svg" alt="Counterexample Delta_0 and Cone Lifting Refuting Question 9.1" width="880" />
 </p>
 
+### 9. Resolution of Calkin–Wilf Open Problem CW2 & Exact Maximal Order of `b_{ℓ²-2, ℓ}(n)` (`arXiv:2611.08109`)
+
+In their 1998 preprint, Calkin and Wilf posed nine open problems on restricted `ℓ`-ary partition functions `b_{k,ℓ}(n)`; Michael Coons (`arXiv:2611.08109v1`, November 2026) resolved five of the eight remaining problems, leaving open **CW2** (*"Is `k = ℓ² - 1` the first time we get linear maximum growth?"*) and asking whether `liminf (log b_{k,ℓ}(n) / log n)` is strictly increasing in `k ≥ ℓ - 1`. Using an exact block-constancy collapse of `b_{ℓ²-2, ℓ}(ℓ q + r)` across `0 ≤ r ≤ ℓ - 2`, we prove that `max_{0 ≤ n < ℓ^{m+1}} b_{ℓ²-2, ℓ}(n) = A_ℓ(m)` where `A_ℓ(0) = 1`, `A_ℓ(1) = ℓ`, and `A_ℓ(m+2) = (ℓ - 1)(A_ℓ(m+1) + A_ℓ(m))`, attained exactly at alternating-digit indices `n_m = ℓ q_m` with `q_m = (ℓ - 1, ℓ - 2, …)_ℓ`. This yields the exact maximal order `log_ℓ((ℓ - 1 + √(ℓ² + 2ℓ - 3)) / 2) < 1` (resolving CW2 affirmatively for every `ℓ ≥ 2` and generalizing Coons–Tyler's Stern–Fibonacci theorem at `ℓ = 2`), while `b_{k,ℓ}(ℓ^m - 1) = 1` for all `ℓ - 1 ≤ k ≤ 2ℓ - 2` refutes strict monotonicity of the limit inferior for every base `ℓ ≥ 2`.
+
+<p align="center">
+  <img src="assets/calkin_wilf_max_growth.svg" alt="Calkin-Wilf CW2 exact maximal growth exponent and alternating-digit maximizers" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -99,7 +108,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 8 self-contained results (one per conjecture)
+│   └── <slug>/                        # 9 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit
