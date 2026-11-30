@@ -12,6 +12,7 @@ This repository collects self-contained resolutions of open problems across math
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | Graph Theory | [Allie–Du Preez–Hefty–Mafunda, Conjecture 4.4](results/allie-remoteness-segment-sequence/) | [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Nov 2026) | **Refuted** — explicit (8, 3)-D-tree (n = 658) achieves max transmission **201,252**, beating the starlike tree (**209,082**) and all 242 (Δ, 2)-D-trees (**≥ 201,282**) | [Lean 4](results/allie-remoteness-segment-sequence/AllieRemoteness.lean) · [Python BFS](results/allie-remoteness-segment-sequence/verify.py) · [LaTeX](results/allie-remoteness-segment-sequence/paper.tex) |
 | 2 | Number Theory | [Mandal–Mohan, Conjecture 1.19](results/mandal-mohan-fibonacci-harmonic/) | [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (Nov 2026) | **Proved** — for all k ≥ 3, `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` iff `n ∈ {1, 2}`, via combined 2-adic + 3-adic valuation and `L_{4·3^h} ≡ 1 (mod 3)` non-cancellation | [Lean 4](results/mandal-mohan-fibonacci-harmonic/MandalMohanHarmonic.lean) · [Python](results/mandal-mohan-fibonacci-harmonic/verify.py) · [LaTeX](results/mandal-mohan-fibonacci-harmonic/paper.tex) |
+| 3 | Algebra | [Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)](results/becker-diagonal-compositions/) | [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (Nov 2026) | **Improved** — slashes Theorem 3.2 bounds over `ℚ` from `[r, s, 4]` to `[r, s, 3]` for `d = 3` (rational, via Ryley's identity) and from `[r, s, 16]` to `[r, s, 6]` for `d = 5` (polynomial, via a 6-term multigrade identity) | [Lean 4](results/becker-diagonal-compositions/BeckerCompositions.lean) · [Python](results/becker-diagonal-compositions/verify.py) · [LaTeX](results/becker-diagonal-compositions/paper.tex) |
 
 ---
 
@@ -29,6 +30,10 @@ Allie, Du Preez, Hefty, and Mafunda conjectured that for every tree segment sequ
 
 Mandal and Mohan showed that `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` holds only for `n ∈ {1, 2}` (`k = 1`) and `n ∈ {1, 2, 3}` (`k = 2`), and conjectured that for every `k ≥ 3` only `n ∈ {1, 2}` work. Combining the 2-adic valuation (`ν₂(V_{n,k}) = k(h₂ + 3)`) with the 3-adic valuation (`ν₃(V_{n,k}) = k(h₃ + 1)`, where the two-maximizer case `R, 2R` never cancels modulo 3 because `L_{4·3^h} ≡ 1 (mod 3)`) yields `V_{n,k} ≥ (2^{h₂+3} · 3^{h₃+1})^k > (n²/6)^k ≥ n^k` for every `n ≥ 6`. The remaining cases `n = 4, 5` satisfy `U_{n,k} > n^k` directly, and `n = 3` reduces to `2^{k+1} + 1 = 3^a`, which is impossible for `k ≥ 3` modulo 16.
 
+### 3. Sharp Diagonal Composition Bounds for `d = 3` and `d = 5` (`arXiv:2611.11750`)
+
+Huang, Liu, Lu, and Tang (Theorem 3.2) construct polynomial compositions of degree-`d` diagonal forms of size `[r, s, 2^(d-1)]` over `ℚ` for odd `d > 2` (`4` summands for `d = 3`, `16` for `d = 5`) and leave reducing the summand count open in Section 5. For `d = 3`, Ryley's 3-cube identity yields a rational composition of size `[r, s, 3]` over `ℚ(X, Y)`, refuting Becker's conjecture over `ℚ` already at `[2, 2, 3]`. For `d = 5`, a 6-term weighted multigrade identity `(T + a)^5 + (T + b)^5 + (2T + 2c)^5 + (-T - d)^5 + (-T - e)^5 + (-2T - 2f)^5 = C₁T` (`C₁ ≠ 0`) cuts the polynomial bound from `16` to `6`, refuting Becker's conjecture over `ℚ` for every `rs ≥ 7`.
+
 ---
 
 ## Repository Structure
@@ -44,9 +49,14 @@ conjectures/
 │   │   ├── AllieRemoteness.lean
 │   │   ├── verify.py
 │   │   └── paper.tex
-│   └── mandal-mohan-fibonacci-harmonic/
+│   ├── mandal-mohan-fibonacci-harmonic/
+│   │   ├── README.md
+│   │   ├── MandalMohanHarmonic.lean
+│   │   ├── verify.py
+│   │   └── paper.tex
+│   └── becker-diagonal-compositions/
 │       ├── README.md
-│       ├── MandalMohanHarmonic.lean
+│       ├── BeckerCompositions.lean
 │       ├── verify.py
 │       └── paper.tex
 ├── LICENSE                        # MIT License
