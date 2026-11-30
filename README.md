@@ -34,6 +34,10 @@ Mandal and Mohan showed that `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` holds only for
 
 Huang, Liu, Lu, and Tang (Theorem 3.2) construct polynomial compositions of degree-`d` diagonal forms of size `[r, s, 2^(d-1)]` over `ℚ` for odd `d > 2` (`4` summands for `d = 3`, `16` for `d = 5`) and leave reducing the summand count open in Section 5. For `d = 3`, Ryley's 3-cube identity yields a rational composition of size `[r, s, 3]` over `ℚ(X, Y)`, refuting Becker's conjecture over `ℚ` already at `[2, 2, 3]`. For `d = 5`, a 6-term weighted multigrade identity `(T + a)^5 + (T + b)^5 + (2T + 2c)^5 + (-T - d)^5 + (-T - e)^5 + (-2T - 2f)^5 = C₁T` (`C₁ ≠ 0`) cuts the polynomial bound from `16` to `6`, refuting Becker's conjecture over `ℚ` for every `rs ≥ 7`.
 
+<p align="center">
+  <img src="assets/becker_bounds.svg" alt="Sharp Diagonal Composition Bounds for d=3 and d=5" width="880" />
+</p>
+
 ---
 
 ## Repository Structure

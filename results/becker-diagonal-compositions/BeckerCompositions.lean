@@ -91,7 +91,7 @@ theorem ryley_cube_identity (N : Int) :
       = p ^ 3 * r * (3 * p ^ 3 * (p + q) + r * (r - 3 * (p * p - q * q))) := by
     rw [hp3]
     -- Both sides are multilinear polynomials in p, q, r; expand both via Int distributivity
-    simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul]
+    simp only [Int.mul_add, Int.add_mul, Int.mul_sub]
     -- Normalize associativity & commutativity of each monomial
     have t1 : p * p * p * (p * p * p) * (q * r) = p * p * p * r * (p * p * p * q) := by
       ac_rfl
@@ -227,28 +227,28 @@ theorem choudhry_fifth_power_identity (T : Int) :
     simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]
     have r1 : 32 * (5 * c5 * T ^ 4) = 5 * (32 * c5) * T ^ 4 := by ac_rfl
     have r2 : 32 * (5 * f5 * T ^ 4) = 5 * (32 * f5) * T ^ 4 := by ac_rfl
-    rw [r1, r2]; omega
+    rw [r1, r2]
   have k3 : 10 * a5 ^ 2 * T ^ 3 + 10 * b5 ^ 2 * T ^ 3 + 32 * (10 * c5 ^ 2 * T ^ 3) -
             10 * d5 ^ 2 * T ^ 3 - 10 * e5 ^ 2 * T ^ 3 - 32 * (10 * f5 ^ 2 * T ^ 3) =
             10 * (a5 ^ 2 + b5 ^ 2 + 32 * c5 ^ 2 - d5 ^ 2 - e5 ^ 2 - 32 * f5 ^ 2) * T ^ 3 := by
     simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]
     have r1 : 32 * (10 * c5 ^ 2 * T ^ 3) = 10 * (32 * c5 ^ 2) * T ^ 3 := by ac_rfl
     have r2 : 32 * (10 * f5 ^ 2 * T ^ 3) = 10 * (32 * f5 ^ 2) * T ^ 3 := by ac_rfl
-    rw [r1, r2]; omega
+    rw [r1, r2]
   have k2 : 10 * a5 ^ 3 * T ^ 2 + 10 * b5 ^ 3 * T ^ 2 + 32 * (10 * c5 ^ 3 * T ^ 2) -
             10 * d5 ^ 3 * T ^ 2 - 10 * e5 ^ 3 * T ^ 2 - 32 * (10 * f5 ^ 3 * T ^ 2) =
             10 * (a5 ^ 3 + b5 ^ 3 + 32 * c5 ^ 3 - d5 ^ 3 - e5 ^ 3 - 32 * f5 ^ 3) * T ^ 2 := by
     simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]
     have r1 : 32 * (10 * c5 ^ 3 * T ^ 2) = 10 * (32 * c5 ^ 3) * T ^ 2 := by ac_rfl
     have r2 : 32 * (10 * f5 ^ 3 * T ^ 2) = 10 * (32 * f5 ^ 3) * T ^ 2 := by ac_rfl
-    rw [r1, r2]; omega
+    rw [r1, r2]
   have k1 : 5 * a5 ^ 4 * T + 5 * b5 ^ 4 * T + 32 * (5 * c5 ^ 4 * T) -
             5 * d5 ^ 4 * T - 5 * e5 ^ 4 * T - 32 * (5 * f5 ^ 4 * T) =
             5 * (a5 ^ 4 + b5 ^ 4 + 32 * c5 ^ 4 - d5 ^ 4 - e5 ^ 4 - 32 * f5 ^ 4) * T := by
     simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]
     have r1 : 32 * (5 * c5 ^ 4 * T) = 5 * (32 * c5 ^ 4) * T := by ac_rfl
     have r2 : 32 * (5 * f5 ^ 4 * T) = 5 * (32 * f5 ^ 4) * T := by ac_rfl
-    rw [r1, r2]; omega
+    rw [r1, r2]
   rw [h1] at k4; simp only [Int.mul_zero, Int.zero_mul] at k4
   rw [h2] at k3; simp only [Int.mul_zero, Int.zero_mul] at k3
   rw [h3] at k2; simp only [Int.mul_zero, Int.zero_mul] at k2
