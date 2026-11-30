@@ -119,9 +119,8 @@ theorem binom_succ_self (n : Nat) : binom (n + 1) n = n + 1 := by
   induction n with
   | zero => rfl
   | succ k ih =>
-    simp only [binom]
+    change binom (k + 1) k + binom (k + 1) (k + 1) = k + 2
     rw [ih, binom_self]
-    omega
 
 theorem binom_ge_one {n k : Nat} (h : k ≤ n) : 1 ≤ binom n k := by
   induction n generalizing k with
@@ -130,7 +129,7 @@ theorem binom_ge_one {n k : Nat} (h : k ≤ n) : 1 ≤ binom n k := by
     subst hk; decide
   | succ n' ih =>
     cases k with
-    | zero => decide
+    | zero => exact Nat.le_refl 1
     | succ k' =>
       simp only [binom]
       have h1 := ih (k := k') (by omega)
