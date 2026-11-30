@@ -17,6 +17,7 @@ This repository collects self-contained resolutions of open problems across math
 | 3 | Algebra | [Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)](results/becker-diagonal-compositions/) | [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (Nov 2026) | **Improved** — slashes Theorem 3.2 bounds over `ℚ` from `[r, s, 4]` to `[r, s, 3]` for `d = 3` (rational, via Ryley's identity) and from `[r, s, 16]` to `[r, s, 6]` for `d = 5` (polynomial, via a 6-term multigrade identity) | [Lean 4](results/becker-diagonal-compositions/BeckerCompositions.lean) · [Python](results/becker-diagonal-compositions/verify.py) · [LaTeX](results/becker-diagonal-compositions/paper.tex) |
 | 4 | Combinatorics | [Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32](results/ordered-cyclic-ramsey/) | [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (Nov 2026) | **Proved (3 infinite families)** — `R_cyc(NM_4, MP_ℓ) = ℓ + 1` (`ℓ ≥ 3`), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` (`k ≥ 3`), and first general matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` (`k ≥ 2`) via `G_7` blow-ups | [Lean 4](results/ordered-cyclic-ramsey/OrderedCyclicRamsey.lean) · [Python](results/ordered-cyclic-ramsey/verify.py) · [LaTeX](results/ordered-cyclic-ramsey/paper.tex) |
 | 5 | Polynomials / Probability | [Hasanbegović, Section 4 Open Questions (Unfair 0–1 Polynomials)](results/hasanbegovic-unfair-polynomials/) | [arXiv:2611.14596](https://arxiv.org/abs/2611.14596) (Nov 2026) | **Proved (sharp splitting + both questions)** — slashes two-block threshold to sharp `N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))` (up to 20% degree reduction), proves unconditional fairness for factor-disjoint blocks, and establishes converse lifting | [Lean 4](results/hasanbegovic-unfair-polynomials/HasanbegovicPolynomials.lean) · [Python](results/hasanbegovic-unfair-polynomials/verify.py) · [LaTeX](results/hasanbegovic-unfair-polynomials/paper.tex) |
+| 6 | Semigroups / Commutative Algebra | [Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded `S_T^d`](results/bhardwaj-generalized-wilf/) | [arXiv:2611.20086](https://arxiv.org/abs/2611.20086) (Nov 2026) | **Proved unconditionally** — proves `h_i ≤ s_i + 1` for all `T ⊊ ℕ`, sharp `g(S_T^d) ≤ d·n(S_T^d)`, and Generalized & Extended Wilf for **all** `d ≥ 1` and **all** symmetric `T` (removing every restriction of Theorems 5.5 & 5.6) | [Lean 4](results/bhardwaj-generalized-wilf/GeneralizedWilfGraded.lean) · [Python](results/bhardwaj-generalized-wilf/verify.py) · [LaTeX](results/bhardwaj-generalized-wilf/paper.tex) |
 
 ---
 
@@ -62,6 +63,14 @@ Hasanbegović proved that a two-block 0–1 polynomial `f(x) = x^(n - d_w) w(x) 
   <img src="assets/polynomial_gap_bounds.svg" alt="Sharp Two-Block Factorization Splitting and Threshold Comparison" width="880" />
 </p>
 
+### 6. Unconditional Generalized Wilf's Conjecture for Symmetric-Graded `S_T^d` (`arXiv:2611.20086`)
+
+Bhardwaj, Cisto, and Deshpande proved the generalized Wilf's conjecture `(e(S) - d) n(S) ≥ d g(S)` for graded semigroups `S_T^d` with `T = ⟨a, b⟩` only for `d = 2` (Theorem 5.5) and asymptotically for `d ≥ 3, a ≥ 3` and large `b` (Theorem 5.6). We prove a 4-line **Universal Gap-Nongap Shift Lemma**: for every numerical semigroup `T ⊊ ℕ`, the `i`-th gap and `i`-th non-gap satisfy `h_i ≤ s_i + 1`. For every symmetric `T` and every `d ≥ 1`, this yields the sharp ratio bound `g(S_T^d) ≤ d · n(S_T^d)` (equality iff `d = 1` or `T = ⟨2, 3⟩`). Combined with `e(S_T^d) ≥ C(d+1, 2) + C(d+2, 3) ≥ d^2 + d`, this proves Generalized and Extended Wilf's conjectures unconditionally for **all** `d ≥ 1` and **all** symmetric `T`.
+
+<p align="center">
+  <img src="assets/generalized_wilf_graded.svg" alt="Unconditional Generalized Wilf Conjecture for Symmetric-Graded Semigroups" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -92,9 +101,14 @@ conjectures/
 │   │   ├── OrderedCyclicRamsey.lean
 │   │   ├── verify.py
 │   │   └── paper.tex
-│   └── hasanbegovic-unfair-polynomials/
+│   ├── hasanbegovic-unfair-polynomials/
+│   │   ├── README.md
+│   │   ├── HasanbegovicPolynomials.lean
+│   │   ├── verify.py
+│   │   └── paper.tex
+│   └── bhardwaj-generalized-wilf/
 │       ├── README.md
-│       ├── HasanbegovicPolynomials.lean
+│       ├── GeneralizedWilfGraded.lean
 │       ├── verify.py
 │       └── paper.tex
 ├── LICENSE                        # MIT License

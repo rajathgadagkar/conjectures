@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Unconditional Generalized Wilf's Conjecture for All Symmetric-Graded Generalized Numerical Semigroups}
+\author{Rajath Gadagkar \\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \texttt{arXiv:2611.20086v1} (November 2026), Bhardwaj, Cisto, and Deshpande studied the generalized Wilf's conjecture $(e(S) - d)\, n(S) \ge d\, g(S)$ for $T$-graded generalized numerical semigroups $S_T^d = \{ \mathbf{x} \in \mathbb{N}^d \mid x_1 + \dots + x_d \in T \}$ when $T = \langle a, b \rangle$ is two-generated, proving it for $d = 2$ (Theorem~5.5) and asymptotically for $d \ge 3$ under $a \ge 3$ and $\binom{b+d-1}{d-1} \ge d(2^{d-2}(a-1)(b-1) + 1)$ (Theorem~5.6).
+
+We eliminate all dimension, multiplicity, and asymptotic restrictions—and extend the result from two-generated semigroups to \emph{every} symmetric numerical semigroup $T \subsetneq \mathbb{N}$. Our proof rests on a 4-line \emph{Universal Gap-Nongap Shift Lemma}: for any proper numerical semigroup $T \subsetneq \mathbb{N}$ with non-gaps $s_1 < \dots < s_{n(T)}$ below $F(T)$ and gaps $h_1 < \dots < h_{g(T)}$, one always has $h_i \le s_i + 1$. For any symmetric $T$ and any $d \ge 1$, this yields the sharp binomial ratio bound $g(S_T^d) \le d\, n(S_T^d)$ (with equality iff $d = 1$ or $T = \langle 2, 3 \rangle$). Combining this with the universal embedding dimension lower bound $e(S_T^d) \ge \binom{d+1}{2} + \binom{d+2}{3} \ge d^2 + d$ establishes both the Generalized and Extended Wilf's conjectures for all symmetric-graded $S_T^d$. All results are formally verified in pure Lean~4 core.
+\end{abstract}
+
+\section{Introduction}
+For a numerical semigroup $T \subsetneq \mathbb{N}$ with Frobenius number $F(T) = \max(\mathbb{N} \setminus T)$ and gap set $\mathcal{H}(T) = \mathbb{N} \setminus T$, the $T$-graded generalized numerical semigroup in $\mathbb{N}^d$ is
+\[
+  S_T^d \;:=\; \bigl\{\, \mathbf{x} = (x_1, \dots, x_d) \in \mathbb{N}^d \;\bigm|\; |\mathbf{x}| := x_1 + \dots + x_d \in T \,\bigr\}.
+\]
+Its genus is $g(S_T^d) = \sum_{h \in \mathcal{H}(T)} \binom{h + d - 1}{d - 1}$, the number of non-gaps below gaps is $n(S_T^d) = \sum_{s \in T \cap [0, F(T)]} \binom{s + d - 1}{d - 1}$, and its embedding dimension is $e(S_T^d) = \sum_{a \in \operatorname{Msg}(T)} \binom{a + d - 1}{d - 1}$, where $\operatorname{Msg}(T)$ is the minimal generating set of $T$. The Generalized Wilf's Conjecture (Cisto et al., 2020; Conjecture~5.1 of \texttt{arXiv:2611.20086v1}) asserts that
+\[
+  \bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d\, g(S_T^d).
+\]
+
+\section{Main Results}
+
+\begin{lemma}[Universal Gap-Nongap Shift Lemma]\label{lem:shift}
+Let $T \subsetneq \mathbb{N}$ be any proper numerical semigroup. Write $T \cap [0, F(T)] = \{s_1 < s_2 < \dots < s_n\}$ and $\mathcal{H}(T) = \{h_1 < h_2 < \dots < h_g\}$. Then for every $1 \le i \le n$,
+\[
+  h_i \;\le\; s_i + 1.
+\]
+\end{lemma}
+
+\begin{proof}
+First observe that for any gap $h \in \mathcal{H}(T)$, the involution $x \mapsto h - x$ maps $T \cap [0, h]$ injectively into $\mathcal{H}(T) \cap [0, h]$ (since $x, h - x \in T$ would imply $h = x + (h - x) \in T$). Hence
+\begin{equation}\label{eq:pair}
+  |T \cap [0, h]| \;\le\; |\mathcal{H}(T) \cap [0, h]| \qquad \text{for every } h \in \mathcal{H}(T).
+\end{equation}
+Now suppose for contradiction that $h_i \ge s_i + 2$ for some $i \le n$. Since $s_1 < \dots < s_i \le h_i - 2 < h_i$ and $|\mathcal{H}(T) \cap [0, h_i]| = i$, inequality~\eqref{eq:pair} at $h = h_i$ forces
+\[
+  i \;\le\; |T \cap [0, h_i - 1]| \;\le\; |T \cap [0, h_i]| \;\le\; i.
+\]
+Thus $T \cap [0, h_i] = \{s_1, \dots, s_i\} \subseteq [0, h_i - 2]$, which implies $h_i - 1 \notin T$. Hence $h_i - 1 \in \mathcal{H}(T)$ is a gap with $|\mathcal{H}(T) \cap [0, h_i - 1]| = i - 1$. Applying~\eqref{eq:pair} to $h = h_i - 1$ gives $|T \cap [0, h_i - 1]| \le i - 1$, contradicting $|T \cap [0, h_i - 1]| = i$.
+\end{proof}
+
+\begin{theorem}[Sharp Binomial Ratio Bound]\label{thm:ratio}
+Let $T \subsetneq \mathbb{N}$ be any symmetric numerical semigroup and let $d \ge 1$. Then
+\[
+  g(S_T^d) \;\le\; d\, n(S_T^d),
+\]
+with equality if and only if $d = 1$ or $T = \langle 2, 3 \rangle$.
+\end{theorem}
+
+\begin{proof}
+Since $T$ is symmetric, $n = g$, so $T \cap [0, F(T)] = \{s_1 < \dots < s_g\}$ and $\mathcal{H}(T) = \{h_1 < \dots < h_g\}$ have equal cardinality. By Lemma~\ref{lem:shift}, $h_i \le s_i + 1$ for every $i = 1, \dots, g$. For every $m \ge 0$ and $d \ge 1$,
+\[
+  (m + 1)\binom{m + d}{d - 1} = (m + d)\binom{m + d - 1}{d - 1} \le d(m + 1)\binom{m + d - 1}{d - 1},
+\]
+so $\binom{m + d}{d - 1} \le d\binom{m + d - 1}{d - 1}$ (strict whenever $m \ge 1$ and $d \ge 2$). By monotonicity of $m \mapsto \binom{m + d - 1}{d - 1}$,
+\[
+  g(S_T^d) = \sum_{i=1}^g \binom{h_i + d - 1}{d - 1} \le \sum_{i=1}^g \binom{s_i + d}{d - 1} \le d \sum_{i=1}^g \binom{s_i + d - 1}{d - 1} = d\, n(S_T^d).
+\]
+If $d \ge 2$ and $T \neq \langle 2, 3 \rangle$, then $g \ge 2$ and $s_2 \ge 2 > 0$, making the $i = 2$ term strict.
+\end{proof}
+
+\begin{theorem}[Unconditional Generalized Wilf's Conjecture for All Symmetric-Graded $S_T^d$]\label{thm:wilf}
+Let $T \subsetneq \mathbb{N}$ be any symmetric numerical semigroup and let $d \ge 1$. Then $S_T^d$ satisfies the Generalized Wilf's Conjecture:
+\[
+  \bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d\, g(S_T^d),
+\]
+and hence also the Extended Wilf's Conjecture (Conjecture~5.2 of \texttt{arXiv:2611.20086v1}). In particular, both conjectures hold for $S_{\langle a, b \rangle}^d$ for all $d \ge 1$ and all coprime $2 \le a < b$.
+\end{theorem}
+
+\begin{proof}
+Since $T \subsetneq \mathbb{N}$ has finite complement, its minimal generating set $\operatorname{Msg}(T)$ contains at least two elements $2 \le a_1 < a_2$, so $a_1 \ge 2$ and $a_2 \ge 3$. Therefore
+\[
+  e(S_T^d) = \sum_{a \in \operatorname{Msg}(T)} \binom{a + d - 1}{d - 1} \;\ge\; \binom{d + 1}{d - 1} + \binom{d + 2}{d - 1} = \frac{d(d+1)(d+5)}{6} \;\ge\; d^2 + d
+\]
+for all $d \ge 1$. Hence $e(S_T^d) - d \ge d^2$. Multiplying Theorem~\ref{thm:ratio} by $d$ yields
+\[
+  \bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d^2\, n(S_T^d) \;\ge\; d\, g(S_T^d). \qedhere
+\]
+\end{proof}
+
+\section{Formal Verification}
+All three main results above are formalized in pure Lean~4 core (\texttt{GeneralizedWilfGraded.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) and cross-checked computationally in Python~3 (\texttt{verify.py}).
+
+\end{document}
