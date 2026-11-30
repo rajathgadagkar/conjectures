@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Normality Is Not Inherited by Pure Flag Completions for $k \ge 2$: A Negative Answer to Question~9.1 of Benedetti and Menara}
+\author{Rajath Gadagkar \\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{Diameter bounds for complexes that are close to flag or close to normal} (\texttt{arXiv:2611.08071v1}, November 2026), Bruno Benedetti and Giuliamaria Menara proved (Proposition~3.5) that if a pure normal $(d-1)$-dimensional simplicial complex $\Delta$ satisfies property $(G_1)$ (no minimal nonfaces of size $3, \dots, d-1$) and its flag completion $\widehat{\Delta}$ is pure of dimension $d-1$, then $\widehat{\Delta}$ is automatically normal. In Question~9.1, they asked whether the same implication holds for $k \ge 2$: does normality of $\Delta$, together with $(G_k)$ and purity of $\widehat{\Delta}$, imply normality of $\widehat{\Delta}$?
+
+We answer Question~9.1 in the \textbf{negative for every $k \ge 2$}. Specifically, we construct an explicit $32$-vertex, $81$-facet pure normal $3$-dimensional simplicial complex $\Delta_0$ (a triangulated $3$-ball $D^2 \times [0,1]$) whose flag completion $\widehat{\Delta_0}$ is pure $3$-dimensional with $83$ facets, yet its dual graph $G(\widehat{\Delta_0})$ has \textbf{three} connected components (two isolated $4$-cliques $\{0,1,2,3\}$ and $\{13,14,15,16\}$). Taking the $(k-2)$-fold cone $\Delta_k = \Delta_0 * \langle c_1, \dots, c_{k-2} \rangle$ gives a pure normal $(k+1)$-dimensional counterexample satisfying $(G_k)$ for every $k \ge 2$. All claims are formally verified in pure Lean~4 core (\texttt{FlagCompletionNormality.lean}) and independently checked in Python (\texttt{verify.py}).
+\end{abstract}
+
+\section{Introduction}
+Let $\Delta$ be a finite pure $(d-1)$-dimensional simplicial complex. Its \emph{dual graph} $G(\Delta)$ has the facets ($d$-vertex faces) of $\Delta$ as vertices, with an edge between two facets sharing $d-1$ vertices. The complex $\Delta$ is \emph{normal} if for every face $\sigma \in \Delta$ (including $\sigma = \emptyset$), the facets containing $\sigma$ induce a connected subgraph of $G(\Delta)$. The \emph{flag completion} $\widehat{\Delta}$ is the clique complex of the $1$-skeleton of $\Delta$. For $0 \le k \le d-2$, property $(G_k)$ states that $\Delta$ has no minimal nonfaces of size $3, 4, \dots, d-k$.
+
+In Main Theorem~A of \cite{BM2026}, Benedetti and Menara bound $\operatorname{diam}(\Delta)$ assuming both $\Delta$ and $\widehat{\Delta}$ are pure normal of dimension $d-1$. They proved in Proposition~3.5 that for $k \le 1$, normality of $\widehat{\Delta}$ follows automatically from normality of $\Delta$, property $(G_k)$, and purity of $\widehat{\Delta}$, and posed:
+
+\begin{quote}
+\textbf{Question 9.1 (\cite{BM2026}).} \emph{In Main Theorem~A with $k \ge 2$, does normality of $\widehat{\Delta}$ follow from normality of $\Delta$ together with $(G_k)$ and purity of $\widehat{\Delta}$?}
+\end{quote}
+
+\section{Base Counterexample $\Delta_0$ for $k = 2, d = 4$}
+
+\begin{theorem}[Refutation at $k = 2, d = 4$]\label{thm:base}
+There exists a pure normal $3$-dimensional simplicial complex $\Delta_0$ on $32$ vertices with $f$-vector $(1, 32, 139, 189, 81)$ (Euler characteristic $\chi(\Delta_0) = 1$) whose flag completion $\widehat{\Delta_0}$ is pure $3$-dimensional with $83$ facets, yet $G(\widehat{\Delta_0})$ is disconnected (having three connected components of sizes $81, 1, 1$). In particular, $\widehat{\Delta_0}$ is not normal.
+\end{theorem}
+
+\begin{proof}[Construction and Proof]
+\textbf{Step 1 (A $13$-vertex triangulated $2$-disk $D^2$ containing $K_4$ without triangles).}
+Start with the three bounded triangular faces $(0,1,2)$, $(0,1,3)$, $(0,2,3)$ of a planar drawing of $K_4$ on $\{0,1,2,3\}$. Inside each face $(a,b,c)$, place an internal triangle $(u,v,w)$ and triangulate the resulting annulus into $7$ triangles:
+\[
+  (a,b,u),\ (b,c,v),\ (c,a,w),\ (a,u,w),\ (b,u,v),\ (c,v,w),\ (u,v,w),
+\]
+using internal vertex triples $(4,5,6)$, $(7,8,9)$, and $(10,11,12)$ for the three faces respectively. This produces a triangulated $2$-disk $D^2$ on $13$ vertices ($21$ triangles) that contains all $6$ edges of $K_4 = \{0,1,2,3\}$, contains none of the four triangles of $K_4$, and has every vertex in $\{4,\dots,12\}$ adjacent to at most two vertices of $\{0,1,2,3\}$.
+
+\textbf{Step 2 (Thickening to a $3$-ball $\Delta_0 = D^2 \times [0,1]$ without $5$-cliques).}
+Take two copies of the vertex set: bottom vertices $v \in \{0,\dots,12\}$ and top vertices $v' = v + 13 \in \{13,\dots,25\}$. To avoid diagonal edges between distinct vertices of $\{0,1,2,3\}$ and $\{13,14,15,16\}$ (which would create $5$-cliques), insert $6$ midpoint vertices $m_{pq} \in \{26,\dots,31\}$ into the six vertical squares $\{p, q, p', q'\}$ over the edges $\{p, q\} \in \binom{\{0,1,2,3\}}{2}$:
+\begin{itemize}
+  \item For each of the $9$ triangles $(p,q,r)$ containing a $K_4$-edge $(p,q)$ and an internal vertex $r \in \{4,\dots,12\}$, triangulate the prism $\{p,q,r\} \times [0,1]$ into $5$ tetrahedra by coning from $r'$ over the bottom triangle $(p,q,r)$ and the $4$ subdivided triangles of the square $(p,q,p',q')$:
+  \[
+    (r',p,q,r),\quad (r',p,q,m_{pq}),\quad (r',q,q',m_{pq}),\quad (r',q',p',m_{pq}),\quad (r',p',p,m_{pq}).
+  \]
+  \item For each of the $12$ remaining triangles $(x < y < z)$ of $D^2$, use the standard $3$-tetrahedron staircase triangulation $(x,y,z,z')$, $(x,y,y',z')$, $(x,x',y',z')$, which matches the diagonal $(p, r')$ on every shared vertical square $\{p,r,p',r'\}$.
+\end{itemize}
+This yields $9 \times 5 + 12 \times 3 = 81$ tetrahedra on $32$ vertices.
+
+\textbf{Step 3 (Verification).}
+Direct computation (certified in the Lean~4 kernel in \texttt{FlagCompletionNormality.lean} via spanning-tree certificates for $\emptyset$, all $32$ vertices, and all $139$ edges, while every $3$-vertex ridge star is automatically a clique) proves:
+\begin{enumerate}
+  \item $\Delta_0$ is pure $3$-dimensional and normal;
+  \item the $1$-skeleton of $\Delta_0$ has no $5$-clique and every triangle extends to a $4$-clique, so $\widehat{\Delta_0}$ is pure $3$-dimensional ($83$ maximal cliques: the $81$ facets of $\Delta_0$ plus $\{0,1,2,3\}$ and $\{13,14,15,16\}$);
+  \item every vertex $v \notin \{0,1,2,3\}$ is adjacent to at most $2$ vertices of $\{0,1,2,3\}$. Hence no other $4$-clique of $\widehat{\Delta_0}$ shares a $3$-vertex ridge with $\{0,1,2,3\}$, so $\{0,1,2,3\}$ (and symmetrically $\{13,14,15,16\}$) is an isolated vertex in $G(\widehat{\Delta_0})$. Thus $G(\widehat{\Delta_0})$ has $3$ connected components, and $\widehat{\Delta_0}$ is not normal. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Extension to All $k \ge 2$ via Cone Lifting}
+
+\begin{theorem}[Refutation for Every $k \ge 2$]\label{thm:allk}
+For every integer $k \ge 2$, let $d = k + 2$ and let $\Delta_k := \Delta_0 * \langle c_1, \dots, c_{k-2} \rangle$ be the $(k-2)$-fold cone over $\Delta_0$. Then:
+\begin{enumerate}
+  \item $\Delta_k$ is pure $(d-1)$-dimensional and normal, and satisfies $(G_k)$ (since $d - k = 2$);
+  \item its flag completion $\widehat{\Delta_k} = \widehat{\Delta_0} * \langle c_1, \dots, c_{k-2} \rangle$ is pure $(d-1)$-dimensional;
+  \item $G(\widehat{\Delta_k}) \cong G(\widehat{\Delta_0})$ has three connected components (with isolated facet $\{0,1,2,3,c_1,\dots,c_{k-2}\}$), so $\widehat{\Delta_k}$ is not normal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Coning a pure complex $\Delta$ by a fresh vertex $c$ replaces every facet $F$ by $F \cup \{c\}$ and satisfies $(F \cup \{c\}) \cap (G \cup \{c\}) = (F \cap G) \cup \{c\}$. Thus the dual graph of every face star in $\Delta * \langle c \rangle$ is isomorphic to a face star in $\Delta$, preserving purity and normality, while $\widehat{\Delta * \langle c \rangle} = \widehat{\Delta} * \langle c \rangle$ preserves purity and dual-graph disconnectedness. Iterating $k - 2$ times yields $\Delta_k$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BM2026}
+Bruno Benedetti and Giuliamaria Menara, \emph{Diameter bounds for complexes that are close to flag or close to normal}, \texttt{arXiv:2611.08071v1} [math.CO], November 5, 2026.
+\end{thebibliography}
+
+\end{document}

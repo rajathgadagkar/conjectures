@@ -19,6 +19,7 @@ This repository collects self-contained resolutions of open problems across math
 | 5 | Polynomials / Probability | [Hasanbegović, Section 4 Open Questions (Unfair 0–1 Polynomials)](results/hasanbegovic-unfair-polynomials/) | [arXiv:2611.14596](https://arxiv.org/abs/2611.14596) (Nov 2026) | **Proved (sharp splitting + both questions)** — slashes two-block threshold to sharp `N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))` (up to 20% degree reduction), proves unconditional fairness for factor-disjoint blocks, and establishes converse lifting | [Lean 4](results/hasanbegovic-unfair-polynomials/HasanbegovicPolynomials.lean) · [Python](results/hasanbegovic-unfair-polynomials/verify.py) · [LaTeX](results/hasanbegovic-unfair-polynomials/paper.tex) |
 | 6 | Semigroups / Commutative Algebra | [Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded `S_T^d`](results/bhardwaj-generalized-wilf/) | [arXiv:2611.20086](https://arxiv.org/abs/2611.20086) (Nov 2026) | **Proved unconditionally** — proves `h_i ≤ s_i + 1` for all `T ⊊ ℕ`, sharp `g(S_T^d) ≤ d·n(S_T^d)`, and Generalized & Extended Wilf for **all** `d ≥ 1` and **all** symmetric `T` (removing every restriction of Theorems 5.5 & 5.6) | [Lean 4](results/bhardwaj-generalized-wilf/GeneralizedWilfGraded.lean) · [Python](results/bhardwaj-generalized-wilf/verify.py) · [LaTeX](results/bhardwaj-generalized-wilf/paper.tex) |
 | 7 | Coding Theory / Finite Geometry | [Shu Liu, Conjecture 1 (Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes)](results/liu-self-orthogonal-mds/) | [arXiv:2611.30048](https://arxiv.org/abs/2611.30048) (Nov 2026) | **Refuted (exact threshold `q = 16` + infinite family)** — proves regular hyperovals always fail (settling `q ∈ {4, 8}`), constructs an explicit `[18, 3, 16]` code over `GF(16)` from the Lunelli–Sce hyperoval, and constructs an infinite family of `[2^m+2, 3, 2^m]` codes for all odd `m ≥ 5` | [Lean 4](results/liu-self-orthogonal-mds/SelfOrthogonalMDS.lean) · [Python](results/liu-self-orthogonal-mds/verify.py) · [LaTeX](results/liu-self-orthogonal-mds/paper.tex) |
+| 8 | Discrete Geometry / Simplicial Complexes | [Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)](results/benedetti-flag-completion/) | [arXiv:2611.08071](https://arxiv.org/abs/2611.08071) (Nov 2026) | **Refuted for all `k ≥ 2`** — constructs a 32-vertex, 81-facet pure normal 3-ball `Δ₀` whose flag completion `Δ̂₀` is pure 3-dimensional yet disconnected (`3` dual components: `81, 1, 1`), and lifts via `(k-2)`-fold cones to all `k ≥ 2` | [Lean 4](results/benedetti-flag-completion/FlagCompletionNormality.lean) · [Python](results/benedetti-flag-completion/verify.py) · [LaTeX](results/benedetti-flag-completion/paper.tex) |
 
 ---
 
@@ -80,6 +81,14 @@ Shu Liu proved that no `[6, 3]` self-orthogonal MDS code exists over `GF(4)` and
   <img src="assets/self_orthogonal_mds.svg" alt="Exact Threshold Dichotomy for Even-Characteristic [q+2, 3] Self-Orthogonal MDS Codes" width="880" />
 </p>
 
+### 8. Refutation of Question 9.1 on Normality of Pure Flag Completions (`arXiv:2611.08071`)
+
+Benedetti and Menara proved (Proposition 3.5) that for `k ≤ 1`, normality of a pure `(d - 1)`-complex `Δ` together with `(G_k)` and purity of its flag completion `Δ̂` automatically implies normality of `Δ̂`, and asked in Question 9.1 whether the same holds for `k ≥ 2`. We answer Question 9.1 in the negative for **every `k ≥ 2`**: thickening a 13-vertex triangulated 2-disk `D²` containing `K₄` without triangles into a subdivided prism 3-ball `Δ₀ = D² × [0, 1]` (32 vertices, 81 tetrahedra, `χ = 1`) yields a pure normal 3-complex whose flag completion `Δ̂₀` is pure 3-dimensional (83 facets) with two isolated `K₄` facets `{0,1,2,3}` and `{13,14,15,16}` (3 dual components `[81, 1, 1]`). Taking the `(k - 2)`-fold cone `Δ_k = Δ₀ * ⟨c₁, …, c_{k-2}⟩` extends the counterexample to every `k ≥ 2` (`d = k + 2`).
+
+<p align="center">
+  <img src="assets/flag_completion_normality.svg" alt="Counterexample Delta_0 and Cone Lifting Refuting Question 9.1" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -120,9 +129,14 @@ conjectures/
 │   │   ├── GeneralizedWilfGraded.lean
 │   │   ├── verify.py
 │   │   └── paper.tex
-│   └── liu-self-orthogonal-mds/
+│   ├── liu-self-orthogonal-mds/
+│   │   ├── README.md
+│   │   ├── SelfOrthogonalMDS.lean
+│   │   ├── verify.py
+│   │   └── paper.tex
+│   └── benedetti-flag-completion/
 │       ├── README.md
-│       ├── SelfOrthogonalMDS.lean
+│       ├── FlagCompletionNormality.lean
 │       ├── verify.py
 │       └── paper.tex
 ├── LICENSE                        # MIT License
