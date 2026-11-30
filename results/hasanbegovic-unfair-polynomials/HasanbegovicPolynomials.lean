@@ -78,6 +78,18 @@ local infix:50 " ≤ₛ " => OrdSemiring.le
 local notation "𝟎" => (OrdSemiring.zero : R)
 local notation "𝟏" => (OrdSemiring.one : R)
 
+theorem ite_true_of {P : Prop} [Decidable P] {α : Type} {a b : α} (h : P) :
+    (if P then a else b) = a := by
+  split
+  · rfl
+  · contradiction
+
+theorem ite_false_of {P : Prop} [Decidable P] {α : Type} {a b : α} (h : ¬ P) :
+    (if P then a else b) = b := by
+  split
+  · contradiction
+  · rfl
+
 theorem add_zero (a : R) : a +ₛ 𝟎 = a := by
   rw [OrdSemiring.add_comm, OrdSemiring.zero_add]
 
@@ -178,7 +190,7 @@ theorem sumFin_succ_left (f : Nat → R) (n : Nat) :
     simp only [sumFin]
     rw [OrdSemiring.zero_add, add_zero]
   | succ k ih =>
-    simp only [sumFin]
+    change sumFin f (k + 1) +ₛ f (k + 1) = f 0 +ₛ (sumFin (fun i => f (i + 1)) k +ₛ f (k + 1))
     rw [ih, OrdSemiring.add_assoc]
 
 theorem sumFin_rev (f : Nat → R) (n : Nat) :
@@ -323,7 +335,7 @@ theorem conv_shift_lt (g p : Nat → R) {s k : Nat} (hk : k < s) :
   apply sumFin_zero
   intro i _
   have hlt : k - i < s := by omega
-  simp only [shiftPoly, if_pos hlt]
+  simp only [shiftPoly, ite_true_of hlt]
   exact mul_zero (g i)
 
 theorem conv_shift_ge (g p : Nat → R) {s k : Nat} (hk : s ≤ k) :
@@ -334,12 +346,12 @@ theorem conv_shift_ge (g p : Nat → R) {s k : Nat} (hk : s ≤ k) :
   · apply sumFin_congr
     intro i hi
     have hge : ¬ (k - i < s) := by omega
-    simp only [shiftPoly, if_neg hge]
-    congr 1
-    omega
+    simp only [shiftPoly, ite_false_of hge]
+    have hsub : k - i - s = k - s - i := by omega
+    rw [hsub]
   · intro i h1 _
     have hlt : k - i < s := by omega
-    simp only [shiftPoly, if_pos hlt]
+    simp only [shiftPoly, ite_true_of hlt]
     exact mul_zero (g i)
 
 /-! ## 3. Core Definitions for 0-1 Polynomials and Fairness -/
@@ -512,7 +524,7 @@ theorem zero_one_other_factor {f g h : Nat → R} {r t : Nat}
       by_cases hkm : k < m
       · exact ih k hkm
       · have hkeq : k = m := by omega
-        subst hkeq
+        subst k
         rcases hf with ⟨_, hh, hg0, _, _, _, hconv⟩
         have hconv_m : conv g h m = f m := hconv m
         unfold conv at hconv_m
@@ -548,8 +560,8 @@ theorem twoBlock_isZeroOne {v w : Nat → R} (hv01 : IsZeroOne v) (hw01 : IsZero
   intro k
   unfold twoBlock
   by_cases h : k < s
-  · rw [if_pos h]; exact hv01 k
-  · rw [if_neg h]; exact hw01 (k - s)
+  · rw [ite_true_of h]; exact hv01 k
+  · rw [ite_false_of h]; exact hw01 (k - s)
 
 theorem twoBlock_hasDeg {v w : Nat → R} {dv dw n : Nat}
     (hdw : HasDeg w dw) (hs : dv < n - dw) (hn : dw ≤ n) :
@@ -557,14 +569,14 @@ theorem twoBlock_hasDeg {v w : Nat → R} {dv dw n : Nat}
   constructor
   · unfold twoBlock
     have hge : ¬ (n < n - dw) := by omega
-    rw [if_neg hge]
+    rw [ite_false_of hge]
     have hsub : n - (n - dw) = dw := by omega
     rw [hsub]
     exact hdw.1
   · intro i hi
     unfold twoBlock
     have hge : ¬ (i < n - dw) := by omega
-    rw [if_neg hge]
+    rw [ite_false_of hge]
     exact hdw.2 (i - (n - dw)) (by omega)
 
 /-- Auxiliary: if `r < s`, then `(g, h)` splits cleanly across the gap `s = n - dw`. -/
@@ -595,7 +607,7 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
     by_cases hgt : dv < r
     · have hfr : twoBlock v w s r = 𝟎 := by
         unfold twoBlock
-        rw [if_pos hr_lt]
+        rw [ite_true_of hr_lt]
         exact hdv.2 r hgt
       have hgr0 : g r = 𝟎 := lemma1_left hf hfr
       rw [hlead.1] at hgr0
@@ -608,7 +620,7 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
         by_cases hgt : dv < t
         · have hft : twoBlock v w s t = 𝟎 := by
             unfold twoBlock
-            rw [if_pos ht_lt]
+            rw [ite_true_of ht_lt]
             exact hdv.2 t hgt
           have hht0 : h t = 𝟎 := lemma1_right hf hft
           rw [hlead.2] at hht0
@@ -632,27 +644,27 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
   have hh0_nn : IsNonneg h0 := fun j => by
     dsimp only [h0]
     by_cases hle : j ≤ dv
-    · rw [if_pos hle]; exact hf.2.1 j
-    · rw [if_neg hle]; exact OrdSemiring.le_refl 𝟎
+    · rw [ite_true_of hle]; exact hf.2.1 j
+    · rw [ite_false_of hle]; exact OrdSemiring.le_refl 𝟎
   have hh1_nn : IsNonneg h1 := fun j => hf.2.1 (s + j)
   have hh0_zero : h0 0 = 𝟏 := by
     dsimp only [h0]
-    rw [if_pos (Nat.zero_le dv)]
+    rw [ite_true_of (Nat.zero_le dv)]
     exact hf.2.2.2.1
   have hh_decomp : ∀ j, h j = h0 j +ₛ shiftPoly h1 s j := by
     intro j
     dsimp only [h0, h1, shiftPoly]
     by_cases hle : j ≤ dv
     · have hlt : j < s := by omega
-      rw [if_pos hle, if_pos hlt, add_zero]
+      rw [ite_true_of hle, ite_true_of hlt, add_zero]
     · by_cases hlt : j < s
-      · rw [if_neg hle, if_pos hlt, OrdSemiring.zero_add]
+      · rw [ite_false_of hle, ite_true_of hlt, OrdSemiring.zero_add]
         have hfj : twoBlock v w s j = 𝟎 := by
           unfold twoBlock
-          rw [if_pos hlt]
+          rw [ite_true_of hlt]
           exact hdv.2 j (by omega)
         exact lemma1_right hf hfj
-      · rw [if_neg hle, if_neg hlt, OrdSemiring.zero_add]
+      · rw [ite_false_of hle, ite_false_of hlt, OrdSemiring.zero_add]
         congr 1; omega
   -- Step 5: Show zero overlap, i.e. conv g h0 k = 0 for all k ≥ s
   have hzero_overlap : ∀ k, s ≤ k → conv g h0 k = 𝟎 := by
@@ -664,7 +676,7 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
     · rw [hf.2.2.2.2.1.2 i hir, OrdSemiring.zero_mul]
     · by_cases hki : dv < k - i
       · dsimp only [h0]
-        rw [if_neg (by omega), mul_zero]
+        rw [ite_false_of (by omega), mul_zero]
       · -- Boundary case: i ≤ r, k - i ≤ dv, s ≤ k, and s ≥ dv + min dv dw ≥ dv + r
         -- Forces k = s = r + dv, i = r, k - i = dv, and r = min dv dw!
         have hks : k = s := by omega
@@ -696,7 +708,7 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
             have hgdv1 : g dv = 𝟏 := by rw [← hreq]; exact hlead.1
             exact lemma2 hf01 hf (by omega) hgdv1
         dsimp only [h0]
-        rw [hki_eq, if_pos (Nat.le_refl dv), hhdv0, mul_zero]
+        rw [hki_eq, ite_true_of (Nat.le_refl dv), hhdv0, mul_zero]
   -- Step 6: Extract conv g h0 = v and conv g h1 = w
   have hconv_v : ∀ k, conv g h0 k = v k := by
     intro k
@@ -704,7 +716,7 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
     · have hfk := hf.2.2.2.2.2.2 k
       rw [conv_congr_right hh_decomp k, conv_add_right, conv_shift_lt g h1 hk, add_zero] at hfk
       unfold twoBlock at hfk
-      rw [if_pos hk] at hfk
+      rw [ite_true_of hk] at hfk
       exact hfk
     · rw [hzero_overlap k (by omega)]
       exact (hdv.2 k (by omega)).symm
@@ -717,7 +729,7 @@ theorem splitting_oriented {v w g h : Nat → R} {dv dw n r t : Nat}
     have hsub : s + k - s = k := by omega
     rw [hsub] at hfk
     unfold twoBlock at hfk
-    rw [if_neg (by omega), hsub] at hfk
+    rw [ite_false_of (by omega), hsub] at hfk
     exact hfk
   exact ⟨hr_le_min, hh0_nn, hh1_nn, hh0_zero, hconv_v, hconv_w⟩
 
@@ -896,11 +908,11 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
   have hH_nn : IsNonneg H := fun k => by
     dsimp only [H, shiftPoly]
     by_cases hk : k < s
-    · rw [if_pos hk, add_zero]; exact hh0_nn k
-    · rw [if_neg hk]; exact nonneg_add (hh0_nn k) (hh1_nn (k - s))
+    · rw [ite_true_of hk, add_zero]; exact hh0_nn k
+    · rw [ite_false_of hk]; exact nonneg_add (hh0_nn k) (hh1_nn (k - s))
   have hH0 : H 0 = 𝟏 := by
     dsimp only [H, shiftPoly]
-    rw [if_pos (by omega), add_zero]
+    rw [ite_true_of (by omega), add_zero]
     exact hh00
   -- Degree of h0 is t ≤ dv (since r + t = dv)
   have hrt : r + t = dv := deg_add_eq ⟨hg_nn, hh0_nn, hg0, hh00, hdg, hdh0, hcv⟩ hdv
@@ -934,13 +946,13 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
       have hge : ¬ (s + (t + dq) < s) := by omega
       have hhi0 : h0 (s + (t + dq)) = 𝟎 := hdh0.2 (s + (t + dq)) (by omega)
       have hsub : s + (t + dq) - s = t + dq := by omega
-      rw [if_neg hge, hhi0, OrdSemiring.zero_add, hsub]
+      rw [ite_false_of hge, hhi0, OrdSemiring.zero_add, hsub]
       exact hdh1.1
     · intro i hi
       dsimp only [H, shiftPoly]
       have hge : ¬ (i < s) := by omega
       have hhi0 : h0 i = 𝟎 := hdh0.2 i (by omega)
-      rw [if_neg hge, hhi0, OrdSemiring.zero_add]
+      rw [ite_false_of hge, hhi0, OrdSemiring.zero_add]
       exact hdh1.2 (i - s) (by omega)
   -- Associativity of conv: conv g (conv h0 q) = conv (conv g h0) q = conv v q = w
   have hconv_assoc : ∀ k, conv g h1 k = w k := by
@@ -962,9 +974,11 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
         | zero => rfl
         | succ m ih =>
           dsimp only [tri] at ih ⊢
-          simp only [sumFin]
+          change sumFin (fun i => sumFin (fun j => F i j) (m + 1 - i)) m +ₛ
+                 sumFin (fun j => F m j) (m + 1 - m) =
+                 sumFin (fun s => sumFin (fun i => F i (s - i)) (s + 1)) m +ₛ
+                 sumFin (fun i => F i (m - i)) (m + 1)
           rw [← ih]
-          -- On LHS, strip the last term (j = m - i) from each inner sum for i < m, plus i = m
           have hstep :
               sumFin (fun i => sumFin (fun j => F i j) (m + 1 - i)) m =
               sumFin (fun i => sumFin (fun j => F i j) (m - i)) m +ₛ
@@ -979,7 +993,8 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
           congr 1
           have hsubm : m + 1 - m = 1 := by omega
           rw [hsubm]
-          simp only [sumFin]
+          change sumFin (fun i => F i (m - i)) m +ₛ (𝟎 +ₛ F m 0) =
+                 sumFin (fun i => F i (m - i)) m +ₛ F m (m - m)
           have hsub0 : m - m = 0 := by omega
           rw [OrdSemiring.zero_add, hsub0]
       have hlhs : conv a (conv b c) m = tri (fun i j => a i *ₛ (b j *ₛ c (m - i - j))) (m + 1) := by
@@ -997,7 +1012,6 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
           | succ p ihp =>
             simp only [sumFin]
             rw [OrdSemiring.left_distrib, ihp]
-        unfold conv
         rw [hdist]
       have hrhs : conv (conv a b) c m =
           sumFin (fun s => sumFin (fun i => a i *ₛ (b (s - i) *ₛ c (m - s))) (s + 1)) (m + 1) := by
@@ -1013,7 +1027,6 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
             simp only [sumFin]
             rw [OrdSemiring.mul_comm (sumFin u p +ₛ u p) x, OrdSemiring.left_distrib,
                 OrdSemiring.mul_comm x (sumFin u p), OrdSemiring.mul_comm x (u p), ihp]
-        unfold conv
         rw [hdistR]
         apply sumFin_congr
         intro i _
@@ -1026,7 +1039,8 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
       have hsub : m - i - (s - i) = m - s := by omega
       rw [hsub]
     rw [hassoc_gen g h0 q k]
-    unfold conv
+    change sumFin (fun i => conv g h0 i *ₛ q (k - i)) (k + 1) =
+           sumFin (fun i => v i *ₛ q (k - i)) (k + 1)
     apply sumFin_congr
     intro i _
     rw [hcv i]
@@ -1038,8 +1052,8 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
     rw [hadd, hcv k]
     unfold twoBlock
     by_cases hk : k < s
-    · rw [if_pos hk, conv_shift_lt g h1 hk, add_zero]
-    · rw [if_neg hk, hdv.2 k (by omega), OrdSemiring.zero_add,
+    · rw [ite_true_of hk, conv_shift_lt g h1 hk, add_zero]
+    · rw [ite_false_of hk, hdv.2 k (by omega), OrdSemiring.zero_add,
           conv_shift_ge g h1 (by omega), hconv_assoc (k - s)]
   -- Apply fairness of twoBlock v w s
   have hfair_res := hfair_f g H r (s + (t + dq)) ⟨hg_nn, hH_nn, hg0, hH0, hdg, hdH, hconv_f⟩
@@ -1047,7 +1061,7 @@ theorem converse_multiple {v w q : Nat → R} {dv dq s : Nat}
   by_cases hj : j < s
   · have hHj := hfair_res.2 j
     dsimp only [H, shiftPoly] at hHj
-    rw [if_pos hj, add_zero] at hHj
+    rw [ite_true_of hj, add_zero] at hHj
     exact hHj
   · left; exact hdh0.2 j (by omega)
 
