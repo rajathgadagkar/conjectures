@@ -1,5 +1,7 @@
 # Counterexample to Conjecture 4.4 of Allie, Du Preez, Hefty, and Mafunda (arXiv:2611.27685)
 
+**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+
 **Source:** Imran Allie, Brandon Du Preez, Zion Hefty, and Sonwabile Mafunda, [*Proximity and Remoteness in Trees with given Segment Sequence*](https://arxiv.org/abs/2611.27685) (`arXiv:2611.27685v1`, November 20, 2026).
 
 **Conjecture 4.4:** *Let D = (ℓ₁, ℓ₂, …, ℓₖ) be a segment sequence. Then the D-tree with minimum remoteness is starlike or a (Δ, 2)-D-tree.*

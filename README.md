@@ -2,6 +2,8 @@
 
 **Formally verified proofs and refutations of open mathematical conjectures and questions from recent arXiv preprints.**
 
+**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+
 This repository collects self-contained resolutions of open problems across mathematics—spanning combinatorics, graph theory, number theory, algebra, and discrete mathematics. Every result pairs a human-readable mathematical writeup (`paper.tex`) with a **zero-`sorry` Lean 4 formalization** (checked strictly against standard axioms) and an **independent zero-dependency Python 3 verifier**, all automatically verified on every push via [GitHub Actions](.github/workflows/verify.yml).
 
 ---
@@ -13,6 +15,7 @@ This repository collects self-contained resolutions of open problems across math
 | 1 | Graph Theory | [Allie–Du Preez–Hefty–Mafunda, Conjecture 4.4](results/allie-remoteness-segment-sequence/) | [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Nov 2026) | **Refuted** — explicit (8, 3)-D-tree (n = 658) achieves max transmission **201,252**, beating the starlike tree (**209,082**) and all 242 (Δ, 2)-D-trees (**≥ 201,282**) | [Lean 4](results/allie-remoteness-segment-sequence/AllieRemoteness.lean) · [Python BFS](results/allie-remoteness-segment-sequence/verify.py) · [LaTeX](results/allie-remoteness-segment-sequence/paper.tex) |
 | 2 | Number Theory | [Mandal–Mohan, Conjecture 1.19](results/mandal-mohan-fibonacci-harmonic/) | [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (Nov 2026) | **Proved** — for all k ≥ 3, `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` iff `n ∈ {1, 2}`, via combined 2-adic + 3-adic valuation and `L_{4·3^h} ≡ 1 (mod 3)` non-cancellation | [Lean 4](results/mandal-mohan-fibonacci-harmonic/MandalMohanHarmonic.lean) · [Python](results/mandal-mohan-fibonacci-harmonic/verify.py) · [LaTeX](results/mandal-mohan-fibonacci-harmonic/paper.tex) |
 | 3 | Algebra | [Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)](results/becker-diagonal-compositions/) | [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (Nov 2026) | **Improved** — slashes Theorem 3.2 bounds over `ℚ` from `[r, s, 4]` to `[r, s, 3]` for `d = 3` (rational, via Ryley's identity) and from `[r, s, 16]` to `[r, s, 6]` for `d = 5` (polynomial, via a 6-term multigrade identity) | [Lean 4](results/becker-diagonal-compositions/BeckerCompositions.lean) · [Python](results/becker-diagonal-compositions/verify.py) · [LaTeX](results/becker-diagonal-compositions/paper.tex) |
+| 4 | Combinatorics | [Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32](results/ordered-cyclic-ramsey/) | [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (Nov 2026) | **Proved (3 infinite families)** — `R_cyc(NM_4, MP_ℓ) = ℓ + 1` (`ℓ ≥ 3`), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` (`k ≥ 3`), and first general matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` (`k ≥ 2`) via `G_7` blow-ups | [Lean 4](results/ordered-cyclic-ramsey/OrderedCyclicRamsey.lean) · [Python](results/ordered-cyclic-ramsey/verify.py) · [LaTeX](results/ordered-cyclic-ramsey/paper.tex) |
 
 ---
 
@@ -38,6 +41,14 @@ Huang, Liu, Lu, and Tang (Theorem 3.2) construct polynomial compositions of degr
   <img src="assets/becker_bounds.svg" alt="Sharp Diagonal Composition Bounds for d=3 and d=5" width="880" />
 </p>
 
+### 4. Exact Slices & Matching Lower Bounds for Open Ramsey Conjectures (`arXiv:2611.08375`)
+
+Kucheriya, Petr, and Yan resolved 12 of the 15 ordered and cyclic Ramsey conjectures of Bašić et al., leaving open Conjectures 4.13, 4.22, and 4.32 (and noting in Section 5 that no general matching lower bound constructions were known for Conjectures 4.13 and 4.22). We establish three infinite families covering all three conjectures: `R_cyc(NM_4, MP_ℓ) = ℓ + 1` for all `ℓ ≥ 3` (via boundary-cycle intersection), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` for all `k ≥ 3` (via 1-degeneracy / greedy 2-coloring), and the matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` for all `k ≥ 2` (via consecutive blow-ups of an explicit 7-vertex `(K_3, AP_4)`-free template `G_7`).
+
+<p align="center">
+  <img src="assets/ramsey_bounds.svg" alt="Exact Slices and Matching Lower Bounds for Open Ramsey Conjectures" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -58,9 +69,14 @@ conjectures/
 │   │   ├── MandalMohanHarmonic.lean
 │   │   ├── verify.py
 │   │   └── paper.tex
-│   └── becker-diagonal-compositions/
+│   ├── becker-diagonal-compositions/
+│   │   ├── README.md
+│   │   ├── BeckerCompositions.lean
+│   │   ├── verify.py
+│   │   └── paper.tex
+│   └── ordered-cyclic-ramsey/
 │       ├── README.md
-│       ├── BeckerCompositions.lean
+│       ├── OrderedCyclicRamsey.lean
 │       ├── verify.py
 │       └── paper.tex
 ├── LICENSE                        # MIT License

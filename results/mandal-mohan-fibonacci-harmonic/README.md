@@ -1,5 +1,7 @@
 # Proof of Conjecture 1.19 of Mandal and Mohan (arXiv:2611.32519)
 
+**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+
 **Source:** Sagar Mandal and Mohan, [*Integral Means of Fibonacci Numbers: Divisibility, Density, and Arithmetic Structure*](https://arxiv.org/abs/2611.32519) (`arXiv:2611.32519v1`, November 24, 2026).
 
 **Conjecture 1.19:** *Let k ≥ 3. Then `n^k / (1/F₁^k + 1/F₂^k + … + 1/Fₙ^k) ∈ ℕ` if and only if `n ∈ {1, 2}`.*

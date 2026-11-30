@@ -1,5 +1,7 @@
 # Improved Diagonal Compositions over ℚ for Degrees d = 3 and d = 5 (arXiv:2611.11750)
 
+**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+
 **Source:** Hua-Lin Huang, Yiming Liu, Huajun Lu, and Yilun Tang, [*Becker's Conjecture on Compositions of Higher Degree Diagonal Forms*](https://arxiv.org/abs/2611.11750) (`arXiv:2611.11750v1`, November 9, 2026), Theorem 3.2 & Section 5.
 
 **Background & Open Question (Section 5):** A **composition of degree-`d` diagonal forms of size `[r, s, n]`** over a field `F` is an identity

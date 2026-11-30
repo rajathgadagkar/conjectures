@@ -44,7 +44,7 @@ private theorem sum_three_cubes_cancel (A B C : Int) :
     omega
   have h2 : (-A + C) ^ 3 = -(A * A * A) + 3 * A * A * C - 3 * A * C * C + C * C * C := by
     simp only [Int.pow_succ, Int.pow_zero, Int.one_mul]
-    simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.neg_neg]
+    simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
     have a1 : A * C * A = A * A * C := by ac_rfl
     have a2 : C * A * A = A * A * C := by ac_rfl
     have a3 : C * A * C = A * C * C := by ac_rfl
@@ -91,7 +91,7 @@ theorem ryley_cube_identity (N : Int) :
       = p ^ 3 * r * (3 * p ^ 3 * (p + q) + r * (r - 3 * (p * p - q * q))) := by
     rw [hp3]
     -- Both sides are multilinear polynomials in p, q, r; expand both via Int distributivity
-    simp only [Int.mul_add, Int.add_mul, Int.mul_sub]
+    simp only [Int.mul_add, Int.mul_sub]
     -- Normalize associativity & commutativity of each monomial
     have t1 : p * p * p * (p * p * p) * (q * r) = p * p * p * r * (p * p * p * q) := by
       ac_rfl
