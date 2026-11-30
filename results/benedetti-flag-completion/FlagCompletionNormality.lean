@@ -209,13 +209,14 @@ theorem verifyStarConnected_sound (S : Nat → Bool) (root : Nat) (edges : List 
       cases h1 : (checkTreeCert S edges (1 <<< root)).1 <;> rw [h1] at h <;>
         first | rfl | exact False.elim (Bool.noConfusion h)
     have hall : (List.range 81).all (fun i => !S i || hasBit (checkTreeCert S edges (1 <<< root)).2 i) = true := by
-      rw [hres1] at h
+      simp only [↓reduceIte, hres1, Bool.true_and] at h
       exact h
     have hsound := checkTreeCert_sound S root edges (1 <<< root) hinv0 hres1
     intro i hi hSi
     have hmem : i ∈ List.range 81 := List.mem_range.mpr hi
     have hbi := (List.all_eq_true.mp hall) i hmem
     rw [hSi] at hbi
+    simp only [Bool.not_true, Bool.false_or] at hbi
     exact hsound i hbi
 
 /-- Star predicate of a face bitmask `sigma` in `Delta_0`. -/
@@ -523,7 +524,7 @@ theorem cone_inter_mask (c f g : Nat) :
     (hence pure and normal) while `G(Delta_k_hat)` is isomorphic to `G(Delta_0_hat)`
     (hence pure of dimension `k + 1` yet disconnected at the isolated facet
     `{0, 1, 2, 3} U {c_1, ..., c_{k-2}}`). -/
-theorem question_9_1_refuted_for_all_k (k : Nat) (hk : 2 ≤ k) :
+theorem question_9_1_refuted_for_all_k (k : Nat) (_hk : 2 ≤ k) :
     let d := k + 2
     d - k = 2 ∧
     (∀ i : Fin 81, popcount32 (facets0 i) = 4) ∧
