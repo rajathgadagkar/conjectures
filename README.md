@@ -12,14 +12,14 @@ This repository collects self-contained resolutions of open problems across math
 
 | # | Domain | Problem | Source Preprint | Outcome | Artifacts |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | Graph Theory | [Allie–Du Preez–Hefty–Mafunda, Conjecture 4.4](results/allie-remoteness-segment-sequence/) | [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Nov 2026) | **Refuted** — explicit (8, 3)-D-tree (n = 658) achieves max transmission **201,252**, beating the starlike tree (**209,082**) and all 242 (Δ, 2)-D-trees (**≥ 201,282**) | [Lean 4](results/allie-remoteness-segment-sequence/AllieRemoteness.lean) · [Python BFS](results/allie-remoteness-segment-sequence/verify.py) · [LaTeX](results/allie-remoteness-segment-sequence/paper.tex) |
-| 2 | Number Theory | [Mandal–Mohan, Conjecture 1.19](results/mandal-mohan-fibonacci-harmonic/) | [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (Nov 2026) | **Proved** — for all k ≥ 3, `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` iff `n ∈ {1, 2}`, via combined 2-adic + 3-adic valuation and `L_{4·3^h} ≡ 1 (mod 3)` non-cancellation | [Lean 4](results/mandal-mohan-fibonacci-harmonic/MandalMohanHarmonic.lean) · [Python](results/mandal-mohan-fibonacci-harmonic/verify.py) · [LaTeX](results/mandal-mohan-fibonacci-harmonic/paper.tex) |
-| 3 | Algebra | [Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)](results/becker-diagonal-compositions/) | [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (Nov 2026) | **Improved** — slashes Theorem 3.2 bounds over `ℚ` from `[r, s, 4]` to `[r, s, 3]` for `d = 3` (rational, via Ryley's identity) and from `[r, s, 16]` to `[r, s, 6]` for `d = 5` (polynomial, via a 6-term multigrade identity) | [Lean 4](results/becker-diagonal-compositions/BeckerCompositions.lean) · [Python](results/becker-diagonal-compositions/verify.py) · [LaTeX](results/becker-diagonal-compositions/paper.tex) |
-| 4 | Combinatorics | [Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32](results/ordered-cyclic-ramsey/) | [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (Nov 2026) | **Proved (3 infinite families)** — `R_cyc(NM_4, MP_ℓ) = ℓ + 1` (`ℓ ≥ 3`), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` (`k ≥ 3`), and first general matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` (`k ≥ 2`) via `G_7` blow-ups | [Lean 4](results/ordered-cyclic-ramsey/OrderedCyclicRamsey.lean) · [Python](results/ordered-cyclic-ramsey/verify.py) · [LaTeX](results/ordered-cyclic-ramsey/paper.tex) |
-| 5 | Polynomials / Probability | [Hasanbegović, Section 4 Open Questions (Unfair 0–1 Polynomials)](results/hasanbegovic-unfair-polynomials/) | [arXiv:2611.14596](https://arxiv.org/abs/2611.14596) (Nov 2026) | **Proved (sharp splitting + both questions)** — slashes two-block threshold to sharp `N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))` (up to 20% degree reduction), proves unconditional fairness for factor-disjoint blocks, and establishes converse lifting | [Lean 4](results/hasanbegovic-unfair-polynomials/HasanbegovicPolynomials.lean) · [Python](results/hasanbegovic-unfair-polynomials/verify.py) · [LaTeX](results/hasanbegovic-unfair-polynomials/paper.tex) |
-| 6 | Semigroups / Commutative Algebra | [Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded `S_T^d`](results/bhardwaj-generalized-wilf/) | [arXiv:2611.20086](https://arxiv.org/abs/2611.20086) (Nov 2026) | **Proved unconditionally** — proves `h_i ≤ s_i + 1` for all `T ⊊ ℕ`, sharp `g(S_T^d) ≤ d·n(S_T^d)`, and Generalized & Extended Wilf for **all** `d ≥ 1` and **all** symmetric `T` (removing every restriction of Theorems 5.5 & 5.6) | [Lean 4](results/bhardwaj-generalized-wilf/GeneralizedWilfGraded.lean) · [Python](results/bhardwaj-generalized-wilf/verify.py) · [LaTeX](results/bhardwaj-generalized-wilf/paper.tex) |
-| 7 | Coding Theory / Finite Geometry | [Shu Liu, Conjecture 1 (Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes)](results/liu-self-orthogonal-mds/) | [arXiv:2611.30048](https://arxiv.org/abs/2611.30048) (Nov 2026) | **Refuted (exact threshold `q = 16` + infinite family)** — proves regular hyperovals always fail (settling `q ∈ {4, 8}`), constructs an explicit `[18, 3, 16]` code over `GF(16)` from the Lunelli–Sce hyperoval, and constructs an infinite family of `[2^m+2, 3, 2^m]` codes for all odd `m ≥ 5` | [Lean 4](results/liu-self-orthogonal-mds/SelfOrthogonalMDS.lean) · [Python](results/liu-self-orthogonal-mds/verify.py) · [LaTeX](results/liu-self-orthogonal-mds/paper.tex) |
-| 8 | Discrete Geometry / Simplicial Complexes | [Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)](results/benedetti-flag-completion/) | [arXiv:2611.08071](https://arxiv.org/abs/2611.08071) (Nov 2026) | **Refuted for all `k ≥ 2`** — constructs a 32-vertex, 81-facet pure normal 3-ball `Δ₀` whose flag completion `Δ̂₀` is pure 3-dimensional yet disconnected (`3` dual components: `81, 1, 1`), and lifts via `(k-2)`-fold cones to all `k ≥ 2` | [Lean 4](results/benedetti-flag-completion/FlagCompletionNormality.lean) · [Python](results/benedetti-flag-completion/verify.py) · [LaTeX](results/benedetti-flag-completion/paper.tex) |
+| 1 | Graph Theory | [Allie–Du Preez–Hefty–Mafunda, Conjecture 4.4](results/allie-remoteness-segment-sequence/) | [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Nov 2026) | **Refuted** — explicit (8, 3)-D-tree (n = 658) achieves max transmission **201,252**, beating the starlike tree (**209,082**) and all 242 (Δ, 2)-D-trees (**≥ 201,282**) | [Proof](results/allie-remoteness-segment-sequence/proof.md) · [Audit](results/allie-remoteness-segment-sequence/audit.md) · [PDF](results/allie-remoteness-segment-sequence/paper.pdf) · [Lean 4](results/allie-remoteness-segment-sequence/AllieRemoteness.lean) · [Python](results/allie-remoteness-segment-sequence/verify.py) |
+| 2 | Number Theory | [Mandal–Mohan, Conjecture 1.19](results/mandal-mohan-fibonacci-harmonic/) | [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (Nov 2026) | **Proved** — for all k ≥ 3, `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` iff `n ∈ {1, 2}`, via combined 2-adic + 3-adic valuation and `L_{4·3^h} ≡ 1 (mod 3)` non-cancellation | [Proof](results/mandal-mohan-fibonacci-harmonic/proof.md) · [Audit](results/mandal-mohan-fibonacci-harmonic/audit.md) · [PDF](results/mandal-mohan-fibonacci-harmonic/paper.pdf) · [Lean 4](results/mandal-mohan-fibonacci-harmonic/MandalMohanHarmonic.lean) · [Python](results/mandal-mohan-fibonacci-harmonic/verify.py) |
+| 3 | Algebra | [Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)](results/becker-diagonal-compositions/) | [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (Nov 2026) | **Improved** — slashes Theorem 3.2 bounds over `ℚ` from `[r, s, 4]` to `[r, s, 3]` for `d = 3` (rational, via Ryley's identity) and from `[r, s, 16]` to `[r, s, 6]` for `d = 5` (polynomial, via a 6-term multigrade identity) | [Proof](results/becker-diagonal-compositions/proof.md) · [Audit](results/becker-diagonal-compositions/audit.md) · [PDF](results/becker-diagonal-compositions/paper.pdf) · [Lean 4](results/becker-diagonal-compositions/BeckerCompositions.lean) · [Python](results/becker-diagonal-compositions/verify.py) |
+| 4 | Combinatorics | [Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32](results/ordered-cyclic-ramsey/) | [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (Nov 2026) | **Proved (3 infinite families)** — `R_cyc(NM_4, MP_ℓ) = ℓ + 1` (`ℓ ≥ 3`), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` (`k ≥ 3`), and first general matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` (`k ≥ 2`) via `G_7` blow-ups | [Proof](results/ordered-cyclic-ramsey/proof.md) · [Audit](results/ordered-cyclic-ramsey/audit.md) · [PDF](results/ordered-cyclic-ramsey/paper.pdf) · [Lean 4](results/ordered-cyclic-ramsey/OrderedCyclicRamsey.lean) · [Python](results/ordered-cyclic-ramsey/verify.py) |
+| 5 | Polynomials / Probability | [Hasanbegović, Section 4 Open Questions (Unfair 0–1 Polynomials)](results/hasanbegovic-unfair-polynomials/) | [arXiv:2611.14596](https://arxiv.org/abs/2611.14596) (Nov 2026) | **Proved (sharp splitting + both questions)** — slashes two-block threshold to sharp `N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))` (up to 20% degree reduction), proves unconditional fairness for factor-disjoint blocks, and establishes converse lifting | [Proof](results/hasanbegovic-unfair-polynomials/proof.md) · [Audit](results/hasanbegovic-unfair-polynomials/audit.md) · [PDF](results/hasanbegovic-unfair-polynomials/paper.pdf) · [Lean 4](results/hasanbegovic-unfair-polynomials/HasanbegovicPolynomials.lean) · [Python](results/hasanbegovic-unfair-polynomials/verify.py) |
+| 6 | Semigroups / Commutative Algebra | [Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded `S_T^d`](results/bhardwaj-generalized-wilf/) | [arXiv:2611.20086](https://arxiv.org/abs/2611.20086) (Nov 2026) | **Proved unconditionally** — proves `h_i ≤ s_i + 1` for all `T ⊊ ℕ`, sharp `g(S_T^d) ≤ d·n(S_T^d)`, and Generalized & Extended Wilf for **all** `d ≥ 1` and **all** symmetric `T` (removing every restriction of Theorems 5.5 & 5.6) | [Proof](results/bhardwaj-generalized-wilf/proof.md) · [Audit](results/bhardwaj-generalized-wilf/audit.md) · [PDF](results/bhardwaj-generalized-wilf/paper.pdf) · [Lean 4](results/bhardwaj-generalized-wilf/GeneralizedWilfGraded.lean) · [Python](results/bhardwaj-generalized-wilf/verify.py) |
+| 7 | Coding Theory / Finite Geometry | [Shu Liu, Conjecture 1 (Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes)](results/liu-self-orthogonal-mds/) | [arXiv:2611.30048](https://arxiv.org/abs/2611.30048) (Nov 2026) | **Refuted (exact threshold `q = 16` + infinite family)** — proves regular hyperovals always fail (settling `q ∈ {4, 8}`), constructs an explicit `[18, 3, 16]` code over `GF(16)` from the Lunelli–Sce hyperoval, and constructs an infinite family of `[2^m+2, 3, 2^m]` codes for all odd `m ≥ 5` | [Proof](results/liu-self-orthogonal-mds/proof.md) · [Audit](results/liu-self-orthogonal-mds/audit.md) · [PDF](results/liu-self-orthogonal-mds/paper.pdf) · [Lean 4](results/liu-self-orthogonal-mds/SelfOrthogonalMDS.lean) · [Python](results/liu-self-orthogonal-mds/verify.py) |
+| 8 | Discrete Geometry / Simplicial Complexes | [Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)](results/benedetti-flag-completion/) | [arXiv:2611.08071](https://arxiv.org/abs/2611.08071) (Nov 2026) | **Refuted for all `k ≥ 2`** — constructs a 32-vertex, 81-facet pure normal 3-ball `Δ₀` whose flag completion `Δ̂₀` is pure 3-dimensional yet disconnected (`3` dual components: `81, 1, 1`), and lifts via `(k-2)`-fold cones to all `k ≥ 2` | [Proof](results/benedetti-flag-completion/proof.md) · [Audit](results/benedetti-flag-completion/audit.md) · [PDF](results/benedetti-flag-completion/paper.pdf) · [Lean 4](results/benedetti-flag-completion/FlagCompletionNormality.lean) · [Python](results/benedetti-flag-completion/verify.py) |
 
 ---
 
@@ -99,46 +99,14 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   ├── allie-remoteness-segment-sequence/
-│   │   ├── README.md
-│   │   ├── AllieRemoteness.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   ├── mandal-mohan-fibonacci-harmonic/
-│   │   ├── README.md
-│   │   ├── MandalMohanHarmonic.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   ├── becker-diagonal-compositions/
-│   │   ├── README.md
-│   │   ├── BeckerCompositions.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   ├── ordered-cyclic-ramsey/
-│   │   ├── README.md
-│   │   ├── OrderedCyclicRamsey.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   ├── hasanbegovic-unfair-polynomials/
-│   │   ├── README.md
-│   │   ├── HasanbegovicPolynomials.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   ├── bhardwaj-generalized-wilf/
-│   │   ├── README.md
-│   │   ├── GeneralizedWilfGraded.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   ├── liu-self-orthogonal-mds/
-│   │   ├── README.md
-│   │   ├── SelfOrthogonalMDS.lean
-│   │   ├── verify.py
-│   │   └── paper.tex
-│   └── benedetti-flag-completion/
-│       ├── README.md
-│       ├── FlagCompletionNormality.lean
-│       ├── verify.py
-│       └── paper.tex
+│   └── <slug>/                        # 8 self-contained results (one per conjecture)
+│       ├── README.md                  # Problem summary, proof overview & diagram
+│       ├── proof.md                   # Complete human-readable mathematical proof
+│       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit
+│       ├── *.lean                     # Pure Lean 4 core formalization (zero sorry)
+│       ├── verify.py                  # Standalone zero-dependency Python verifier
+│       ├── paper.tex                  # LaTeX manuscript source
+│       └── paper.pdf                  # Compiled PDF manuscript
 ├── LICENSE                        # MIT License
 └── README.md
 ```
