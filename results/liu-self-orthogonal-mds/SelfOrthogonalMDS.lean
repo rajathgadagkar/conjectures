@@ -107,7 +107,7 @@ theorem add_pow4 (a b : F) :
 theorem add_four_cancel (a b c d : F) :
     K.add (K.add a b) (K.add c d) = K.add (K.add a c) (K.add b d) := by
   rw [K.add_assoc a b, K.add_comm b (K.add c d), K.add_assoc c d b, K.add_comm d b,
-      ← K.add_assoc a c, ← K.add_assoc (K.add a c)]
+      ← K.add_assoc a c]
 
 end Char2Field
 
