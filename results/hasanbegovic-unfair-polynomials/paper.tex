@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Sharp Factorization Splitting and Improved Large-Gap Fairness Bounds for $0$--$1$ Polynomials}
+\author{Rajath Gadagkar \\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve both open questions posed at the end of Section~4 of Hasanbegovi\'c (\texttt{arXiv:2611.14596v1}, November 2026) on the Unfair $0$--$1$ Polynomial Conjecture for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$. First, we prove a general \emph{Two-Block Factorization Splitting Theorem}: for any $0$--$1$ polynomials $v, w$ of exact degrees $d_v, d_w$ with $v(0) = w(0) = 1$, $(d_v, d_w) \neq (0, 0)$, and
+\[
+  n \;\ge\; N^*(d_v, d_w) \;:=\; \max\bigl\{\,2d_v,\; 2d_w,\; d_v + d_w + \min(d_v, d_w)\,\bigr\},
+\]
+every normalized nonnegative factorization $f = gh$ splits cleanly across the gap: up to swapping $g$ and $h$, we have $\deg g \le \min(d_v, d_w)$, $h(x) = h_0(x) + x^{n - d_w} h_1(x)$, $v = g h_0$, and $w = g h_1$ with $h_0, h_1$ having nonnegative coefficients. Second, we exhibit explicit infinite families of $0$--$1$ factorizations at $n = N^*(d_v, d_w) - 1$ in every regime, proving that $N^*(d_v, d_w)$ is exactly sharp for factorization splitting.
+
+As immediate consequences, we strictly improve Hasanbegovi\'c's Theorem~4 bound $\max(d_w + 2d_v, 2d_w)$ and Corollary bound $d_v + d_w + \max(d_v, d_w)$ to the unified symmetric bound $N^*(d_v, d_w)$ (saving up to $\lfloor \tfrac{1}{2}\max(d_v, d_w) \rfloor$ in degree), obtain unconditional fairness and nonnegative irreducibility whenever $v$ and $w$ share no non-constant nonnegative factor (without assuming either block is fair), and establish an exact converse lifting criterion. All main theorems are formally verified in pure Lean~4 core over an arbitrary linearly ordered commutative semiring.
+\end{abstract}
+
+\section{Introduction}
+A polynomial $f(x) = \sum_{i=0}^n a_i x^i$ is a \emph{$0$--$1$ polynomial} if $a_i \in \{0, 1\}$ for all $i$. The \emph{Unfair $0$--$1$ Polynomial Conjecture} (posed by Letac around 1969, following Krasner--Ranulac in 1937) asks whether every normalized factorization $f(x) = g(x) h(x)$ into polynomials $g, h$ with nonnegative real coefficients and $g(0) = h(0) = 1$ must have both $g$ and $h$ be $0$--$1$ polynomials. Equivalently, if two independent discrete random variables $X, Y$ have a uniformly distributed sum $X + Y$ on its support, must $X$ and $Y$ themselves be uniformly distributed?
+
+In \texttt{arXiv:2611.14596v1}, Hasanbegovi\'c studied two-block $0$--$1$ polynomials
+\[
+  f(x) = x^{n - d_w} w(x) + v(x), \qquad d_v = \deg v,\; d_w = \deg w,
+\]
+and proved (Theorem~4) that if $v$ is fair and $n \ge \max\{d_w + 2d_v, 2d_w\}$, then $f$ is fair; by reciprocal symmetry (Corollary), if either $v$ or $w$ is fair and $n \ge d_v + d_w + \max\{d_v, d_w\}$, then $f$ is fair. Section~4 concludes with two open questions:
+\begin{enumerate}
+  \item \emph{Can the bound on $n$ be improved?}
+  \item \emph{Can we prove a converse? More precisely, if $f(x) = x^{n - d_w} w(x) + v(x)$ is fair, under what additional hypotheses must $v$ and $w$ also be fair?}
+\end{enumerate}
+
+We answer both questions by isolating the underlying algebraic mechanism: above the strictly smaller, symmetric threshold $N^*(d_v, d_w)$, every nonnegative factorization of $f$ splits cleanly into simultaneous factorizations of $v$ and $w$ with zero spillover across the gap.
+
+\section{Main Results}
+
+Throughout, $R$ denotes any linearly ordered commutative semiring with $0 < 1$, additive cancellation for $\le$, and no zero divisors among nonnegative elements (in particular $R = \mathbb{R}, \mathbb{Q}, \mathbb{Z}, \mathbb{N}$). A \emph{normalized nonnegative factorization} $f = gh$ satisfies $g, h \in R_{\ge 0}[x]$ and $g(0) = h(0) = 1$.
+
+\begin{theorem}[Sharp Two-Block Factorization Splitting]\label{thm:split}
+Let $v, w \in R[x]$ be $0$--$1$ polynomials of exact degrees $d_v, d_w$ with $v(0) = w(0) = 1$ and $(d_v, d_w) \neq (0, 0)$. Define
+\[
+  N^*(d_v, d_w) \;:=\; \max\bigl\{\,2d_v,\; 2d_w,\; d_v + d_w + \min(d_v, d_w)\,\bigr\},
+\]
+and let $n \ge N^*(d_v, d_w)$ and $s := n - d_w$. Then $s > d_v$, $f(x) = x^s w(x) + v(x)$ is a $0$--$1$ polynomial of degree $n$, and for every normalized nonnegative factorization $f = gh$, up to swapping $g$ and $h$, we have $\deg g \le \min(d_v, d_w)$ and
+\[
+  h(x) = h_0(x) + x^s h_1(x), \qquad v(x) = g(x) h_0(x), \qquad w(x) = g(x) h_1(x),
+\]
+where $h_0, h_1 \in R_{\ge 0}[x]$ and $h_0(0) = 1$.
+\end{theorem}
+
+\begin{proof}
+Write $g(x) = \sum_{i=0}^r b_i x^i$ and $h(x) = \sum_{j=0}^t c_j x^j$ with $b_r > 0$, $c_t > 0$. Since $f$ has degree $n$ and $b_0 = c_0 = 1$, we have $r + t = n$, $0 \le b_i, c_j \le a_i \in \{0, 1\}$, and $b_r = c_t = 1$. Moreover, for every $i > 0$, $b_i = 1 \implies c_i = 0$ (Lemma~2 of \texttt{arXiv:2611.14596v1}), since $1 \ge a_i \ge b_i c_0 + b_0 c_i = 1 + c_i$.
+
+\emph{Step 1 (Upper-block separation).} Since $n \ge 2d_w$, we have $2s = 2(n - d_w) \ge n$. If $r \ge s$ and $t \ge s$, then $n = r + t \ge 2s \ge n$, forcing $n = 2d_w$ and $r = t = d_w > 0$ (as $n \ge s > d_v \ge 0$), so $b_{d_w} = c_{d_w} = 1$, contradicting Lemma~2. Thus $r < s$ or $t < s$; by symmetry assume $r < s$.
+
+\emph{Step 2 (Degree bounds).} Since $f$ vanishes on $(d_v, s)$, support inclusion ($b_i \le a_i$) gives $r \le d_v$. If $t < s$, then similarly $t \le d_v$, so $n = r + t \le 2d_v \le n$ forces $r = t = d_v > 0$, again contradicting Lemma~2. Hence $t \ge s$. From $r + t = n = s + d_w$ it follows that $r \le d_w$, and therefore $r \le \min(d_v, d_w)$.
+
+\emph{Step 3 (Zero-overlap splitting).} Because $c_j = 0$ for all $d_v < j < s$, we decompose $h(x) = h_0(x) + x^s h_1(x)$ with $\deg h_0 \le d_v$ and $h_1 \in R_{\ge 0}[x]$. Every term of $g(x) h_0(x)$ has degree at most $r + d_v \le \min(d_v, d_w) + d_v \le s$. We claim $(g h_0)_k = 0$ for all $k \ge s$. Indeed, a nonzero contribution $b_i c_{k-i}$ with $i \le r$ and $k - i \le d_v$ can occur only at the boundary $k = s = r + d_v$, $i = r$, $k - i = d_v$, and $r = \min(d_v, d_w) > 0$ (since $s > d_v$). We verify $c_{d_v} = 0$ in both regimes:
+\begin{itemize}
+  \item If $d_w \le d_v$, then $r = d_w$, so $t = n - r = s$ and $c_s = c_t = 1$. Because $r > 0$, the indices $0$ and $r$ are distinct in $(gh)_s$, giving $1 \ge a_s \ge b_0 c_s + b_r c_{s - r} = 1 + c_{d_v}$, hence $c_{d_v} = 0$.
+  \item If $d_v < d_w$, then $r = d_v > 0$, so $b_{d_v} = b_r = 1$, and Lemma~2 directly yields $c_{d_v} = 0$.
+\end{itemize}
+Thus $g(x) h_0(x)$ has no terms of degree $\ge s$. Comparing coefficients in $v(x) + x^s w(x) = g(x) h_0(x) + x^s g(x) h_1(x)$ yields $g h_0 = v$ and $g h_1 = w$.
+\end{proof}
+
+\begin{corollary}[Improved Symmetric Large-Gap Fairness]\label{cor:fair}
+Under the hypotheses of Theorem~\ref{thm:split}, if either $v$ or $w$ is fair, then $f(x) = x^{n - d_w} w(x) + v(x)$ is fair.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:split}, up to swapping $g$ and $h$, we have $v = g h_0$ and $w = g h_1$ (with $h_1(0) = w(0) = 1$). Whether $v$ is fair or $w$ is fair, it follows that $g$ is a $0$--$1$ polynomial. By strong induction on $j$, the identity $a_j = c_j + \sum_{k=0}^{j-1} b_{j-k} c_k$ forces $c_j \in \{0, 1\}$ for all $j$ (the trailing sum is either $0$ or $\ge 1$, the latter forcing $c_j = 0$). Hence $h$ is also a $0$--$1$ polynomial.
+\end{proof}
+
+\begin{corollary}[Unconditional Fairness for Factor-Disjoint Blocks]\label{cor:irred}
+Under the hypotheses of Theorem~\ref{thm:split}, if $v$ and $w$ share no non-constant common divisor with nonnegative coefficients (in particular, if $\gcd_{\mathbb{R}[x]}(v, w) = 1$), then $f$ has no nontrivial nonnegative factorization and is unconditionally fair—without assuming either $v$ or $w$ is fair.
+\end{corollary}
+
+\begin{corollary}[Converse Lifting Criterion]\label{cor:converse}
+For any $s > d_v$, if $w(x) = v(x) q(x)$ for some $q \in R_{\ge 0}[x]$ with $q(0) = 1$ and $f(x) = x^s w(x) + v(x)$ is fair, then $v(x)$ is fair.
+\end{corollary}
+\begin{proof}
+Any normalized nonnegative factorization $v = g h_0$ lifts directly to $f = g (h_0 + x^s h_0 q)$.
+\end{proof}
+
+\begin{proposition}[Exact Sharpness of $N^*(d_v, d_w)$]\label{prop:sharp}
+The threshold $N^*(d_v, d_w)$ in Theorem~\ref{thm:split} cannot be lowered by $1$ in any regime:
+\begin{enumerate}
+  \item For $d_v \ge d_w \ge 2$ with $d_v < 2d_w$ ($N^* = d_v + 2d_w$), take $g(x) = 1 + x^{d_w - 1}$ and $h(x) = 1 + x^{d_v} + x^{d_v + d_w}$. Their product $f = (1 + x^{d_w - 1} + x^{d_v}) + x^{d_v + d_w - 1}(1 + x + x^{d_w})$ is $0$--$1$ of degree $n = N^* - 1$, yet $g(1) = 2 \nmid 3 = v(1)$.
+  \item For $d_v \ge 2d_w$ with $d_v \ge 2$ ($N^* = 2d_v$), take $g(x) = 1 + x^{d_v - 1}$ (when $d_w = 0$) or $g(x) = 1 + x^{d_v - d_w - 1} + x^{d_v - 1}$ (when $d_w \ge 1, d_v \ge d_w + 2$) and $h(x) = 1 + x^{d_v}$, giving degree $n = 2d_v - 1 = N^* - 1$ with $g \nmid v$.
+  \item For $d_w > d_v$, taking reciprocals of (1) and (2) gives non-splitting $0$--$1$ factorizations at $n = N^* - 1$.
+\end{enumerate}
+\end{proposition}
+
+\section{Formal Verification}
+All results above are formalized in pure Lean~4 core (\texttt{HasanbegovicPolynomials.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) and cross-checked exhaustively in Python~3 (\texttt{verify.py}).
+
+\end{document}

@@ -16,6 +16,7 @@ This repository collects self-contained resolutions of open problems across math
 | 2 | Number Theory | [Mandal–Mohan, Conjecture 1.19](results/mandal-mohan-fibonacci-harmonic/) | [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (Nov 2026) | **Proved** — for all k ≥ 3, `n^k / ∑_{i=1}^n F_i^{-k} ∈ ℕ` iff `n ∈ {1, 2}`, via combined 2-adic + 3-adic valuation and `L_{4·3^h} ≡ 1 (mod 3)` non-cancellation | [Lean 4](results/mandal-mohan-fibonacci-harmonic/MandalMohanHarmonic.lean) · [Python](results/mandal-mohan-fibonacci-harmonic/verify.py) · [LaTeX](results/mandal-mohan-fibonacci-harmonic/paper.tex) |
 | 3 | Algebra | [Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)](results/becker-diagonal-compositions/) | [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (Nov 2026) | **Improved** — slashes Theorem 3.2 bounds over `ℚ` from `[r, s, 4]` to `[r, s, 3]` for `d = 3` (rational, via Ryley's identity) and from `[r, s, 16]` to `[r, s, 6]` for `d = 5` (polynomial, via a 6-term multigrade identity) | [Lean 4](results/becker-diagonal-compositions/BeckerCompositions.lean) · [Python](results/becker-diagonal-compositions/verify.py) · [LaTeX](results/becker-diagonal-compositions/paper.tex) |
 | 4 | Combinatorics | [Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32](results/ordered-cyclic-ramsey/) | [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (Nov 2026) | **Proved (3 infinite families)** — `R_cyc(NM_4, MP_ℓ) = ℓ + 1` (`ℓ ≥ 3`), `R_ord(MC_k, AP_3) = R_ord(K_k, AP_3) = 2k - 1` (`k ≥ 3`), and first general matching lower bound `R_ord(K_k, AP_4) ≥ ⌈7k/2⌉ - 3` (`k ≥ 2`) via `G_7` blow-ups | [Lean 4](results/ordered-cyclic-ramsey/OrderedCyclicRamsey.lean) · [Python](results/ordered-cyclic-ramsey/verify.py) · [LaTeX](results/ordered-cyclic-ramsey/paper.tex) |
+| 5 | Polynomials / Probability | [Hasanbegović, Section 4 Open Questions (Unfair 0–1 Polynomials)](results/hasanbegovic-unfair-polynomials/) | [arXiv:2611.14596](https://arxiv.org/abs/2611.14596) (Nov 2026) | **Proved (sharp splitting + both questions)** — slashes two-block threshold to sharp `N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))` (up to 20% degree reduction), proves unconditional fairness for factor-disjoint blocks, and establishes converse lifting | [Lean 4](results/hasanbegovic-unfair-polynomials/HasanbegovicPolynomials.lean) · [Python](results/hasanbegovic-unfair-polynomials/verify.py) · [LaTeX](results/hasanbegovic-unfair-polynomials/paper.tex) |
 
 ---
 
@@ -49,6 +50,14 @@ Kucheriya, Petr, and Yan resolved 12 of the 15 ordered and cyclic Ramsey conject
   <img src="assets/ramsey_bounds.svg" alt="Exact Slices and Matching Lower Bounds for Open Ramsey Conjectures" width="880" />
 </p>
 
+### 5. Sharp Two-Block Factorization Splitting for 0–1 Polynomials (`arXiv:2611.14596`)
+
+Hasanbegović proved that a two-block 0–1 polynomial `f(x) = x^(n - d_w) w(x) + v(x)` is fair whenever `v` is fair and `n ≥ max(d_w + 2d_v, 2d_w)` (or `n ≥ d_v + d_w + max(d_v, d_w)` if either `v` or `w` is fair), and asked whether the degree bound can be improved and when a converse holds. We prove a general **Two-Block Factorization Splitting Theorem** over any linearly ordered commutative semiring: for every `n ≥ N*(d_v, d_w) = max(2d_v, 2d_w, d_v + d_w + min(d_v, d_w))`, every normalized nonnegative factorization `f = gh` splits cleanly across the gap into `v = g h_0` and `w = g h_1` with zero spillover. This strictly improves both bounds (saving up to 20% in degree), is **exactly sharp** (with explicit non-splitting 0–1 families at `n = N* - 1` in every regime), yields unconditional nonnegative irreducibility when `v` and `w` share no common nonnegative factor, and gives a converse lifting criterion whenever `w = v q` with `q ≥ 0`.
+
+<p align="center">
+  <img src="assets/polynomial_gap_bounds.svg" alt="Sharp Two-Block Factorization Splitting and Threshold Comparison" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -74,9 +83,14 @@ conjectures/
 │   │   ├── BeckerCompositions.lean
 │   │   ├── verify.py
 │   │   └── paper.tex
-│   └── ordered-cyclic-ramsey/
+│   ├── ordered-cyclic-ramsey/
+│   │   ├── README.md
+│   │   ├── OrderedCyclicRamsey.lean
+│   │   ├── verify.py
+│   │   └── paper.tex
+│   └── hasanbegovic-unfair-polynomials/
 │       ├── README.md
-│       ├── OrderedCyclicRamsey.lean
+│       ├── HasanbegovicPolynomials.lean
 │       ├── verify.py
 │       └── paper.tex
 ├── LICENSE                        # MIT License
