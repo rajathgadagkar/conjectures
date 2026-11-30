@@ -284,6 +284,56 @@ theorem translation_weight_nonzero {F : Type} (K : Char2Field F)
   rw [hTr_add, hTr_add, hTr_one, hTr_pow4, hTr_zero] at h1
   cases hu : Tr u <;> rw [hu] at h1 <;> exact False.elim (Bool.noConfusion h1)
 
+/-- Helper determinant factorization for opaque variables `a, x, y` (preventing
+    `let`-unfolding during `left_distrib`/`right_distrib`). -/
+theorem translation_det3_aux {F : Type} (K : Char2Field F) (a x y : F) :
+    K.add (K.add (K.mul (K.pow4 a) (K.add x y))
+                 (K.mul (K.pow4 (K.add a y)) x))
+          (K.mul (K.pow4 (K.add a x)) y) =
+    K.mul (K.mul (K.mul x y) (K.add x y))
+          (K.add (K.add (K.mul x x) (K.mul x y)) (K.mul y y)) := by
+  have hL :
+      K.add (K.add (K.mul (K.pow4 a) (K.add x y))
+                   (K.mul (K.pow4 (K.add a y)) x))
+            (K.mul (K.pow4 (K.add a x)) y) =
+      K.add (K.mul (K.pow4 y) x) (K.mul (K.pow4 x) y) := by
+    rw [K.add_pow4 a y, K.add_pow4 a x,
+        K.left_distrib (K.pow4 a) x y,
+        K.right_distrib (K.pow4 a) (K.pow4 y) x,
+        K.right_distrib (K.pow4 a) (K.pow4 x) y]
+    rw [K.add_four_cancel (K.mul (K.pow4 a) x) (K.mul (K.pow4 a) y)
+                          (K.mul (K.pow4 a) x) (K.mul (K.pow4 y) x)]
+    rw [K.add_self, K.zero_add]
+    rw [K.add_comm (K.mul (K.pow4 a) y) (K.mul (K.pow4 y) x)]
+    rw [K.add_assoc (K.mul (K.pow4 y) x)]
+    rw [← K.add_assoc (K.mul (K.pow4 a) y) (K.mul (K.pow4 a) y), K.add_self, K.zero_add]
+  have hcube :
+      K.mul (K.add x y) (K.add (K.add (K.mul x x) (K.mul x y)) (K.mul y y)) =
+      K.add (K.mul x (K.mul x x)) (K.mul y (K.mul y y)) := by
+    rw [K.right_distrib x y,
+        K.left_distrib x (K.add (K.mul x x) (K.mul x y)) (K.mul y y),
+        K.left_distrib x (K.mul x x) (K.mul x y),
+        K.left_distrib y (K.add (K.mul x x) (K.mul x y)) (K.mul y y),
+        K.left_distrib y (K.mul x x) (K.mul x y)]
+    have hxy1 : K.mul x (K.mul x y) = K.mul y (K.mul x x) := by
+      rw [← K.mul_assoc, K.mul_comm (K.mul x x) y]
+    have hxy2 : K.mul x (K.mul y y) = K.mul y (K.mul x y) := by
+      rw [K.mul_comm y (K.mul x y), ← K.mul_assoc]
+    rw [hxy1, hxy2]
+    rw [K.add_assoc (K.mul x (K.mul x x))]
+    rw [K.add_assoc (K.mul x (K.mul x x)),
+        ← K.add_assoc (K.add (K.mul y (K.mul x x)) (K.mul y (K.mul x y)))
+                      (K.add (K.mul y (K.mul x x)) (K.mul y (K.mul x y))),
+        K.add_self, K.zero_add]
+  rw [hL, K.mul_assoc (K.mul x y), hcube, K.left_distrib (K.mul x y)]
+  have h1 : K.mul (K.mul x y) (K.mul x (K.mul x x)) = K.mul (K.pow4 x) y := by
+    unfold Char2Field.pow4
+    rw [K.mul_comm x y, K.mul_assoc y x, K.mul_comm y, ← K.mul_assoc x x (K.mul x x)]
+  have h2 : K.mul (K.mul x y) (K.mul y (K.mul y y)) = K.mul (K.pow4 y) x := by
+    unfold Char2Field.pow4
+    rw [K.mul_assoc x y, K.mul_comm x, ← K.mul_assoc y y (K.mul y y)]
+  rw [h1, h2, K.add_comm]
+
 /-- Exact 3 × 3 determinant formula for three points `(t_i^4, t_i, 1)` on the
     translation hyperoval over any characteristic-2 field. -/
 theorem translation_det3_factor {F : Type} (K : Char2Field F) (t1 t2 t3 : F) :
@@ -299,48 +349,12 @@ theorem translation_det3_factor {F : Type} (K : Char2Field F) (t1 t2 t3 : F) :
   have ht3 : t3 = K.add t1 x := (K.add_cancel_left t1 t3).symm
   have ht23 : K.add t2 t3 = K.add x y := by
     rw [ht2, ht3, K.add_four_cancel, K.add_self, K.zero_add, K.add_comm]
-  have hL :
-      K.add (K.add (K.mul (K.pow4 t1) (K.add t2 t3))
-                   (K.mul (K.pow4 t2) (K.add t1 t3)))
-            (K.mul (K.pow4 t3) (K.add t1 t2)) =
-      K.add (K.mul (K.pow4 y) x) (K.mul (K.pow4 x) y) := by
-    rw [ht23]
-    change K.add (K.add (K.mul (K.pow4 t1) (K.add x y))
-                        (K.mul (K.pow4 t2) x))
-                 (K.mul (K.pow4 t3) y) =
-           K.add (K.mul (K.pow4 y) x) (K.mul (K.pow4 x) y)
-    rw [ht2, ht3, K.add_pow4, K.add_pow4, K.left_distrib, K.right_distrib, K.right_distrib]
-    -- Rearrange: ((A*x + A*y) + (A*x + y^4*x)) + (A*y + x^4*y) = y^4*x + x^4*y
-    rw [K.add_four_cancel (K.mul (K.pow4 t1) x) (K.mul (K.pow4 t1) y)
-                          (K.mul (K.pow4 t1) x) (K.mul (K.pow4 y) x)]
-    rw [K.add_self, K.zero_add]
-    rw [K.add_comm (K.mul (K.pow4 t1) y) (K.mul (K.pow4 y) x)]
-    rw [K.add_assoc (K.mul (K.pow4 y) x)]
-    rw [← K.add_assoc (K.mul (K.pow4 t1) y) (K.mul (K.pow4 t1) y), K.add_self, K.zero_add]
-  rw [hL]
-  -- Now prove y^4 * x + x^4 * y = x * y * (x + y) * (x^2 + x*y + y^2)
-  have hcube :
-      K.mul (K.add x y) (K.add (K.add (K.mul x x) (K.mul x y)) (K.mul y y)) =
-      K.add (K.mul x (K.mul x x)) (K.mul y (K.mul y y)) := by
-    rw [K.right_distrib, K.left_distrib, K.left_distrib, K.left_distrib, K.left_distrib]
-    have hxy1 : K.mul x (K.mul x y) = K.mul y (K.mul x x) := by
-      rw [← K.mul_assoc, K.mul_comm (K.mul x x) y]
-    have hxy2 : K.mul x (K.mul y y) = K.mul y (K.mul x y) := by
-      rw [K.mul_comm y (K.mul x y), ← K.mul_assoc]
-    rw [hxy1, hxy2]
-    rw [K.add_assoc (K.mul x (K.mul x x))]
-    rw [K.add_assoc (K.mul x (K.mul x x)),
-        ← K.add_assoc (K.add (K.mul y (K.mul x x)) (K.mul y (K.mul x y)))
-                      (K.add (K.mul y (K.mul x x)) (K.mul y (K.mul x y))),
-        K.add_self, K.zero_add]
-  rw [K.mul_assoc (K.mul x y), hcube, K.left_distrib]
-  have h1 : K.mul (K.mul x y) (K.mul x (K.mul x x)) = K.mul (K.pow4 x) y := by
-    unfold Char2Field.pow4
-    rw [K.mul_comm x y, K.mul_assoc y x, K.mul_comm y, ← K.mul_assoc x x (K.mul x x)]
-  have h2 : K.mul (K.mul x y) (K.mul y (K.mul y y)) = K.mul (K.pow4 y) x := by
-    unfold Char2Field.pow4
-    rw [K.mul_assoc x y, K.mul_comm x, ← K.mul_assoc y y (K.mul y y)]
-  rw [h1, h2, K.add_comm]
+  rw [ht23]
+  change K.add (K.add (K.mul (K.pow4 t1) (K.add x y))
+                      (K.mul (K.pow4 t2) x))
+               (K.mul (K.pow4 t3) y) = _
+  rw [ht2, ht3]
+  exact translation_det3_aux K t1 x y
 
 /-- **Theorem 3b (MDS Property of Translation Hyperoval for All Odd m ≥ 5).**
     Over ANY characteristic-2 field `F` not containing `GF(4)` (i.e., `x^2 + xy + y^2 ≠ 0`
