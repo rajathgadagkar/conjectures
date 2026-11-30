@@ -8,6 +8,8 @@
 
 **Outcome:** **Proved** (completely, for all `k ≥ 3` and all `n ≥ 1`).
 
+![Combined 2-adic and 3-adic Valuation Proof of Conjecture 1.19](../../assets/fibonacci_valuations.svg)
+
 ## Key Idea
 
 In `arXiv:2611.32519v1` (Theorem 1.18), the authors settled `k = 1, 2` using the 2-adic valuation of the reduced denominator `V_{n,k}` of `S_{n,k} = ∑_{i=1}^n 1/F_i^k = U_{n,k}/V_{n,k}`, and noted that the 2-adic lower bound alone stalls for `k ≥ 3` because `S_{n,k} < 2.3 < (3/2)³`.
