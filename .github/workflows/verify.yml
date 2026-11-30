@@ -1,0 +1,53 @@
+name: Verify Results
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-verifiers:
+    name: Python Verifiers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run all standalone Python verifiers
+        run: |
+          for f in results/*/verify.py; do
+            echo "=== Running $f ==="
+            python3 "$f"
+          done
+
+  lean-formalizations:
+    name: Lean 4 Formalizations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile all Lean 4 files and audit axioms
+        run: |
+          lean --version
+          for f in results/*/*.lean; do
+            echo "=== Compiling $f ==="
+            set +e
+            out=$(lean "$f" 2>&1)
+            rc=$?
+            set -e
+            echo "$out"
+            if [ $rc -ne 0 ]; then
+              echo "ERROR: Lean compilation failed for $f (exit $rc)"
+              exit $rc
+            fi
+            if echo "$out" | grep -Eq "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
+              echo "ERROR: Non-standard axiom or sorry detected in $f"
+              exit 1
+            fi
+          done

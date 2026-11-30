@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\title{A Counterexample to Conjecture 4.4 on Remoteness-Minimising Trees with Given Segment Sequence}
+\author{Rajath Gadagkar}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Allie, Du Preez, Hefty, and Mafunda (\texttt{arXiv:2611.27685v1}, November 2026) conjectured (Conjecture~4.4) that for every segment sequence $D = (\ell_1, \dots, \ell_k)$, a $D$-tree minimising remoteness is either starlike ($1$ branch vertex) or a $(\Delta, 2)$-$D$-tree ($2$ branch vertices). We refute Conjecture~4.4 by exhibiting the $14$-segment sequence
+\[
+D = (500, 100, 10, 10, 10, 10, 10, 1, 1, 1, 1, 1, 1, 1)
+\]
+of order $n = 658$, together with an explicit $(8, 3)$-$D$-tree $T^*$ (having $3$ branch vertices) whose maximum transmission is $201{,}252$ (remoteness $67{,}084 / 219 \approx 306.320$). By contrast, the unique starlike $D$-tree has maximum transmission $209{,}082$, and every $(\Delta, 2)$-$D$-tree has maximum transmission at least $201{,}282$. The refutation is verified both by a standalone Python~3 BFS checker and a zero-dependency Lean~4 formalization.
+\end{abstract}
+
+\noindent\textbf{Disclosure.} Assisted by AI systems during exploration, counterexample search, proof drafting, and Lean~4 formalization. All claims are verified by an exact algebraic proof, a standalone raw-BFS Python verifier, and a Lean~4 proof using standard axioms only; externally unrefereed.
+
+\section{Preliminaries and Exact Transmission Formula}
+
+Let $T$ be a finite tree of order $n$. The \emph{transmission} of a vertex $v \in V(T)$ is $\sigma(v, T) = \sum_{u \in V(T)} d_T(v, u)$, and the \emph{remoteness} of $T$ is $\rho(T) = \frac{1}{n-1}\max_{v \in V(T)} \sigma(v, T)$. A \emph{segment} of $T$ is a maximal path whose endpoints have degree $\neq 2$ and whose internal vertices have degree~$2$. The \emph{segment sequence} $D = (\ell_1, \dots, \ell_k)$ lists the edge-lengths of all segments of $T$ in non-increasing order; every $D$-tree has the same order $n = 1 + M$, where $M = \sum_{i=1}^k \ell_i$. A tree with $h$ branch vertices (vertices of degree $\ge 3$) and maximum degree $\Delta$ is called a $(\Delta, h)$-tree, and a $(\Delta, 1)$-tree is \emph{starlike}.
+
+\begin{lemma}[Exact Excess-Transmission Formula]\label{lem:excess}
+Let $T$ be any $D$-tree with $M = \sum_{i=1}^k \ell_i$ and $C(D) = \sum_{i=1}^k \frac{\ell_i(\ell_i+1)}{2}$.
+\begin{enumerate}
+    \item For every branch vertex $b$ of $T$,
+    \[
+        \sigma(b, T) = C(D) + \sum_{S} \ell_S \, d_T(b, S),
+    \]
+    where the sum runs over all segments $S$ of $T$ and $d_T(b, S)$ is the distance from $b$ to the endpoint of $S$ closer to $b$.
+    \item For every leaf $x$ at the end of a pendant segment of length $\ell_x$ attached to branch vertex $b_x$,
+    \[
+        \sigma(x, T) = \sigma(b_x, T) + \ell_x(M - \ell_x).
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a branch vertex $b$. Every vertex $u \neq b$ lies in $S \setminus \{u_S\}$ for a unique segment $S$ of $T$, where $u_S$ is the endpoint of $S$ closer to $b$. The $\ell_S$ vertices of $S \setminus \{u_S\}$ lie at distances $d_T(b, S)+1, \dots, d_T(b, S)+\ell_S$ from $b$, contributing $\ell_S d_T(b, S) + \frac{\ell_S(\ell_S+1)}{2}$ to $\sigma(b, T)$. Summing over all segments yields~(1).
+
+For~(2), moving from $b_x$ to $x$ along the $\ell_x$-edge pendant segment decreases the sum of distances to the $\ell_x$ vertices of $S_x \setminus \{b_x\}$ from $\frac{\ell_x(\ell_x+1)}{2}$ to $\frac{\ell_x(\ell_x-1)}{2}$ (a change of $-\ell_x$), while increasing the distance to each of the remaining $n - \ell_x = M + 1 - \ell_x$ vertices by $\ell_x$. The net change is $\ell_x(M + 1 - \ell_x) - \ell_x = \ell_x(M - \ell_x)$.
+\end{proof}
+
+Since every outpost (remoteness-attaining vertex) of a tree is a leaf (Observation~2.7 of \texttt{arXiv:2611.27685v1}), $\max_{v \in V(T)} \sigma(v, T)$ equals the maximum of $\sigma(x, T)$ over all leaves $x$ of $T$. Define the \emph{excess transmission} $\tilde{\sigma}(v, T) := \sigma(v, T) - C(D)$ and $f(\ell) := \ell(M - \ell)$.
+
+\section{Counterexample to Conjecture 4.4}
+
+\begin{theorem}\label{thm:counterexample}
+Let $D = (500, 100, 10, 10, 10, 10, 10, 1, 1, 1, 1, 1, 1, 1)$ ($k = 14$, $M = 657$, $n = 658$, $C(D) = 130{,}582$). No starlike $D$-tree and no $(\Delta, 2)$-$D$-tree minimises remoteness among $D$-trees. Specifically, there exists an $(8, 3)$-$D$-tree $T^*$ with
+\[
+    \max_{v \in V(T^*)} \sigma(v, T^*) = 201{,}252,
+\]
+whereas the unique starlike $D$-tree has maximum transmission $209{,}082$, and every $(\Delta, 2)$-$D$-tree has maximum transmission at least $201{,}282$.
+\end{theorem}
+
+\begin{proof}
+Construct $T^*$ with three branch vertices $b_0, b_1, b_2$ joined by internal segments $b_0 \stackrel{100}{\text{---}} b_1 \stackrel{500}{\text{---}} b_2$, and attach:
+\begin{itemize}
+    \item seven pendant segments of length $1$ at $b_0$ ($\deg(b_0) = 8$),
+    \item two pendant segments of length $10$ at $b_1$ ($\deg(b_1) = 4$),
+    \item three pendant segments of length $10$ at $b_2$ ($\deg(b_2) = 4$).
+\end{itemize}
+Then $T^*$ is an $(8, 3)$-$D$-tree. By Lemma~\ref{lem:excess}, the excess transmissions of its three types of leaves are:
+\begin{align*}
+    \tilde{\sigma}(\text{leaf at } b_0) &= 500 \cdot 100 + 20 \cdot 100 + 30 \cdot 600 + 1 \cdot 656 = 70{,}656, \\
+    \tilde{\sigma}(\text{leaf at } b_1) &= 7 \cdot 100 + 30 \cdot 500 + 10 \cdot 647 = 22{,}170, \\
+    \tilde{\sigma}(\text{leaf at } b_2) &= 100 \cdot 500 + 7 \cdot 600 + 20 \cdot 500 + 10 \cdot 647 = 70{,}670.
+\end{align*}
+Hence $\max_{v \in V(T^*)} \sigma(v, T^*) = 130{,}582 + 70{,}670 = 201{,}252$.
+
+\medskip
+\noindent\textbf{Starlike $D$-tree.} For the unique starlike $D$-tree $T_1$, every segment is incident with the single branch vertex, so the length-$500$ leaf attains excess transmission $f(500) = 500 \cdot 157 = 78{,}500 > 70{,}670$, giving $\max \sigma(v, T_1) = 209{,}082$.
+
+\medskip
+\noindent\textbf{All $(\Delta, 2)$-$D$-trees.} Any $(\Delta, 2)$-$D$-tree $T_2$ has two branch vertices $u, v$ joined by a single internal segment of length $L \in D$, with the remaining $13$ segments partitioned into multisets $A$ (pendant at $u$) and $B$ (pendant at $v$) satisfying $|A| \ge 2$ and $|B| \ge 2$. Let $W_A = \sum_{\ell \in A} \ell$ and $W_B = \sum_{\ell \in B} \ell$, so $W_A + W_B = 657 - L$. By Lemma~\ref{lem:excess},
+\[
+    \max_{x} \tilde{\sigma}(x, T_2) = \max\bigl(L W_B + f(\max A),\; L W_A + f(\max B)\bigr).
+\]
+\begin{itemize}
+    \item \emph{Case 1: $L \neq 500$.} Without loss of generality $500 \in A$. Since $|B| \ge 2$, we have $W_B \ge 2$, so the length-$500$ leaf in $A$ has excess transmission $L W_B + f(500) \ge 2 + 78{,}500 = 78{,}502 > 70{,}670$.
+    \item \emph{Case 2: $L = 500$.} Without loss of generality $100 \in A$, so $\max A = 100$ and $W_A + W_B = 157$.
+    \begin{itemize}
+        \item If $\max B = 1$, then $B$ consists solely of length-$1$ segments, so $W_B \le 7$ and $W_A \ge 150$. A leaf in $B$ has excess transmission $500 W_A + f(1) \ge 75{,}000 + 656 = 75{,}656 > 70{,}670$.
+        \item If $\max B = 10$, then the two sides give
+        \[
+            \tilde{\sigma}_A = 500 W_B + f(100) = 500 W_B + 55{,}700, \qquad
+            \tilde{\sigma}_B = 500(157 - W_B) + f(10) = 84{,}970 - 500 W_B.
+        \]
+        Because $B$ is a sub-multiset of $\{10^5, 1^7\}$, writing $B$ as $c_2$ copies of $10$ and $c_3 \le 7$ copies of $1$ gives $W_B = 10 c_2 + c_3$. Thus either $c_2 \ge 3$, in which case $W_B \ge 30$ and $\tilde{\sigma}_A \ge 500 \cdot 30 + 55{,}700 = 70{,}700$, or $c_2 \le 2$, in which case $W_B \le 20 + 7 = 27$ and $\tilde{\sigma}_B \ge 84{,}970 - 500 \cdot 27 = 71{,}470$.
+    \end{itemize}
+\end{itemize}
+In all cases, $\max_x \tilde{\sigma}(x, T_2) \ge 70{,}700 > 70{,}670$, so $\max_v \sigma(v, T_2) \ge 201{,}282 > 201{,}252$.
+\end{proof}
+
+\begin{remark}
+The mechanism behind Theorem~\ref{thm:counterexample} is a discrete subset-sum gap: the continuous optimum for $(\Delta, 2)$-$D$-trees with $L = 500$ lies at $W_B^* = 29.27$ (excess transmission $70{,}335$), which falls in the unreachable gap $\{28, 29\}$ of subset sums of $\{10^5, 1^7\}$. Making the length-$100$ segment internal in $T^*$ bypasses this obstruction.
+\end{remark}
+
+\end{document}

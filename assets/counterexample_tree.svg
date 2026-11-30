@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ea043"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d29922"/>
+      <stop offset="100%" stop-color="#f0883e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="430" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f0f6fc" font-size="19" font-weight="700">Counterexample to Conjecture 4.4 (arXiv:2611.27685)</text>
+  <text x="32" y="65" fill="#8b949e" font-size="13">Segment sequence D = (500, 100, 10⁵, 1⁷) · Order n = 658 · C(D) = 130,582</text>
+
+  <!-- Left Card: T* (8,3)-D-tree -->
+  <rect x="28" y="84" width="424" height="222" rx="10" fill="#161b22" stroke="#2ea043" stroke-width="1.5"/>
+  <rect x="42" y="96" width="168" height="22" rx="11" fill="#1b3a24"/>
+  <text x="126" y="111" fill="#3fb950" font-size="11.5" font-weight="600" text-anchor="middle">COUNTEREXAMPLE T* (8, 3)</text>
+  <text x="436" y="111" fill="#3fb950" font-size="13" font-weight="700" text-anchor="end">max σ = 201,252</text>
+
+  <!-- Tree T* edges -->
+  <!-- Internal segments -->
+  <line x1="115" y1="195" x2="225" y2="195" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
+  <text x="170" y="185" fill="#79c0ff" font-size="12" font-weight="700" text-anchor="middle">100</text>
+  <line x1="225" y1="195" x2="365" y2="195" stroke="#a371f7" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="295" y="185" fill="#d2a8ff" font-size="12" font-weight="700" text-anchor="middle">500</text>
+
+  <!-- 7 leaves of length 1 at b0 -->
+  <g stroke="#8b949e" stroke-width="2">
+    <line x1="115" y1="195" x2="62" y2="145"/>
+    <line x1="115" y1="195" x2="54" y2="163"/>
+    <line x1="115" y1="195" x2="50" y2="182"/>
+    <line x1="115" y1="195" x2="50" y2="201"/>
+    <line x1="115" y1="195" x2="54" y2="220"/>
+    <line x1="115" y1="195" x2="62" y2="238"/>
+    <line x1="115" y1="195" x2="78" y2="252"/>
+  </g>
+  <text x="82" y="274" fill="#8b949e" font-size="11" text-anchor="middle">7 × (len 1)</text>
+
+  <!-- 2 leaves of length 10 at b1 -->
+  <g stroke="#3fb950" stroke-width="2.5">
+    <line x1="225" y1="195" x2="200" y2="254"/>
+    <line x1="225" y1="195" x2="250" y2="254"/>
+  </g>
+  <circle cx="200" cy="254" r="3.5" fill="#3fb950"/>
+  <circle cx="250" cy="254" r="3.5" fill="#3fb950"/>
+  <text x="225" y="274" fill="#3fb950" font-size="11" text-anchor="middle">2 × (len 10)</text>
+
+  <!-- 3 leaves of length 10 at b2 -->
+  <g stroke="#f0883e" stroke-width="2.5">
+    <line x1="365" y1="195" x2="420" y2="152"/>
+    <line x1="365" y1="195" x2="430" y2="195"/>
+    <line x1="365" y1="195" x2="420" y2="238"/>
+  </g>
+  <circle cx="420" cy="152" r="3.5" fill="#f0883e"/>
+  <circle cx="430" cy="195" r="3.5" fill="#f0883e"/>
+  <circle cx="420" cy="238" r="3.5" fill="#f0883e"/>
+  <text x="392" y="274" fill="#f0883e" font-size="11" text-anchor="middle">3 × (len 10)</text>
+
+  <!-- Branch vertices b0, b1, b2 -->
+  <circle cx="115" cy="195" r="9" fill="#0d1117" stroke="#f0f6fc" stroke-width="2.5"/>
+  <text x="115" y="199" fill="#f0f6fc" font-size="10" font-weight="700" text-anchor="middle">b₀</text>
+  <circle cx="225" cy="195" r="9" fill="#0d1117" stroke="#f0f6fc" stroke-width="2.5"/>
+  <text x="225" y="199" fill="#f0f6fc" font-size="10" font-weight="700" text-anchor="middle">b₁</text>
+  <circle cx="365" cy="195" r="9" fill="#0d1117" stroke="#f0f6fc" stroke-width="2.5"/>
+  <text x="365" y="199" fill="#f0f6fc" font-size="10" font-weight="700" text-anchor="middle">b₂</text>
+
+  <text x="240" y="295" fill="#8b949e" font-size="11" text-anchor="middle">3 branch vertices (deg 8, 4, 4) · excess = 70,670</text>
+
+  <!-- Right Card: Optimal (Delta, 2)-D-tree -->
+  <rect x="468" y="84" width="424" height="222" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="482" y="96" width="182" height="22" rx="11" fill="#342615"/>
+  <text x="573" y="111" fill="#f0883e" font-size="11.5" font-weight="600" text-anchor="middle">BEST (Δ, 2)-TREE (OF 242)</text>
+  <text x="876" y="111" fill="#f0883e" font-size="13" font-weight="700" text-anchor="end">max σ = 201,282</text>
+
+  <!-- Internal edge 500 -->
+  <line x1="600" y1="195" x2="770" y2="195" stroke="#a371f7" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="685" y="185" fill="#d2a8ff" font-size="12" font-weight="700" text-anchor="middle">500</text>
+
+  <!-- Side A: 100 + 2x10 + 7x1 (W_A = 127) -->
+  <line x1="600" y1="195" x2="505" y2="148" stroke="#58a6ff" stroke-width="3.5"/>
+  <circle cx="505" cy="148" r="4" fill="#58a6ff"/>
+  <text x="546" y="156" fill="#79c0ff" font-size="11.5" font-weight="700">100</text>
+
+  <g stroke="#3fb950" stroke-width="2.5">
+    <line x1="600" y1="195" x2="525" y2="195"/>
+    <line x1="600" y1="195" x2="532" y2="225"/>
+  </g>
+  <g stroke="#8b949e" stroke-width="1.8">
+    <line x1="600" y1="195" x2="560" y2="248"/>
+    <line x1="600" y1="195" x2="578" y2="255"/>
+    <line x1="600" y1="195" x2="596" y2="257"/>
+  </g>
+  <text x="556" y="274" fill="#8b949e" font-size="11" text-anchor="middle">100 + 2×10 + 7×1 (W=127)</text>
+
+  <!-- Side B: 3x10 (W_B = 30) -->
+  <g stroke="#f0883e" stroke-width="2.5">
+    <line x1="770" y1="195" x2="835" y2="152"/>
+    <line x1="770" y1="195" x2="845" y2="195"/>
+    <line x1="770" y1="195" x2="835" y2="238"/>
+  </g>
+  <circle cx="835" cy="152" r="3.5" fill="#f0883e"/>
+  <circle cx="845" cy="195" r="3.5" fill="#f0883e"/>
+  <circle cx="835" cy="238" r="3.5" fill="#f0883e"/>
+  <text x="805" y="274" fill="#f0883e" font-size="11" text-anchor="middle">3 × (len 10) (W=30)</text>
+
+  <!-- Branch vertices u, v -->
+  <circle cx="600" cy="195" r="9" fill="#0d1117" stroke="#f0f6fc" stroke-width="2.5"/>
+  <text x="600" y="199" fill="#f0f6fc" font-size="10" font-weight="700" text-anchor="middle">u</text>
+  <circle cx="770" cy="195" r="9" fill="#0d1117" stroke="#f0f6fc" stroke-width="2.5"/>
+  <text x="770" y="199" fill="#f0f6fc" font-size="10" font-weight="700" text-anchor="middle">v</text>
+
+  <text x="680" y="295" fill="#8b949e" font-size="11" text-anchor="middle">Continuous opt W_B* = 29.27 falls in unreachable gap {28, 29}</text>
+
+  <!-- Bottom Comparison Strip -->
+  <rect x="28" y="322" width="864" height="84" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="46" y="346" fill="#c9d1d9" font-size="12.5" font-weight="600">Maximum Transmission Comparison (lower is better; remoteness ρ = max σ / 657)</text>
+
+  <!-- Bar 1: T* -->
+  <text x="46" y="370" fill="#3fb950" font-size="12" font-weight="600">T* (3 branch vertices)</text>
+  <rect x="235" y="359" width="380" height="13" rx="6" fill="url(#accentGreen)"/>
+  <text x="625" y="370" fill="#3fb950" font-size="12" font-weight="700">201,252  (ρ ≈ 306.3196)</text>
+
+  <!-- Bar 2: Best (Delta, 2) -->
+  <text x="46" y="392" fill="#f0883e" font-size="12" font-weight="600">Best (Δ, 2)-D-tree</text>
+  <rect x="235" y="381" width="405" height="13" rx="6" fill="url(#accentAmber)"/>
+  <text x="650" y="392" fill="#f0883e" font-size="12" font-weight="700">201,282  (+30)  ·  Starlike: 209,082 (+7,830)</text>
+</svg>
