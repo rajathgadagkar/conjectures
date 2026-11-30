@@ -96,7 +96,7 @@ theorem add_sq (a b : F) :
   rw [K.mul_comm b a]
   rw [K.add_assoc (K.mul a a), ← K.add_assoc (K.mul a b) (K.mul a b), K.add_self, K.zero_add]
 
-theorem pow4 (a : F) : F := K.mul (K.mul a a) (K.mul a a)
+def pow4 (a : F) : F := K.mul (K.mul a a) (K.mul a a)
 
 theorem add_pow4 (a b : F) :
     K.pow4 (K.add a b) = K.add (K.pow4 a) (K.pow4 b) := by
@@ -132,9 +132,12 @@ theorem regSum22_eq_regSum13 {F : Type} (K : Char2Field F) (pts : List (F × F))
     | mk d t =>
       simp only [regSum22, regSum13]
       have hterm : K.mul (K.mul d t) (K.mul d t) = K.mul (K.mul d (K.mul t t)) d := by
-        rw [K.mul_assoc d t (K.mul d t), K.mul_comm t (K.mul d t),
-            K.mul_assoc d t t, K.mul_comm d (K.mul t t),
-            ← K.mul_assoc d (K.mul t t) d]
+        calc K.mul (K.mul d t) (K.mul d t)
+            = K.mul d (K.mul t (K.mul d t)) := K.mul_assoc d t (K.mul d t)
+          _ = K.mul d (K.mul (K.mul d t) t) := by rw [K.mul_comm t (K.mul d t)]
+          _ = K.mul d (K.mul d (K.mul t t)) := by rw [K.mul_assoc d t t]
+          _ = K.mul d (K.mul (K.mul t t) d) := by rw [K.mul_comm d (K.mul t t)]
+          _ = K.mul (K.mul d (K.mul t t)) d := (K.mul_assoc d (K.mul t t) d).symm
       rw [hterm, ih]
 
 /-- **Theorem 1 (Universal Impossibility for Regular Hyperovals).**
@@ -148,8 +151,8 @@ theorem regular_hyperoval_impossible {F : Type} (K : Char2Field F)
     (h22 : K.add (K.mul d1 d1) (regSum22 K pts) = K.zero)
     (h13 : regSum13 K pts = K.zero) :
     d1 = K.zero := by
-  rw [regSum22_eq_regSum13, h13, K.add_zero] at h22
-  exact K.sq_eq_zero h22
+  rw [regSum22_eq_regSum13 K pts, h13, Char2Field.add_zero K] at h22
+  exact Char2Field.sq_eq_zero K h22
 
 /-! ## 3. Theorem 2: Explicit Minimal Counterexample at q = 16 (Lunelli-Sce Hyperoval) -/
 
@@ -185,32 +188,35 @@ theorem gf16_is_char2_field :
   decide
 
 /-- Explicit 3 × 18 generator matrix `G16` over `GF(16)` built from the Lunelli-Sce hyperoval. -/
-def g16Row0 : Fin 18 → Nat
-  | ⟨0, _⟩  => 3  | ⟨1, _⟩  => 0  | ⟨2, _⟩  => 0  | ⟨3, _⟩  => 12
-  | ⟨4, _⟩  => 10 | ⟨5, _⟩  => 1  | ⟨6, _⟩  => 2  | ⟨7, _⟩  => 10
-  | ⟨8, _⟩  => 3  | ⟨9, _⟩  => 8  | ⟨10, _⟩ => 15 | ⟨11, _⟩ => 13
-  | ⟨12, _⟩ => 15 | ⟨13, _⟩ => 4  | ⟨14, _⟩ => 3  | ⟨15, _⟩ => 10
-  | ⟨16, _⟩ => 5  | ⟨17, _⟩ => 2
+def g16Row0 (j : Fin 18) : Nat :=
+  match j.val with
+  | 0  => 3  | 1  => 0  | 2  => 0  | 3  => 12
+  | 4  => 10 | 5  => 1  | 6  => 2  | 7  => 10
+  | 8  => 3  | 9  => 8  | 10 => 15 | 11 => 13
+  | 12 => 15 | 13 => 4  | 14 => 3  | 15 => 10
+  | 16 => 5  | 17 => 2  | _  => 0
 
-def g16Row1 : Fin 18 → Nat
-  | ⟨0, _⟩  => 0  | ⟨1, _⟩  => 14 | ⟨2, _⟩  => 0  | ⟨3, _⟩  => 12
-  | ⟨4, _⟩  => 14 | ⟨5, _⟩  => 9  | ⟨6, _⟩  => 5  | ⟨7, _⟩  => 1
-  | ⟨8, _⟩  => 13 | ⟨9, _⟩  => 11 | ⟨10, _⟩ => 5  | ⟨11, _⟩ => 9
-  | ⟨12, _⟩ => 10 | ⟨13, _⟩ => 1  | ⟨14, _⟩ => 11 | ⟨15, _⟩ => 9
-  | ⟨16, _⟩ => 8  | ⟨17, _⟩ => 10
+def g16Row1 (j : Fin 18) : Nat :=
+  match j.val with
+  | 0  => 0  | 1  => 14 | 2  => 0  | 3  => 12
+  | 4  => 14 | 5  => 9  | 6  => 5  | 7  => 1
+  | 8  => 13 | 9  => 11 | 10 => 5  | 11 => 9
+  | 12 => 10 | 13 => 1  | 14 => 11 | 15 => 9
+  | 16 => 8  | 17 => 10 | _  => 0
 
-def g16Row2 : Fin 18 → Nat
-  | ⟨0, _⟩  => 0  | ⟨1, _⟩  => 0  | ⟨2, _⟩  => 6  | ⟨3, _⟩  => 12
-  | ⟨4, _⟩  => 7  | ⟨5, _⟩  => 7  | ⟨6, _⟩  => 12 | ⟨7, _⟩  => 11
-  | ⟨8, _⟩  => 5  | ⟨9, _⟩  => 15 | ⟨10, _⟩ => 6  | ⟨11, _⟩ => 1
-  | ⟨12, _⟩ => 1  | ⟨13, _⟩ => 5  | ⟨14, _⟩ => 2  | ⟨15, _⟩ => 2
-  | ⟨16, _⟩ => 11 | ⟨17, _⟩ => 15
+def g16Row2 (j : Fin 18) : Nat :=
+  match j.val with
+  | 0  => 0  | 1  => 0  | 2  => 6  | 3  => 12
+  | 4  => 7  | 5  => 7  | 6  => 12 | 7  => 11
+  | 8  => 5  | 9  => 15 | 10 => 6  | 11 => 1
+  | 12 => 1  | 13 => 5  | 14 => 2  | 15 => 2
+  | 16 => 11 | 17 => 15 | _  => 0
 
 def g16 (r : Fin 3) (j : Fin 18) : Nat :=
-  match r with
-  | ⟨0, _⟩ => g16Row0 j
-  | ⟨1, _⟩ => g16Row1 j
-  | ⟨2, _⟩ => g16Row2 j
+  match r.val with
+  | 0 => g16Row0 j
+  | 1 => g16Row1 j
+  | _ => g16Row2 j
 
 /-- All entries of `G16` lie in `GF(16)`. -/
 theorem gf16_entries_valid : ∀ (r : Fin 3) (j : Fin 18), g16 r j < 16 := by
