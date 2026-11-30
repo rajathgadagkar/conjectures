@@ -151,7 +151,6 @@ theorem checkTreeCert_sound (S : Nat → Bool) (root : Nat)
       cases hcond : (S c && hasBit seen p && dualAdj0 p c) with
       | false =>
         simp only [checkTreeCert, hcond, Bool.false_eq_true, ↓reduceIte] at hok
-        exact False.elim (Bool.noConfusion hok)
       | true =>
         simp only [checkTreeCert, hcond, ↓reduceIte] at hok hv
         have hSc : S c = true := by
@@ -189,7 +188,6 @@ theorem verifyStarConnected_sound (S : Nat → Bool) (root : Nat) (edges : List 
   cases hroot : S root with
   | false =>
     simp only [verifyStarConnected, hroot, Bool.false_eq_true, ↓reduceIte] at h
-    exact False.elim (Bool.noConfusion h)
   | true =>
     simp only [verifyStarConnected, hroot, ↓reduceIte] at h
     have hinv0 : ∀ v, hasBit (1 <<< root) v = true → DualReach S root v := by
