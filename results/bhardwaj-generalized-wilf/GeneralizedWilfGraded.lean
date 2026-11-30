@@ -143,13 +143,13 @@ theorem embedding_dim_lower_bound (p : Nat) :
   induction p with
   | zero => decide
   | succ k ih =>
+    change (k + 2) * (k + 2) + (k + 2) ≤ binom (k + 3) (k + 1) + binom (k + 4) (k + 1)
     have h1 : binom (k + 3) (k + 1) = binom (k + 2) k + binom (k + 2) (k + 1) := rfl
     have h2 : binom (k + 4) (k + 1) = binom (k + 3) k + binom (k + 3) (k + 1) := rfl
     have h3 : binom (k + 2) (k + 1) = k + 2 := binom_succ_self (k + 1)
-    have hpos : 1 ≤ binom (k + 2) k := binom_ge_one (by omega)
-    have hstep : (k + 2) * (k + 2) + (k + 2) =
-                 ((k + 1) * (k + 1) + (k + 1)) + (2 * k + 4) := by
-      rw [Nat.add_mul, Nat.mul_add, Nat.add_mul, Nat.mul_add]
+    have hmul : (k + 2) * (k + 2) = (k + 1) * (k + 1) + 2 * (k + 1) + 1 := by
+      change ((k + 1) + 1) * ((k + 1) + 1) = (k + 1) * (k + 1) + 2 * (k + 1) + 1
+      rw [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
       omega
     omega
 
@@ -178,6 +178,19 @@ def countTrue (f : Nat → Bool) : Nat → Nat
 def countFalse (f : Nat → Bool) : Nat → Nat
   | 0 => 0
   | n + 1 => countFalse f n + if f n then 0 else 1
+
+theorem ite_not_bool (b : Bool) :
+    (if (!b) = true then (1 : Nat) else 0) = (if b = true then 0 else 1) := by
+  cases b <;> rfl
+
+theorem countTrue_not_eq_countFalse (f : Nat → Bool) (n : Nat) :
+    countTrue (fun x => !(f x)) n = countFalse f n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    change countTrue (fun x => !(f x)) k + (if (!(f k)) = true then 1 else 0) =
+           countFalse f k + (if f k = true then 0 else 1)
+    rw [ih, ite_not_bool (f k)]
 
 theorem countTrue_mono {f : Nat → Bool} {m n : Nat} (h : m ≤ n) :
     countTrue f m ≤ countTrue f n := by
@@ -264,15 +277,8 @@ theorem symm_counts_eq (T : NumSemigroup) (hsym : IsSymmetric T) :
     gap_nongap_count_le T T.frob_not_mem
   have h2 : countFalse T.mem (T.frob + 1) ≤ countTrue T.mem (T.frob + 1) := by
     have hrev_false : countFalse T.mem (T.frob + 1) =
-                      countTrue (fun i => !(T.mem i)) (T.frob + 1) := by
-      have hgen : ∀ n, countFalse T.mem n = countTrue (fun i => !(T.mem i)) n := by
-        intro n
-        induction n with
-        | zero => rfl
-        | succ k ih =>
-          simp only [countFalse, countTrue]
-          cases T.mem k <;> simp only [Bool.not_false, Bool.not_true, ↓reduceIte, Bool.false_eq_true] <;> omega
-      exact hgen (T.frob + 1)
+                      countTrue (fun i => !(T.mem i)) (T.frob + 1) :=
+      (countTrue_not_eq_countFalse T.mem (T.frob + 1)).symm
     rw [hrev_false, ← countTrue_rev (fun i => !(T.mem i)) (T.frob + 1)]
     have hle_true : ∀ (f g : Nat → Bool) (n : Nat),
         (∀ i, i < n → f i = true → g i = true) → countTrue f n ≤ countTrue g n := by
@@ -380,23 +386,31 @@ theorem universal_shift_lemma (T : NumSemigroup) {s h i : Nat}
       cases hmem1 : T.mem (h - 1) with
       | false => rfl
       | true =>
-        have hstep : countTrue T.mem h = countTrue T.mem (h - 1) + 1 := by
-          have heq : h = (h - 1) + 1 := by omega
-          conv_lhs => rw [heq]
-          simp only [countTrue, hmem1, ↓reduceIte]
+        have hstep : countTrue T.mem ((h - 1) + 1) = countTrue T.mem (h - 1) + 1 := by
+          change countTrue T.mem (h - 1) + (if T.mem (h - 1) = true then 1 else 0) =
+                 countTrue T.mem (h - 1) + 1
+          rw [hmem1]
+          rfl
+        have heq : (h - 1) + 1 = h := by omega
+        rw [heq] at hstep
         have hmono3 : countTrue T.mem (s + 1) ≤ countTrue T.mem (h - 1) :=
           countTrue_mono (by omega)
         omega
     -- Now h - 1 is a gap with countFalse T.mem h = i!
     have hgap_prev : countFalse T.mem h = i := by
       have hstep : countFalse T.mem (h + 1) = countFalse T.mem h + 1 := by
-        simp only [countFalse, hh_gap, Bool.false_eq_true, ↓reduceIte]
+        change countFalse T.mem h + (if T.mem h = true then 0 else 1) =
+               countFalse T.mem h + 1
+        rw [hh_gap]
+        rfl
       omega
     -- Apply pairing inequality to the gap h - 1:
     have hpair_prev : countTrue T.mem h ≤ countFalse T.mem h := by
+      have h0 : countTrue T.mem ((h - 1) + 1) ≤ countFalse T.mem ((h - 1) + 1) :=
+        gap_nongap_count_le T hh1_gap
       have heq : (h - 1) + 1 = h := by omega
-      rw [← heq]
-      exact gap_nongap_count_le T hh1_gap
+      rw [heq] at h0
+      exact h0
     omega
 
 /-! ## 4. Binomial Sum Bound & Unconditional Generalized Wilf's Conjecture -/
@@ -446,13 +460,8 @@ def gGraded (T : NumSemigroup) (p : Nat) : Nat :=
 theorem symmetric_binomial_ratio_bound (T : NumSemigroup) (hsym : IsSymmetric T) (p : Nat) :
     gGraded T p ≤ (p + 1) * nGraded T p := by
   unfold gGraded nGraded
-  have hcount_neg : ∀ n, countTrue (fun x => !(T.mem x)) n = countFalse T.mem n := by
-    intro n
-    induction n with
-    | zero => rfl
-    | succ k ih =>
-      simp only [countTrue, countFalse]
-      cases T.mem k <;> simp only [Bool.not_false, Bool.not_true, ↓reduceIte, Bool.false_eq_true] <;> omega
+  have hcount_neg : ∀ n, countTrue (fun x => !(T.mem x)) n = countFalse T.mem n :=
+    countTrue_not_eq_countFalse T.mem
   have hlen :
       (filterRange (fun x => !(T.mem x)) (T.frob + 1)).length =
       (filterRange T.mem (T.frob + 1)).length := by
