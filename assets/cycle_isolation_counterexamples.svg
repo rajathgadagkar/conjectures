@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111823"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#79c0ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="480" y="34" text-anchor="middle" fill="#e6edf3" font-size="19" font-weight="700">Refuting Conjecture 1.5 on C_k-Isolation: Universal &amp; Unbounded Violations</text>
+  <text x="480" y="55" text-anchor="middle" fill="#8b949e" font-size="12">Wei, Zhang &amp; Zhao (arXiv:2310.17337; DMAA 2026) conjectured iota(G, C_k) &lt;= (m + 1) / (k + 2) for connected G != C_k</text>
+
+  <!-- Left Panel: Subdivided K_4 -->
+  <rect x="24" y="72" width="444" height="352" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="42" y="96" fill="#58a6ff" font-size="13.5" font-weight="700">1. Universal Refutation (all k &gt;= 9): G(a, b, c)</text>
+  <text x="42" y="114" fill="#8b949e" font-size="11">Subdivided K_4: opposite lengths a, b, c &gt;= 3, a + b + c = k</text>
+
+  <!-- K_4 Diagram inside Left Panel (center around x=246, y=225) -->
+  <!-- Branch vertices: v0=(246,144), v1=(136,288), v2=(356,288), v3=(246,238) -->
+  <!-- Opposite surviving triangle T_0 = (v1, v2, v3) highlighted in green -->
+  <!-- Paths incident to v0 in muted/red -->
+  <!-- Edge (v0, v1) length a -->
+  <line x1="246" y1="144" x2="136" y2="288" stroke="#f78166" stroke-width="2" stroke-dasharray="5,4" opacity="0.65"/>
+  <!-- Edge (v0, v2) length b -->
+  <line x1="246" y1="144" x2="356" y2="288" stroke="#f78166" stroke-width="2" stroke-dasharray="5,4" opacity="0.65"/>
+  <!-- Edge (v0, v3) length c -->
+  <line x1="246" y1="144" x2="246" y2="238" stroke="#f78166" stroke-width="2" stroke-dasharray="5,4" opacity="0.65"/>
+
+  <!-- Surviving triangle T_0 = (v1, v2, v3) in bright green -->
+  <line x1="136" y1="288" x2="356" y2="288" stroke="#3fb950" stroke-width="3.2"/>
+  <line x1="136" y1="288" x2="246" y2="238" stroke="#3fb950" stroke-width="3.2"/>
+  <line x1="356" y1="288" x2="246" y2="238" stroke="#3fb950" stroke-width="3.2"/>
+
+  <!-- Closed neighborhood N[v0] halo -->
+  <circle cx="246" cy="144" r="24" fill="#f78166" fill-opacity="0.14" stroke="#f78166" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- Internal subdivision dots on (v0, v1) -->
+  <circle cx="209" cy="192" r="4" fill="#f78166"/>
+  <circle cx="173" cy="240" r="4" fill="#8b949e"/>
+  <!-- Internal subdivision dots on (v0, v2) -->
+  <circle cx="283" cy="192" r="4" fill="#f78166"/>
+  <circle cx="319" cy="240" r="4" fill="#8b949e"/>
+  <!-- Internal subdivision dots on (v0, v3) -->
+  <circle cx="246" cy="175" r="4" fill="#f78166"/>
+  <circle cx="246" cy="207" r="4" fill="#8b949e"/>
+
+  <!-- Internal subdivision dots on surviving triangle T_0 -->
+  <circle cx="209" cy="288" r="4" fill="#3fb950"/>
+  <circle cx="283" cy="288" r="4" fill="#3fb950"/>
+  <circle cx="173" cy="271" r="4" fill="#3fb950"/>
+  <circle cx="209" cy="255" r="4" fill="#3fb950"/>
+  <circle cx="319" cy="271" r="4" fill="#3fb950"/>
+  <circle cx="283" cy="255" r="4" fill="#3fb950"/>
+
+  <!-- Branch nodes -->
+  <circle cx="246" cy="144" r="11" fill="#f78166" stroke="#0d1117" stroke-width="2"/>
+  <text x="246" y="148" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="700">0</text>
+  <circle cx="136" cy="288" r="11" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+  <text x="136" y="292" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="700">1</text>
+  <circle cx="356" cy="288" r="11" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+  <text x="356" y="292" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="700">2</text>
+  <circle cx="246" cy="238" r="11" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+  <text x="246" y="242" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="700">3</text>
+
+  <!-- Edge length labels -->
+  <text x="174" y="205" fill="#f78166" font-size="11" font-weight="600">len a</text>
+  <text x="302" y="205" fill="#f78166" font-size="11" font-weight="600">len b</text>
+  <text x="256" y="196" fill="#f78166" font-size="11" font-weight="600">len c</text>
+  <text x="246" y="308" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="600">len c  (opposite to 0-3)</text>
+  <text x="172" y="250" fill="#3fb950" font-size="11" font-weight="600">len b</text>
+  <text x="296" y="250" fill="#3fb950" font-size="11" font-weight="600">len a</text>
+
+  <!-- Legend badge inside Left Panel -->
+  <text x="282" y="148" fill="#f78166" font-size="11" font-weight="600">N[0] deleted</text>
+  <text x="246" y="328" text-anchor="middle" fill="#3fb950" font-size="11.5" font-weight="600">Surviving C_k = (1, 2, 3) of length a + b + c = k</text>
+
+  <!-- Left Panel Formula Box -->
+  <rect x="40" y="342" width="412" height="68" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="54" y="362" fill="#e6edf3" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">m = 2k,  iota(G, C_k) = 2 &gt; (2k + 1)/(k + 2)</text>
+  <text x="54" y="381" fill="#79c0ff" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Chained q copies: m_q = (2k + 3)q - 3, iota = 2q</text>
+  <text x="54" y="399" fill="#3fb950" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Additive excess = (q + 2)/(k + 2) -&gt; +infinity</text>
+
+  <!-- Right Panel: Torus Comb Cycle -->
+  <rect x="492" y="72" width="444" height="352" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="510" y="96" fill="#d2a8ff" font-size="13.5" font-weight="700">2. Unbounded Ratio -&gt; +inf: Torus Comb Cycle</text>
+  <text x="510" y="114" fill="#8b949e" font-size="11">Torus T_{4t} = C_{4t} x C_{4t} lifted to H_t = (T_{4t})_3</text>
+
+  <!-- Mini 4x4 torus grid illustration (x from 548 to 710, y from 140 to 302) -->
+  <!-- Grid background lines -->
+  <g stroke="#30363d" stroke-width="1">
+    <line x1="556" y1="148" x2="700" y2="148"/>
+    <line x1="556" y1="196" x2="700" y2="196"/>
+    <line x1="556" y1="244" x2="700" y2="244"/>
+    <line x1="556" y1="292" x2="700" y2="292"/>
+    <line x1="556" y1="148" x2="556" y2="292"/>
+    <line x1="604" y1="148" x2="604" y2="292"/>
+    <line x1="652" y1="148" x2="652" y2="292"/>
+    <line x1="700" y1="148" x2="700" y2="292"/>
+  </g>
+
+  <!-- Untouched column j* = col 0 (x=556) spine + untouched double-row {2,3} detour -->
+  <!-- Spine col 0 from row 0 to row 2 -->
+  <polyline points="556,148 556,196 556,244 604,244 652,244 700,244 700,292 652,292 604,292 556,292"
+            fill="none" stroke="#d2a8ff" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Torus wrap-around edge from (3,0) to (0,0) -->
+  <path d="M 556,292 C 524,292 524,148 556,148" fill="none" stroke="#d2a8ff" stroke-width="2.4" stroke-dasharray="4,3"/>
+
+  <!-- Grid vertices -->
+  <g fill="#484f58">
+    <circle cx="604" cy="148" r="4"/>
+    <circle cx="652" cy="148" r="4"/>
+    <circle cx="700" cy="148" r="4"/>
+    <circle cx="604" cy="196" r="4"/>
+    <circle cx="700" cy="196" r="4"/>
+  </g>
+  <!-- Comb cycle vertices -->
+  <g fill="#d2a8ff" stroke="#0d1117" stroke-width="1.5">
+    <circle cx="556" cy="148" r="5.5"/>
+    <circle cx="556" cy="196" r="5.5"/>
+    <circle cx="556" cy="244" r="5.5"/>
+    <circle cx="604" cy="244" r="5.5"/>
+    <circle cx="652" cy="244" r="5.5"/>
+    <circle cx="700" cy="244" r="5.5"/>
+    <circle cx="700" cy="292" r="5.5"/>
+    <circle cx="652" cy="292" r="5.5"/>
+    <circle cx="604" cy="292" r="5.5"/>
+    <circle cx="556" cy="292" r="5.5"/>
+  </g>
+  <!-- Deleted vertex in S at (1, 2) -->
+  <circle cx="652" cy="196" r="7" fill="#f78166" stroke="#0d1117" stroke-width="1.5"/>
+  <text x="652" y="200" text-anchor="middle" fill="#0d1117" font-size="10" font-weight="700">x</text>
+
+  <!-- Right-side annotations next to torus grid -->
+  <text x="722" y="152" fill="#8b949e" font-size="11" font-weight="600">Block 0 (hit by S)</text>
+  <text x="722" y="168" fill="#8b949e" font-size="10.5">stays on spine col j*</text>
+
+  <text x="722" y="250" fill="#d2a8ff" font-size="11" font-weight="600">Block 1 (untouched)</text>
+  <text x="722" y="266" fill="#d2a8ff" font-size="10.5">detours width r - 1</text>
+  <text x="722" y="282" fill="#d2a8ff" font-size="10.5">adds 2r - 2 edges</text>
+
+  <text x="556" y="316" text-anchor="middle" fill="#d2a8ff" font-size="10.5" font-weight="600">col j*</text>
+  <text x="738" y="316" text-anchor="middle" fill="#f78166" font-size="10.5" font-weight="600">x in S (|S| &lt;= t)</text>
+
+  <!-- Right Panel Formula Box -->
+  <rect x="508" y="342" width="412" height="68" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="522" y="362" fill="#e6edf3" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">H_t: m_t = 96t^2,  k_t = 24t^2 + 6t</text>
+  <text x="522" y="381" fill="#f78166" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Conjectured bound: (m_t + 1)/(k_t + 2) &lt; 4</text>
+  <text x="522" y="399" fill="#d2a8ff" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">True iota &gt;= t + 1  =&gt;  ratio &gt; (t + 1)/4 -&gt; +inf</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="24" y="438" width="912" height="62" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="480" y="460" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">Complete Resolution of Wei-Zhang-Zhao Conjecture 1.5 (k = 3, 4 True; k &gt;= 9 False; Ratio Unbounded)</text>
+  <text x="480" y="482" text-anchor="middle" fill="#8b949e" font-size="11">Bonus: 3-regular GP(8, 2) (n = 16, m = 24) refutes k = 11 with iota &gt;= 2 &gt; 25/13  |  Lean 4 + Python verified</text>
+</svg>

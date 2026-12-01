@@ -26,6 +26,7 @@ This repository collects self-contained resolutions of open problems across math
 | 12 | Order Theory / Lattice Theory | [Rossi, Open Problems 4, 5 & 8 (Face Lattice of the Permutohedron)](results/rossi-permutohedron-lattice/) | [arXiv:2611.25741](https://arxiv.org/abs/2611.25741) (Nov 2026) | **3 Open Problems Resolved** — proves `I(L)` is pure of dim `rk(L) - 1` for **every** finite atomic graded lattice `L` (Problem 5), constructs irredundant generating sets of **every** size `2..rk(x)` with exact `γ(L_3) = 3, γ(L_4) = 9` (Problem 4), and proves `2^n - n - 1 ≤ d_min(n) ≤ 2^n - 2` with exact compression `d_min(4) = 12 < 14` (Problem 8) | [Proof](results/rossi-permutohedron-lattice/proof.md) · [Audit](results/rossi-permutohedron-lattice/audit.md) · [PDF](results/rossi-permutohedron-lattice/paper.pdf) · [Lean 4](results/rossi-permutohedron-lattice/PermutohedronLattice.lean) · [Python](results/rossi-permutohedron-lattice/verify.py) |
 | 13 | Spectral Graph Theory | [Manna–Mandal–Tura, Open Problem 14.2 (Distance Spectra of Connected Cographs)](results/manna-cograph-distance-spectra/) | [arXiv:2611.06981](https://arxiv.org/abs/2611.06981) (Nov 2026) | **Part (i) Refuted & Part (ii) Sharpness Resolved** — proves `-2` is a left accumulation point via `G_m = K_1 ∨ (H_m ∪ H_m)` (`λ_m ∈ (-2 - 1/(2m+1), -2 - 1/(2m+2))`), constructs divisor-parameterized `G_{k,s,r,t} = K_r ∨ (K_{s,...,s} ∪ E_t)` attaining `m_G(s-2) = ∇(G) = k` for all `k ≥ 1, s ≥ 2` when `t(r - 2s + 2) = s(s-1)`, and proves Lou–Lin's `r = 1` family has `det = 2ks²(s-1)² > 0` (`m_G = k - 1`) | [Proof](results/manna-cograph-distance-spectra/proof.md) · [Audit](results/manna-cograph-distance-spectra/audit.md) · [PDF](results/manna-cograph-distance-spectra/paper.pdf) · [Lean 4](results/manna-cograph-distance-spectra/CographDistanceSpectra.lean) · [Python](results/manna-cograph-distance-spectra/verify.py) |
 | 14 | Combinatorial Commutative Algebra | [Zanello, Question 9(2)–(3) (Log-Concavity of Stanley's Pure `O`-Sequences)](results/zanello-pure-o-sequences-log-concavity/) | [arXiv:2210.09447](https://arxiv.org/abs/2210.09447) (*J. Commut. Algebra* 2024) | **Question 9(2) Proved & Question 9(3) Resolved (Zero Gaps)** — proves exact threshold `t_0(r) = 2` with zero gaps for **every** `r ≥ 4` via a unified `t`-monomial family (`a = 5·2^{r-4}(C(d+10,2) - 20) > C(K+1,2)`), and proves log-concavity failure for **every** `t ≥ 4` in `r = 3` via balanced 3-corner simplex unions (leaving only `(3,2)` and `(3,3)` open in all of `ℕ²`) | [Proof](results/zanello-pure-o-sequences-log-concavity/proof.md) · [Audit](results/zanello-pure-o-sequences-log-concavity/audit.md) · [PDF](results/zanello-pure-o-sequences-log-concavity/paper.pdf) · [Lean 4](results/zanello-pure-o-sequences-log-concavity/PureOSequenceLogConcavity.lean) · [Python](results/zanello-pure-o-sequences-log-concavity/verify.py) |
+| 15 | Extremal Graph Theory | [Wei–Zhang–Zhao, Conjecture 1.5 (`C_k`-Isolation Number Size Bound)](results/wei-zhang-zhao-cycle-isolation/) | [arXiv:2310.17337](https://arxiv.org/abs/2310.17337) (*DMAA* 2026) | **Disproved (All `k ≥ 9` & Unbounded Ratio → +∞)** — constructs subdivided `K_4` family `G(a,b,c)` (`m = 2k, ι = 2 > (2k+1)/(k+2)`) for every `k ≥ 9`, chained copies with additive excess `(q+2)/(k+2) → +∞`, and `3`-subdivided torus `H_t = (T_{4t})_3` (`(m_t+1)/(k_t+2) < 4` yet `ι ≥ t + 1`, ratio `> (t+1)/4 → +∞`), plus 3-regular `GP(8, 2)` at `k = 11` | [Proof](results/wei-zhang-zhao-cycle-isolation/proof.md) · [Audit](results/wei-zhang-zhao-cycle-isolation/audit.md) · [PDF](results/wei-zhang-zhao-cycle-isolation/paper.pdf) · [Lean 4](results/wei-zhang-zhao-cycle-isolation/CycleIsolationCounterexamples.lean) · [Python](results/wei-zhang-zhao-cycle-isolation/verify.py) |
 
 ---
 
@@ -143,6 +144,14 @@ In *Log-concavity of level Hilbert functions and pure `O`-sequences* (`arXiv:221
   <img src="assets/pure_o_sequences_log_concavity.svg" alt="Complete (r, t) Phase Diagram and Monomial Constructions for Pure O-Sequence Log-Concavity" width="880" />
 </p>
 
+### 15. Universal & Unbounded Refutation of Wei–Zhang–Zhao Conjecture 1.5 on `C_k`-Isolation (`arXiv:2310.17337` / *DMAA* 2026)
+
+In *On the `C_4`-isolation number of a graph* (`arXiv:2310.17337v1`, *Discrete Mathematics, Algorithms and Applications*, July 2026; cited as open in Borg & Scicluna, *Discrete Appl. Math.* Dec 2026), Wei, Zhang, and Zhao proved `ι(G, C_4) ≤ (m + 1)/6` for connected `G ≇ C_4` and conjectured in **Conjecture 1.5** that `ι(G, C_k) ≤ (m + 1)/(k + 2)` holds for every `k ≥ 3` and every connected `G ≇ C_k` of size `m`. We **disprove Conjecture 1.5 universally for every `k ≥ 9`** via the subdivided `K_4` family `G(a, b, c)` (`a, b, c ≥ 3, a + b + c = k, m = 2k, ι = 2 > (2k+1)/(k+2)`), achieve **unbounded additive excess `(q + 2)/(k + 2) → +∞`** via `q` copies chained by paths of length `3`, and prove via a **Torus Comb Cycle Lemma** on `H_t = (C_{4t} □ C_{4t})_3` (`m_t = 96t², k_t = 24t² + 6t`) that `(m_t + 1)/(k_t + 2) < 4` uniformly while `ι(H_t, C_{k_t}) ≥ t + 1`, so the violation ratio exceeds `(t + 1)/4 → +∞` (with `3`-regular `GP(8, 2)` also refuting `k = 11` without degree-2 vertices).
+
+<p align="center">
+  <img src="assets/cycle_isolation_counterexamples.svg" alt="Universal and Unbounded Refutations of Wei-Zhang-Zhao Conjecture 1.5 on C_k-Isolation" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -153,7 +162,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 14 self-contained results (one per conjecture)
+│   └── <slug>/                        # 15 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

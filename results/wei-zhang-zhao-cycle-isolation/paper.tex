@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+
+\title{Universal and Unbounded Counterexamples to the Wei--Zhang--Zhao Conjecture on $C_k$-Isolation}
+\author{Rajath Gadagkar\\
+\texttt{rajathgadagkar@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a simple graph $G$ and an integer $k \ge 3$, the $C_k$-isolation number $\iota(G, C_k)$ is the minimum cardinality of a vertex subset $D \subseteq V(G)$ such that $G - N[D]$ contains no $k$-cycle $C_k$. Following sharp size bounds for $k = 3$ (Borg, Fenech, and Kaemawichanurat, 2022) and $k = 4$ (Wei, Zhang, and Zhao, \texttt{arXiv:2310.17337v1}; \emph{Discrete Math.\ Algorithms Appl.}, 2026), Wei, Zhang, and Zhao conjectured that every connected graph $G \not\cong C_k$ of size $m$ satisfies $\iota(G, C_k) \le (m + 1)/(k + 2)$. We refute this conjecture in three progressively stronger ways: (i) an explicit subdivided $K_4$ family $G(a, b, c)$ of size $m = 2k$ with $\iota(G(a, b, c), C_k) = 2 > (2k + 1)/(k + 2)$ for every integer $k \ge 9$; (ii) chained copies $G_q(a, b, c)$ achieving unbounded additive excess $(q + 2)/(k + 2) \to +\infty$ for every $k \ge 9$; and (iii) a $3$-subdivided torus family $H_t = (C_{4t} \square C_{4t})_3$ with $m_t = 96t^2$ and $k_t = 24t^2 + 6t$ for which $(m_t + 1)/(k_t + 2) < 4$ uniformly while $\iota(H_t, C_{k_t}) \ge t + 1 \to +\infty$, showing that the ratio $\iota(G, C_k) / \bigl((m+1)/(k+2)\bigr)$ is unbounded. All core constructions and inequalities are formally verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple graph of order $n = |V(G)|$ and size $m = |E(G)|$. For $v \in V(G)$, let $N_G[v] = \{v\} \cup N_G(v)$ be the closed neighborhood of $v$, and for $D \subseteq V(G)$, set $N_G[D] = \bigcup_{v \in D} N_G[v]$. Given an integer $k \ge 3$, a set $D \subseteq V(G)$ is a \emph{$C_k$-isolating set} of $G$ if $G - N_G[D]$ contains no subgraph isomorphic to the $k$-cycle $C_k$. The \emph{$C_k$-isolation number} $\iota(G, C_k)$ is the minimum size of a $C_k$-isolating set of $G$.
+
+In the partial domination program initiated by Caro and Hansberg~\cite{CH2017}, Borg, Fenech, and Kaemawichanurat~\cite{BFK2022} proved that $\iota(G, C_3) \le (m + 1)/5$ for every connected graph $G \not\cong C_3$. Wei, Zhang, and Zhao~\cite{WZZ2023} established the analogous bound $\iota(G, C_4) \le (m + 1)/6$ for every connected $G \not\cong C_4$ (later extended to all non-triangle cycles by Borg and Scicluna~\cite{BS2025}) and proposed:
+
+\begin{conjecture}[Wei, Zhang, and Zhao~\cite{WZZ2023}, Conjecture~1.5]\label{conj:wzz}
+If $G \not\cong C_k$ is a connected graph of size $m$, then
+\[
+\iota(G, C_k) \le \frac{m + 1}{k + 2}.
+\]
+\end{conjecture}
+
+In this paper we completely refute Conjecture~\ref{conj:wzz}: it fails for every $k \ge 9$, admits arbitrarily large additive excess for every $k \ge 9$, and fails by an arbitrarily large multiplicative factor as $k \to \infty$.
+
+\section{Universal Refutation for Every $k \ge 9$}
+
+For integers $a, b, c \ge 3$, let $G(a, b, c)$ be the simple graph obtained from $K_4$ on branch vertices $\{0, 1, 2, 3\}$ by replacing opposite edges $\{0,1\},\{2,3\}$ with internally disjoint paths of length $a$, opposite edges $\{0,2\},\{1,3\}$ with paths of length $b$, and opposite edges $\{0,3\},\{1,2\}$ with paths of length $c$.
+
+\begin{theorem}[Universal Refutation for $k \ge 9$]\label{thm:k4}
+For every integer $k \ge 9$ and any integers $a, b, c \ge 3$ with $a + b + c = k$, the graph $G = G(a, b, c)$ is connected, $G \not\cong C_k$, has order $n = 2k - 2$ and size $m = 2k$, and satisfies
+\[
+\iota(G, C_k) = 2 > \frac{2k + 1}{k + 2} = \frac{m + 1}{k + 2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $a, b, c \ge 3$, $G$ is a simple connected subdivision of $K_4$ with four vertices of degree~$3$ (so $G \not\cong C_k$), order $n = 4 + 2(a-1) + 2(b-1) + 2(c-1) = 2k - 2$, and size $m = 2(a+b+c) = 2k$. For each $u \in \{0, 1, 2, 3\}$, the opposite $K_4$-triangle $T_u$ on $\{0, 1, 2, 3\} \setminus \{u\}$ uses one path of each length $a, b, c$ and is therefore a simple $k$-cycle.
+
+Let $x \in V(G)$. If $x = u$ is a branch vertex, then $N_G[u]$ contains $u$ and the three vertices at distance~$1$ from $u$ along its incident paths; since $a, b, c \ge 3$, $N_G[u]$ is disjoint from $T_u$. If $x$ is an internal vertex at distance $i \in \{1, \dots, L - 1\}$ from $u$ on the path $P_{uv}$ of length $L \in \{a, b, c\} \ge 3$, then $v \notin N_G[x]$ when $i = 1$ (so $T_u \subseteq G - N_G[x]$) and $u \notin N_G[x]$ when $i \ge 2$ (so $T_v \subseteq G - N_G[x]$). Hence $\iota(G, C_k) \ge 2$. Conversely, $G - N_G[\{0, 1\}]$ is a forest, so $\iota(G, C_k) = 2$. Since $2(k + 2) - (2k + 1) = 3 > 0$, Conjecture~\ref{conj:wzz} fails.
+\end{proof}
+
+\begin{theorem}[Unbounded Additive Excess for Every $k \ge 9$]\label{thm:chain}
+Fix $k \ge 9$ and $a, b, c \ge 3$ with $a + b + c = k$. For each $q \ge 1$, let $G_q$ be obtained from $q$ vertex-disjoint copies $G^{(1)}, \dots, G^{(q)}$ of $G(a, b, c)$ by joining branch vertex $0^{(i)}$ to $0^{(i+1)}$ via a path of length~$3$ for $1 \le i \le q - 1$. Then $G_q$ is connected, $G_q \not\cong C_k$, has size $m_q = (2k + 3)q - 3$, and satisfies $\iota(G_q, C_k) = 2q$ with
+\[
+\iota(G_q, C_k) - \frac{m_q + 1}{k + 2} = \frac{q + 2}{k + 2} \xrightarrow{q \to \infty} +\infty.
+\]
+\end{theorem}
+
+\begin{proof}
+The size is $m_q = 2kq + 3(q - 1) = (2k + 3)q - 3$. Because consecutive copies are separated by paths of length~$3$, for every $x \in V(G_q)$ the closed neighborhood $N_{G_q}[x]$ intersects at most one copy $V(G^{(i)})$, and any such intersection is contained in $N_{G^{(i)}}[y]$ for some $y \in V(G^{(i)})$. By Theorem~\ref{thm:k4}, each copy requires at least $2$ distinct vertices of any $C_k$-isolating set, so $\iota(G_q, C_k) \ge 2q$. Choosing $\{0^{(i)}, 1^{(i)}\}$ in every copy leaves a forest, so $\iota(G_q, C_k) = 2q$. Finally, $2q(k + 2) - (m_q + 1) = q + 2$.
+\end{proof}
+
+\section{Unbounded Multiplicative Violation via the Torus Comb Cycle}
+
+\begin{lemma}[Torus Comb Cycle Lemma]\label{lem:comb}
+Let $t \ge 1$, set $r = 4t$, and let $T_r = C_r \square C_r$ be the $r \times r$ torus on $\mathbb{Z}_r \times \mathbb{Z}_r$. For every subset $S \subseteq V(T_r)$ with $|S| \le t$, the graph $T_r - S$ contains a simple cycle of exact length $c_t = 8t^2 + 2t$.
+\end{lemma}
+
+\begin{proof}
+Since $|S| \le t < 4t = r$, some column $j^* \in \mathbb{Z}_r$ is disjoint from $S$. Partition the $4t$ rows into $2t$ consecutive double-rows $B_q = \{2q, 2q + 1\}$ ($0 \le q < 2t$). At most $t$ blocks intersect $S$, so we may choose a set $Q$ of exactly $t$ untouched blocks. Traverse $q = 0, 1, \dots, 2t - 1$ in order: if $q \notin Q$, follow $(2q, j^*) \to (2q+1, j^*)$; if $q \in Q$, sweep right along row $2q$ through all $r$ columns starting at $j^*$, step down at column $(j^* + r - 1) \bmod r$ to row $2q+1$, and sweep left back to $(2q+1, j^*)$. Closing from $(r-1, j^*)$ to $(0, j^*)$ yields a simple cycle in $T_r - S$ of exact length $(2t - t)\cdot 2 + t \cdot (2r) = 8t^2 + 2t$.
+\end{proof}
+
+\begin{theorem}[Unbounded Multiplicative Violation]\label{thm:torus}
+For every $t \ge 1$, let $H_t = (T_{4t})_3$ be the $3$-subdivision of $T_{4t} = C_{4t} \square C_{4t}$ (each edge replaced by a path of length~$3$), and let $k_t = 3(8t^2 + 2t) = 24t^2 + 6t$. Then $H_t$ is connected, $H_t \not\cong C_{k_t}$, has size $m_t = 96t^2$, and satisfies
+\[
+\frac{m_t + 1}{k_t + 2} = \frac{96t^2 + 1}{24t^2 + 6t + 2} < 4 \qquad \text{and} \qquad \iota(H_t, C_{k_t}) \ge t + 1.
+\]
+Hence Conjecture~\ref{conj:wzz} fails for every $t \ge 3$, and $\iota(H_t, C_{k_t}) / \bigl((m_t + 1)/(k_t + 2)\bigr) > (t + 1)/4 \to +\infty$.
+\end{theorem}
+
+\begin{proof}
+The torus $T_{4t}$ has $32t^2$ edges, so $H_t$ has $m_t = 96t^2$ edges and branch vertices of degree~$4$ (hence $H_t \not\cong C_{k_t}$). Because every edge of $T_{4t}$ is subdivided to length~$3$, each closed neighborhood $N_{H_t}[x]$ ($x \in V(H_t)$) intersects at most one branch vertex $u_x \in V(T_{4t})$ and no subdivided edge whose endpoints are both different from $u_x$. Thus for any $D \subseteq V(H_t)$ with $|D| \le t$, setting $S = \{u_x : x \in D\}$ yields $|S| \le t$ and $(T_{4t} - S)_3 \subseteq H_t - N_{H_t}[D]$. Lifting the cycle of Lemma~\ref{lem:comb} gives a simple $k_t$-cycle in $H_t - N_{H_t}[D]$, proving $\iota(H_t, C_{k_t}) \ge t + 1$. Finally, $4(k_t + 2) = 96t^2 + 24t + 8 > 96t^2 + 1 = m_t + 1$, giving the stated bounds.
+\end{proof}
+
+\begin{remark}
+Degree-$2$ subdivisions are not required for refutation: direct verification shows that the $3$-regular Generalized Petersen graph $GP(8, 2)$ ($n = 16$, $m = 24$) satisfies $\iota(GP(8, 2), C_{11}) \ge 2 > 25/13 \approx 1.9231$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BFK2022}
+P.~Borg, K.~Fenech, and P.~Kaemawichanurat,
+\emph{Isolation of $k$-cliques II},
+Discrete Math.\ \textbf{345} (2022), 112641.
+
+\bibitem{BS2025}
+P.~Borg and D.~Scicluna,
+\emph{Isolation of non-triangle cycles in graphs},
+Discrete Appl.\ Math.\ \textbf{394} (2026), arXiv:2510.08361v1.
+
+\bibitem{CH2017}
+Y.~Caro and A.~Hansberg,
+\emph{Partial domination --- the isolation number of a graph},
+Filomat \textbf{31} (2017), 3925--3944.
+
+\bibitem{WZZ2023}
+X.~Wei, G.~Zhang, and B.~Zhao,
+\emph{On the $C_4$-isolation number of a graph},
+arXiv:2310.17337v1 (2023); Discrete Math.\ Algorithms Appl.\ (2026),
+\texttt{doi:10.1142/S1793830926500679}.
+\end{thebibliography}
+
+\end{document}
