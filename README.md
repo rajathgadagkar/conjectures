@@ -23,6 +23,7 @@ This repository collects self-contained resolutions of open problems across math
 | 9 | Partitions / Analytic Combinatorics | [Coons / Calkin–Wilf, Open Problem CW2 & Limit-Inferior Monotonicity](results/coons-calkin-wilf-max-growth/) | [arXiv:2611.08109](https://arxiv.org/abs/2611.08109) (Nov 2026) | **CW2 Proved & Liminf Refuted (all `ℓ ≥ 2`)** — proves exact finite-interval maxima `max_{n < ℓ^{m+1}} b_{ℓ²-2, ℓ}(n) = A_ℓ(m)` attained at alternating-digit `n_m = ℓ q_m`, exact maximal order `log_ℓ((ℓ-1+√(ℓ²+2ℓ-3))/2) < 1`, and `b_{k,ℓ}(ℓ^m - 1) = 1` for all `ℓ - 1 ≤ k ≤ 2ℓ - 2` | [Proof](results/coons-calkin-wilf-max-growth/proof.md) · [Audit](results/coons-calkin-wilf-max-growth/audit.md) · [PDF](results/coons-calkin-wilf-max-growth/paper.pdf) · [Lean 4](results/coons-calkin-wilf-max-growth/CalkinWilfMaxGrowth.lean) · [Python](results/coons-calkin-wilf-max-growth/verify.py) |
 | 10 | Group Theory | [Tărnăuceanu, Remark 3.4 Open Problem (Accumulation Points of `Im(f)`)](results/tarnauceanu-gauss-group-accumulation/) | [arXiv:2611.34371](https://arxiv.org/abs/2611.34371) (Nov 2026) | **Discreteness Refuted & CB Rank ≥ ω Proved** — proves exact closed form `f(Z_{p^a} × Z_{p^b}) = L(p,b) - C(p,b)/p^{a+b}`, `f(Z_{2^a} × Z_2) = 3 - 2^{-a} → 3 ∈ Im(f)'`, infinitely many integer & non-integer rational accumulation points, and `∏_{i=1}^r L(p_i, b_i) ∈ Im(f)^{(r)}` for all `r ≥ 1` | [Proof](results/tarnauceanu-gauss-group-accumulation/proof.md) · [Audit](results/tarnauceanu-gauss-group-accumulation/audit.md) · [PDF](results/tarnauceanu-gauss-group-accumulation/paper.pdf) · [Lean 4](results/tarnauceanu-gauss-group-accumulation/GaussGroupAccumulation.lean) · [Python](results/tarnauceanu-gauss-group-accumulation/verify.py) |
 | 11 | Additive Combinatorics | [Awan–Miller–Nguyen–Senger–Wong, Question 4 (Sumset Multiplicity Limits)](results/awan-sumset-multiplicity-limit/) | [arXiv:2611.07303](https://arxiv.org/abs/2611.07303) (Nov 2026) | **Resolved (All 3 Parts)** — derives exact generating function & top-gcd layer `ν_q^{(m)}(s) = C(q-1, k-1)·1_{m|s}`, refutes unconditional limit for **all** `σ ∈ (0, h+1)` (`limsup - liminf ≥ 1/(k-1)!`), and proves residue-class convergence to degree-`(k-1)` Curry–Schoenberg B-spline piecewise polynomials | [Proof](results/awan-sumset-multiplicity-limit/proof.md) · [Audit](results/awan-sumset-multiplicity-limit/audit.md) · [PDF](results/awan-sumset-multiplicity-limit/paper.pdf) · [Lean 4](results/awan-sumset-multiplicity-limit/SumsetMultiplicityLimit.lean) · [Python](results/awan-sumset-multiplicity-limit/verify.py) |
+| 12 | Order Theory / Lattice Theory | [Rossi, Open Problems 4, 5 & 8 (Face Lattice of the Permutohedron)](results/rossi-permutohedron-lattice/) | [arXiv:2611.25741](https://arxiv.org/abs/2611.25741) (Nov 2026) | **3 Open Problems Resolved** — proves `I(L)` is pure of dim `rk(L) - 1` for **every** finite atomic graded lattice `L` (Problem 5), constructs irredundant generating sets of **every** size `2..rk(x)` with exact `γ(L_3) = 3, γ(L_4) = 9` (Problem 4), and proves `2^n - n - 1 ≤ d_min(n) ≤ 2^n - 2` with exact compression `d_min(4) = 12 < 14` (Problem 8) | [Proof](results/rossi-permutohedron-lattice/proof.md) · [Audit](results/rossi-permutohedron-lattice/audit.md) · [PDF](results/rossi-permutohedron-lattice/paper.pdf) · [Lean 4](results/rossi-permutohedron-lattice/PermutohedronLattice.lean) · [Python](results/rossi-permutohedron-lattice/verify.py) |
 
 ---
 
@@ -116,6 +117,14 @@ In Proposition 5.7 and Question 4 of `arXiv:2611.07303v2` (November 2026), Awan,
   <img src="assets/sumset_multiplicity_limit.svg" alt="Universal Oscillation Gap and Piecewise-Polynomial Residue Limits for Question 4" width="880" />
 </p>
 
+### 12. Purity, Irredundant Size Spectra & Hypercube Dimension in the Face Lattice of the Permutohedron (`arXiv:2611.25741v1`)
+
+In Section 10.3 of `arXiv:2611.25741v1` (November 19, 2026), Giovanni Rossi poses eight open problems on the face lattice `L_n = OP_n ∪ {⊥}` of the permutohedron. We resolve **Open Problems 4, 5, and 8**: (1) **Problem 5 (Universal Purity):** we prove unconditionally that the independent-set complex `I(L)` is pure of dimension `rk(L) - 1` for **every** finite atomic graded lattice `L` (in particular, `I(L_n)` is pure of dimension `n - 1` for all `n ≥ 2`); (2) **Problem 4 (Irredundant Families):** we construct an explicit irredundant generating set of `x` of **every** size `k ∈ {2, ..., rk(x)}` for every `x ∈ L_n` with `rk(x) ≥ 2`, characterize all maximum-size (`rk(x) ≥ 3`) irredundant sets as the `s(x)` open neighborhoods `N_x(π)` in the face 1-skeleton, and prove `γ(L_3) = 3` and `γ(L_4) = 9 > 24/3 = 8`; and (3) **Problem 8 (Minimum Hypercube Dimension):** we prove the universal exponential lower bound `d_min(n) ≥ 2^n - n - 1` via `rank(M_n) = 2^n - n - 1`, construct an explicit 12-dimensional tetrahedral-cut isometric embedding of `(S_4, 2δ)` into `{0, 1}^{12}` strictly beating `2^4 - 2 = 14`, and prove `d_min(2) = 2, d_min(3) = 6, d_min(4) = 12` are exact.
+
+<p align="center">
+  <img src="assets/permutohedron_lattice.svg" alt="Resolution of Open Problems 4, 5, and 8 on the Face Lattice of the Permutohedron" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -126,7 +135,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 11 self-contained results (one per conjecture)
+│   └── <slug>/                        # 12 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

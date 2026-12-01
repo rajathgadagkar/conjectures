@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.2; rx: 10; }
+      .box { fill: #0d1117; stroke: #30363d; stroke-width: 1.1; rx: 6; }
+      .title { fill: #f0f6fc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; }
+      .ctitle { fill: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; }
+      .lbl { fill: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; }
+      .muted { fill: #8b949e; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; }
+      .mono { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+      .mono-b { fill: #f0f6fc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="440" />
+
+  <!-- Header -->
+  <text class="title" x="24" y="30">Face Lattice of the Permutohedron (arXiv:2611.25741v1): Problems 4, 5 &amp; 8</text>
+  <text class="subtitle" x="24" y="49">Universal purity of I(L), complete irredundant size spectra &amp; covering, and 12D cube compression of (S4, 2&#948;)</text>
+
+  <!-- Panel 1: Open Problem 5 (Purity) -->
+  <rect class="card" x="24" y="64" width="280" height="294" rx="10" />
+  <text class="ctitle" x="38" y="88" fill="#58a6ff">Problem 5: Universal Purity</text>
+  <text class="muted" x="38" y="105">Every finite atomic graded lattice L</text>
+
+  <!-- Chain diagram -->
+  <line x1="88" y1="130" x2="88" y2="274" stroke="#484f58" stroke-width="1.8" />
+  <circle cx="88" cy="130" r="6" fill="#58a6ff" />
+  <text class="mono-b" x="104" y="134">x_r = a_r &#8744; x_{r+1}</text>
+
+  <!-- Inserted y -->
+  <circle cx="88" cy="184" r="6" fill="#3fb950" />
+  <text class="mono-b" x="104" y="188" fill="#3fb950">y  (rk gap &#8805; 2)</text>
+
+  <!-- Inserted atom b -->
+  <line x1="88" y1="184" x2="54" y2="228" stroke="#3fb950" stroke-width="1.6" stroke-dasharray="3 2" />
+  <circle cx="54" cy="228" r="5.5" fill="#ffa657" />
+  <text class="mono-b" x="40" y="246" fill="#ffa657">b &#8804; y</text>
+
+  <circle cx="88" cy="238" r="6" fill="#58a6ff" />
+  <text class="mono" x="104" y="242">x_{r+1} (b &#8816; x_{r+1})</text>
+
+  <circle cx="88" cy="274" r="5" fill="#8b949e" />
+  <text class="mono" x="104" y="278">&#8869;  (rk = 0)</text>
+
+  <rect class="box" x="38" y="294" width="252" height="52" />
+  <text class="mono-b" x="48" y="314" fill="#3fb950">Insert b between a_r, a_{r+1}:</text>
+  <text class="mono" x="48" y="332">a_r &#8744; b &#8744; x_{r+1} = x_r (exact!)</text>
+
+  <!-- Panel 2: Open Problem 4 (Irredundant Families) -->
+  <rect class="card" x="320" y="64" width="280" height="294" rx="10" />
+  <text class="ctitle" x="334" y="88" fill="#ffa657">Problem 4: Irredundant Sets</text>
+  <text class="muted" x="334" y="105">All sizes 2..rk(x) + exact covers</text>
+
+  <!-- Cut-omission matrix for k = 4, r = 5 -->
+  <text class="lbl" x="334" y="128">Size-k construction (3 &#8804; k &#8804; r):</text>
+  <rect class="box" x="334" y="136" width="252" height="100" />
+  <text class="mono" x="344" y="156">&#961;_1: &#183; &#9679; &#9679; &#9679; &#9679;  (drops P_1)</text>
+  <text class="mono" x="344" y="175">&#961;_2: &#9679; &#183; &#9679; &#9679; &#9679;  (drops P_2)</text>
+  <text class="mono" x="344" y="194">&#961;_3: &#9679; &#9679; &#183; &#9679; &#9679;  (drops P_3)</text>
+  <text class="mono" x="344" y="213" fill="#ffa657">&#963;  : &#9679; &#9679; &#9679; &#183; &#183;  (rev. y)</text>
+  <text class="muted" x="344" y="229">&#8745; = C(x); drop any 1 &#8658; non-empty</text>
+
+  <!-- Covering box -->
+  <rect class="box" x="334" y="248" width="252" height="98" />
+  <text class="mono-b" x="344" y="268" fill="#ffa657">Max-size (r) = open nbhd N_x(&#960;)</text>
+  <text class="mono" x="344" y="286">Bounds: &#8968;s(x)/r&#8969; &#8804; &#947;(x) &#8804; s(x)/2</text>
+  <text class="mono" x="344" y="304">n = 3:  &#947;(L_3) = 3  (3 pairs)</text>
+  <text class="mono-b" x="344" y="322" fill="#f78166">n = 4:  &#947;(L_4) = 9 &gt; 24/3 = 8</text>
+  <text class="muted" x="344" y="338">(6 N(&#960;) triples + 3 pairs)</text>
+
+  <!-- Panel 3: Open Problem 8 (Hypercube Dimension) -->
+  <rect class="card" x="616" y="64" width="280" height="294" rx="10" />
+  <text class="ctitle" x="630" y="88" fill="#3fb950">Problem 8: Cube Dimension</text>
+  <text class="muted" x="630" y="105">Isometric (S_n, 2&#948;) &#8618; {0,1}^d</text>
+
+  <!-- Layer bars for n = 4 -->
+  <text class="lbl" x="630" y="128">n = 4 compression (14 &#8594; 12):</text>
+  <rect class="box" x="630" y="136" width="252" height="100" />
+  <text class="mono" x="640" y="156">k=1 (2&#183;K_4): 4 &#8594; 3  (tetrahedron)</text>
+  <text class="mono" x="640" y="175">k=2 (2&#183;K_6): 6 &#8594; 6  (star rigid)</text>
+  <text class="mono" x="640" y="194">k=3 (2&#183;K_4): 4 &#8594; 3  (tetrahedron)</text>
+  <line x1="640" y1="204" x2="872" y2="204" stroke="#30363d" stroke-width="1" />
+  <text class="mono-b" x="640" y="224" fill="#3fb950">Total: d_min(4) = 3+6+3 = 12</text>
+
+  <!-- General bounds box -->
+  <rect class="box" x="630" y="248" width="252" height="98" />
+  <text class="mono-b" x="640" y="268" fill="#58a6ff">Gram-rank lower bound (all n):</text>
+  <text class="mono-b" x="640" y="287">2^n &#8722; n &#8722; 1 &#8804; d_min(n) &#8804; 2^n &#8722; 2</text>
+  <text class="mono" x="640" y="307">n = 2: d = 2   |   n = 3: d = 6</text>
+  <text class="mono" x="640" y="325">n = 4: d = 12  (45 single-layer)</text>
+  <text class="muted" x="640" y="340">Star-vs-Triangle: d_eq(4) = 3</text>
+
+  <!-- Bottom Verification Strip -->
+  <rect class="card" x="24" y="372" width="872" height="52" rx="10" />
+  <text class="mono-b" x="40" y="394" fill="#58a6ff">Lean 4 Core (zero Mathlib, zero sorry): AtomicGradedLattice purity + size-k irredundancy + Helly star + S4</text>
+  <text class="mono" x="40" y="413" fill="#8b949e">Python 3 Verifier: 6/6 checks passed (197 elements n&#8804;5, 576 S4 pairs in {0,1}^12, 99 halfspaces, Gram ranks)</text>
+</svg>
