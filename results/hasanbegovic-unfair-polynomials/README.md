@@ -14,7 +14,11 @@
 A polynomial $f(x) = \sum_{i=0}^n a_i x^i$ is a **0–1 polynomial** if $a_i \in \{0, 1\}$ for all $i$. It is **fair** if every normalized nonnegative factorization $f(x) = g(x) h(x)$ (with $g, h$ having nonnegative real coefficients and $g(0) = h(0) = 1$) forces both $g$ and $h$ to be 0–1 polynomials. Equivalently, in probability theory (Krasner–Ranulac 1937, Letac 1969), if two independent discrete random variables $X, Y$ have a uniformly distributed sum $X + Y$ on its support, must $X$ and $Y$ themselves be uniformly distributed?
 
 In Section 4 of `arXiv:2611.14596v1`, Hasanbegović studied two-block 0–1 polynomials
-$$f(x) = x^{n - d_w} w(x) + v(x), \qquad d_v = \deg v,\; d_w = \deg w,$$
+
+$$
+f(x) = x^{n - d_w} w(x) + v(x), \qquad d_v = \deg v,\; d_w = \deg w,
+$$
+
 and proved:
 - **Theorem 4:** If $v$ is fair and $n \ge \max\{d_w + 2 d_v,\; 2 d_w\}$, then $f$ is fair.
 - **Corollary:** If either $v$ or $w$ is fair and $n \ge d_v + d_w + \max\{d_v, d_w\}$, then $f$ is fair.
@@ -28,11 +32,18 @@ Section 4 concludes with two open questions:
 ## 2. Main Results
 
 Define the symmetric threshold
-$$N^*(d_v, d_w) \;:=\; \max\bigl\{\,2 d_v,\; 2 d_w,\; d_v + d_w + \min(d_v, d_w)\,\bigr\}.$$
+
+$$
+N^*(d_v, d_w) \;:=\; \max\bigl\{\,2 d_v,\; 2 d_w,\; d_v + d_w + \min(d_v, d_w)\,\bigr\}.
+$$
 
 ### Theorem 1 (Sharp Two-Block Factorization Splitting)
 Let $v, w$ be 0–1 polynomials of exact degrees $d_v, d_w$ with $v(0) = w(0) = 1$ and $(d_v, d_w) \neq (0, 0)$, and let $n \ge N^*(d_v, d_w)$ and $s = n - d_w$. Then $s > d_v$, $f(x) = x^s w(x) + v(x)$ is a 0–1 polynomial of degree $n$, and **every** normalized nonnegative factorization $f = gh$ splits cleanly across the gap: up to swapping $g$ and $h$, we have $\deg g \le \min(d_v, d_w)$ and
-$$h(x) = h_0(x) + x^s h_1(x), \qquad v(x) = g(x) h_0(x), \qquad w(x) = g(x) h_1(x),$$
+
+$$
+h(x) = h_0(x) + x^s h_1(x), \qquad v(x) = g(x) h_0(x), \qquad w(x) = g(x) h_1(x),
+$$
+
 with $h_0, h_1$ having nonnegative coefficients and $h_0(0) = 1$.
 
 ### Corollaries Answering Both Open Questions
@@ -43,7 +54,11 @@ with $h_0, h_1$ having nonnegative coefficients and $h_0(0) = 1$.
 ### Theorem 2 (Exact Sharpness of $N^*(d_v, d_w)$)
 The splitting threshold $N^*(d_v, d_w)$ cannot be lowered by even $1$ in any regime:
 - **Middle regime ($d_v \ge d_w \ge 2,\; d_v < 2 d_w$, where $N^* = d_v + 2 d_w$):**
-  $$g(x) = 1 + x^{d_w - 1}, \qquad h(x) = 1 + x^{d_v} + x^{d_v + d_w}$$
+
+$$
+g(x) = 1 + x^{d_w - 1}, \qquad h(x) = 1 + x^{d_v} + x^{d_v + d_w}
+$$
+
   multiply to $f(x) = (1 + x^{d_w - 1} + x^{d_v}) + x^{d_v + d_w - 1}(1 + x + x^{d_w})$ of degree $n = N^* - 1$, where $g(1) = 2 \nmid 3 = v(1)$.
 - **Lower-dominant regime ($d_v \ge 2 d_w,\; d_v \ge 2$, where $N^* = 2 d_v$):**
   $g(x) = 1 + x^{d_v - 1}$ (for $d_w = 0$) or $g(x) = 1 + x^{d_v - d_w - 1} + x^{d_v - 1}$ (for $d_w \ge 1, d_v \ge d_w + 2$) with $h(x) = 1 + x^{d_v}$ yields degree $n = 2 d_v - 1 = N^* - 1$ with $g \nmid v$.

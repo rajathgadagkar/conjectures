@@ -8,9 +8,17 @@
 ## 1. Problem Statement
 
 For a finite group $G$, define
-$$S(G) = \sum_{H \le G} |\operatorname{Aut}(H)| \qquad\text{and}\qquad f(G) = \frac{S(G)}{|G|}.$$
+
+$$
+S(G) = \sum_{H \le G} |\operatorname{Aut}(H)| \qquad\text{and}\qquad f(G) = \frac{S(G)}{|G|}.
+$$
+
 By the Gauss totient identity, the cyclic subgroups $H \in C(G)$ contribute $\sum_{H \in C(G)} \varphi(|H|) = |G|$, so
-$$f(G) = 1 + \frac{1}{|G|} \sum_{H \le G,\; H \notin C(G)} |\operatorname{Aut}(H)|.$$
+
+$$
+f(G) = 1 + \frac{1}{|G|} \sum_{H \le G,\; H \notin C(G)} |\operatorname{Aut}(H)|.
+$$
+
 Moreover, $f$ is multiplicative on direct products of groups of coprime orders: $f(G_1 \times G_2) = f(G_1)f(G_2)$ whenever $\gcd(|G_1|, |G_2|) = 1$.
 
 At the end of Remark 3.4 of `arXiv:2611.34371v1`, Tărnăuceanu posed:
@@ -25,14 +33,32 @@ We resolve the discreteness question in the **negative** and establish explicit 
 
 ### Theorem 1 (Exact Closed Form for All Rank-2 Abelian $p$-Groups)
 For every prime $p$ and all integers $a \ge b \ge 1$,
-$$S(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = p^{a+b} L(p, b) - C(p, b), \qquad f(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = L(p, b) - \frac{C(p, b)}{p^{a+b}},$$
+
+$$
+S(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = p^{a+b} L(p, b) - C(p, b), \qquad f(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = L(p, b) - \frac{C(p, b)}{p^{a+b}},
+$$
+
 where
-$$L(p, b) = 1 + (p - 1) \sum_{s=1}^{b} p^{2s - 1} = 1 + \frac{p(p^{2b} - 1)}{p + 1} \in \mathbb{Z}_{>0},$$
-$$C(p, b) = (p - 1) \sum_{s=1}^{b} p^{4s - 3} = \frac{p(p^{4b} - 1)}{(p + 1)(p^2 + 1)} \in \mathbb{Z}_{>0}.$$
+
+$$
+L(p, b) = 1 + (p - 1) \sum_{s=1}^{b} p^{2s - 1} = 1 + \frac{p(p^{2b} - 1)}{p + 1} \in \mathbb{Z}_{>0},
+$$
+
+$$
+C(p, b) = (p - 1) \sum_{s=1}^{b} p^{4s - 3} = \frac{p(p^{4b} - 1)}{(p + 1)(p^2 + 1)} \in \mathbb{Z}_{>0}.
+$$
+
 In particular, for $b = 1$:
-$$f(\mathbb{Z}_{p^a} \times \mathbb{Z}_p) = (p^2 - p + 1) - \frac{p - 1}{p^a},$$
+
+$$
+f(\mathbb{Z}_{p^a} \times \mathbb{Z}_p) = (p^2 - p + 1) - \frac{p - 1}{p^a},
+$$
+
 and for $p = 2, b = 1$:
-$$f(\mathbb{Z}_{2^a} \times \mathbb{Z}_2) = 3 - \frac{1}{2^a} \qquad (a \ge 1).$$
+
+$$
+f(\mathbb{Z}_{2^a} \times \mathbb{Z}_2) = 3 - \frac{1}{2^a} \qquad (a \ge 1).
+$$
 
 ### Corollary 2 (Non-Discreteness and Infinite Families of Accumulation Points)
 1. **$\operatorname{Im}(f)$ is not discrete in $[1, \infty)$:** $f(\mathbb{Z}_{2^a} \times \mathbb{Z}_2) = 3 - 2^{-a}$ increases strictly to $3$, so $3 \in \operatorname{Im}(f)'$.
@@ -41,7 +67,11 @@ $$f(\mathbb{Z}_{2^a} \times \mathbb{Z}_2) = 3 - \frac{1}{2^a} \qquad (a \ge 1).$
 
 ### Theorem 3 (Infinite Cantor–Bendixson Rank $\ge \omega$)
 Let $X^{(0)} = X$ and $X^{(r+1)} = (X^{(r)})'$ be the iterated Cantor–Bendixson derived sets of $X \subseteq \mathbb{R}$. For every integer $r \ge 1$, any $r$ pairwise distinct primes $p_1, \dots, p_r$, and any integers $b_1, \dots, b_r \ge 1$,
-$$\prod_{i=1}^{r} L(p_i, b_i) \in \operatorname{Im}(f)^{(r)}.$$
+
+$$
+\prod_{i=1}^{r} L(p_i, b_i) \in \operatorname{Im}(f)^{(r)}.
+$$
+
 Hence every finite derived set $\operatorname{Im}(f)^{(r)}$ is infinite, and the Cantor–Bendixson rank of $\operatorname{Im}(f)$ is at least $\omega$.
 
 ---
@@ -51,7 +81,11 @@ Hence every finite derived set $\operatorname{Im}(f)^{(r)}$ is infinite, and the
 ### Step 1: Automorphism Orders of $\mathbb{Z}_{p^r} \times \mathbb{Z}_{p^s}$ ($r \ge s \ge 1$)
 An endomorphism $\phi$ of $\mathbb{Z}_{p^r} \times \mathbb{Z}_{p^s}$ is uniquely determined by $\phi(1, 0) = (u, w)$ and $\phi(0, 1) = (p^{r-s} v, t)$ with $u \in \mathbb{Z}_{p^r}$ and $v, w, t \in \mathbb{Z}_{p^s}$ (because $\phi(0, 1)$ must have order dividing $p^s$). Such $\phi$ is an automorphism iff its reduction modulo $p$ lies in $\operatorname{GL}_2(\mathbb{F}_p)$:
 - If $r = s$, reduction modulo $p$ maps onto $\operatorname{GL}_2(\mathbb{F}_p)$ with kernel of size $p^{4(r-1)}$, giving
-  $$|\operatorname{Aut}(\mathbb{Z}_{p^r} \times \mathbb{Z}_{p^r})| = p^{4(r-1)}(p^2 - 1)(p^2 - p) = p^{4r - 3}(p - 1)^2(p + 1).$$
+
+$$
+|\operatorname{Aut}(\mathbb{Z}_{p^r} \times \mathbb{Z}_{p^r})| = p^{4(r-1)}(p^2 - 1)(p^2 - p) = p^{4r - 3}(p - 1)^2(p + 1).
+$$
+
 - If $r > s$, the upper-right entry $p^{r-s} v \equiv 0 \pmod p$, so the reduced matrix is lower-triangular and invertible iff $p \nmid u$ and $p \nmid t$. This gives $p^{r-1}(p-1) \cdot p^s \cdot p^s \cdot p^{s-1}(p-1) = p^{r + 3s - 2}(p - 1)^2$ automorphisms.
 
 ### Step 2: Counting Subgroups of Type $(s + d, s)$ in $G = \mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}$
@@ -65,14 +99,29 @@ By the correspondence theorem, subgroups $H \le G$ of type $(s + d, s)$ correspo
 ### Step 3: Exact Telescoping of the Layer Sum
 For fixed $1 \le s \le b$, let $\Sigma_s = \sum_{d=0}^{a-s} N_{a,b}(s+d, s)\,|\operatorname{Aut}(\mathbb{Z}_{p^{s+d}} \times \mathbb{Z}_{p^s})|$.
 - **Range $0 \le d \le B$:** Both $d = 0$ and $1 \le d \le B$ yield the identical term $(p - 1)^2(p + 1)p^{4s - 3 + 2d} = (p - 1)(p^2 - 1)p^{4s - 3 + 2d}$. Summing over $d = 0, \dots, B$:
-  $$\Sigma_s^{(1)} = (p - 1)\bigl(p^{4s - 3 + 2(B + 1)} - p^{4s - 3}\bigr) = (p - 1)\bigl(p^{2b + 2s - 1} - p^{4s - 3}\bigr).$$
+
+$$
+\Sigma_s^{(1)} = (p - 1)\bigl(p^{4s - 3 + 2(B + 1)} - p^{4s - 3}\bigr) = (p - 1)\bigl(p^{2b + 2s - 1} - p^{4s - 3}\bigr).
+$$
+
 - **Range $B + 1 \le d \le a - s$:** Writing $d = B + 1 + i$ ($0 \le i < a - b$), each term is $p^B \cdot p^{4s + B + 1 + i - 2}(p - 1)^2 = (p - 1)^2 p^{2b + 2s - 1 + i}$. Summing over $i = 0, \dots, a - b - 1$:
-  $$\Sigma_s^{(2)} = (p - 1)\bigl(p^{2b + 2s - 1 + (a - b)} - p^{2b + 2s - 1}\bigr) = (p - 1)\bigl(p^{a + b + 2s - 1} - p^{2b + 2s - 1}\bigr).$$
+
+$$
+\Sigma_s^{(2)} = (p - 1)\bigl(p^{2b + 2s - 1 + (a - b)} - p^{2b + 2s - 1}\bigr) = (p - 1)\bigl(p^{a + b + 2s - 1} - p^{2b + 2s - 1}\bigr).
+$$
+
 - **Cancellation:** Adding $\Sigma_s^{(1)} + \Sigma_s^{(2)}$ cancels $(p - 1)p^{2b + 2s - 1}$ identically:
-  $$\Sigma_s = (p - 1)\bigl(p^{a + b + 2s - 1} - p^{4s - 3}\bigr).$$
+
+$$
+\Sigma_s = (p - 1)\bigl(p^{a + b + 2s - 1} - p^{4s - 3}\bigr).
+$$
 
 Summing over $s = 1, \dots, b$ and adding the cyclic contribution $|G| = p^{a+b}$ gives
-$$S(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = p^{a+b}\left(1 + (p - 1)\sum_{s=1}^{b} p^{2s - 1}\right) - (p - 1)\sum_{s=1}^{b} p^{4s - 3} = p^{a+b} L(p, b) - C(p, b),$$
+
+$$
+S(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = p^{a+b}\left(1 + (p - 1)\sum_{s=1}^{b} p^{2s - 1}\right) - (p - 1)\sum_{s=1}^{b} p^{4s - 3} = p^{a+b} L(p, b) - C(p, b),
+$$
+
 proving Theorem 1 and Corollary 2.
 
 ### Step 4: Induction for Cantor–Bendixson Rank $\ge \omega$

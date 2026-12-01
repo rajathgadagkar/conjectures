@@ -12,7 +12,10 @@
 Let $q = 2^m \ge 4$. A $3 \times (q + 2)$ matrix $G \in \mathbb{F}_q^{3 \times (q + 2)}$ generates a $q$-ary $[q + 2, 3, q]$ MDS code if and only if its columns are nonzero scalar multiples $d_j \mathbf{p}_j$ ($d_j \in \mathbb{F}_q^*$) of the homogeneous coordinates of a **hyperoval** $\mathcal{O} = \{\mathbf{p}_0, \dots, \mathbf{p}_{q+1}\} \subset \operatorname{PG}(2, q)$ (no three points collinear).
 
 Because row operations $G \mapsto A G$ ($A \in \operatorname{GL}(3, q)$) preserve both the code and Euclidean self-orthogonality $(A G)(A G)^T = A (G G^T) A^T = 0$, a hyperoval $\mathcal{O}$ supports a self-orthogonal MDS code if and only if there exist nonzero weights $w_j = d_j^2 \in \mathbb{F}_q^*$ (unique square root $d_j = w_j^{q/2}$ in characteristic $2$) satisfying
-$$\sum_{j=0}^{q+1} w_j \, \mathbf{p}_j \mathbf{p}_j^T = 0.$$
+
+$$
+\sum_{j=0}^{q+1} w_j \, \mathbf{p}_j \mathbf{p}_j^T = 0.
+$$
 
 ---
 
@@ -21,7 +24,11 @@ $$\sum_{j=0}^{q+1} w_j \, \mathbf{p}_j \mathbf{p}_j^T = 0.$$
 **Theorem 1.** *Over any field $F$ of characteristic $2$, no $[q+2, 3]$ Euclidean self-orthogonal MDS code can arise from a regular hyperoval (conic plus nucleus).*
 
 *Proof.* After a $\operatorname{GL}(3, F)$ row operation, the columns have the form $d_0(1,0,0)^T$, $d_1(0,1,0)^T$, $d_2(0,0,1)^T$, and $d_t(t^2, t, 1)^T$ ($t \in \mathbb{F}_q^*$), with all $d_j \neq 0$. The $(2,2)$ and $(1,3)$ entries of $G G^T = 0$ give
-$$(G G^T)_{2,2} = d_1^2 + \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0, \qquad (G G^T)_{1,3} = \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0.$$
+
+$$
+(G G^T)_{2,2} = d_1^2 + \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0, \qquad (G G^T)_{1,3} = \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0.
+$$
+
 Adding in characteristic $2$ yields $d_1^2 = 0 \implies d_1 = 0$, contradicting MDS. By Segre's theorem (every hyperoval in $\operatorname{PG}(2, 4)$ and $\operatorname{PG}(2, 8)$ is regular), Conjecture 1 holds for $q = 4$ and $q = 8$. $\square$
 
 ---

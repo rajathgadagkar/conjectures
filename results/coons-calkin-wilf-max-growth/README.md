@@ -15,9 +15,17 @@ For integers $\ell \ge 2$ and $k \ge 0$, let $b_{k,\ell}(n)$ count the partition
 
 1. **Exact Finite-Interval Maximum & Affirmative Resolution of CW2 (All $\ell \ge 2$):**
    Define the generalized Fibonacci sequence $A_\ell(0) = 1$, $A_\ell(1) = \ell$, $A_\ell(m+2) = (\ell - 1)(A_\ell(m+1) + A_\ell(m))$. We prove that for every $\ell \ge 2$ and every $m \ge 0$,
-   $$\max_{0 \le n < \ell^{m+1}} b_{\ell^2 - 2, \ell}(n) = A_\ell(m),$$
+
+$$
+\max_{0 \le n < \ell^{m+1}} b_{\ell^2 - 2, \ell}(n) = A_\ell(m),
+$$
+
    attained exactly at $n_m = \ell q_m$, where $q_m$ has alternating base-$\ell$ digits $(\ell - 1, \ell - 2, \ell - 1, \ell - 2, \dots)_\ell$. This determines the exact maximal order
-   $$\limsup_{n \to \infty} \frac{\log b_{\ell^2 - 2, \ell}(n)}{\log n} = \log_\ell\!\left(\frac{\ell - 1 + \sqrt{\ell^2 + 2\ell - 3}}{2}\right) < 1,$$
+
+$$
+\limsup_{n \to \infty} \frac{\log b_{\ell^2 - 2, \ell}(n)}{\log n} = \log_\ell\!\left(\frac{\ell - 1 + \sqrt{\ell^2 + 2\ell - 3}}{2}\right) < 1,
+$$
+
    and via the exact polynomial identity $(\ell^2 + \ell - 1)^2 - (\ell - 1)(\ell + 1)(\ell^2 + 2\ell) = 1$, establishes the elementary bound $(\ell + 1)^m b_{k,\ell}(n) \le 2(\ell^2 + \ell - 1)^m$ for all $k \le \ell^2 - 2$ and $n < \ell^{m+1}$. Since $b_{\ell^2-1,\ell}(n) = \lfloor n/\ell \rfloor + 1$, $k = \ell^2 - 1$ is indeed the exact threshold for linear maximum growth.
 
 2. **Refutation of Limit-Inferior Strict Monotonicity (All $\ell \ge 2$):**

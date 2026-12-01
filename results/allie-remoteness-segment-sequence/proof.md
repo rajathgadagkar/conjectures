@@ -12,20 +12,35 @@
 Let $D = (\ell_1, \dots, \ell_k)$ be a sequence of positive integers (segment lengths). A **$D$-tree** is a tree whose edge-disjoint maximal paths between non-degree-$2$ vertices (leaves and branch vertices) have lengths $\ell_1, \dots, \ell_k$. Its order is $n = 1 + \sum_{i=1}^k \ell_i$.
 
 For a vertex $v \in V(T)$, the **transmission** of $v$ is $\sigma_T(v) = \sum_{u \in V(T)} d_T(v, u)$, and the **remoteness** of $T$ is
-$$\rho(T) = \frac{1}{n - 1} \max_{v \in V(T)} \sigma_T(v).$$
+
+$$
+\rho(T) = \frac{1}{n - 1} \max_{v \in V(T)} \sigma_T(v).
+$$
+
 Since $n$ depends only on $D$, minimizing $\rho(T)$ is equivalent to minimizing the maximum transmission $M(T) = \max_{v \in V(T)} \sigma_T(v)$.
 
 Define the constant base contribution
-$$C(D) = \sum_{i=1}^k \frac{\ell_i(\ell_i + 1)}{2}.$$
+
+$$
+C(D) = \sum_{i=1}^k \frac{\ell_i(\ell_i + 1)}{2}.
+$$
+
 For any $D$-tree $T$, let $T_1$ be the unique starlike $D$-tree (all $k$ segments incident to a single branch vertex $v_0$). At a leaf at the end of a longest segment of length $\ell_{\max}$,
-$$M(T_1) = C(D) + \ell_{\max}\left(\sum_{i=1}^k \ell_i - \ell_{\max}\right).$$
+
+$$
+M(T_1) = C(D) + \ell_{\max}\left(\sum_{i=1}^k \ell_i - \ell_{\max}\right).
+$$
 
 ---
 
 ## 2. Counterexample Sequence and Explicit $(8, 3)$-$D$-Tree $T^*$
 
 Consider the $14$-segment sequence
-$$D = (500,\ 100,\ 10, 10, 10, 10, 10,\ 1, 1, 1, 1, 1, 1, 1)$$
+
+$$
+D = (500,\ 100,\ 10, 10, 10, 10, 10,\ 1, 1, 1, 1, 1, 1, 1)
+$$
+
 with $k = 14$, $M = \sum_{i=1}^{14} \ell_i = 657$, $n = 658$, and $C(D) = 130{,}582$.
 
 Construct the $(8, 3)$-$D$-tree $T^*$ with **three** branch vertices $u, v, w$ (degrees $8, 4, 4$):
@@ -48,7 +63,10 @@ Thus $M(T^*) = \mathbf{201{,}252}$ and $\rho(T^*) = \frac{201{,}252}{657} = \fra
 
 ### 3.1. Unique Starlike $D$-Tree $T_1$
 The longest segment has length $500$, giving
-$$M(T_1) = 130{,}582 + 500 \cdot (657 - 500) = 130{,}582 + 78{,}500 = \mathbf{209{,}082} > 201{,}252.$$
+
+$$
+M(T_1) = 130{,}582 + 500 \cdot (657 - 500) = 130{,}582 + 78{,}500 = \mathbf{209{,}082} > 201{,}252.
+$$
 
 ### 3.2. All $(\Delta, 2)$-$D$-Trees
 A $(\Delta, 2)$-$D$-tree has two branch vertices $x, y$ joined by one internal segment of length $L \in D$, with the remaining $13$ segments partitioned into pendent sets $A$ (at $x$, total length $W_A$) and $B$ (at $y$, total length $W_B$, with $W_A + W_B = 657 - L$).

@@ -25,9 +25,17 @@ In [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048), Liu proved that no $[
 
 ### 1. Theorem 1 — Regular Hyperoval Obstruction (All Even $q \ge 4$, hence $q \in \{4, 8\}$)
 Any $3 \times (q + 2)$ generator matrix $G$ of a $[q + 2, 3]$ MDS code has columns scaling a hyperoval $\mathcal{O} \subset \operatorname{PG}(2, q)$. Left multiplication by $A \in \operatorname{GL}(3, q)$ preserves both the code and Euclidean self-orthogonality $(AG)(AG)^T = A(G G^T)A^T = 0$. If $\mathcal{O}$ is a **regular hyperoval** (conic + nucleus), we may put the columns in standard form
-$$d_0(1,0,0)^T,\quad d_1(0,1,0)^T,\quad d_2(0,0,1)^T,\quad d_t(t^2, t, 1)^T \quad (t \in \mathbb{F}_q^*),$$
+
+$$
+d_0(1,0,0)^T,\quad d_1(0,1,0)^T,\quad d_2(0,0,1)^T,\quad d_t(t^2, t, 1)^T \quad (t \in \mathbb{F}_q^*),
+$$
+
 with all $d_j \in \mathbb{F}_q^*$. Then:
-$$(G G^T)_{2,2} = d_1^2 + \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0, \qquad (G G^T)_{1,3} = \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0.$$
+
+$$
+(G G^T)_{2,2} = d_1^2 + \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0, \qquad (G G^T)_{1,3} = \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0.
+$$
+
 Adding the two equations in characteristic $2$ forces $d_1^2 = 0 \implies d_1 = 0$, contradicting MDS. Because every hyperoval in $\operatorname{PG}(2, 4)$ and $\operatorname{PG}(2, 8)$ is regular, Conjecture 1 holds for $q = 4$ and $q = 8$.
 
 ### 2. Theorem 2 — Minimal Counterexample at $q = 16$ (Lunelli–Sce Hyperoval)
@@ -41,7 +49,11 @@ satisfies $G_{16} G_{16}^T = 0$ and has all $\binom{18}{3} = 816$ $3 \times 3$ m
 
 ### 3. Theorem 3 — Explicit Infinite Family for All Odd $m \ge 5$ ($q = 2^m$)
 For every odd $m \ge 5$ ($q \in \{32, 128, 512, 2048, \dots\}$), take the translation hyperoval
-$$\mathcal{O} = \{(1,0,0), (0,1,0), (0,0,1)\} \cup \{(t^4, t, 1) : t \in \mathbb{F}_q^*\}$$
+
+$$
+\mathcal{O} = \{(1,0,0), (0,1,0), (0,0,1)\} \cup \{(t^4, t, 1) : t \in \mathbb{F}_q^*\}
+$$
+
 with closed-form squared column weights $w_0 = w_1 = w_2 = 1$ and $w_t = 1 + t^{-8} + t^{-2}$ ($d_t = w_t^{q/2}$):
 - **Non-vanishing weights:** Setting $u = t^{-2}$, $\operatorname{Tr}(1 + u^4 + u) = \operatorname{Tr}(1) + \operatorname{Tr}(u) + \operatorname{Tr}(u) = m \bmod 2 = 1 \neq 0$, so $w_t \neq 0$ for all $t \in \mathbb{F}_q^*$.
 - **MDS property:** Because $2 \nmid m$, $\mathbb{F}_4 \not\subseteq \mathbb{F}_{2^m}$, so $x^2 + xy + y^2 \neq 0$ for all $x, y \in \mathbb{F}_q^*$ and every curve triple has determinant $xy(x+y)(x^2+xy+y^2) \neq 0$.

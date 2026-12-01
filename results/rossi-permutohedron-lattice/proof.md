@@ -48,6 +48,10 @@ Inserting $b$ between $a_r$ and $a_{r+1}$ produces $(a_1, \dots, a_r, b, a_{r+1}
 
 **Theorem 3.** *Let $d_{\min}(n)$ be the minimum dimension $d$ such that $(S_n, 2\delta)$ embeds isometrically into $\{0, 1\}^d$.*
 1. **Universal exponential lower bound ($n \ge 2$):** Let $M_n$ be the $n! \times (2^n - 2)$ centered cut-incidence matrix. Its column space is the direct sum $\bigoplus_{k=1}^{n-1} U_k^0$ of mean-zero functions of the $k$-prefix $P_k(\rho)$ (directness follows in 3 lines by applying $s_k$ across edges of the connected Johnson graph $J(n, k)$), so $\operatorname{rank}(M_n) = \sum_{k=1}^{n-1}(\binom{n}{k} - 1) = 2^n - n - 1$. For any isometric embedding $\phi : (S_n, 2\delta) \hookrightarrow \{0, 1\}^d$ with $\phi(\mathrm{id}) = \mathbf{0}$, binary coordinates satisfy $\|\phi(\rho) - \phi(\rho')\|_2^2 = \|\phi(\rho) - \phi(\rho')\|_1 = 2\delta(\rho, \rho')$, so $V V^\top = G_n = M_n M_n^\top$ and hence
-   $$d \;\ge\; \operatorname{rank}(V) \;=\; \operatorname{rank}(G_n) \;=\; \operatorname{rank}(M_n) \;=\; 2^n - n - 1.$$
+
+$$
+d \;\ge\; \operatorname{rank}(V) \;=\; \operatorname{rank}(G_n) \;=\; \operatorname{rank}(M_n) \;=\; 2^n - n - 1.
+$$
+
 2. **Equidistant Star-vs-Triangle Lemma:** Embedding $2 \cdot K_m$ into $\{0, 1\}^d$ with one point at $\mathbf{0}$ yields $m - 1$ distinct $2$-subsets of $[d]$ with pairwise intersection $1$, which form either a star ($d \ge m$) or a triangle ($m - 1 \le 3$, $d \ge 3$). Hence $d_{\mathrm{eq}}(4) = 3$ (via $\{000, 011, 101, 110\}$) and $d_{\mathrm{eq}}(m) = m$ for all $m \ne 4$.
 3. **Strict compression and exact value at $n = 4$:** Encoding $\rho_1$ and $\rho_4$ via the $3$-bit regular tetrahedron and $\{\rho_1, \rho_2\}$ via the $6$-bit one-hot vector embeds $(S_4, 2\delta)$ isometrically into $\{0, 1\}^{12}$, beating $2^4 - 2 = 14$ by $2$. Exhaustive classification of all $99$ metric halfspaces of $(S_4, 2\delta)$ shows that all $45$ lying in $\operatorname{col}(M_4)$ are single-layer ($7$ on $k=1$, $31$ on $k=2$, $7$ on $k=3$), forcing $d_{\min}(4) = d_{\mathrm{eq}}(4) + d_{\mathrm{eq}}(6) + d_{\mathrm{eq}}(4) = 3 + 6 + 3 = 12$. Together with $d_{\min}(2) = 2$ and $d_{\min}(3) = 6$ (total distance $48 > 5 \cdot 9 = 45$), this determines $d_{\min}(n)$ exactly for all $n \le 4$.

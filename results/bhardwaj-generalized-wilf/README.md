@@ -12,14 +12,21 @@
 ## 1. Problem Statement & Prior Bounds
 
 For a proper numerical semigroup $T \subsetneq \mathbb{N}$ with Frobenius number $F(T) = \max(\mathbb{N} \setminus T)$ and gap set $\mathcal{H}(T) = \mathbb{N} \setminus T$, the **$T$-graded generalized numerical semigroup** in $\mathbb{N}^d$ is
-$$S_T^d := \bigl\{ \mathbf{x} = (x_1, \dots, x_d) \in \mathbb{N}^d \mid x_1 + \dots + x_d \in T \bigr\}.$$
+
+$$
+S_T^d := \bigl\{ \mathbf{x} = (x_1, \dots, x_d) \in \mathbb{N}^d \mid x_1 + \dots + x_d \in T \bigr\}.
+$$
+
 Its invariants are:
 - **Genus:** $g(S_T^d) = \sum_{h \in \mathcal{H}(T)} \binom{h + d - 1}{d - 1}$
 - **Non-gaps below gaps:** $n(S_T^d) = \sum_{s \in T \cap [0, F(T)]} \binom{s + d - 1}{d - 1}$
 - **Embedding dimension:** $e(S_T^d) = \sum_{a \in \operatorname{Msg}(T)} \binom{a + d - 1}{d - 1}$
 
 The **Generalized Wilf's Conjecture** (Cisto et al., 2020; Conjecture 5.1 of `arXiv:2611.20086v1`) states that
-$$\bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d\, g(S_T^d).$$
+
+$$
+\bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d\, g(S_T^d).
+$$
 
 In Section 5.1 of `arXiv:2611.20086v1`, Bhardwaj, Cisto, and Deshpande proved this for two-generated $T = \langle a, b \rangle$ in two restricted regimes:
 - **Theorem 5.5:** $d = 2$ only (via exact closed-form cubic polynomial analysis in $a, b$).
@@ -33,16 +40,27 @@ We completely eliminate all restrictions on $d$, $a$, $b$, and the embedding dim
 
 ### Theorem 1 (Universal Gap-Nongap Shift Lemma)
 For **any** proper numerical semigroup $T \subsetneq \mathbb{N}$ (symmetric or not), write $T \cap [0, F(T)] = \{s_1 < s_2 < \dots < s_n\}$ and $\mathcal{H}(T) = \{h_1 < h_2 < \dots < h_g\}$. Then for every $1 \le i \le n$,
-$$h_i \;\le\; s_i + 1.$$
+
+$$
+h_i \;\le\; s_i + 1.
+$$
 
 ### Theorem 2 (Sharp Binomial Ratio Bound)
 For **every** symmetric numerical semigroup $T \subsetneq \mathbb{N}$ and **every** dimension $d \ge 1$,
-$$g(S_T^d) \;\le\; d \cdot n(S_T^d),$$
+
+$$
+g(S_T^d) \;\le\; d \cdot n(S_T^d),
+$$
+
 with equality if and only if $d = 1$ or $T = \langle 2, 3 \rangle$.
 
 ### Theorem 3 (Unconditional Generalized Wilf for All Symmetric-Graded $S_T^d$)
 For **every** symmetric numerical semigroup $T \subsetneq \mathbb{N}$ and **every** dimension $d \ge 1$,
-$$\bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d^2\, n(S_T^d) \;\ge\; d\, g(S_T^d).$$
+
+$$
+\bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d^2\, n(S_T^d) \;\ge\; d\, g(S_T^d).
+$$
+
 In particular, $S_{\langle a, b \rangle}^d$ satisfies both the Generalized and Extended Wilf's conjectures for **all** $d \ge 1$ and **all** coprime $2 \le a < b$.
 
 ---

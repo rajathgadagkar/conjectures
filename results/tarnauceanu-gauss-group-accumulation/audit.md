@@ -51,3 +51,4 @@
 - [Typeset Paper (`paper.pdf`)](paper.pdf) · [LaTeX Source (`paper.tex`)](paper.tex)
 - [Lean 4 Formalization (`GaussGroupAccumulation.lean`)](GaussGroupAccumulation.lean)
 - [Python Verifier (`verify.py`)](verify.py)
+- Diagram: [`../../assets/gauss_group_accumulation.svg`](../../assets/gauss_group_accumulation.svg)

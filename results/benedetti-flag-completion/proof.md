@@ -13,7 +13,11 @@ We construct a pure normal $3$-dimensional simplicial complex $\Delta_0$ on $32$
 
 ### Step 1: $13$-Vertex Triangulated $2$-Disk $D^2$
 Take the three bounded triangular faces $(0, 1, 2)$, $(0, 1, 3)$, and $(0, 2, 3)$ of a planar $K_4$ on $\{0, 1, 2, 3\}$. Inside each face $(a, b, c)$, insert an internal triangle $(u, v, w)$ (using $(4, 5, 6)$, $(7, 8, 9)$, $(10, 11, 12)$ respectively) and triangulate the annulus into $7$ triangles:
-$$(a, b, u),\ (b, c, v),\ (c, a, w),\ (a, u, w),\ (b, u, v),\ (c, v, w),\ (u, v, w).$$
+
+$$
+(a, b, u),\ (b, c, v),\ (c, a, w),\ (a, u, w),\ (b, u, v),\ (c, v, w),\ (u, v, w).
+$$
+
 This $2$-disk $D^2$ ($13$ vertices, $21$ triangles) contains all $6$ edges of $K_4$, contains none of the $4$ triangles of $K_4$, and every vertex $v \in \{4, \dots, 12\}$ is adjacent to at most $2$ vertices of $\{0, 1, 2, 3\}$.
 
 ### Step 2: Subdivided Prism $3$-Ball $\Delta_0 = D^2 \times [0, 1]$

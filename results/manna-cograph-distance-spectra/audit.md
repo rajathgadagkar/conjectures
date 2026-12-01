@@ -49,3 +49,13 @@
   4. Exact Lou–Lin diagnosis: $\det = 2ks^2(s - 1)^2 > 0$ and $m_G(s - 2) = k - 1 < k$ across tested $(k, s)$.
   5. Exact $3 \times 3$ quotient determinant identity and rank-$2$ minor $kst > 0$ across 4,356 $(k, s, r, t)$ quadruples.
   6. 66 exact divisor-parameterized Diophantine solutions across $s = 2, \dots, 10$.
+
+---
+
+## 4. Artifacts
+
+- [Mathematical Proof (`proof.md`)](proof.md)
+- [Typeset Paper (`paper.pdf`)](paper.pdf) · [LaTeX Source (`paper.tex`)](paper.tex)
+- [Lean 4 Formalization (`CographDistanceSpectra.lean`)](CographDistanceSpectra.lean)
+- [Python Verifier (`verify.py`)](verify.py)
+- Diagram: [`../../assets/cograph_distance_spectra.svg`](../../assets/cograph_distance_spectra.svg)

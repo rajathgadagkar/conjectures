@@ -52,3 +52,4 @@
 - [Typeset Paper (`paper.pdf`)](paper.pdf) · [LaTeX Source (`paper.tex`)](paper.tex)
 - [Lean 4 Formalization (`PermutohedronLattice.lean`)](PermutohedronLattice.lean)
 - [Python Verifier (`verify.py`)](verify.py)
+- Diagram: [`../../assets/permutohedron_lattice.svg`](../../assets/permutohedron_lattice.svg)

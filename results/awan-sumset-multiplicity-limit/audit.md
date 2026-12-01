@@ -54,3 +54,4 @@
 - [Typeset Paper (`paper.pdf`)](paper.pdf) · [LaTeX Source (`paper.tex`)](paper.tex)
 - [Lean 4 Formalization (`SumsetMultiplicityLimit.lean`)](SumsetMultiplicityLimit.lean)
 - [Python Verifier (`verify.py`)](verify.py)
+- Diagram: [`../../assets/sumset_multiplicity_limit.svg`](../../assets/sumset_multiplicity_limit.svg)

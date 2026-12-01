@@ -28,7 +28,11 @@ Here $\mathrm{AP}_3$ is an alternating path on $3$ edges ($4$ vertices), and $\m
 ## 3. Theorem 3 (Conjecture 4.22, $\ell = 4$): Matching Lower Bound $R_{\mathrm{ord}}(K_k, \mathrm{AP}_4) \ge \lceil 7k/2 \rceil - 3$ for All $k \ge 2$
 
 Define the explicit $7$-vertex ordered template $G_7$ on $\{0, \dots, 6\}$ with $10$ red edges:
-$$E_{\mathrm{red}}(G_7) = \{01, 02, 13, 14, 24, 25, 35, 36, 46, 56\}$$
+
+$$
+E_{\mathrm{red}}(G_7) = \{01, 02, 13, 14, 24, 25, 35, 36, 46, 56\}
+$$
+
 (and all remaining $11$ edges blue). Direct verification shows $G_7$ contains **no red $K_3$** and **no blue $\mathrm{AP}_4$**.
 
 For any $k \ge 2$, form the consecutive block blow-up of $G_7$ with block sizes $b_0, \dots, b_6 \in \{\lfloor (k-1)/2 \rfloor, \lceil (k-1)/2 \rceil\}$ (so every adjacent pair of blocks in $G_7$ has combined size $\le k - 1$, and $\sum_{i=0}^6 b_i = \lceil 7k/2 \rceil - 4$):

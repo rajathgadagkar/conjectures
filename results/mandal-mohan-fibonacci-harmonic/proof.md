@@ -10,7 +10,11 @@
 ## 1. Setup
 
 Let $F_1 = 1, F_2 = 1, F_3 = 2, \dots$ be the Fibonacci sequence and $L_n$ the Lucas sequence ($L_0 = 2, L_1 = 1$). Write the reduced fraction
-$$\sum_{i=1}^n \frac{1}{F_i^k} = \frac{U_{n,k}}{V_{n,k}}, \qquad \gcd(U_{n,k}, V_{n,k}) = 1.$$
+
+$$
+\sum_{i=1}^n \frac{1}{F_i^k} = \frac{U_{n,k}}{V_{n,k}}, \qquad \gcd(U_{n,k}, V_{n,k}) = 1.
+$$
+
 Then $S_{n,k} = \frac{n^k V_{n,k}}{U_{n,k}} \in \mathbb{N}$ if and only if $U_{n,k} \mid n^k$ (since $\gcd(U_{n,k}, V_{n,k}) = 1$). In particular, if $U_{n,k} > n^k$ then $S_{n,k} \notin \mathbb{N}$.
 
 Since $F_1 = F_2 = 1$:
@@ -37,17 +41,31 @@ Recall the exact $p$-adic valuations of Fibonacci numbers:
 
 ### 3.1. Exact $2$-adic Valuation of $V_{n,k}$
 For $n \ge 6$, let $h_2 \ge 0$ be the largest integer with $6 \cdot 2^{h_2} \le n$. Then $6 \cdot 2^{h_2}$ is the **unique** index $m \in \{1, \dots, n\}$ maximizing $\nu_2(F_m)$ (since $2 \cdot (6 \cdot 2^{h_2}) > n$ and $3 \cdot (6 \cdot 2^{h_2}) > n$). Hence the unique term of strictly largest $2$-adic denominator cannot cancel, giving
-$$\nu_2(V_{n,k}) = k(h_2 + 3), \qquad 2^{h_2 + 3} = \frac{4}{3}(6 \cdot 2^{h_2}) > \frac{2n}{3}.$$
+
+$$
+\nu_2(V_{n,k}) = k(h_2 + 3), \qquad 2^{h_2 + 3} = \frac{4}{3}(6 \cdot 2^{h_2}) > \frac{2n}{3}.
+$$
 
 ### 3.2. Exact $3$-adic Valuation of $V_{n,k}$ via Lucas Non-Cancellation
 For $n \ge 6$, let $h_3 \ge 0$ be the largest integer with $R := 4 \cdot 3^{h_3} \le n$. The indices in $\{1, \dots, n\}$ maximizing $\nu_3(F_m) = h_3 + 1$ are either $\{R\}$ alone (if $2R > n$) or $\{R, 2R\}$ (if $2R \le n < 3R$).
 - If $\{R\}$ is unique, $\nu_3(V_{n,k}) = k(h_3 + 1)$ immediately.
 - If both $R$ and $2R$ lie in $\{1, \dots, n\}$, their combined contribution is
-  $$\frac{1}{F_R^k} + \frac{1}{F_{2R}^k} = \frac{L_R^k + 1}{F_{2R}^k}.$$
+
+$$
+\frac{1}{F_R^k} + \frac{1}{F_{2R}^k} = \frac{L_R^k + 1}{F_{2R}^k}.
+$$
+
   By induction on $h \ge 0$, $L_{4 \cdot 3^h} \equiv 1 \pmod 3$ (base $L_4 = 7 \equiv 1 \pmod 3$, step $L_{3m} = L_m^3 - 3(-1)^m L_m \equiv L_m^3 \equiv 1 \pmod 3$). Therefore $L_R^k + 1 \equiv 1^k + 1 \equiv 2 \not\equiv 0 \pmod 3$, so no $3$-adic cancellation occurs! Thus in both cases,
-  $$\nu_3(V_{n,k}) = k(h_3 + 1), \qquad 3^{h_3 + 1} = \frac{3}{4}(4 \cdot 3^{h_3}) > \frac{n}{4}.$$
+
+$$
+\nu_3(V_{n,k}) = k(h_3 + 1), \qquad 3^{h_3 + 1} = \frac{3}{4}(4 \cdot 3^{h_3}) > \frac{n}{4}.
+$$
 
 ### 3.3. Conclusion for $n \ge 6$
 Since $U_{n,k} = V_{n,k} \sum_{i=1}^n F_i^{-k} > V_{n,k}$ and $\gcd(2, 3) = 1$,
-$$U_{n,k} > V_{n,k} \ge \left(2^{h_2 + 3} \cdot 3^{h_3 + 1}\right)^k > \left(\frac{2n}{3} \cdot \frac{n}{4}\right)^k = \left(\frac{n^2}{6}\right)^k \ge n^k$$
+
+$$
+U_{n,k} > V_{n,k} \ge \left(2^{h_2 + 3} \cdot 3^{h_3 + 1}\right)^k > \left(\frac{2n}{3} \cdot \frac{n}{4}\right)^k = \left(\frac{n^2}{6}\right)^k \ge n^k
+$$
+
 for every $n \ge 6$ and $k \ge 1$. Hence $U_{n,k} \nmid n^k$ and $S_{n,k} \notin \mathbb{N}$. $\blacksquare$

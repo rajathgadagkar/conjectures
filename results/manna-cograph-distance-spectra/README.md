@@ -10,14 +10,18 @@
 1. **Open Problem 14.2(i) — Refuted (No Spectral Gap Below $-2$):**  
    For every $m \ge 1$, the connected cograph $G_m = K_1 \vee (H_m \cup H_m)$ on $4m + 5$ vertices, where $H_m = K_1 \vee (mK_2 \cup K_1)$, has an exact distance eigenvalue $\lambda_m = -2 - \mu_m$, where $\mu_m$ is the unique root of $p_m(\mu) = \mu^3 - \mu^2 - (2m + 1)\mu + 1$ in $\left(\frac{1}{2m+2}, \frac{1}{2m+1}\right)$. Hence
 
-   $$-2 - \frac{1}{2m+1} < \lambda_m < -2 - \frac{1}{2m+2} < -2 \qquad (\forall m \ge 1),$$
+$$
+-2 - \frac{1}{2m+1} < \lambda_m < -2 - \frac{1}{2m+2} < -2 \qquad (\forall m \ge 1),
+$$
 
    proving that $-2$ is a left accumulation point of connected cograph distance eigenvalues and that no $\varepsilon > 0$ avoids $(-2 - \varepsilon, -2)$.
 
 2. **Open Problem 14.2(ii) — Sharpness Resolved & Lou–Lin Diagnosis:**  
    For every $k \ge 1$, $s \ge 2$, and positive integers $(r, t)$ satisfying the exact Diophantine equation
 
-   $$t(r - 2s + 2) = s(s - 1),$$
+$$
+t(r - 2s + 2) = s(s - 1),
+$$
 
    the connected cograph $G_{k,s,r,t} = K_r \vee (K_{s,\dots,s} \cup E_t)$ on $r + ks + t$ vertices has exact Dilworth number $\nabla(G_{k,s,r,t}) = k$ and exact distance eigenvalue multiplicity $m_{G_{k,s,r,t}}(s - 2) = k$ (for $\lambda = s - 2 \ge 0$, hence $\lambda \notin \{-1, -2\}$).
    - Setting $r = 2s - 1, t = s(s - 1)$ repairs Lou–Lin's defective $r = 1$ family, for which we prove $\det(Q_D - (s - 2)I) = 2ks^2(s - 1)^2 > 0$ and thus $m_G(s - 2) = k - 1 < k$ for all $k \ge 2, s \ge 2$.

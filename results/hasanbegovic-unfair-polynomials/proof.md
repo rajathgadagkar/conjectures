@@ -12,9 +12,16 @@
 Let $R$ be any linearly ordered commutative semiring (in particular $\mathbb{R}_{\ge 0}$ or $\mathbb{N}$). A polynomial $f(x) \in R[x]$ with $f(0) > 0$ is **unfair** if it admits a nontrivial factorization $f = g h$ in $R[x]$ with $\deg g, \deg h \ge 1$; otherwise $f$ is **fair** (nonnegatively irreducible).
 
 Given two polynomials $v, w \in R[x]$ with $v(0), w(0) > 0$, $\deg v = d_v$, $\deg w = d_w$, and an integer $n \ge d_v + d_w + 1$, form the two-block polynomial
-$$f(x) = x^{n - d_w} w(x) + v(x)$$
+
+$$
+f(x) = x^{n - d_w} w(x) + v(x)
+$$
+
 of degree $n$, whose coefficients vanish on the open gap $(d_v, n - d_w)$. Define the **sharp splitting threshold**
-$$N^*(d_v, d_w) := \max(2 d_v,\ 2 d_w,\ d_v + d_w + \min(d_v, d_w)).$$
+
+$$
+N^*(d_v, d_w) := \max(2 d_v,\ 2 d_w,\ d_v + d_w + \min(d_v, d_w)).
+$$
 
 ---
 
