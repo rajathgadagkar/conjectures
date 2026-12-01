@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Log-Concavity Failure for Pure $O$-Sequences in Every Codimension $r \ge 3$}
+\author{Rajath Gadagkar\\ \texttt{rajathgadagkar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Question~9(2) and Question~9(3) of Fabrizio Zanello (\emph{J.\ Commut.\ Algebra} 16 (2024), 245--256; \texttt{arXiv:2210.09447v2}) on the log-concavity of Stanley's pure $O$-sequences. First, for every codimension $r \ge 4$ and every Cohen--Macaulay type $t \ge 2$, we construct a single unified infinite family of non-log-concave pure $O$-sequences, establishing the exact threshold $t_0(r) = 2$ with zero gaps. Second, for codimension $r = 3$ and every type $t \ge 4$, we construct a balanced three-corner simplex-union family of non-log-concave pure $O$-sequences, eliminating all gaps for $t \ge 4$. Together with known results for $r \le 2$ and $t = 1$, this settles the log-concavity classification of pure $O$-sequences across all $(r,t) \in \mathbb{N}^2$ except the two finite pairs $(3,2)$ and $(3,3)$. All combinatorial, disjointness, and inequality proofs are formally verified in pure Lean~4 core.
+\end{abstract}
+
+\section{Introduction}
+A finite integer sequence $h = (1, h_1 = r, h_2, \dots, h_e = t)$ is a \emph{pure $O$-sequence} of codimension~$r$, socle degree~$e$, and type~$t$ if it counts the monomial divisors by degree of $t$ distinct monic monomials of degree~$e$ in $r$ variables $x_1,\dots,x_r$~\cite{Sta77}. A sequence is \emph{log-concave} if $h_i^2 \ge h_{i-1} h_{i+1}$ for all $1 \le i \le e-1$.
+
+In~\cite{Zan24}, Zanello proved that pure $O$-sequences are always log-concave for $t = 1$ in any codimension~$r$ (Proposition~7), and exhibited non-log-concave pure $O$-sequences for $(r,t) = (3,4)$ and for $r \ge 4$ with $2 \le t \le r+1$ (Theorem~8). He posed Question~9(2)--(3):
+\begin{enumerate}
+  \item[(2)] For any given $r \ge 3$, does log-concavity for pure $O$-sequences fail in type~$t$ for all $t$ large enough?
+  \item[(3)] What is the smallest $t_0 = t_0(r)$ such that log-concavity fails for pure $O$-sequences of codimension $r \ge 3$ and any type $t \ge t_0$, and do any gaps occur?
+\end{enumerate}
+
+Write $T_n = \binom{n+1}{2} = n(n+1)/2$. We use Zanello's elementary criterion (Lemma~3 of~\cite{Zan24}):
+\begin{lemma}\label{lem:z3}
+For all integers $k \ge 1$ and $a \ge 0$, $(T_{k+1}+a)^2 < (T_{k+2}+a)(T_k+a)$ if and only if $a > T_{k+1}$.
+\end{lemma}
+
+\section{Unified Family for Every $r \ge 4$ and Every $t \ge 2$}
+
+\begin{theorem}\label{thm:r4}
+For every codimension $r \ge 4$ and every type $t \ge 2$, let $d = t - 2 \ge 0$, $K = d + r + 10$, and $e = 3K$. The $t$ degree-$e$ monomials
+\[
+  F = x_1^K x_2^K x_3^{e - 2K}, \qquad
+  G_j = x_1^{e - d - r - 8} x_2^{4 + j} x_3^{4 + d - j} x_4^4 x_5 \cdots x_r \quad (0 \le j \le d)
+\]
+generate a pure $O$-sequence of codimension~$r$ and type~$t$ that fails log-concavity strictly at degree $e - (K - 1)$. Consequently, $t_0(r) = 2$ with zero gaps for every $r \ge 4$.
+\end{theorem}
+
+\begin{proof}
+Every variable $x_1,\dots,x_r$ divides $G_0$, so $h_1 = r$. Since $e - d - r - 8 = 2K + 2 > K$, the $t = d + 2$ generators are distinct of degree~$e$.
+
+Let $k \in \{K-2, K-1, K\}$ and let $m = x_1^{a_1}\cdots x_r^{a_r}$ have degree $e - k$. If $m \mid F$, then $a_1 \le K$. If $m \mid G_j$, then $a_2 \le 4+j$, $a_3 \le 4+d-j$ (so $a_2 + a_3 \le d + 8$), $a_4 \le 4$, and $\sum_{i=5}^r a_i \le r - 4$, whence
+\[
+  a_1 = (e - k) - \Bigl(a_2 + a_3 + a_4 + \sum_{i=5}^r a_i\Bigr) \ge 2K - (d + r + 8) = K + 2 > K.
+\]
+Hence the degree-$(e-k)$ divisor sets of $F$ and $\mathcal{G} = \{G_0,\dots,G_d\}$ are disjoint.
+
+Since $K \ge k$ and $e - 2K = K \ge k$, $F$ has exactly $\binom{k+2}{2} = T_{k+1}$ divisors of degree $e - k$. A degree-$(e-k)$ monomial $m$ divides some $G_j$ ($0 \le j \le d$) if and only if $a_4 \in \{0,\dots,4\}$, $a_5,\dots,a_r \in \{0,1\}$, and there exists $j \in [0,d]$ with $a_2 \le 4+j$ and $a_3 \le 4+d-j$ (since $a_1 \le e - k \le e - d - r - 8$ holds automatically). Such a $j$ exists iff $a_2 \le d+4$, $a_3 \le d+4$, and $a_2 + a_3 \le d + 8$. Subtracting the two disjoint corner triangles ($a_2 \ge d+5$ and $a_3 \ge d+5$, each of size $\binom{5}{2} = 10$) from the simplex $a_2 + a_3 \le d + 8$ gives $T_{d+9} - 20$ pairs. Thus $\mathcal{G}$ contributes the exact constant plateau
+\[
+  a_4(r, d) = 5 \cdot 2^{r-4}\bigl(T_{d+9} - 20\bigr) = \frac{5 \cdot 2^{r-4}}{2}(d^2 + 19d + 50)
+\]
+in degrees $e-K$, $e-(K-1)$, and $e-(K-2)$. Writing $s = r - 4 \ge 0$,
+\[
+  2a_4(r,d) - 2T_K = (5\cdot 2^s - 1)d^2 + \bigl(95\cdot 2^s - (2s + 29)\bigr)d + \bigl(250\cdot 2^s - (s+15)(s+14)\bigr) > 0
+\]
+for every $s \ge 0$ and $d \ge 0$ (by immediate induction on~$s$). Lemma~\ref{lem:z3} yields $h_{e-(K-1)}^2 < h_{e-K} h_{e-(K-2)}$.
+\end{proof}
+
+\section{Balanced Three-Corner Construction for $r = 3$ and Every $t \ge 4$}
+
+\begin{theorem}\label{thm:r3}
+For every type $t \ge 4$, there exists an infinite family of non-log-concave pure $O$-sequences of codimension~$3$ and type~$t$.
+\end{theorem}
+
+\begin{proof}
+For $t = 4$ we take Zanello's $\{x^4y^4z^{e-8}, x^{e-2}yz, xy^{e-2}z, xyz^{e-2}\}$ ($e \ge 14$, plateau $a = 12 > 10 = T_4$). For $t = 5$ we take $\{x^4y^4z^{e-8}, x^{e-2}yz, xy^{e-2}z, xz^{e-1}, yz^{e-1}\}$ ($e \ge 14$), giving $(h_{e-4}, h_{e-3}, h_{e-2}) = (26, 21, 17)$ with $a = 4 + 4 + 3 = 11 > 10 = T_4$.
+
+For $t \ge 6$, set $d_1 = \lfloor (t-4)/3 \rfloor$, $d_2 = \lfloor (t-3)/3 \rfloor$, $d_3 = \lfloor (t-2)/3 \rfloor$, $d = d_3 \ge 1$, and $e = 4d + 10$. Define the $t = 1 + (d_1+1)+(d_2+1)+(d_3+1)$ degree-$e$ monomials:
+\[
+  F = x^{d+2} y^{d+2} z^{e - 2d - 4}, \quad
+  \mathcal{G}_1 = \{x^{e-d_1} y^j z^{d_1-j}\}_{j=0}^{d_1}, \quad
+  \mathcal{G}_2 = \{x^j y^{e-d_2} z^{d_2-j}\}_{j=0}^{d_2}, \quad
+  \mathcal{G}_3 = \{x^j y^{d_3-j} z^{e-d_3}\}_{j=0}^{d_3}.
+\]
+In degrees $e - k$ ($k \in \{d, d+1, d+2\}$), divisors of $F$ satisfy $a_1, a_2 \le d+2$ and $a_3 \le 2d+6$, whereas divisors of $\mathcal{G}_1, \mathcal{G}_2, \mathcal{G}_3$ are characterized by $a_2+a_3 \le d_1$ (forcing $a_1 \ge 2d+8$), $a_1+a_3 \le d_2$ (forcing $a_2 \ge 2d+8$), and $a_1+a_2 \le d_3$ (forcing $a_3 \ge 2d+8$). Hence all four blocks are pairwise disjoint and add the exact constant plateau $a_3(t) = T_{d_1+1} + T_{d_2+1} + T_{d_3+1}$ to $T_{d+3}, T_{d+2}, T_{d+1}$. For $t \in \{6,7\}$, $a_3(6) = 7 > 6 = T_3$ and $a_3(7) = 9 > 6$; for $t \ge 8$, $d \ge 2$ and $d_1, d_2 \ge d-1$, giving $2a_3(t) - 2T_{d+2} \ge 2d^2 - 4 > 0$. Lemma~\ref{lem:z3} completes the proof.
+\end{proof}
+
+\begin{remark}
+Combined with~\cite{Zan24}, log-concavity for pure $O$-sequences is now classified for every pair $(r,t) \in \mathbb{N}^2$ except the two finite codimension-$3$ cases $(3,2)$ and $(3,3)$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Sta77}
+R.~P.~Stanley, \emph{Cohen--Macaulay complexes}, in Higher Combinatorics, M.~Aigner (ed.), Reidel, 1977, 51--62.
+
+\bibitem{Zan24}
+F.~Zanello, \emph{Log-concavity of level Hilbert functions and pure $O$-sequences}, J.\ Commut.\ Algebra \textbf{16} (2024), no.~2, 245--256; arXiv:2210.09447v2.
+\end{thebibliography}
+
+\end{document}
