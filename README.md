@@ -24,6 +24,7 @@ This repository collects self-contained resolutions of open problems across math
 | 10 | Group Theory | [Tărnăuceanu, Remark 3.4 Open Problem (Accumulation Points of `Im(f)`)](results/tarnauceanu-gauss-group-accumulation/) | [arXiv:2611.34371](https://arxiv.org/abs/2611.34371) (Nov 2026) | **Discreteness Refuted & CB Rank ≥ ω Proved** — proves exact closed form `f(Z_{p^a} × Z_{p^b}) = L(p,b) - C(p,b)/p^{a+b}`, `f(Z_{2^a} × Z_2) = 3 - 2^{-a} → 3 ∈ Im(f)'`, infinitely many integer & non-integer rational accumulation points, and `∏_{i=1}^r L(p_i, b_i) ∈ Im(f)^{(r)}` for all `r ≥ 1` | [Proof](results/tarnauceanu-gauss-group-accumulation/proof.md) · [Audit](results/tarnauceanu-gauss-group-accumulation/audit.md) · [PDF](results/tarnauceanu-gauss-group-accumulation/paper.pdf) · [Lean 4](results/tarnauceanu-gauss-group-accumulation/GaussGroupAccumulation.lean) · [Python](results/tarnauceanu-gauss-group-accumulation/verify.py) |
 | 11 | Additive Combinatorics | [Awan–Miller–Nguyen–Senger–Wong, Question 4 (Sumset Multiplicity Limits)](results/awan-sumset-multiplicity-limit/) | [arXiv:2611.07303](https://arxiv.org/abs/2611.07303) (Nov 2026) | **Resolved (All 3 Parts)** — derives exact generating function & top-gcd layer `ν_q^{(m)}(s) = C(q-1, k-1)` when `m ∣ s` (`0` otherwise), refutes unconditional limit for **all** `σ ∈ (0, h+1)` (`limsup - liminf ≥ 1/(k-1)!`), and proves residue-class convergence to degree-`(k-1)` Curry–Schoenberg B-spline piecewise polynomials | [Proof](results/awan-sumset-multiplicity-limit/proof.md) · [Audit](results/awan-sumset-multiplicity-limit/audit.md) · [PDF](results/awan-sumset-multiplicity-limit/paper.pdf) · [Lean 4](results/awan-sumset-multiplicity-limit/SumsetMultiplicityLimit.lean) · [Python](results/awan-sumset-multiplicity-limit/verify.py) |
 | 12 | Order Theory / Lattice Theory | [Rossi, Open Problems 4, 5 & 8 (Face Lattice of the Permutohedron)](results/rossi-permutohedron-lattice/) | [arXiv:2611.25741](https://arxiv.org/abs/2611.25741) (Nov 2026) | **3 Open Problems Resolved** — proves `I(L)` is pure of dim `rk(L) - 1` for **every** finite atomic graded lattice `L` (Problem 5), constructs irredundant generating sets of **every** size `2..rk(x)` with exact `γ(L_3) = 3, γ(L_4) = 9` (Problem 4), and proves `2^n - n - 1 ≤ d_min(n) ≤ 2^n - 2` with exact compression `d_min(4) = 12 < 14` (Problem 8) | [Proof](results/rossi-permutohedron-lattice/proof.md) · [Audit](results/rossi-permutohedron-lattice/audit.md) · [PDF](results/rossi-permutohedron-lattice/paper.pdf) · [Lean 4](results/rossi-permutohedron-lattice/PermutohedronLattice.lean) · [Python](results/rossi-permutohedron-lattice/verify.py) |
+| 13 | Spectral Graph Theory | [Manna–Mandal–Tura, Open Problem 14.2 (Distance Spectra of Connected Cographs)](results/manna-cograph-distance-spectra/) | [arXiv:2611.06981](https://arxiv.org/abs/2611.06981) (Nov 2026) | **Part (i) Refuted & Part (ii) Sharpness Resolved** — proves `-2` is a left accumulation point via `G_m = K_1 ∨ (H_m ∪ H_m)` (`λ_m ∈ (-2 - 1/(2m+1), -2 - 1/(2m+2))`), constructs divisor-parameterized `G_{k,s,r,t} = K_r ∨ (K_{s,...,s} ∪ E_t)` attaining `m_G(s-2) = ∇(G) = k` for all `k ≥ 1, s ≥ 2` when `t(r - 2s + 2) = s(s-1)`, and proves Lou–Lin's `r = 1` family has `det = 2ks²(s-1)² > 0` (`m_G = k - 1`) | [Proof](results/manna-cograph-distance-spectra/proof.md) · [Audit](results/manna-cograph-distance-spectra/audit.md) · [PDF](results/manna-cograph-distance-spectra/paper.pdf) · [Lean 4](results/manna-cograph-distance-spectra/CographDistanceSpectra.lean) · [Python](results/manna-cograph-distance-spectra/verify.py) |
 
 ---
 
@@ -125,6 +126,14 @@ In Section 10.3 of `arXiv:2611.25741v1` (November 19, 2026), Giovanni Rossi pose
   <img src="assets/permutohedron_lattice.svg" alt="Resolution of Open Problems 4, 5, and 8 on the Face Lattice of the Permutohedron" width="880" />
 </p>
 
+### 13. Left Accumulation at `-2` & Sharp Dilworth-Number Multiplicity in Cograph Distance Spectra (`arXiv:2611.06981v1`)
+
+In Open Problem 14.2 and Section 6 of `arXiv:2611.06981v1` (November 4, 2026), Manna, Mandal, and Tura ask whether connected cographs admit a distance-eigenvalue spectral gap `(-2 - ε, -2)` below `-2`, and ask for an explicit infinite family attaining Lou–Lin's Dilworth-number bound `m_G(λ) = ∇(G)` for `λ ≠ -1, -2` after observing that Lou–Lin's claimed family `K_1 ∨ (K_{s,...,s} ∪ E_{s²-s})` only achieves `k - 1`. We **refute Part (i)** by constructing `G_m = K_1 ∨ (H_m ∪ H_m)` (`H_m = K_1 ∨ (mK_2 ∪ K_1)`, `n = 4m + 5`), whose antisymmetric zero-sum lift gives an exact distance eigenvalue `λ_m = -2 - μ_m ∈ (-2 - 1/(2m+1), -2 - 1/(2m+2))` converging to `-2⁻`. For **Part (ii)**, we prove that `G_{k,s,r,t} = K_r ∨ (K_{s,...,s} ∪ E_t)` is a connected cograph with `∇(G) = k` and exact quotient determinant `det(Q_D - (s-2)I) = ks(s(s-1) - t(r - 2s + 2))` (plus rank-2 minor `kst > 0`). Thus `m_G(s-2) = ∇(G) = k` holds for every `k ≥ 1, s ≥ 2` and every divisor pair `t(r - 2s + 2) = s(s-1)` (repairing Lou–Lin at `r = 2s - 1, t = s(s-1)` and giving minimal-order `2k + 5`-vertex graphs `K_4 ∨ (K_{2,...,2} ∪ K_1)` for `λ = 0`), while `r = 1` gives `det = 2ks²(s-1)² > 0` and `m_G = k - 1` universally.
+
+<p align="center">
+  <img src="assets/cograph_distance_spectra.svg" alt="Distance Spectra of Connected Cographs: Left Accumulation at -2 and Sharp Dilworth-Number Multiplicity" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -135,7 +144,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 12 self-contained results (one per conjecture)
+│   └── <slug>/                        # 13 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

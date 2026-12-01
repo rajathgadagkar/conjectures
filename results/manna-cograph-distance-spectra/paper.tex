@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Left Accumulation at $-2$ and Sharp Dilworth-Number Multiplicity for Distance Eigenvalues of Connected Cographs}
+\author{Rajath Gadagkar\\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Open Problem~14.2 of Manna, Mandal, and Tura (\texttt{arXiv:2611.06981v1}, November~2026) on the distance spectra of connected cographs. First, we refute Part~(i) by proving that $-2$ is a left accumulation point of distance eigenvalues of connected cographs: for every $m \ge 1$, the connected cograph $G_m = K_1 \vee (H_m \cup H_m)$ on $4m+5$ vertices, where $H_m = K_1 \vee (mK_2 \cup K_1)$, has a distance eigenvalue $\lambda_m = -2 - \mu_m \in (-2 - \frac{1}{2m+1},\, -2 - \frac{1}{2m+2})$. Second, we resolve the sharpness question of Part~(ii) by proving that for every $k \ge 1$, $s \ge 2$, and every pair of positive integers $(r,t)$ satisfying $t(r - 2s + 2) = s(s-1)$, the connected cograph $G_{k,s,r,t} = K_r \vee (K_{s,\dots,s} \cup E_t)$ has exact Dilworth number $\nabla(G_{k,s,r,t}) = k$ and exact distance eigenvalue multiplicity $m_{G_{k,s,r,t}}(s-2) = k$. Our exact $3\times 3$ quotient determinant formula also explains why Lou--Lin's claimed family ($r = 1$) falls short by~$1$ for all $k \ge 2, s \ge 2$. All algebraic and combinatorial proofs are formally verified in pure Lean~4 core.
+\end{abstract}
+
+\section{Introduction}
+A graph $G$ is a \emph{cograph} if it is $P_4$-free, equivalently if it is generated from $K_1$ by disjoint union $\cup$ and join $\vee$. Every connected cograph $G$ on $n$ vertices has diameter at most~$2$, so its distance matrix $D(G)$ satisfies $D(G) = 2(J - I) - A(G)$, where $A(G)$ is the adjacency matrix and $J$ is the all-ones matrix. The \emph{vicinal preorder} on $V(G)$ is defined by $u \preceq v \iff N(u) \subseteq N[v]$, and the \emph{Dilworth number} $\nabla(G)$ is the width of this preorder.
+
+By Theorems~6.4 and~6.5 (Lou--Lin) in the survey of Manna, Mandal, and Tura~\cite{MMT26}, no distance eigenvalue of a connected cograph lies in $(-2, -1)$, and every distance eigenvalue $\lambda \notin \{-1,-2\}$ satisfies $m_G(\lambda) \le \nabla(G)$. In Section~6 of~\cite{MMT26}, the authors observe that Lou--Lin's claimed sharpness family $K_1 \vee (K_{s,\dots,s} \cup E_{s^2 - s})$ fails to achieve $m_G(s-2) = k$ for $(k,s) \in \{(2,3),(3,3),(2,4)\}$, attaining only $k-1$. They formulate Open Problem~14.2:
+\begin{enumerate}
+  \item[(i)] Is there $\varepsilon > 0$ such that $(-2-\varepsilon, -2)$ contains no distance eigenvalue of any connected cograph?
+  \item[(ii)] Characterize the connected cographs for which $m_G(\lambda) = \nabla(G)$ for some $\lambda \neq -1,-2$, and give an explicit infinite family attaining the bound of Theorem~6.4.
+\end{enumerate}
+
+\section{Refutation of Open Problem 14.2(i)}
+
+\begin{theorem}[No spectral gap below $-2$]\label{thm:gap}
+For every integer $m \ge 1$, let $H_m = K_1 \vee (mK_2 \cup K_1)$ and $G_m = K_1 \vee (H_m \cup H_m)$. Then $G_m$ is a connected cograph on $4m+5$ vertices whose distance matrix $D(G_m)$ has an eigenvalue $\lambda_m = -2 - \mu_m$, where $\mu_m$ is the unique root of
+\[
+  p_m(\mu) = \mu^3 - \mu^2 - (2m+1)\mu + 1
+\]
+in $\bigl(\frac{1}{2m+2},\, \frac{1}{2m+1}\bigr)$. Consequently,
+\[
+  -2 - \frac{1}{2m+1} < \lambda_m < -2 - \frac{1}{2m+2} < -2 \qquad \forall m \ge 1,
+\]
+and no $\varepsilon > 0$ makes $(-2-\varepsilon, -2)$ free of distance eigenvalues of connected cographs.
+\end{theorem}
+
+\begin{proof}
+Since $K_2 = K_1 \vee K_1$, both $H_m$ and $G_m$ are built from $K_1$ by disjoint union and join, so $G_m$ is a connected cograph with a universal top apex $z$, hence $\operatorname{diam}(G_m) = 2$ and $D(G_m) = 2(J-I) - A(G_m)$.
+
+Clearing denominators in $p_m$ at $1/(2m+2)$ and $1/(2m+1)$ gives
+\begin{align*}
+  (2m+2)^3 p_m\!\left(\frac{1}{2m+2}\right) &= 1 - (2m+2) + (2m+2)^2 = 4m^2 + 6m + 3 > 0,\\
+  (2m+1)^3 p_m\!\left(\frac{1}{2m+1}\right) &= 1 - (2m+1) = -2m < 0
+\end{align*}
+for all $m \ge 1$. By the Intermediate Value Theorem, $p_m$ has a root $\mu_m \in \bigl(\frac{1}{2m+2}, \frac{1}{2m+1}\bigr)$ (unique in $(0,1)$ since $p_m'(\mu) = 3\mu^2 - 2\mu - (2m+1) < 0$ on $[0,1]$).
+
+On $H_m$, let $a$ be the inner apex, $b$ the pendant vertex, and $mK_2$ the $2m$ edge vertices. Define $u \in \mathbb{R}^{V(H_m)}$ by
+\[
+  u(a) = \mu_m^2 - \mu_m, \qquad u(v) = \mu_m \;\;(v \in mK_2), \qquad u(b) = \mu_m - 1.
+\]
+Direct checking gives $(A(H_m)u)(b) = u(a) = \mu_m u(b)$, $(A(H_m)u)(v) = u(a) + \mu_m = \mu_m^2 = \mu_m u(v)$ for each $v \in mK_2$, and $(A(H_m)u)(a) = (2m+1)\mu_m - 1 = \mu_m^3 - \mu_m^2 - p_m(\mu_m) = \mu_m u(a)$.
+
+Define the antisymmetric lift $w \in \mathbb{R}^{V(G_m)}$ by $w(z) = 0$, $w = +u$ on the first copy of $H_m$, and $w = -u$ on the second copy. Then $w \neq 0$, $\mathbf{1}^\top w = 0$ (so $Jw = 0$), and $A(G_m)w = \mu_m w$. Hence
+\[
+  D(G_m) w = (2J - 2I - A(G_m)) w = (-2 - \mu_m) w.
+\]
+For any $\varepsilon > 0$, choosing $m > \frac{1}{2\varepsilon}$ yields $\lambda_m = -2 - \mu_m \in (-2-\varepsilon, -2)$.
+\end{proof}
+
+\section{Sharpness Resolution for Open Problem 14.2(ii)}
+
+\begin{theorem}[Divisor-parameterized sharp family and Lou--Lin diagnosis]\label{thm:sharp}
+For every $k \ge 1$, $s \ge 2$, and positive integers $(r,t)$ satisfying
+\begin{equation}\label{eq:dioph}
+  t(r - 2s + 2) = s(s-1),
+\end{equation}
+the graph $G_{k,s,r,t} = K_r \vee \bigl(K_{s,\dots,s} \cup E_t\bigr)$ (with $k$ parts $P_1,\dots,P_k$ of size~$s$) is a connected cograph on $r + ks + t$ vertices satisfying
+\[
+  m_{G_{k,s,r,t}}(s-2) = k = \nabla(G_{k,s,r,t}).
+\]
+Conversely, for Lou--Lin's claimed family ($r = 1$, $t = s(s-1)$), $\det\bigl(Q_D - (s-2)I\bigr) = 2ks^2(s-1)^2 > 0$ for all $k \ge 2, s \ge 2$, so $m_G(s-2) = k - 1 < k$.
+\end{theorem}
+
+\begin{proof}
+$G_{k,s,r,t}$ is built from $K_1$ by union and join and has a universal apex clique $K_r$ ($r \ge 1$), so it is a connected cograph of diameter~$2$.
+
+\emph{Dilworth number.} Choosing one vertex $u_p \in P_p$ per part gives a size-$k$ antichain in the vicinal preorder: for $p \neq q$, any $u_q' \in P_q \setminus \{u_q\}$ (which exists since $s \ge 2$) belongs to $N(u_p) \setminus N[u_q]$, so $u_p \not\preceq u_q$. Conversely, partitioning $V(G)$ into Chain~1 $= E_t \preceq P_1 \preceq K_r$ and Chains $2,\dots,k = P_2,\dots,P_k$ covers $V(G)$ by $k$ chains. Hence $\nabla(G_{k,s,r,t}) = k$.
+
+\emph{Exact multiplicity.} The equitable partition $(K_r, K_{s,\dots,s}, E_t)$ splits $\mathbb{R}^{r+ks+t}$ orthogonally into:
+\begin{itemize}
+  \item local zero-sum subspaces on $K_r$ (dim $r-1$, eigenvalue $-1$), on each $P_p$ (dim $k(s-1)$, eigenvalue $-2$), and on $E_t$ (dim $t-1$, eigenvalue $-2$); none equals $s-2 \ge 0$;
+  \item the $(k-1)$-dimensional part-difference subspace spanned by $v^{(j)} = \mathbf{1}_{P_1} - \mathbf{1}_{P_{j+1}}$ ($1 \le j \le k-1$), on which $D v^{(j)} = (2(s-1)-s) v^{(j)} = (s-2) v^{(j)}$;
+  \item the $3$-dimensional quotient subspace with matrix
+  \[
+    Q_D - (s-2)I = \begin{pmatrix} r+1-s & ks & t \\ r & ks & 2t \\ r & 2ks & 2t-s \end{pmatrix}.
+  \]
+\end{itemize}
+Expanding the determinant yields
+\[
+  \det\bigl(Q_D - (s-2)I\bigr) = ks\bigl(s(s-1) - t(r - 2s + 2)\bigr).
+\]
+Its top-right $2\times 2$ minor is $(ks)(2t) - t(ks) = kst > 0$, so $\operatorname{rank}(Q_D - (s-2)I) \ge 2$. When~\eqref{eq:dioph} holds, $\det = 0$ and therefore $\dim\ker(Q_D - (s-2)I) = 1$, spanned by the integer quotient eigenvector $v^{(0)}$ taking $-kt$ on $K_r$, $s-1$ on $K_{s,\dots,s}$, and $k(s-1)$ on $E_t$. Thus $m_{G_{k,s,r,t}}(s-2) = (k-1) + 1 = k = \nabla(G_{k,s,r,t})$.
+
+Finally, when $r = 1$ and $t = s(s-1)$, the determinant evaluates to $ks\bigl(s(s-1) - s(s-1)(3-2s)\bigr) = 2ks^2(s-1)^2 > 0$, so $s-2$ is not a quotient eigenvalue and $m_G(s-2) = k-1$.
+\end{proof}
+
+\begin{corollary}
+For every $k \ge 1$ and $s \ge 2$, the repaired Lou--Lin family $K_{2s-1} \vee (K_{s,\dots,s} \cup E_{s^2-s})$ attains $m_G(s-2) = \nabla(G) = k$. For $\lambda = 0$, the minimal-order family $K_4 \vee (K_{2,\dots,2} \cup K_1)$ on $2k+5$ vertices attains $m_G(0) = \nabla(G) = k$.
+\end{corollary}
+
+\begin{remark}
+While Theorem~\ref{thm:sharp} resolves the sharpness and infinite-family question of Open Problem~14.2(ii) for every $k \ge 1$ and every $\lambda \in \mathbb{Z}_{\ge 0}$, a complete structural characterization of all connected cographs attaining $m_G(\lambda) = \nabla(G)$ remains open.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{MMT26}
+P.~Manna, S.~Mandal, and F.~C.~Tura,
+\emph{The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix},
+arXiv:2611.06981v1 [math.HO], November 4, 2026.
+\end{thebibliography}
+
+\end{document}
