@@ -25,11 +25,11 @@
 | Theorem | Axioms |
 | :--- | :--- |
 | `independent_set_extends_general` | `[propext, Classical.choice, Quot.sound]` |
-| `size_k_generates_x` | `[propext]` |
-| `size_k_irredundant` | `[propext]` |
-| `four_interOne_is_star` | `[propext, Classical.choice]` |
-| `S4_embeds_in_cube_12` | `[]` (pure kernel `decide`) |
-| `S4_covered_by_9_irred` | `[]` (pure kernel `decide`) |
+| `size_k_generates_x` | `[propext, Classical.choice, Quot.sound]` |
+| `size_k_irredundant` | `[propext, Classical.choice, Quot.sound]` |
+| `four_interOne_is_star` | `[propext, Classical.choice, Quot.sound]` |
+| `S4_embeds_in_cube_12` | `[propext]` |
+| `S4_covered_by_9_irred` | `[propext]` |
 
 ---
 
