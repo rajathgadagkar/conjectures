@@ -22,6 +22,7 @@ This repository collects self-contained resolutions of open problems across math
 | 8 | Discrete Geometry / Simplicial Complexes | [Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)](results/benedetti-flag-completion/) | [arXiv:2611.08071](https://arxiv.org/abs/2611.08071) (Nov 2026) | **Refuted for all `k ≥ 2`** — constructs a 32-vertex, 81-facet pure normal 3-ball `Δ₀` whose flag completion `Δ̂₀` is pure 3-dimensional yet disconnected (`3` dual components: `81, 1, 1`), and lifts via `(k-2)`-fold cones to all `k ≥ 2` | [Proof](results/benedetti-flag-completion/proof.md) · [Audit](results/benedetti-flag-completion/audit.md) · [PDF](results/benedetti-flag-completion/paper.pdf) · [Lean 4](results/benedetti-flag-completion/FlagCompletionNormality.lean) · [Python](results/benedetti-flag-completion/verify.py) |
 | 9 | Partitions / Analytic Combinatorics | [Coons / Calkin–Wilf, Open Problem CW2 & Limit-Inferior Monotonicity](results/coons-calkin-wilf-max-growth/) | [arXiv:2611.08109](https://arxiv.org/abs/2611.08109) (Nov 2026) | **CW2 Proved & Liminf Refuted (all `ℓ ≥ 2`)** — proves exact finite-interval maxima `max_{n < ℓ^{m+1}} b_{ℓ²-2, ℓ}(n) = A_ℓ(m)` attained at alternating-digit `n_m = ℓ q_m`, exact maximal order `log_ℓ((ℓ-1+√(ℓ²+2ℓ-3))/2) < 1`, and `b_{k,ℓ}(ℓ^m - 1) = 1` for all `ℓ - 1 ≤ k ≤ 2ℓ - 2` | [Proof](results/coons-calkin-wilf-max-growth/proof.md) · [Audit](results/coons-calkin-wilf-max-growth/audit.md) · [PDF](results/coons-calkin-wilf-max-growth/paper.pdf) · [Lean 4](results/coons-calkin-wilf-max-growth/CalkinWilfMaxGrowth.lean) · [Python](results/coons-calkin-wilf-max-growth/verify.py) |
 | 10 | Group Theory | [Tărnăuceanu, Remark 3.4 Open Problem (Accumulation Points of `Im(f)`)](results/tarnauceanu-gauss-group-accumulation/) | [arXiv:2611.34371](https://arxiv.org/abs/2611.34371) (Nov 2026) | **Discreteness Refuted & CB Rank ≥ ω Proved** — proves exact closed form `f(Z_{p^a} × Z_{p^b}) = L(p,b) - C(p,b)/p^{a+b}`, `f(Z_{2^a} × Z_2) = 3 - 2^{-a} → 3 ∈ Im(f)'`, infinitely many integer & non-integer rational accumulation points, and `∏_{i=1}^r L(p_i, b_i) ∈ Im(f)^{(r)}` for all `r ≥ 1` | [Proof](results/tarnauceanu-gauss-group-accumulation/proof.md) · [Audit](results/tarnauceanu-gauss-group-accumulation/audit.md) · [PDF](results/tarnauceanu-gauss-group-accumulation/paper.pdf) · [Lean 4](results/tarnauceanu-gauss-group-accumulation/GaussGroupAccumulation.lean) · [Python](results/tarnauceanu-gauss-group-accumulation/verify.py) |
+| 11 | Additive Combinatorics | [Awan–Miller–Nguyen–Senger–Wong, Question 4 (Sumset Multiplicity Limits)](results/awan-sumset-multiplicity-limit/) | [arXiv:2611.07303](https://arxiv.org/abs/2611.07303) (Nov 2026) | **Resolved (All 3 Parts)** — derives exact generating function & top-gcd layer `ν_q^{(m)}(s) = C(q-1, k-1)·1_{m|s}`, refutes unconditional limit for **all** `σ ∈ (0, h+1)` (`limsup - liminf ≥ 1/(k-1)!`), and proves residue-class convergence to degree-`(k-1)` Curry–Schoenberg B-spline piecewise polynomials | [Proof](results/awan-sumset-multiplicity-limit/proof.md) · [Audit](results/awan-sumset-multiplicity-limit/audit.md) · [PDF](results/awan-sumset-multiplicity-limit/paper.pdf) · [Lean 4](results/awan-sumset-multiplicity-limit/SumsetMultiplicityLimit.lean) · [Python](results/awan-sumset-multiplicity-limit/verify.py) |
 
 ---
 
@@ -107,6 +108,14 @@ For a finite group `G`, Fasolă and Tărnăuceanu defined `f(G) = (1/|G|) ∑_{H
   <img src="assets/gauss_group_accumulation.svg" alt="Group-Theoretical Gauss Function Accumulation Points and Infinite Cantor-Bendixson Rank" width="880" />
 </p>
 
+### 11. Universal Oscillation & Residue-Class Piecewise Polynomiality for Sumset Multiplicity Limits (`arXiv:2611.07303v2`)
+
+In Proposition 5.7 and Question 4 of `arXiv:2611.07303v2` (November 2026), Awan, Miller, Nguyen, Senger, and Wong define `ν_q(s) = #{(x, A) ∈ X_{h+1,k} × C([q], k) : x · A = s}` (`k ≥ 3, h ≥ 2`) and ask whether `ν_q` can be determined explicitly, whether `lim_{q → ∞} q^{-(k-1)} ν_q(⌊σq⌋)` exists for every `σ ∈ (0, h+1)`, and whether the limit is piecewise polynomial. Writing `m = h + 1 ≥ 3`, positive-gap summation by parts yields the exact generating function and shows the top-gcd layer evaluates identically by Vandermonde's identity to `ν_q^{(m)}(s) = C(q-1, k-1)` when `m | s` and `0` otherwise. Because `⌊σq⌋` hits and avoids multiples of `m` infinitely often for **every** `σ ∈ (0, m)`, the unconditional limit **never exists** (`limsup - liminf ≥ 1/(k-1)! > 0`). Conversely, along every fixed residue class (or fixed `g = gcd(⌊σq⌋, m)`), the limit **exists** and equals a continuous, symmetric **piecewise polynomial** `F_g(σ) = ∑_{d|g} L_d(σ)` of degree `k - 1` given explicitly by Curry–Schoenberg B-splines (splitting into 2 branches for `m = 3` and 3 branches for composite `m = 4`).
+
+<p align="center">
+  <img src="assets/sumset_multiplicity_limit.svg" alt="Universal Oscillation Gap and Piecewise-Polynomial Residue Limits for Question 4" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -117,7 +126,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 10 self-contained results (one per conjecture)
+│   └── <slug>/                        # 11 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

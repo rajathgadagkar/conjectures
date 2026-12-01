@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Resolution of Question 4 on Sumset Multiplicity Limits:\\
+Universal Oscillation and Residue-Class Piecewise Polynomiality}
+\author{Rajath Gadagkar \\ \texttt{rajathgadagkar@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{Gaps in the Most Frequent Sizes of Integer Sumsets} (\texttt{arXiv:2611.07303v2}, Proposition~5.7 and Question~4), Awan, Miller, Nguyen, Senger, and Wong consider for $k \ge 3$, $h \ge 2$, and $q \ge k$ the multiplicity function
+\[
+  \nu_q(s) \;=\; \#\Bigl\{(\mathbf{x}, A) \in \mathcal{X}_{h+1, k} \times \binom{[q]}{k} : \mathbf{x} \cdot \vec{A} = s\Bigr\},
+\]
+where $\mathcal{X}_{h+1,k} = \{\mathbf{x} \in \mathbb{Z}_{\ge 0}^k : \sum_{i=1}^k x_i = h+1\}$, and ask: (1) whether $\nu_q$ can be determined explicitly, (2) whether $\lim_{q \to \infty} q^{-(k-1)}\nu_q(\lfloor \sigma q \rfloor)$ exists for every $\sigma \in (0, h+1)$, and (3) if so, whether the limit is piecewise polynomial.
+
+We resolve all three parts completely. Setting $m := h + 1 \ge 3$, we first derive the exact bivariate generating function of $\nu_q(s)$ via positive-gap summation by parts and decompose $\nu_q(s)$ into $\gcd$-layers $\nu_q^{(d)}(s)$ indexed by divisors $d \mid m$. In particular, the top layer ($d = m$) evaluates identically to $\binom{q-1}{k-1}$ when $m \mid s$ ($1 \le s/m \le q$) and $0$ otherwise. Consequently, the unconditional limit \textbf{never exists} for any $\sigma \in (0, m)$, any $h \ge 2$, and any $k \ge 3$: the upper and lower limits always differ by at least $1/(k-1)! > 0$. Conversely, along every subsequence with fixed $g = \gcd(\lfloor \sigma q \rfloor, m)$ (in particular, along every fixed residue class modulo $m$), the limit \textbf{exists} and equals a continuous, symmetric \textbf{piecewise polynomial} $F_g(\sigma) = \sum_{d \mid g} L_d(\sigma)$ of degree $k - 1$ with knots at $1, \dots, m - 1$, expressed explicitly in terms of Curry--Schoenberg B-splines. We record explicit closed forms for $(h,k) = (2,3)$ and $(3,3)$, accompany the proof with a zero-\texttt{sorry} Lean~4 formalization, and verify all formulas computationally.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $k \ge 3$ and $h \ge 2$ be integers, and set $m := h + 1 \ge 3$. For any integer $q \ge k$, let $\binom{[q]}{k}$ denote the family of $k$-element subsets $A = \{a_1 < a_2 < \dots < a_k\} \subseteq \{1, \dots, q\}$, let $\vec{A} = (a_1, \dots, a_k)$, and let
+\[
+  \mathcal{X}_{m, k} \;=\; \Bigl\{\mathbf{x} = (x_1, \dots, x_k) \in \mathbb{Z}_{\ge 0}^k : \sum_{i=1}^k x_i = m\Bigr\}.
+\]
+In Section~5.2 (Proposition~5.7) of \cite{AMNSW2026}, Awan, Miller, Nguyen, Senger, and Wong define for $s \in \mathbb{Z}$
+\[
+  \nu_q(s) \;=\; \#\Bigl\{(\mathbf{x}, A) \in \mathcal{X}_{m, k} \times \binom{[q]}{k} : \mathbf{x} \cdot \vec{A} = s\Bigr\},
+\]
+establish its reflection symmetry $\nu_q(s) = \nu_q(m(q+1) - s)$ and support $[m, mq]$, and pose the following open question:
+
+\begin{quote}
+\textbf{Question 4 (\cite{AMNSW2026}).} \emph{Can the function $\nu_q$ from Proposition~5.7 be determined explicitly? In particular, does $\lim_{q \to \infty} q^{-(k-1)} \nu_q(\lfloor \sigma q \rfloor)$ exist for every $\sigma \in (0, h + 1)$? If so, is the resulting function piecewise polynomial?}
+\end{quote}
+
+We answer all three parts completely in the following theorem.
+
+\begin{theorem}[Complete Resolution of Question~4]\label{thm:main}
+Let $k \ge 3$, $h \ge 2$, and $m := h + 1 \ge 3$.
+\begin{enumerate}
+  \item \textbf{(Explicit generating function and $\gcd$-layer decomposition.)}
+  For each $\mathbf{x} \in \mathcal{X}_{m, k}$, define its suffix sums $X_j(\mathbf{x}) := \sum_{i=j}^k x_i$ for $1 \le j \le k$ and $X_{k+1}(\mathbf{x}) := 0$, so that $m = X_1(\mathbf{x}) \ge X_2(\mathbf{x}) \ge \dots \ge X_k(\mathbf{x}) \ge X_{k+1}(\mathbf{x}) = 0$. Then
+  \begin{equation}\label{eq:gf}
+    \sum_{q \ge k} \sum_{s \ge 0} \nu_q(s)\, z^{q+1} w^s
+    \;=\; \sum_{\mathbf{x} \in \mathcal{X}_{m, k}} \prod_{j=1}^{k+1} \frac{z w^{X_j(\mathbf{x})}}{1 - z w^{X_j(\mathbf{x})}}.
+  \end{equation}
+  Grouping by $d = \gcd(x_1, \dots, x_k) \mid m$ yields $\nu_q(s) = \sum_{d \mid m} \nu_q^{(d)}(s)$, where $\nu_q^{(d)}(s) = 0$ whenever $d \nmid s$, and the top layer ($d = m$) evaluates identically to
+  \begin{equation}\label{eq:top-layer}
+    \nu_q^{(m)}(s) \;=\;
+    \begin{cases}
+      \binom{q - 1}{k - 1}, & \text{if } m \mid s \text{ and } 1 \le s/m \le q, \\
+      0, & \text{otherwise.}
+    \end{cases}
+  \end{equation}
+
+  \item \textbf{(Universal non-existence of the unconditional limit.)}
+  For \emph{every} real $\sigma \in (0, m)$, the unconditional limit $\lim_{q \to \infty} q^{-(k-1)} \nu_q(\lfloor \sigma q \rfloor)$ \emph{does not exist}. Specifically,
+  \begin{equation}\label{eq:gap}
+    \limsup_{q \to \infty} q^{-(k-1)} \nu_q(\lfloor \sigma q \rfloor)
+    \;-\; \liminf_{q \to \infty} q^{-(k-1)} \nu_q(\lfloor \sigma q \rfloor)
+    \;\ge\; \frac{1}{(k - 1)!} \;>\; 0.
+  \end{equation}
+
+  \item \textbf{(Residue-class convergence and piecewise polynomiality.)}
+  For every divisor $g \mid m$ and every $\sigma \in (0, m)$, along any sequence $q \to \infty$ with $\gcd(\lfloor \sigma q \rfloor, m) = g$ (in particular, along any fixed residue class $\lfloor \sigma q \rfloor \equiv r \pmod{m}$ with $\gcd(r, m) = g$), the limit exists and equals
+  \begin{equation}\label{eq:residue-limit}
+    \lim_{\substack{q \to \infty \\ \gcd(\lfloor \sigma q \rfloor, m) = g}} q^{-(k-1)} \nu_q(\lfloor \sigma q \rfloor)
+    \;=\; F_g(\sigma) \;=\; \sum_{d \mid g} L_d(\sigma),
+  \end{equation}
+  where each layer density
+  \begin{equation}\label{eq:bspline}
+    L_d(\sigma) \;=\; \sum_{\substack{\mathbf{x} \in \mathcal{X}_{m, k} \\ \gcd(\mathbf{x}) = d}}
+    \frac{d}{k!}\, M\bigl(\sigma;\; X_1(\mathbf{x}), \dots, X_k(\mathbf{x}), 0\bigr)
+  \end{equation}
+  is a continuous, symmetric ($L_d(m - \sigma) = L_d(\sigma)$) piecewise polynomial of degree $k - 1$ on $[0, m]$ with knots only at integers $1, \dots, m - 1$, and $M(\sigma; y_1, \dots, y_{k+1})$ denotes the Curry--Schoenberg B-spline of degree $k - 1$. Moreover,
+  \[
+    \frac{1}{m} \sum_{r=0}^{m-1} \int_0^m F_{\gcd(r, m)}(\sigma)\, d\sigma
+    \;=\; \frac{1}{k!} \binom{m + k - 1}{k - 1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Explicit Generating Function and the Top-GCD Layer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Every $A = \{a_1 < \dots < a_k\} \in \binom{[q]}{k}$ corresponds bijectively to a $(k+1)$-tuple of positive integer gaps $(t_1, \dots, t_{k+1}) \in \mathbb{Z}_{\ge 1}^{k+1}$ via $t_1 = a_1$, $t_j = a_j - a_{j-1}$ for $2 \le j \le k$, and $t_{k+1} = (q + 1) - a_k$, so that $\sum_{j=1}^{k+1} t_j = q + 1$ and $a_i = \sum_{j=1}^i t_j$. Summation by parts gives
+\[
+  \mathbf{x} \cdot \vec{A}
+  \;=\; \sum_{i=1}^k x_i \sum_{j=1}^i t_j
+  \;=\; \sum_{j=1}^k \Bigl(\sum_{i=j}^k x_i\Bigr) t_j
+  \;=\; \sum_{j=1}^{k+1} X_j(\mathbf{x}) t_j,
+\]
+since $X_{k+1}(\mathbf{x}) = 0$. Summing $z^{\sum_{j=1}^{k+1} t_j} w^{\sum_{j=1}^{k+1} X_j(\mathbf{x}) t_j}$ over independent $t_j \ge 1$ immediately yields \eqref{eq:gf}.
+
+If $d = \gcd(x_1, \dots, x_k)$, then $d \mid \sum_{i=1}^k x_i = m$ and $d \mid \mathbf{x} \cdot \vec{A}$, so $\nu_q^{(d)}(s) = 0$ whenever $d \nmid s$. For the top layer $d = m$, the vectors $\mathbf{x} \in \mathcal{X}_{m, k}$ with $\gcd(\mathbf{x}) = m$ are precisely the $k$ coordinate vectors $m \mathbf{e}_1, \dots, m \mathbf{e}_k$. For $\mathbf{x} = m \mathbf{e}_i$, we have $\mathbf{x} \cdot \vec{A} = m a_i$. Thus if $s = m r$ with $1 \le r \le q$, the number of $A \in \binom{[q]}{k}$ with $a_i = r$ is $\binom{r - 1}{i - 1}\binom{q - r}{k - i}$ (choosing $i - 1$ elements below $r$ and $k - i$ elements above $r$). Summing over $i = 1, \dots, k$ and applying Vandermonde's identity gives
+\[
+  \nu_q^{(m)}(mr) \;=\; \sum_{i=1}^k \binom{r - 1}{i - 1} \binom{q - r}{k - i}
+  \;=\; \binom{(r - 1) + (q - r)}{k - 1}
+  \;=\; \binom{q - 1}{k - 1},
+\]
+independent of $r \in \{1, \dots, q\}$.
+\end{proof}
+
+\section{Universal Non-Existence of the Unconditional Limit}
+
+\begin{lemma}\label{lem:osc}
+Let $m \ge 3$ and $\sigma \in (0, m)$ be real. Then:
+\begin{enumerate}
+  \item[(a)] There are infinitely many $q \in \mathbb{Z}_{\ge 1}$ with $m \mid \lfloor \sigma q \rfloor$ and $1 \le \lfloor \sigma q \rfloor / m \le q$.
+  \item[(b)] There are infinitely many $q \in \mathbb{Z}_{\ge 1}$ with $m \nmid \lfloor \sigma q \rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), observe that $m \mid \lfloor \sigma q \rfloor$ holds if and only if the fractional part $\{(\sigma/m) q\}$ lies in $[0, 1/m)$.
+\begin{itemize}
+  \item If $\sigma = a/b \in \mathbb{Q}$ with $a, b \ge 1$ and $a < m b$, then for every $q = t b m$ ($t \ge 1$) we have $\lfloor \sigma q \rfloor = t a m$, which is divisible by $m$ and satisfies $1 \le t a < t b m = q$.
+  \item If $\sigma \notin \mathbb{Q}$, then $\alpha = \sigma / m \notin \mathbb{Q}$, so by Kronecker's theorem (or Dirichlet's pigeonhole principle applied to $\{j\alpha\}$) the sequence $\{q \alpha\}$ is dense in $[0, 1)$, hence visits $[0, 1/m)$ infinitely often; for all sufficiently large such $q$, $1 \le \lfloor \sigma q \rfloor / m \le q$ holds automatically since $0 < \sigma < m$.
+\end{itemize}
+
+For (b), write $s_q := \lfloor \sigma q \rfloor$ and $\Delta_q := s_{q+1} - s_q$. Because $\sigma(q+1) - \sigma q = \sigma$, we have $\Delta_q \in \{\lfloor \sigma \rfloor, \lfloor \sigma \rfloor + 1\}$ for every $q \ge 1$. Suppose for contradiction that $m \mid s_q$ for all $q \ge Q$. Then $m \mid \Delta_q$ for all $q \ge Q$. Since $0 < \sigma < m$, we have $0 \le \lfloor \sigma \rfloor \le m - 1$:
+\begin{itemize}
+  \item If $1 \le \lfloor \sigma \rfloor \le m - 2$, then $\Delta_q \in [1, m - 1]$ cannot be divisible by $m$, an immediate contradiction.
+  \item If $\lfloor \sigma \rfloor = 0$, then $\Delta_q \in \{0, 1\}$ and $m \mid \Delta_q$ force $\Delta_q = 0$ for all $q \ge Q$, contradicting $s_q \to \infty$.
+  \item If $\lfloor \sigma \rfloor = m - 1$, then $\Delta_q \in \{m - 1, m\}$ and $m \mid \Delta_q$ force $\Delta_q = m$ for all $q \ge Q$, so $s_{Q + n} = s_Q + m n$, contradicting $s_{Q+n} \le \sigma(Q + n)$ with $\sigma < m$ for large $n$.
+\end{itemize}
+Hence $m \nmid s_q$ for infinitely many $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+Fix $\sigma \in (0, m)$ and write $s_q = \lfloor \sigma q \rfloor$. By Lemma~\ref{lem:osc}(a)--(b), we may choose two infinite sequences $q_n \to \infty$ with $m \mid s_{q_n}$ ($1 \le s_{q_n}/m \le q_n$) and $q'_n \to \infty$ with $m \nmid s_{q'_n}$. Along $q_n$, since $\gcd(s_{q_n}, m) = m$, Theorem~\ref{thm:main}(3) (proved independently below) gives $q_n^{-(k-1)} \nu_{q_n}(s_{q_n}) \to F_m(\sigma) = \sum_{d \mid m} L_d(\sigma)$. Along $q'_n$, by passing to a subsequence with fixed $g' = \gcd(s_{q'_n}, m) < m$, we obtain $q'_n{^{-(k-1)}} \nu_{q'_n}(s_{q'_n}) \to F_{g'}(\sigma) = \sum_{d \mid g'} L_d(\sigma)$. Since $L_d(\sigma) \ge 0$ for all $d \mid m$ and $L_m(\sigma) = \lim_{q \to \infty} q^{-(k-1)}\binom{q-1}{k-1} = 1/(k-1)!$, it follows that
+\[
+  \limsup_{q \to \infty} q^{-(k-1)} \nu_q(s_q) - \liminf_{q \to \infty} q^{-(k-1)} \nu_q(s_q)
+  \;\ge\; F_m(\sigma) - F_{g'}(\sigma)
+  \;\ge\; L_m(\sigma)
+  \;=\; \frac{1}{(k - 1)!} \;>\; 0.
+\]
+\end{proof}
+
+\section{Residue-Class Limits and Piecewise Polynomiality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)]
+Fix $\mathbf{x} \in \mathcal{X}_{m, k}$ with $d = \gcd(x_1, \dots, x_k)$, and write $\mathbf{y} = (X_1(\mathbf{x}), \dots, X_k(\mathbf{x}), 0) \in \mathbb{Z}_{\ge 0}^{k+1}$. Note that $\gcd(X_1, \dots, X_k) = \gcd(x_1, \dots, x_k) = d$ because $x_j = X_j - X_{j+1}$. For $s$ divisible by $d$, set $\tilde{s} = s / d$ and $\tilde{X}_j = X_j / d$, so $\gcd(\tilde{X}_1, \dots, \tilde{X}_k) = 1$. The contribution of $\mathbf{x}$ to $\nu_q(s)$ is the lattice-point count
+\[
+  N_{\mathbf{x}}(q, s) \;=\; \#\Bigl\{\mathbf{t} \in \mathbb{Z}_{\ge 1}^{k+1} : \sum_{j=1}^{k+1} t_j = q + 1,\;\; \sum_{j=1}^{k+1} \tilde{X}_j t_j = \tilde{s}\Bigr\}.
+\]
+Let $\Lambda \subset \mathbb{Z}^{k+1}$ be the sublattice defined by $\sum t_j = 0$ and $\sum \tilde{X}_j t_j = 0$. The integer matrix
+\[
+  B \;=\; \begin{pmatrix} 1 & 1 & \cdots & 1 & 1 \\ \tilde{X}_1 & \tilde{X}_2 & \cdots & \tilde{X}_k & 0 \end{pmatrix}
+\]
+has $2 \times 2$ minors $\tilde{X}_i - \tilde{X}_j$ and $\tilde{X}_i$, whose greatest common divisor equals $\gcd(\tilde{X}_1, \dots, \tilde{X}_k) = 1$. Hence $B : \mathbb{Z}^{k+1} \to \mathbb{Z}^2$ is surjective, and the covolume of $\Lambda$ in the $(k-1)$-dimensional subspace $\ker(B)$ equals $\|\mathbf{1} \wedge \tilde{\mathbf{X}}\|$.
+
+Let $\Delta_k = \{\mathbf{u} \in \mathbb{R}_{\ge 0}^{k+1} : \sum_{j=1}^{k+1} u_j = 1\}$ be the standard $k$-simplex, equipped with normalized probability measure $\mu_k$ (so $\operatorname{vol}_k(\Delta_k) = \sqrt{k+1}/k!$). Under the linear projection $\pi_{\mathbf{y}}(\mathbf{u}) = \sum_{j=1}^{k+1} X_j u_j$, the pushforward density of $\mu_k$ is by definition the Curry--Schoenberg B-spline $M(\sigma; X_1, \dots, X_k, 0)$ \cite{CurrySchoenberg1966}:
+\[
+  \int_a^b M(\sigma; X_1, \dots, X_k, 0)\, d\sigma \;=\; \mu_k\bigl(\{\mathbf{u} \in \Delta_k : a \le \mathbf{y} \cdot \mathbf{u} \le b\}\bigr).
+\]
+Because the polytope $P_{\mathbf{x}}(\sigma) = \{\mathbf{u} \in \Delta_k : \mathbf{y} \cdot \mathbf{u} = \sigma\}$ is a $(k-1)$-dimensional convex polytope (for $0 < \sigma < m$, as $X_1 = m > \sigma > 0 = X_{k+1}$) and $B$ is surjective, Ehrhart/Riemann lattice-point counting on the affine slice $(q+1)P_{\mathbf{x}}(s/(q+1))$ gives
+\[
+  \frac{N_{\mathbf{x}}(q, s)}{q^{k-1}}
+  \;=\; \frac{d}{k!}\, M\Bigl(\frac{s}{q+1};\; X_1(\mathbf{x}), \dots, X_k(\mathbf{x}), 0\Bigr) + O(q^{-1}),
+\]
+where the factor $d$ arises from scaling $\tilde{\mathbf{X}} = \mathbf{y}/d$ (since the slice spacing in $s$ is $d$, each admissible residue receives $d$ times the average density).
+
+By the Peano/divided-difference representation of the Curry--Schoenberg B-spline \cite{CurrySchoenberg1966}, $M(\sigma; y_1, \dots, y_{k+1})$ is a piecewise polynomial of degree $k - 1$ with knots only at the distinct values among $\{y_1, \dots, y_{k+1}\} \subseteq \{0, 1, \dots, m\}$, and it is continuous everywhere on $(0, m)$ whenever at least two knots are distinct (here $X_1 = m$ and $X_{k+1} = 0$, with $k \ge 3$ guaranteeing continuity on all of $(0, m)$). Summing over all $\mathbf{x} \in \mathcal{X}_{m, k}$ with $d \mid \gcd(s, m)$ gives \eqref{eq:residue-limit}--\eqref{eq:bspline}.
+
+Reflection symmetry $L_d(m - \sigma) = L_d(\sigma)$ follows immediately from the involution $(x_1, \dots, x_k) \mapsto (x_k, \dots, x_1)$ on $\mathcal{X}_{m, k}$, which preserves $\gcd(\mathbf{x})$ and maps the knot multiset $\{X_1, \dots, X_k, 0\}$ to $\{m - X_j\}$. Finally, since $\int_0^m M(\sigma; \mathbf{y})\,d\sigma = 1$ for every $\mathbf{x} \in \mathcal{X}_{m, k}$ and each $\mathbf{x}$ with $\gcd(\mathbf{x}) = d$ is active on $m/d$ residue classes modulo $m$,
+\[
+  \frac{1}{m} \sum_{r=0}^{m-1} \int_0^m F_{\gcd(r, m)}(\sigma)\, d\sigma
+  \;=\; \frac{1}{m} \sum_{d \mid m} \frac{m}{d} \cdot \frac{d}{k!}\, \#\{\mathbf{x} \in \mathcal{X}_{m, k} : \gcd(\mathbf{x}) = d\}
+  \;=\; \frac{|\mathcal{X}_{m, k}|}{k!}
+  \;=\; \frac{1}{k!} \binom{m + k - 1}{k - 1}.
+\]
+\end{proof}
+
+\section{Explicit Closed Forms for $(h,k) = (2,3)$ and $(3,3)$}
+
+\begin{proposition}[Exact formulas for $(h=2, k=3, m=3)$]
+For $h = 2, k = 3$ ($m = 3$), there are $|\mathcal{X}_{3,3}| = \binom{5}{2} = 10$ compositions: three with $\gcd = 3$ and seven with $\gcd = 1$. The layer densities are $L_3(\sigma) = \frac{1}{2}$ on $(0, 3)$ and
+\[
+  L_1(\sigma) \;=\;
+  \begin{cases}
+    \frac{1}{2}\sigma + \frac{1}{12}\sigma^2, & 0 \le \sigma \le 1, \\[4pt]
+    \frac{1}{4} + \frac{1}{2}\sigma - \frac{1}{6}\sigma^2, & 1 \le \sigma \le 2, \\[4pt]
+    \frac{9}{4} - \sigma + \frac{1}{12}\sigma^2, & 2 \le \sigma \le 3.
+  \end{cases}
+\]
+Consequently, $F_1(\sigma) = L_1(\sigma)$ (when $3 \nmid \lfloor \sigma q \rfloor$) and $F_3(\sigma) = L_1(\sigma) + \frac{1}{2}$ (when $3 \mid \lfloor \sigma q \rfloor$), with exact values $F_1(1/2) = 13/48$, $F_1(1) = 7/12$, $F_1(3/2) = 5/8$, and $\int_0^3 L_1(\sigma)\,d\sigma = 7/6$, giving total average integral $7/6 + 1/2 = 5/3 = \binom{5}{2}/3!$.
+\end{proposition}
+
+\begin{proposition}[Three-branch split for composite $m = 4$: $(h=3, k=3)$]
+For $h = 3, k = 3$ ($m = 4$), there are $|\mathcal{X}_{4,3}| = \binom{6}{2} = 15$ compositions: three with $\gcd = 4$, three with $\gcd = 2$ (namely $(2,2,0), (2,0,2), (0,2,2)$), and nine with $\gcd = 1$. The three layer densities are $L_4(\sigma) = \frac{1}{2}$, $L_2(\sigma) = \frac{1}{4}\min(\sigma, 4 - \sigma)$, and
+\[
+  L_1(\sigma) \;=\;
+  \begin{cases}
+    \frac{1}{3}\sigma + \frac{1}{8}\sigma^2, & 0 \le \sigma \le 1, \\[4pt]
+    \frac{1}{12} + \frac{1}{2}\sigma - \frac{1}{8}\sigma^2, & 1 \le \sigma \le 3, \\[4pt]
+    \frac{10}{3} - \frac{4}{3}\sigma + \frac{1}{8}\sigma^2, & 3 \le \sigma \le 4.
+  \end{cases}
+\]
+Thus $q^{-2} \nu_q(\lfloor \sigma q \rfloor)$ has \emph{three} distinct residue-class limit curves: $F_1 = L_1$ (odd $s$), $F_2 = L_1 + L_2$ ($s \equiv 2 \pmod 4$), and $F_4 = L_1 + L_2 + \frac{1}{2}$ ($4 \mid s$). At $\sigma = 1$, these equal $11/24$, $17/24$, and $29/24$, respectively.
+\end{proposition}
+
+\section{Formal Verification}
+
+The companion Lean~4 formalization (\texttt{SumsetMultiplicityLimit.lean}, pure Lean~4 core \texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) machine-checks Vandermonde's identity, the exact top-layer evaluation $\nu_q^{(m)}(s) = \binom{q-1}{k-1}$, the factorial-binomial lower bound $(k-1)!\,\nu_q^{(m)}(s) \ge (q - k)^{k-1}$, positive-gap summation by parts, $\gcd$-divisibility, the universal oscillation theorem for every rational $\sigma = a/b \in (0, m)$ and every $m \ge 3, k \ge 1$, and exact continuity, reflection symmetry, and constant oscillation gap $1/2$ for $(h,k) = (2,3)$. The standalone Python~3 verifier (\texttt{verify.py}) independently checks all generating-function expansions, residue-class convergence for $(2,3)$ and $(3,3)$ up to $q = 120$, and exact Curry--Schoenberg B-spline formulas.
+
+\begin{thebibliography}{9}
+\bibitem{AMNSW2026}
+S.~A. Awan, S.~J. Miller, L.~Nguyen, S.~Senger, and E.~Wong,
+\emph{Gaps in the Most Frequent Sizes of Integer Sumsets},
+arXiv:2611.07303v2 [math.CO], November 2026.
+
+\bibitem{CurrySchoenberg1966}
+H.~B. Curry and I.~J. Schoenberg,
+\emph{On P\'olya frequency functions IV: The fundamental spline functions and their limits},
+J. Analyse Math. \textbf{17} (1966), 71--107.
+\end{thebibliography}
+
+\end{document}
