@@ -5,7 +5,7 @@
   "Beyond geometric lattices: pseudo-atoms and redundant join representations
    in the face lattice of the permutohedron"
 
-  Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+  Author: Rajath Gadagkar
 -/
 
 namespace PermutohedronLattice

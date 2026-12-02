@@ -1,6 +1,6 @@
 # Result #15: Refutation of Wei–Zhang–Zhao Conjecture 1.5 on $C_k$-Isolation
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Status:** Disproved (universally for every $k \ge 9$, with unbounded additive and multiplicative violations)  
 **Target Problem:** Conjecture 1.5 of Xiaohua Wei, Gang Zhang, and Biao Zhao, *"On the $C_4$-isolation number of a graph"*, [arXiv:2310.17337v1](https://arxiv.org/abs/2310.17337) (Oct 2023), published in *Discrete Mathematics, Algorithms and Applications* ([DOI:10.1142/S1793830926500679](https://doi.org/10.1142/S1793830926500679), July 2026); cited as open in Borg & Scicluna (*Discrete Appl. Math.* 394, Dec 2026; [arXiv:2510.08361v1](https://arxiv.org/abs/2510.08361)).
 

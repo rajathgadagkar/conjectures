@@ -1,6 +1,6 @@
 # Proof: Sharp Two-Block Factorization Splitting for Unfair 0–1 Polynomials
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Hasanbegović, [arXiv:2611.14596v1](https://arxiv.org/abs/2611.14596) (November 2026), Section 4  
 **Target Statements:** Both Section 4 open questions: (1) improving the large-gap degree threshold for two-block fairness $f(x) = x^{n - d_w} w(x) + v(x)$, and (2) characterizing when a converse holds.  
 **Outcome:** **Proved** (exact sharp threshold $N^*(d_v, d_w)$, unconditional factor-disjoint fairness, sharpness at $N^* - 1$, and converse lifting).

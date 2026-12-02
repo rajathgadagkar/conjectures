@@ -1,6 +1,6 @@
 # Formal Audit: Group-Theoretical Gauss Function Accumulation Points
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Paper:** M. Tărnăuceanu, *On some problems regarding a group-theoretical generalization of the Gauss formula*, [`arXiv:2611.34371v1`](https://arxiv.org/abs/2611.34371) (November 25, 2026), Remark 3.4 Open Problem.
 
 ---

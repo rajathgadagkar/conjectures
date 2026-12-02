@@ -1,6 +1,6 @@
 # Resolution of Calkin–Wilf Open Problem CW2 & Exact Maximal Order of $b_{\ell^2-2,\ell}(n)$
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Domain:** Partitions / Analytic & Additive Combinatorics  
 **Target Preprint:** Michael Coons, [*The Calkin–Wilf problems on $\ell$-ary partition functions*](https://arxiv.org/abs/2611.08109) (`arXiv:2611.08109v1`, November 5, 2026)  
 **Status:** **Resolved** — CW2 **Proved** (with exact finite-interval maxima and exact maximal order for all $\ell \ge 2$); Coons's Section 3 limit-inferior strict monotonicity question **Refuted** (for all $\ell \ge 2$).

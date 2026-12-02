@@ -41,7 +41,7 @@ We prove:
      (1 quotient eigenvector plus k - 1 part-difference eigenvectors), certifying
      m_G(s - 2) = nabla(G) = k.
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 -/
 
 namespace CographDistanceSpectra

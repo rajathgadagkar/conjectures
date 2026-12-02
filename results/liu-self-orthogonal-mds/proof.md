@@ -1,6 +1,6 @@
 # Proof: Refutation and Exact Threshold for Even-Characteristic $[q+2, 3]$ Self-Orthogonal MDS Codes
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Shu Liu, *On Self-orthogonal MDS Codes*, [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048) (November 23, 2026)  
 **Target Statement:** Conjecture 1 — *For an even $q \ge 4$, there do not exist $q$-ary $[q + 2, 3]$ self-orthogonal MDS codes.*  
 **Outcome:** **Refuted** (exact sharp threshold: **TRUE** for $q \in \{4, 8\}$, **FALSE** for $q = 16$ and for all $q = 2^m$ with odd $m \ge 5$).

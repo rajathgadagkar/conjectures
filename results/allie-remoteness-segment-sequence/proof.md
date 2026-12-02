@@ -1,6 +1,6 @@
 # Proof: Refutation of Conjecture 4.4 on Tree Remoteness
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Allie, Du Preez, Hefty, and Mafunda, [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (November 2026)  
 **Target Statement:** Conjecture 4.4 — *For every tree segment sequence $D = (\ell_1, \dots, \ell_k)$, a remoteness-minimising $D$-tree is always either starlike ($1$ branch vertex) or a $(\Delta, 2)$-$D$-tree ($2$ branch vertices).*  
 **Outcome:** **Refuted.**

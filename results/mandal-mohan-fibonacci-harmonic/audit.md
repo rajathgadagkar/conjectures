@@ -1,6 +1,6 @@
 # Verification Audit: Mandal–Mohan, Conjecture 1.19
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (November 2026)  
 **Result:** Complete proof of Conjecture 1.19  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

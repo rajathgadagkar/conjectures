@@ -1,6 +1,6 @@
 # Proof: Unconditional Generalized Wilf's Conjecture for All Symmetric-Graded Semigroups $S_T^d$
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Om Prakash Bhardwaj, Carmelo Cisto, and Priyavrat Deshpande, *Structure of gaps and generalized Wilf's conjecture*, [arXiv:2611.20086v1](https://arxiv.org/abs/2611.20086) (November 15, 2026), Section 5.1  
 **Target Statements:** Removing the $d = 2$ restriction of Theorem 5.5 and the $a \ge 3$ and asymptotic hypotheses of Theorem 5.6 for $T$-graded generalized numerical semigroups $S_T^d = \{ \mathbf{x} \in \mathbb{N}^d \mid x_1 + \dots + x_d \in T \}$.  
 **Outcome:** **Proved unconditionally** for **all** $d \ge 1$ and **all** symmetric numerical semigroups $T \subsetneq \mathbb{N}$.

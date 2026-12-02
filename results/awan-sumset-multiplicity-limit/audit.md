@@ -1,6 +1,6 @@
 # Formal Audit: Sumset Multiplicity Limits (Question 4)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Paper:** S. A. Awan, S. J. Miller, L. Nguyen, S. Senger, and E. Wong, *Gaps in the Most Frequent Sizes of Integer Sumsets*, [`arXiv:2611.07303v2`](https://arxiv.org/abs/2611.07303) (November 9, 2026), Proposition 5.7 & Question 4.
 
 ---

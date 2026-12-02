@@ -1,6 +1,6 @@
 # Verification & Statement Fidelity Audit — Result #13
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Source:** Pallabi Manna, Santanu Mandal, and Fernando C. Tura, *The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix*, [arXiv:2611.06981v1](https://arxiv.org/abs/2611.06981) (`math.HO`, November 4, 2026), Open Problem 14.2 & Section 6.
 
 ## 1. Statement Fidelity Audit

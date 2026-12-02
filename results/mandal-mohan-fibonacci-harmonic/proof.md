@@ -1,6 +1,6 @@
 # Proof: Mandal–Mohan Conjecture 1.19 on Fibonacci Generalized Harmonic Means
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Mandal and Mohan, [arXiv:2611.32519](https://arxiv.org/abs/2611.32519) (November 2026)  
 **Target Statement:** Conjecture 1.19 — *For every integer $k \ge 3$, the generalized harmonic mean $S_{n,k} = n^k / \sum_{i=1}^n F_i^{-k}$ is an integer if and only if $n \in \{1, 2\}$.*  
 **Outcome:** **Proved.**

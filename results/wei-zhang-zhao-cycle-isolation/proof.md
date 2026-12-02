@@ -1,6 +1,6 @@
 # Refuting Conjecture 1.5 of Wei, Zhang, and Zhao on $C_k$-Isolation
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+**Author:** Rajath Gadagkar
 
 ---
 

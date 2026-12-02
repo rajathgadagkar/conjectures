@@ -23,7 +23,7 @@ We answer Question 9.1 in the NEGATIVE for EVERY k >= 2 (with d = k + 2):
      satisfies (G_k), and has pure (k + 1)-dimensional flag completion
      Delta_k_hat with 3 connected components in its dual graph (2 isolated facets).
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 Zero external dependencies (Python 3.9+ stdlib only).
 """
 

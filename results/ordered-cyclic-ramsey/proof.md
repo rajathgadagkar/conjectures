@@ -1,6 +1,6 @@
 # Proof: Exact Slices and Matching Lower Bounds for Open Ordered & Cyclic Ramsey Conjectures
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Kucheriya, Petr, and Yan, [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (November 2026)  
 **Target Statements:** Open Conjectures 4.13, 4.22, and 4.32  
 **Outcome:** **Proved** three infinite families covering all three open conjectures.

@@ -15,7 +15,7 @@ arXiv:2210.09447v2 [math.AC] / J. Commut. Algebra 16 (2024), no. 2, 245–256:
        log-concavity fails. If this is the case, note that 2 <= t_0(3) <= 4, and
        t_0(r) = 2 for all r >= 4."
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 -/
 
 namespace PureOSequenceLogConcavity

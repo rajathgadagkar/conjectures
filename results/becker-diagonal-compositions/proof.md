@@ -1,6 +1,6 @@
 # Proof: Improved Diagonal Composition Bounds for $d = 3$ and $d = 5$ over $\mathbb{Q}$
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Preprint:** Huang, Liu, Lu, and Tang, [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (November 2026), Section 5  
 **Target Statement:** Improving the Theorem 3.2 diagonal composition bound $[r, s, 2^{d-1}]$ over $\mathbb{Q}$ for odd degrees $d > 2$ ($[r, s, 4]$ for $d = 3$ and $[r, s, 16]$ for $d = 5$).  
 **Outcome:** **Improved** to $[r, s, 3]$ (rational, $d = 3$) and $[r, s, 6]$ (polynomial, $d = 5$).

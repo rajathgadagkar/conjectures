@@ -2,7 +2,7 @@
   Formal Solution to Calkin-Wilf Open Problem CW2 & Coons's Limit-Inferior Question
   Source: Michael Coons, "The Calkin-Wilf problems on l-ary partition functions",
           arXiv:2611.08109v1 (November 5, 2026), Sections 1 and 3.
-  Author: Rajath Gadagkar <rajathgadagkar@gmail.com>
+  Author: Rajath Gadagkar
 
   Pure Lean 4 core (zero Mathlib, zero sorry, zero native_decide).
   Proves for ALL integer bases l >= 2:

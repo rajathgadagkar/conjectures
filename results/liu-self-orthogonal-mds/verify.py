@@ -15,7 +15,7 @@ Verifies:
      for m = 5 (q = 32, [34, 3, 32]), m = 7 (q = 128, [130, 3, 128]), and m = 9
      (q = 512, [514, 3, 512]), checking w_t != 0, G * G^T = 0, and MDS determinants.
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 Zero external dependencies (Python 3.9+ stdlib only).
 """
 

@@ -4,7 +4,7 @@
   Resolving Question 4 of Awan, Miller, Nguyen, Senger, and Wong (arXiv:2611.07303v2):
   "Gaps in the Most Frequent Sizes of Integer Sumsets"
 
-  Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+  Author: Rajath Gadagkar
 -/
 
 namespace SumsetMultiplicityLimit

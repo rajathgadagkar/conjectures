@@ -2,7 +2,7 @@
 
 **Formally verified proofs and refutations of open mathematical conjectures and questions from recent arXiv preprints.**
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+**Author:** Rajath Gadagkar
 
 This repository collects self-contained resolutions of open problems across mathematics—spanning combinatorics, graph theory, number theory, algebra, and discrete mathematics. Every result pairs a human-readable mathematical writeup (`paper.tex`) with a **zero-`sorry` Lean 4 formalization** (checked strictly against standard axioms) and an **independent zero-dependency Python 3 verifier**, all automatically verified on every push via [GitHub Actions](.github/workflows/verify.yml).
 
@@ -27,6 +27,7 @@ This repository collects self-contained resolutions of open problems across math
 | 13 | Spectral Graph Theory | [Manna–Mandal–Tura, Open Problem 14.2 (Distance Spectra of Connected Cographs)](results/manna-cograph-distance-spectra/) | [arXiv:2611.06981](https://arxiv.org/abs/2611.06981) (Nov 2026) | **Part (i) Refuted & Part (ii) Sharpness Resolved** — proves `-2` is a left accumulation point via `G_m = K_1 ∨ (H_m ∪ H_m)` (`λ_m ∈ (-2 - 1/(2m+1), -2 - 1/(2m+2))`), constructs divisor-parameterized `G_{k,s,r,t} = K_r ∨ (K_{s,...,s} ∪ E_t)` attaining `m_G(s-2) = ∇(G) = k` for all `k ≥ 1, s ≥ 2` when `t(r - 2s + 2) = s(s-1)`, and proves Lou–Lin's `r = 1` family has `det = 2ks²(s-1)² > 0` (`m_G = k - 1`) | [Proof](results/manna-cograph-distance-spectra/proof.md) · [Audit](results/manna-cograph-distance-spectra/audit.md) · [PDF](results/manna-cograph-distance-spectra/paper.pdf) · [Lean 4](results/manna-cograph-distance-spectra/CographDistanceSpectra.lean) · [Python](results/manna-cograph-distance-spectra/verify.py) |
 | 14 | Combinatorial Commutative Algebra | [Zanello, Question 9(2)–(3) (Log-Concavity of Stanley's Pure `O`-Sequences)](results/zanello-pure-o-sequences-log-concavity/) | [arXiv:2210.09447](https://arxiv.org/abs/2210.09447) (*J. Commut. Algebra* 2024) | **Question 9(2) Proved & Question 9(3) Resolved (Zero Gaps)** — proves exact threshold `t_0(r) = 2` with zero gaps for **every** `r ≥ 4` via a unified `t`-monomial family (`a = 5·2^{r-4}(C(d+10,2) - 20) > C(K+1,2)`), and proves log-concavity failure for **every** `t ≥ 4` in `r = 3` via balanced 3-corner simplex unions (leaving only `(3,2)` and `(3,3)` open in all of `ℕ²`) | [Proof](results/zanello-pure-o-sequences-log-concavity/proof.md) · [Audit](results/zanello-pure-o-sequences-log-concavity/audit.md) · [PDF](results/zanello-pure-o-sequences-log-concavity/paper.pdf) · [Lean 4](results/zanello-pure-o-sequences-log-concavity/PureOSequenceLogConcavity.lean) · [Python](results/zanello-pure-o-sequences-log-concavity/verify.py) |
 | 15 | Extremal Graph Theory | [Wei–Zhang–Zhao, Conjecture 1.5 (`C_k`-Isolation Number Size Bound)](results/wei-zhang-zhao-cycle-isolation/) | [arXiv:2310.17337](https://arxiv.org/abs/2310.17337) (*DMAA* 2026) | **Disproved (All `k ≥ 9` & Unbounded Ratio → +∞)** — constructs subdivided `K_4` family `G(a,b,c)` (`m = 2k, ι = 2 > (2k+1)/(k+2)`) for every `k ≥ 9`, chained copies with additive excess `(q+2)/(k+2) → +∞`, and `3`-subdivided torus `H_t = (T_{4t})_3` (`(m_t+1)/(k_t+2) < 4` yet `ι ≥ t + 1`, ratio `> (t+1)/4 → +∞`), plus 3-regular `GP(8, 2)` at `k = 11` | [Proof](results/wei-zhang-zhao-cycle-isolation/proof.md) · [Audit](results/wei-zhang-zhao-cycle-isolation/audit.md) · [PDF](results/wei-zhang-zhao-cycle-isolation/paper.pdf) · [Lean 4](results/wei-zhang-zhao-cycle-isolation/CycleIsolationCounterexamples.lean) · [Python](results/wei-zhang-zhao-cycle-isolation/verify.py) |
+| 16 | Number Theory / Combinatorics | [Ashburn, Conjecture 15 (Minimal Multiplicity in the Kimberling Array `⌊k φ^n⌋`)](results/ashburn-kimberling-lucas-minimality/) | [arXiv:2610.05776](https://arxiv.org/abs/2610.05776) (Oct 2026) | **Proved (All `v ≥ 2`)** — proves the stronger **Pairwise Intersection Theorem** (`N ∈ R_i ∩ R_j` with `1 ≤ i < j` implies `N ≥ L_{2i+1}`, sharp iff `i` is odd) via pure `ℤ[√5]` Galois-conjugate parity obstruction; combined with `R_m ∩ R_{m+1} = ∅`, yields `a(N) ≥ v ⇒ N ≥ L_{4v-5}` with exact equality `a(L_{4v-5}) = v` | [Proof](results/ashburn-kimberling-lucas-minimality/proof.md) · [Audit](results/ashburn-kimberling-lucas-minimality/audit.md) · [PDF](results/ashburn-kimberling-lucas-minimality/paper.pdf) · [Lean 4](results/ashburn-kimberling-lucas-minimality/KimberlingLucasMinimality.lean) · [Python](results/ashburn-kimberling-lucas-minimality/verify.py) |
 
 ---
 
@@ -152,6 +153,14 @@ In *On the `C_4`-isolation number of a graph* (`arXiv:2310.17337v1`, *Discrete M
   <img src="assets/cycle_isolation_counterexamples.svg" alt="Universal and Unbounded Refutations of Wei-Zhang-Zhao Conjecture 1.5 on C_k-Isolation" width="880" />
 </p>
 
+### 16. Proof of Ashburn's Conjecture 15 on Lucas Minimality in the Kimberling Array (`arXiv:2610.05776v1`)
+
+In *On three conjectures of Kimberling concerning the array `⌊k φ^n⌋`* (`arXiv:2610.05776v1`, October 5, 2026), Alex Ashburn proved that the odd Lucas numbers `L_{4v-5}` appear in exactly `v` rows `R_m = {⌊k φ^m⌋ : k ≥ 1}` for every `v ≥ 2` (OEIS A358359), verified numerically up to `N ≤ 10^8` that `L_{4v-5}` is minimal for `2 ≤ v ≤ 10`, and conjectured in **Conjecture 15** that `L_{4v-5}` is the least positive integer with `a(N) = v` for all `v ≥ 2`. We **prove Conjecture 15 unconditionally for all `v ≥ 2`** by establishing a stronger **Pairwise Intersection Theorem**: for all `1 ≤ i < j`, every `N ∈ R_i ∩ R_j` satisfies `N ≥ L_{2i+1}` (attained iff `i` is odd). The proof is completely elementary in `ℤ[√5]`: assuming `N < L_{2i+1}` forces `k_i φ^{-i} < φ` and `k_j φ^{-j} < φ^{-1}`, pinning `t = k_i L_i - k_j L_j ∈ {-2, -1, 0, 1, 2}` with `t ≡ u (mod 2)` where `t = 0, ±2` are ruled out by parity and `t = ±1` by Galois conjugation. Together with `R_m ∩ R_{m+1} = ∅`, any `N` with `a(N) ≥ v` has second-largest row `m_{v-1} ≥ 2v - 3`, giving `N ≥ L_{2m_{v-1}+1} ≥ L_{4v-5}`.
+
+<p align="center">
+  <img src="assets/kimberling_lucas_minimality.svg" alt="Galois-Norm Proof of Ashburn Conjecture 15 on Lucas Minimality in the Kimberling Array" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -162,7 +171,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 15 self-contained results (one per conjecture)
+│   └── <slug>/                        # 16 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

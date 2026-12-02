@@ -1,6 +1,6 @@
 # Accumulation Points & Infinite Cantor–Bendixson Rank of the Group-Theoretical Gauss Function
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target:** Open problem in Remark 3.4 of M. Tărnăuceanu, *On some problems regarding a group-theoretical generalization of the Gauss formula*, [`arXiv:2611.34371v1`](https://arxiv.org/abs/2611.34371) (November 25, 2026).  
 **Status:** Discreteness **Refuted** & Infinite Cantor–Bendixson Rank ($\ge \omega$) **Proved** (Lean 4 core + Python verified).
 

@@ -1,6 +1,6 @@
 # Resolution of Open Problems 4, 5, and 8 on the Face Lattice of the Permutohedron
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Source Preprint:** Giovanni Rossi, *Beyond geometric lattices: pseudo-atoms and redundant join representations in the face lattice of the permutohedron*, [`arXiv:2611.25741v1`](https://arxiv.org/abs/2611.25741) (November 19, 2026), Section 10.3, Open Problems 4, 5, and 8.
 
 ---

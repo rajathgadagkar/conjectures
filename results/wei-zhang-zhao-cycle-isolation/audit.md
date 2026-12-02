@@ -1,6 +1,6 @@
 # Verification & Audit Report: Wei–Zhang–Zhao Conjecture 1.5 on $C_k$-Isolation
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Result:** Disproved Conjecture 1.5 of Wei, Zhang, and Zhao ([arXiv:2310.17337v1](https://arxiv.org/abs/2310.17337); *Discrete Mathematics, Algorithms and Applications*, 2026)
 
 ---

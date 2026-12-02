@@ -1,6 +1,6 @@
 # Refutation of Question 9.1: Normality of Flag Completions Fails for Every `k ≥ 2`
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Paper:** Bruno Benedetti & Giuliamaria Menara, *Diameter bounds for complexes that are close to flag or close to normal*, [arXiv:2611.08071v1](https://arxiv.org/abs/2611.08071) (Nov 5, 2026)  
 **Target Statement:** **Question 9.1** — *"In Main Theorem A with $k \ge 2$, does normality of $\widehat{\Delta}$ follow from normality of $\Delta$ together with $(G_k)$ and purity of $\widehat{\Delta}$? (For $k \le 1$ it does, by Proposition 3.5.)"*  
 **Status:** **ANSWERED IN THE NEGATIVE FOR EVERY $k \ge 2$** (with $d = k + 2$)

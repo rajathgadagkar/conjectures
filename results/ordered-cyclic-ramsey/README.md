@@ -1,6 +1,6 @@
 # Exact Slices and Matching Lower Bounds for Open Ordered and Cyclic Ramsey Conjectures (arXiv:2611.08375)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+**Author:** Rajath Gadagkar
 
 **Source:** Gaurav Kucheriya, Jan Petr, and Jun Yan, [*New results on cyclic and ordered Ramsey numbers*](https://arxiv.org/abs/2611.08375) (`arXiv:2611.08375v1`, November 5, 2026), Table 1 & Section 5 (open Conjectures 4.13, 4.22, and 4.32 of Bašić–Damnjanović–Stevanović–Stošić).
 

@@ -1,6 +1,6 @@
 # Improved Diagonal Compositions over ℚ for Degrees d = 3 and d = 5 (arXiv:2611.11750)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+**Author:** Rajath Gadagkar
 
 **Source:** Hua-Lin Huang, Yiming Liu, Huajun Lu, and Yilun Tang, [*Becker's Conjecture on Compositions of Higher Degree Diagonal Forms*](https://arxiv.org/abs/2611.11750) (`arXiv:2611.11750v1`, November 9, 2026), Theorem 3.2 & Section 5.
 

@@ -1,6 +1,6 @@
 # Verification Audit: Shu Liu, Conjecture 1 (Even-Characteristic $[q+2, 3]$ Self-Orthogonal MDS Codes)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048) (November 23, 2026)  
 **Result:** Refutation of Conjecture 1 with exact sharp threshold $q = 16$ and infinite family for all odd $m \ge 5$  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

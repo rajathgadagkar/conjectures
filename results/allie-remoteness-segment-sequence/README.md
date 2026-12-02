@@ -1,6 +1,6 @@
 # Counterexample to Conjecture 4.4 of Allie, Du Preez, Hefty, and Mafunda (arXiv:2611.27685)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+**Author:** Rajath Gadagkar
 
 **Source:** Imran Allie, Brandon Du Preez, Zion Hefty, and Sonwabile Mafunda, [*Proximity and Remoteness in Trees with given Segment Sequence*](https://arxiv.org/abs/2611.27685) (`arXiv:2611.27685v1`, November 20, 2026).
 

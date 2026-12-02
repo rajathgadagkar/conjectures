@@ -26,7 +26,7 @@
      cycle length k_t = 24t^2 + 6t) gives iota(H_t, C_{k_t}) >= t + 1 while
      (m_t + 1) / (k_t + 2) < 4, so the multiplicative ratio exceeds (t + 1) / 4 -> +inf.
 
-  Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+  Author: Rajath Gadagkar
 -/
 
 namespace CycleIsolationCounterexamples

@@ -20,7 +20,7 @@
       self-orthogonal MDS codes for ALL odd m ≥ 5 (q = 32, 128, 512, ...), using the
       translation hyperoval (t^4, t, 1) with weights w_t = 1 + t^(-8) + t^(-2).
 
-  Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+  Author: Rajath Gadagkar
   Pure Lean 4 core (zero Mathlib, zero sorry, zero native_decide).
 -/
 

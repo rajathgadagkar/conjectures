@@ -1,6 +1,6 @@
 # Proof of Conjecture 1.19 of Mandal and Mohan (arXiv:2611.32519)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)
+**Author:** Rajath Gadagkar
 
 **Source:** Sagar Mandal and Mohan, [*Integral Means of Fibonacci Numbers: Divisibility, Density, and Arithmetic Structure*](https://arxiv.org/abs/2611.32519) (`arXiv:2611.32519v1`, November 24, 2026).
 

@@ -5,7 +5,7 @@ Resolution of Open Problems 4, 5, and 8 of Giovanni Rossi (arXiv:2611.25741v1),
 "Beyond geometric lattices: pseudo-atoms and redundant join representations
 in the face lattice of the permutohedron" (November 19, 2026).
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # Verification Audit: Allie–Du Preez–Hefty–Mafunda, Conjecture 4.4
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (November 2026)  
 **Result:** Refutation of Conjecture 4.4  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

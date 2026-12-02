@@ -7,7 +7,7 @@
     Emina Hasanbegović, "Structural Results on the Unfair 0-1 Polynomial Conjecture",
     arXiv:2611.14596v1 (November 2026).
 
-  Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+  Author: Rajath Gadagkar
   Pure Lean 4 core (zero Mathlib, zero sorry, zero native_decide).
 -/
 

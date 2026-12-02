@@ -17,7 +17,7 @@
       normality of Delta, preserves purity of the flag completion, and lifts the
       isolated facet {0, 1, 2, 3} to an isolated facet of G(Delta_k_hat).
 
-  Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+  Author: Rajath Gadagkar
   Pure Lean 4 core (zero Mathlib, zero sorry, zero native_decide).
 -/
 

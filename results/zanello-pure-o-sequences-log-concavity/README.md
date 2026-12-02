@@ -1,6 +1,6 @@
 # Result #14 — Log-Concavity Failure for Pure $O$-Sequences in Every Codimension $r \ge 3$
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Source Paper:** Fabrizio Zanello, *Log-concavity of level Hilbert functions and pure $O$-sequences*, [arXiv:2210.09447v2](https://arxiv.org/abs/2210.09447) (`math.AC`, *J. Commut. Algebra* 16 (2024), no. 2, 245–256) — **Question 9(2)** and **Question 9(3)**.
 
 ![Log-Concavity of Pure O-Sequences Phase Diagram and Constructions](../../assets/pure_o_sequences_log_concavity.svg)

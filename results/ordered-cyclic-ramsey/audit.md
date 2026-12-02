@@ -1,6 +1,6 @@
 # Verification Audit: Kucheriya–Petr–Yan, Open Conjectures 4.13, 4.22 & 4.32
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.08375](https://arxiv.org/abs/2611.08375) (November 2026)  
 **Result:** Three infinite families covering Open Conjectures 4.13, 4.22, and 4.32  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

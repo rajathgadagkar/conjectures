@@ -4,7 +4,7 @@ Standalone zero-dependency verifier for:
   Calkin-Wilf Open Problem CW2 (Maximal Growth of l-ary Partition Functions)
   & Coons's Limit-Inferior Monotonicity Question (arXiv:2611.08109v1, Nov 2026)
 
-Author: Rajath Gadagkar <rajathgadagkar@gmail.com>
+Author: Rajath Gadagkar
 
 Verifies:
   1. Exact recurrence b_{k,l}(n) matches brute-force partition enumeration on small inputs.

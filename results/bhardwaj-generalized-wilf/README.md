@@ -1,6 +1,6 @@
 # Unconditional Generalized Wilf's Conjecture for All Symmetric-Graded $S_T^d$ (`arXiv:2611.20086v1`)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Paper:** Om Prakash Bhardwaj, Carmelo Cisto, and Priyavrat Deshpande, *Structure of gaps and generalized Wilf's conjecture*, [arXiv:2611.20086v1](https://arxiv.org/abs/2611.20086) (Nov 15, 2026), Section 5.1 (Theorems 5.5 & 5.6).  
 **Domain:** Semigroups / Commutative Algebra  
 **Status:** Proved unconditionally for **all** $d \ge 1$ and **all** symmetric numerical semigroups $T \subsetneq \mathbb{N}$ (removing every dimension, multiplicity, and asymptotic restriction of Theorems 5.5 & 5.6; formally verified in pure Lean 4 core).

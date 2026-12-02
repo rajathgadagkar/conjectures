@@ -1,6 +1,6 @@
 # Formal Verification Audit: Calkin–Wilf Open Problem CW2 & Limit-Inferior Monotonicity
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Source Preprint:** Michael Coons, [*The Calkin–Wilf problems on $\ell$-ary partition functions*](https://arxiv.org/abs/2611.08109) (`arXiv:2611.08109v1`, November 5, 2026), Sections 1 and 3.
 
 ---

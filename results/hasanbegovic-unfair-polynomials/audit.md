@@ -1,6 +1,6 @@
 # Verification Audit: Hasanbegović, Section 4 Open Questions
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.14596v1](https://arxiv.org/abs/2611.14596) (November 2026)  
 **Result:** Sharp Two-Block Factorization Splitting Theorem at $N^*(d_v, d_w)$, sharpness at $N^* - 1$, factor-disjoint fairness, and converse lifting  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

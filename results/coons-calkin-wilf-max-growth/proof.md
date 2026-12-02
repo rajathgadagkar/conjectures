@@ -1,6 +1,6 @@
 # Proof: Exact Maximal Order of $b_{\ell^2-2,\ell}(n)$ and Resolution of Calkin–Wilf Open Problem CW2
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target:** Open Problem CW2 (Calkin–Wilf, 1998) and the Limit-Inferior Monotonicity Question in Michael Coons, [*The Calkin–Wilf problems on $\ell$-ary partition functions*](https://arxiv.org/abs/2611.08109) (`arXiv:2611.08109v1`, November 5, 2026), Sections 1 and 3.
 
 ---

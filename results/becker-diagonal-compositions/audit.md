@@ -1,6 +1,6 @@
 # Verification Audit: Huang–Liu–Lu–Tang, Section 5 (Becker's Conjecture)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.11750](https://arxiv.org/abs/2611.11750) (November 2026)  
 **Result:** Improved diagonal composition bounds over $\mathbb{Q}$: $[r, s, 3]$ for $d = 3$ and $[r, s, 6]$ for $d = 5$  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

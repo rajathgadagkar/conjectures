@@ -5,7 +5,7 @@ Standalone verification script for:
    Gauss Function f(G) = (1/|G|) sum_{H <= G} |Aut(H)|"
   Resolving the open problem in Remark 3.4 of M. Tarnauceanu (arXiv:2611.34371v1).
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 Zero external dependencies (Python 3.9+ stdlib only).
 """
 from __future__ import annotations

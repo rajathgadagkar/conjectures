@@ -23,7 +23,7 @@ We prove:
    primes p_1, ..., p_r and integers b_1, ..., b_r ≥ 1, the product ∏_{i=1}^r L(p_i, b_i)
    lies in the r-th Cantor–Bendixson derived set Im(f)^(r).
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 -/
 
 namespace GaussGroupAccumulation

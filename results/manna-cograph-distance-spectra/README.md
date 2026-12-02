@@ -1,6 +1,6 @@
 # Result #13 — Distance Eigenvalues of Connected Cographs: Left Accumulation at $-2$ and Sharp Dilworth-Number Multiplicity
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Source Preprint:** Pallabi Manna, Santanu Mandal, and Fernando C. Tura, *The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix*, [arXiv:2611.06981v1](https://arxiv.org/abs/2611.06981) (`math.HO`, November 4, 2026) — **Open Problem 14.2** & **Section 6**.
 
 ![Distance Spectra of Connected Cographs](../../assets/cograph_distance_spectra.svg)

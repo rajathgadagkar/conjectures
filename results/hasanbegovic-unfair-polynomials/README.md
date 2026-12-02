@@ -1,6 +1,6 @@
 # Sharp Two-Block Factorization Splitting for 0–1 Polynomials (`arXiv:2611.14596v1`)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Target Paper:** Emina Hasanbegović, *Structural Results on the Unfair 0-1 Polynomial Conjecture*, [arXiv:2611.14596v1](https://arxiv.org/abs/2611.14596) (Nov 10, 2026), Section 4 Open Questions.  
 **Domain:** Polynomials / Probability  
 **Status:** Proved (both open questions answered; bound strictly improved and proved sharp for factorization splitting; formally verified in pure Lean 4 core).

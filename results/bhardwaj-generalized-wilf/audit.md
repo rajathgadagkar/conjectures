@@ -1,6 +1,6 @@
 # Verification Audit: Bhardwaj–Cisto–Deshpande, Generalized Wilf's Conjecture for Graded $S_T^d$
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.20086v1](https://arxiv.org/abs/2611.20086) (November 15, 2026)  
 **Result:** Unconditional proof of Generalized & Extended Wilf's conjectures for all symmetric-graded $S_T^d$ ($d \ge 1$)  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

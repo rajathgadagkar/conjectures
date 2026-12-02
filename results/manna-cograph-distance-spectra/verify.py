@@ -2,7 +2,7 @@
 """Standalone verification script for Result #13:
 Distance Eigenvalues of Connected Cographs (arXiv:2611.06981v1, Open Problem 14.2).
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 Requires: Python 3.9+ standard library only (zero external dependencies).
 """
 from __future__ import annotations

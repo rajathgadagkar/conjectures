@@ -1,6 +1,6 @@
 # Verification Audit: Benedetti–Menara, Question 9.1 (Normality of Pure Flag Completions)
 
-**Author:** Rajath Gadagkar (`rajathgadagkar@gmail.com`)  
+**Author:** Rajath Gadagkar  
 **Preprint:** [arXiv:2611.08071v1](https://arxiv.org/abs/2611.08071) (November 5, 2026)  
 **Result:** Negative answer to Question 9.1 for every $k \ge 2$ ($d = k + 2$)  
 **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pure Lean 4 core, zero Mathlib)

@@ -3,7 +3,7 @@
 Log-Concavity Failure for Pure O-Sequences in Every Codimension r >= 3
 (Zanello, arXiv:2210.09447v2 / J. Commut. Algebra 16 (2024), Question 9(2)-(3)).
 
-Author: Rajath Gadagkar (rajathgadagkar@gmail.com)
+Author: Rajath Gadagkar
 Requires: Python 3.9+ standard library only (zero external dependencies).
 """
 from __future__ import annotations
