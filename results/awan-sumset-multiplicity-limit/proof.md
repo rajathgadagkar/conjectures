@@ -16,7 +16,7 @@ $$
 and
 
 $$
-\nu_q(s) = \#\left\{(\mathbf{x}, A) \in \mathcal{X}_{m, k} \times \binom{[q]}{k} : \mathbf{x} \cdot \vec{A} = s\right\},
+\nu_q(s) = \left\lvert \left\{(\mathbf{x}, A) \in \mathcal{X}_{m, k} \times \binom{[q]}{k} : \mathbf{x} \cdot \vec{A} = s\right\} \right\rvert,
 $$
 
 where $\vec{A} = (a_1, \dots, a_k)$ lists the elements of $A \in \binom{[q]}{k}$ in increasing order.
@@ -109,7 +109,7 @@ has $2 \times 2$ minors generating $\mathbb{Z}$, so $B : \mathbb{Z}^{k+1} \to \m
 Each B-spline $M(\sigma; X_1, \dots, X_k, 0)$ is a continuous piecewise polynomial of degree $k - 1$ on $(0, m)$ with knots contained in $\{1, \dots, m - 1\}$. Summing over $\mathbf{x}$ with $d \mid g$ yields $F_g(\sigma) = \sum_{d \mid g} L_d(\sigma)$. Reversing $\mathbf{x} \mapsto (x_k, \dots, x_1)$ reflects the knots $y_j \mapsto m - y_j$, proving $L_d(m - \sigma) = L_d(\sigma)$. Finally, integrating over $\sigma \in [0, m]$ and averaging over all $m$ residue classes gives
 
 $$
-\frac{1}{m}\sum_{r=0}^{m-1} \int_0^m F_{\gcd(r, m)}(\sigma)\,d\sigma = \frac{1}{m} \sum_{d \mid m} \frac{m}{d} \cdot \frac{d}{k!}\,\#\{\mathbf{x} : \gcd(\mathbf{x}) = d\} = \frac{1}{k!}\binom{m + k - 1}{k - 1}.
+\frac{1}{m}\sum_{r=0}^{m-1} \int_0^m F_{\gcd(r, m)}(\sigma)\,d\sigma = \frac{1}{m} \sum_{d \mid m} \frac{m}{d} \cdot \frac{d}{k!}\,\lvert \{\mathbf{x} : \gcd(\mathbf{x}) = d\} \rvert = \frac{1}{k!}\binom{m + k - 1}{k - 1}.
 $$
 
 ---

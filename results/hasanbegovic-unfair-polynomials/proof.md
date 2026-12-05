@@ -27,7 +27,7 @@ $$
 
 ## 2. Theorem 1 — Sharp Two-Block Factorization Splitting Theorem
 
-**Theorem 1.** *Let $n \ge N^*(d_v, d_w)$ and suppose $f = g h$ in $R[x]$ with $\deg g \le \deg h$. Then:*
+**Theorem 1.** *Let $n \ge N^{\ast}(d_v, d_w)$ and suppose $f = g h$ in $R[x]$ with $\deg g \le \deg h$. Then:*
 1. $\deg g \le \min(d_v, d_w)$,
 2. $h$ splits cleanly across the gap into $h(x) = x^{n - d_w} h_1(x) + h_0(x)$ with $\deg h_0 = d_v - \deg g$ and $\deg h_1 = d_w - \deg g$, and
 3. $v = g h_0$ and $w = g h_1$ (zero spillover across the gap).
@@ -41,7 +41,7 @@ $$
 
 ## 3. Corollaries & Exact Sharpness
 
-1. **Improved Large-Gap Fairness:** $N^*(d_v, d_w) \le \max(d_w + 2 d_v, 2 d_w)$ and $N^*(d_v, d_w) \le d_v + d_w + \max(d_v, d_w)$ (saving up to $20\%$ in degree). Whenever $n \ge N^*(d_v, d_w)$ and either $v$ or $w$ is fair, $f$ is fair.
-2. **Factor-Disjoint Unconditional Fairness:** If $n \ge N^*(d_v, d_w)$ and $v, w$ share no common nonconstant factor in $R[x]$, then $f$ is fair — even when *both* $v$ and $w$ are unfair!
+1. **Improved Large-Gap Fairness:** $N^*(d_v, d_w) \le \max(d_w + 2 d_v, 2 d_w)$ and $N^*(d_v, d_w) \le d_v + d_w + \max(d_v, d_w)$ (saving up to $20\%$ in degree). Whenever $n \ge N^{\ast}(d_v, d_w)$ and either $v$ or $w$ is fair, $f$ is fair.
+2. **Factor-Disjoint Unconditional Fairness:** If $n \ge N^{\ast}(d_v, d_w)$ and $v, w$ share no common nonconstant factor in $R[x]$, then $f$ is fair — even when *both* $v$ and $w$ are unfair!
 3. **Converse Lifting:** If $w = v q$ with $q \in R[x]$, then $f(x) = v(x) (x^{n - d_w} q(x) + 1)$ is unfair for every $n \ge d_v + d_w + 1$, answering Section 4 Question 2.
 4. **Exact Sharpness at $n = N^*(d_v, d_w) - 1$:** For every regime of $(d_v, d_w)$, explicit non-splitting $0$–$1$ factorizations $f = g h$ exist at $n = N^*(d_v, d_w) - 1$ (e.g., $g(x) = 1 + x^a$, $h(x) = 1 + x^b$ at the boundary), proving $N^*$ cannot be lowered even by $1$. $\blacksquare$

@@ -18,7 +18,7 @@ In **Section 7**, Notik verified via exact LP dual certificates for all prime po
    - $G \notin \Delta(a)$ (since $q - G = a_n - a_1 \in \Delta(a)$ and $\lambda = 1$), so every internal gap satisfies $g_t^* \le G - 1$;
    - for every $1 \le d \le G - 1$, $q - d > a_n$ cannot belong to $\Delta(a)$, forcing $d \in \Delta(a)$.
    Hence $\{1, \dots, g_{\mathrm{int}}\} \subseteq \{1, \dots, G - 1\} \subseteq \Delta(a)$, so every Singer ruler is gap-complete and is the unique shortest point of its chamber.
-3. **Closed-Form Positive Integer Dual Certificate (Theorem C):** No LP solver is needed—the explicit positive integer vector $y_r = \#\{t : g_t^* \ge r\}$ ($1 \le r \le g_{\mathrm{int}}$) satisfies $y_r \ge 1$, $\sum_r y_r A_r = (1, \dots, 1)$ (by Abel summation), $\sum_r y_r = L$ (layer-cake identity), and full rank $n - 1$ ($\sum_{r=1}^{g_t^*} A_r = e_t$).
+3. **Closed-Form Positive Integer Dual Certificate (Theorem C):** No LP solver is needed—the explicit positive integer vector $y_r = \lvert \{t : g_t^{\ast} \ge r\} \rvert$ ($1 \le r \le g_{\mathrm{int}}$) satisfies $y_r \ge 1$, $\sum_r y_r A_r = (1, \dots, 1)$ (by Abel summation), $\sum_r y_r = L$ (layer-cake identity), and full rank $n - 1$ ($\sum_{r=1}^{g_t^{\ast}} A_r = e_t$).
 4. **Sharpness:** Every non-largest-gap cut $g < G$ misses $g \notin \Delta(a)$ below $G = g_{\mathrm{int}}$. At $m = 11$ ($n = 12, q = 133$), cutting at $g = 18 < G = 32$ admits a valid half-integral ruler of length $229/2 = 114.5 < 115$ inside its chamber.
 
 <p align="center">

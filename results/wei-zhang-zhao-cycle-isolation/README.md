@@ -34,7 +34,7 @@ $$
 \iota\bigl(G_q(a, b, c), C_k\bigr) - \frac{m_q + 1}{k + 2} = \frac{q + 2}{k + 2} \xrightarrow{q \to \infty} +\infty.
 $$
 
-3. **Unbounded Multiplicative Violation (Torus Comb Cycle):** On the $r \times r$ torus $T_r = C_r \square C_r$ with $r = 4t$ ($t \ge 1$), deleting *any* $t$ vertices leaves an untouched column $j^*$ and at least $t$ untouched consecutive row pairs, yielding an explicit simple **comb cycle** of exact length $c_t = 8t^2 + 2t$. Passing to the $3$-subdivision $H_t = (T_{4t})_3$ gives a connected graph $H_t \not\cong C_{k_t}$ with $m_t = 96t^2$ edges and $k_t = 24t^2 + 6t$ such that
+3. **Unbounded Multiplicative Violation (Torus Comb Cycle):** On the $r \times r$ torus $T_r = C_r \square C_r$ with $r = 4t$ ($t \ge 1$), deleting *any* $t$ vertices leaves an untouched column $j^{\ast}$ and at least $t$ untouched consecutive row pairs, yielding an explicit simple **comb cycle** of exact length $c_t = 8t^2 + 2t$. Passing to the $3$-subdivision $H_t = (T_{4t})_3$ gives a connected graph $H_t \not\cong C_{k_t}$ with $m_t = 96t^2$ edges and $k_t = 24t^2 + 6t$ such that
 
 $$
 \frac{m_t + 1}{k_t + 2} = \frac{96t^2 + 1}{24t^2 + 6t + 2} < 4 \qquad \text{while} \qquad \iota(H_t, C_{k_t}) \ge t + 1,

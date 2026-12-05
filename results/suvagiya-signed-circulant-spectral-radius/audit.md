@@ -6,14 +6,14 @@
 
 ## 1. Exact Scope of Formalization
 
-The Lean 4 file [`SignedCirculantCounterexample.lean`](SignedCirculantCounterexample.lean) is 100% self-contained in pure Lean 4 core (zero Mathlib, zero external imports). Instead of relying on floating-point eigenvalues or real spectral theory, it proves the universal quadratic-form bound $1000 \|A_{\sigma^*} x\|^2 \le 7809 \|x\|^2$ for **every** $m \ge 1$ and **every** $8m$-periodic vector $x$ via an exact integer Fejér–Riesz sum-of-squares decomposition plus a periodic block Gershgorin theorem.
+The Lean 4 file [`SignedCirculantCounterexample.lean`](SignedCirculantCounterexample.lean) is 100% self-contained in pure Lean 4 core (zero Mathlib, zero external imports). Instead of relying on floating-point eigenvalues or real spectral theory, it proves the universal quadratic-form bound $1000 \lVert A_{\sigma^{\ast}} x \rVert^2 \le 7809 \lVert x \rVert^2$ for **every** $m \ge 1$ and **every** $8m$-periodic vector $x$ via an exact integer Fejér–Riesz sum-of-squares decomposition plus a periodic block Gershgorin theorem.
 
 | Theorem in `SignedCirculantCounterexample.lean` | Mathematical Statement |
 | --- | --- |
-| `sumRange_sum8_lin_sq` | Exact collapse of $\sum_{b=0}^{m-1} \|A X_b + B X_{b+1}\|_2^2$ to $(A^T A + B^T B, A^T B)$ |
+| `sumRange_sum8_lin_sq` | Exact collapse of $\sum_{b=0}^{m-1} \lVert A X_b + B X_{b+1} \rVert_2^2$ to $(A^T A + B^T B, A^T B)$ |
 | `block_gershgorin_nonneg` | Periodic block Gershgorin diagonal-dominance theorem over $\mathbb{Z}$ |
 | `E0_symm`, `E0_E1_gershgorin` | Kernel `decide` verification of symmetry and strict positivity of all 8 integer margins ($\ge 1{,}508{,}000$) |
-| `period8_rayleigh_bound` | $\forall m, x$ ($8m$-periodic), $1000 \|A_{\sigma^*} x\|^2 \le 7809 \|x\|^2$ |
+| `period8_rayleigh_bound` | $\forall m, x$ ($8m$-periodic), $1000 \lVert A_{\sigma^{\ast}} x \rVert^2 \le 7809 \lVert x \rVert^2$ |
 | `rho_minus_32_sq_gt_7809` | Exact integer nested-radical bounds certifying $\rho_-(32)^2 > 7.8092 > 7.809$ |
 | `period8_quadrilateral_fluxes` | Exact count of quadrilateral fluxes: $2/8$ balanced ($+1$), $6/8$ unbalanced ($-1$) |
 | `suvagiya_conjecture_refuted` | Combined refutation theorem |

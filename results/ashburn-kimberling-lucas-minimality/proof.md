@@ -17,7 +17,7 @@ $$
 N \in R_m \iff \exists k \in \mathbb{Z}_{\ge 1} \text{ such that } N < k \varphi^m < N + 1.
 $$
 
-Let $\mathcal{M}(N) = \{m \ge 1 : N \in R_m\}$ and $a(N) = \#\mathcal{M}(N)$.
+Let $\mathcal{M}(N) = \{m \ge 1 : N \in R_m\}$ and $a(N) = \lvert \mathcal{M}(N) \rvert$.
 
 ## 2. Disjointness of Consecutive Rows
 

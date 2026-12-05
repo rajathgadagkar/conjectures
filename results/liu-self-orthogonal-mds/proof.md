@@ -23,7 +23,7 @@ $$
 
 **Theorem 1.** *Over any field $F$ of characteristic $2$, no $[q+2, 3]$ Euclidean self-orthogonal MDS code can arise from a regular hyperoval (conic plus nucleus).*
 
-*Proof.* After a $\operatorname{GL}(3, F)$ row operation, the columns have the form $d_0(1,0,0)^T$, $d_1(0,1,0)^T$, $d_2(0,0,1)^T$, and $d_t(t^2, t, 1)^T$ ($t \in \mathbb{F}_q^*$), with all $d_j \neq 0$. The $(2,2)$ and $(1,3)$ entries of $G G^T = 0$ give
+*Proof.* After a $\operatorname{GL}(3, F)$ row operation, the columns have the form $d_0(1,0,0)^T$, $d_1(0,1,0)^T$, $d_2(0,0,1)^T$, and $d_t(t^2, t, 1)^T$ ($t \in \mathbb{F}_q^{\ast}$), with all $d_j \neq 0$. The $(2,2)$ and $(1,3)$ entries of $G G^T = 0$ give
 
 $$
 (G G^T)_{2,2} = d_1^2 + \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0, \qquad (G G^T)_{1,3} = \sum_{t \in \mathbb{F}_q^*} d_t^2 t^2 = 0.
@@ -48,6 +48,6 @@ Direct verification (certified in the Lean 4 kernel) confirms $G_{16} G_{16}^T =
 ## 4. Theorem 3 — Explicit Infinite Family for All Odd $m \ge 5$ ($q = 2^m$)
 
 For every odd $m \ge 5$ ($q = 2^m \in \{32, 128, 512, \dots\}$), take the translation hyperoval $\{(1,0,0), (0,1,0), (0,0,1)\} \cup \{(t^4, t, 1) : t \in \mathbb{F}_q^*\}$ with squared weights $w_0 = w_1 = w_2 = 1$ and $w_t = 1 + t^{-8} + t^{-2}$ ($d_t = w_t^{q/2}$):
-1. **Non-vanishing weights:** Set $u = t^{-2}$. Since $m$ is odd, $\operatorname{Tr}(1) = 1$, so $\operatorname{Tr}(w_t) = \operatorname{Tr}(1) + \operatorname{Tr}(u^4) + \operatorname{Tr}(u) = 1 + \operatorname{Tr}(u) + \operatorname{Tr}(u) = 1 \neq 0$, hence $w_t \neq 0$ for all $t \in \mathbb{F}_q^*$.
+1. **Non-vanishing weights:** Set $u = t^{-2}$. Since $m$ is odd, $\operatorname{Tr}(1) = 1$, so $\operatorname{Tr}(w_t) = \operatorname{Tr}(1) + \operatorname{Tr}(u^4) + \operatorname{Tr}(u) = 1 + \operatorname{Tr}(u) + \operatorname{Tr}(u) = 1 \neq 0$, hence $w_t \neq 0$ for all $t \in \mathbb{F}_q^{\ast}$.
 2. **MDS property:** Because $m$ is odd, $\mathbb{F}_4 \not\subseteq \mathbb{F}_{2^m}$, so $x^2 + xy + y^2 \neq 0$ for all $x, y \in \mathbb{F}_q^*$. Every curve triple has determinant $xy(x+y)(x^2+xy+y^2) \neq 0$ (where $x = t_1 + t_3$, $y = t_1 + t_2$).
 3. **Self-orthogonality:** Let $S(r) = \sum_{t \in \mathbb{F}_q^*} t^r$. Since $q - 1 = 2^m - 1 \ge 31 > 8$, $S(0) = 1$ and $S(r) = 0$ for all $0 < |r| \le 8$. All six entries of $G G^T$ vanish identically: diagonal entries are $1 + 1 = 0$, and off-diagonal entries are sums of vanishing $S(r)$ terms. $\blacksquare$

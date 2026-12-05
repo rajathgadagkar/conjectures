@@ -9,8 +9,8 @@
 
 | Paper Statement (`arXiv:2310.17337v1`, Conjecture 1.5) | Formalized / Proved Claim | Fidelity |
 | --- | --- | --- |
-| Connected simple graph $G \not\cong C_k$ of size $m = \|E(G)\|$ | Subdivided $K_4$ graph $G(a, b, c)$ ($m = 2k$, four degree-$3$ vertices), chained copies $G_q(a, b, c)$ ($m_q = (2k+3)q - 3$), and $3$-subdivided torus $H_t = (T_{4t})_3$ ($m_t = 96t^2$, degree-$4$ branch vertices) | Exact |
-| $C_k$-isolating set $D \subseteq V(G)$: $G - N_G[D]$ has no $C_k$ subgraph | Explicit simple $k$-cycle avoiding `inClosedNbr x` for every valid vertex $x$ (`subdivK4_survives_single_deletion`) and explicit simple comb cycle of length $8t^2 + 2t$ avoiding any $|S| \le t$ (`torus_comb_cycle_exists`) | Exact |
+| Connected simple graph $G \not\cong C_k$ of size $m = \lvert E(G) \rvert$ | Subdivided $K_4$ graph $G(a, b, c)$ ($m = 2k$, four degree-$3$ vertices), chained copies $G_q(a, b, c)$ ($m_q = (2k+3)q - 3$), and $3$-subdivided torus $H_t = (T_{4t})_3$ ($m_t = 96t^2$, degree-$4$ branch vertices) | Exact |
+| $C_k$-isolating set $D \subseteq V(G)$: $G - N_G[D]$ has no $C_k$ subgraph | Explicit simple $k$-cycle avoiding `inClosedNbr x` for every valid vertex $x$ (`subdivK4_survives_single_deletion`) and explicit simple comb cycle of length $8t^2 + 2t$ avoiding any $\lvert S \rvert \le t$ (`torus_comb_cycle_exists`) | Exact |
 | Conjectured bound $\iota(G, C_k) \le (m + 1)/(k + 2)$ | Strictly violated for every $k \ge 9$ (`2 * (k + 2) > m + 1`), with unbounded additive excess `(q + 2)/(k + 2)` (`chainedK4_unbounded_additive_gap`) and unbounded multiplicative ratio `> (t + 1) / 4` (`torus_unbounded_multiplicative_violation`) | Exact |
 
 ---
@@ -26,7 +26,7 @@
 | `CycleIsolationCounterexamples.subdivK4_survives_single_deletion` | Every single closed-neighborhood deletion $N[x]$ in $G(a, b, c)$ ($a, b, c \ge 3$) leaves a valid, injective, cyclically adjacent $k$-cycle ($k = a + b + c$) | `[propext, Classical.choice, Quot.sound]` |
 | `CycleIsolationCounterexamples.subdivK4_violates_conjecture` | For all $k \ge 9$, $a = 3, b = 3, c = k - 6$ gives $m = 2k$ and $2(k + 2) > m + 1$ | `[propext, Classical.choice, Quot.sound]` |
 | `CycleIsolationCounterexamples.chainedK4_unbounded_additive_gap` | For all $k \ge 9, q \ge 1$, $m_q = (2k+3)q - 3$ satisfies $2q(k+2) = (m_q + 1) + (q + 2)$ | `[propext, Classical.choice, Quot.sound]` |
-| `CycleIsolationCounterexamples.torus_comb_cycle_exists` | For all $t \ge 1$ and any $S$ with $|S| \le t$ in $T_{4t}$, constructs an explicit pairwise-distinct comb cycle of exact length $8t^2 + 2t$ avoiding $S$ | `[propext, Quot.sound]` |
+| `CycleIsolationCounterexamples.torus_comb_cycle_exists` | For all $t \ge 1$ and any $S$ with $\lvert S \rvert \le t$ in $T_{4t}$, constructs an explicit pairwise-distinct comb cycle of exact length $8t^2 + 2t$ avoiding $S$ | `[propext, Quot.sound]` |
 | `CycleIsolationCounterexamples.torus_unbounded_multiplicative_violation` | For all $t \ge 1$ ($m_t = 96t^2, k_t = 24t^2 + 6t$), proves $m_t + 1 < 4(k_t + 2)$, $4(t+1)(k_t+2) > (t+1)(m_t+1)$, and for $t \ge 3$, $(t+1)(k_t+2) > m_t + 1$ | `[propext, Quot.sound]` |
 
 ---

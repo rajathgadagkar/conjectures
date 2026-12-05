@@ -5,7 +5,7 @@
 
 ## 1. The Conjecture
 
-Let $C_n(1, 2)$ be the 4-regular circulant graph on $\mathbb{Z}/n\mathbb{Z}$ with step-1 edges $\{i, i+1\}$ and step-2 edges $\{i, i+2\}$. For any edge signing $\sigma : E(C_n(1, 2)) \to \{+1, -1\}$, let $A_\sigma$ be its signed adjacency matrix and $\rho(A_\sigma) = \max\{|\lambda| : \lambda \in \operatorname{spec}(A_\sigma)\}$ its spectral radius.
+Let $C_n(1, 2)$ be the 4-regular circulant graph on $\mathbb{Z}/n\mathbb{Z}$ with step-1 edges $\{i, i+1\}$ and step-2 edges $\{i, i+2\}$. For any edge signing $\sigma : E(C_n(1, 2)) \to \{+1, -1\}$, let $A_\sigma$ be its signed adjacency matrix and $\rho(A_\sigma) = \max\{\lvert \lambda \rvert : \lambda \in \operatorname{spec}(A_\sigma)\}$ its spectral radius.
 
 For even $n \ge 10$, Suvagiya showed that the $\mathbb{F}_2$ system requiring every quadrilateral $Q_i = (i, i+1, i+3, i+2)$ to be unbalanced ($\sigma(Q_i) = -1$) has exactly four switching classes, and that the two twisted classes achieve spectral radius
 
@@ -92,19 +92,19 @@ To obtain a completely elementary, real-analysis-free proof suitable for pure Le
 For any $m \ge 1$ and any $8m$-periodic vector $x : \mathbb{Z}/8m\mathbb{Z} \to \mathbb{R}$, decomposing $x$ into blocks $X_b \in \mathbb{R}^8$ ($b = 0, \dots, m-1$) gives the exact algebraic identity
 
 $$
-D^2 \bigl(7809 \|x\|^2 - 1000 \|A_{\sigma_{8m}^*} x\|^2\bigr) = 1000 \sum_{b=0}^{m-1} \|U_1 X_b + U_0 X_{b+1}\|_2^2 + \sum_{b=0}^{m-1} \Bigl(X_b^T E_0 X_b + 2 X_b^T E_1 X_{b+1}\Bigr),
+D^2 \bigl(7809 \lVert x \rVert^2 - 1000 \lVert A_{\sigma_{8m}^{\ast}} x \rVert^2\bigr) = 1000 \sum_{b=0}^{m-1} \lVert U_1 X_b + U_0 X_{b+1} \rVert_2^2 + \sum_{b=0}^{m-1} \Bigl(X_b^T E_0 X_b + 2 X_b^T E_1 X_{b+1}\Bigr),
 $$
 
 where $E_0, E_1 \in \mathbb{Z}^{8 \times 8}$ are the exact integer residual matrices. Direct integer arithmetic verifies that $E_0 = E_0^T$ and every row $i \in \{0, \dots, 7\}$ satisfies the strict Gershgorin diagonal-dominance condition
 
 $$
-E_{0, i, i} - \sum_{j \ne i} |E_{0, i, j}| - \sum_{j=0}^{7} \bigl(|E_{1, i, j}| + |E_{1, j, i}|\bigr) \ge 1{,}508{,}000 > 0.
+E_{0, i, i} - \sum_{j \ne i} \lvert E_{0, i, j} \rvert - \sum_{j=0}^{7} \bigl(\lvert E_{1, i, j} \rvert + \lvert E_{1, j, i} \rvert\bigr) \ge 1{,}508{,}000 > 0.
 $$
 
-Applying $2 c a b \ge -|c|(a^2 + b^2)$ to every off-diagonal term and re-indexing $\sum_b X_{b+1, j}^2 = \sum_b X_{b, j}^2$ by periodicity yields $\sum_b (X_b^T E_0 X_b + 2 X_b^T E_1 X_{b+1}) \ge 0$, whence
+Applying $2 c a b \ge -\lvert c \rvert(a^2 + b^2)$ to every off-diagonal term and re-indexing $\sum_b X_{b+1, j}^2 = \sum_b X_{b, j}^2$ by periodicity yields $\sum_b (X_b^T E_0 X_b + 2 X_b^T E_1 X_{b+1}) \ge 0$, whence
 
 $$
-1000 \|A_{\sigma_{8m}^*} x\|^2 \le 7809 \|x\|^2 \qquad \forall x \in \mathbb{R}^{8m},
+1000 \lVert A_{\sigma_{8m}^{\ast}} x \rVert^2 \le 7809 \lVert x \rVert^2 \qquad \forall x \in \mathbb{R}^{8m},
 $$
 
 and therefore $\rho(A_{\sigma_{8m}^*})^2 \le 7.809$.

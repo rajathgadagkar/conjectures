@@ -9,7 +9,7 @@
 
 ## Summary
 
-Let $\varphi = (1+\sqrt{5})/2$ be the golden ratio and let $R_m = \{\lfloor k \varphi^m \rfloor : k \ge 1\}$ be the $m$-th row of the Kimberling array (OEIS A128440). For each positive integer $N$, let $\mathcal{M}(N) = \{m \ge 1 : N \in R_m\}$ and $a(N) = \#\mathcal{M}(N)$ (OEIS A358359). Ashburn proved that the odd Lucas numbers $L_{4v-5}$ satisfy $a(L_{4v-5}) = v$ for all $v \ge 2$, verified numerically up to $N \le 10^8$ that $L_{4v-5}$ is the smallest integer with $a(N) = v$ for $2 \le v \le 10$, and conjectured that this holds for all $v \ge 2$ (Conjecture 15).
+Let $\varphi = (1+\sqrt{5})/2$ be the golden ratio and let $R_m = \{\lfloor k \varphi^m \rfloor : k \ge 1\}$ be the $m$-th row of the Kimberling array (OEIS A128440). For each positive integer $N$, let $\mathcal{M}(N) = \{m \ge 1 : N \in R_m\}$ and $a(N) = \lvert \mathcal{M}(N) \rvert$ (OEIS A358359). Ashburn proved that the odd Lucas numbers $L_{4v-5}$ satisfy $a(L_{4v-5}) = v$ for all $v \ge 2$, verified numerically up to $N \le 10^8$ that $L_{4v-5}$ is the smallest integer with $a(N) = v$ for $2 \le v \le 10$, and conjectured that this holds for all $v \ge 2$ (Conjecture 15).
 
 We prove Conjecture 15 completely for all $v \ge 2$ by establishing a stronger structural lower bound:
 

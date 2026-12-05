@@ -100,7 +100,7 @@ $$
 c_t = 8t^2 + 2t.
 $$
 
-*Proof.* Because $|S| \le t < 4t = r$, by the pigeonhole principle there exists a column $j^* \in \mathbb{Z}_r$ completely disjoint from $S$, i.e., $(i, j^*) \notin S$ for every $i \in \mathbb{Z}_r$.
+*Proof.* Because $|S| \le t < 4t = r$, by the pigeonhole principle there exists a column $j^{\ast} \in \mathbb{Z}_r$ completely disjoint from $S$, i.e., $(i, j^{\ast}) \notin S$ for every $i \in \mathbb{Z}_r$.
 
 Partition the $r = 4t$ rows into $2t$ pairwise disjoint consecutive double-rows (blocks)
 
