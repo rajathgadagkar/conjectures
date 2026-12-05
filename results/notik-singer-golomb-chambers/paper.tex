@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Chamber Uniqueness of Singer Golomb Rulers:\\Proof of Notik's Conjecture}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{Golomb rulers with real marks: the real and integer optima agree up to ten marks} (arXiv:2611.22656v1, November 2026), Esther Notik partitions real $1$-separated Golomb rulers into polyhedral chambers indexed by the ordering of pairwise differences, verifies by linear programming for all prime powers $m \le 103$ ($24{,}450$ distinct rulers) that every Singer ruler cut at its largest cyclic gap is the unique shortest point of its own chamber, and conjectures this for all prime powers. We prove this conjecture unconditionally for all prime powers $m$ and all coprime multipliers---and more generally for every cyclic $(q, n, 1)$ planar difference set cut at its largest gap, as well as every \emph{gap-complete} integer Golomb ruler. Moreover, we exhibit a one-line closed-form positive integer LP dual certificate $y_r = \#\{t : g_t^* \ge r\}$ ($1 \le r \le g_{\mathrm{int}}$) of full rank $n - 1$ achieving primal length $L$, eliminating the need for LP solving. Every theorem is formally verified in pure Lean~4 core (zero Mathlib, zero \texttt{sorry}).
+\end{abstract}
+
+\section{Introduction}
+A \emph{real $1$-separated ruler} with $n \ge 2$ marks is a sequence $0 = x_1 < x_2 < \dots < x_n$ in $\mathbb{R}$ such that $x_j - x_i \ge 1$ for all $1 \le i < j \le n$ and $|(x_j - x_i) - (x_\ell - x_k)| \ge 1$ for all distinct pairs $\{i, j\} \neq \{k, \ell\}$ ($i < j$, $k < \ell$). Fixing the total order $(i_1, j_1) \prec \dots \prec (i_M, j_M)$ of the $M = \binom{n}{2}$ pairwise differences defines a polyhedral \emph{chamber} $C$. Writing $g_t = x_{t+1} - x_t$ ($1 \le t \le n - 1$) and $I_r = \{i_r, \dots, j_r - 1\}$, each difference is $d_r(g) = \mathbf{1}_{I_r} \cdot g$, and $C$ is defined by
+\[
+  A_1 \cdot g := \mathbf{1}_{I_1} \cdot g \ge 1, \qquad
+  A_r \cdot g := (\mathbf{1}_{I_r} - \mathbf{1}_{I_{r-1}}) \cdot g \ge 1 \quad (2 \le r \le M),
+\]
+with ruler length $x_n - x_1 = \sum_{t=1}^{n-1} g_t = \mathbf{1} \cdot g$.
+
+For any prime power $m$, Singer's construction yields a cyclic $(q, m+1, 1)$ planar (perfect) difference set $D \subset \mathbb{Z}/q\mathbb{Z}$ ($q = m^2 + m + 1$), in which every nonzero residue modulo $q$ appears uniquely as $d_j - d_i \pmod q$; the same holds for every multiplier $t \cdot D$ with $\gcd(t, q) = 1$. Cutting $\mathbb{Z}/q\mathbb{Z}$ at the largest cyclic gap $G$ between consecutive elements of $t \cdot D$ produces an integer Golomb ruler $0 = a_1 < a_2 < \dots < a_n = q - G$ ($n = m + 1$), called a \emph{Singer ruler}. In Section~7 of~\cite{Notik2026}, Notik verified via exact LP dual certificates for all $m \le 103$ ($24{,}450$ rulers) that every Singer ruler is the unique shortest point of its chamber, and conjectured this for all prime powers $m$.
+
+\section{Gap-Complete Rulers and Chamber Uniqueness}
+For an integer Golomb ruler $0 = a_1 < a_2 < \dots < a_n$, let $\Delta(a) = \{a_j - a_i : 1 \le i < j \le n\}$, let $g_t^* = a_{t+1} - a_t$ ($1 \le t \le n - 1$) be its internal gaps, and let $g_{\mathrm{int}} = \max_{1 \le t \le n - 1} g_t^*$.
+
+\begin{definition}
+An integer Golomb ruler $a$ is \emph{gap-complete} if $\{1, 2, \dots, g_{\mathrm{int}}\} \subseteq \Delta(a)$.
+\end{definition}
+
+\begin{theorem}[Gap-Complete Chamber Uniqueness]\label{thm:gap-complete}
+Let $a = (a_1, \dots, a_n)$ be any gap-complete integer Golomb ruler. For every real $1$-separated ruler $x = (x_1, \dots, x_n)$ in the chamber $C(a)$ (indeed, over any linearly ordered abelian group with a unit):
+\begin{enumerate}
+  \item $x_n \ge a_n$, and
+  \item $x_n = a_n$ if and only if $x_t = a_t$ for all $t \in \{1, \dots, n\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\{1, 2, \dots, g_{\mathrm{int}}\} \subseteq \Delta(a)$, the first $g_{\mathrm{int}}$ differences of $a$ in increasing order are $d_r(a) = r$ for $1 \le r \le g_{\mathrm{int}}$. For any $x \in C(a)$, the chamber inequalities give $d_1(x) \ge 1$ and $d_{r+1}(x) \ge d_r(x) + 1$ ($1 \le r < g_{\mathrm{int}}$), so by induction $d_r(x) \ge r$ for all $1 \le r \le g_{\mathrm{int}}$. For every internal gap $t \in \{1, \dots, n - 1\}$, we have $1 \le g_t^* \le g_{\mathrm{int}}$, and $(t, t+1)$ is the unique pair realizing difference $g_t^*$ in $a$; hence
+\[
+  x_{t+1} - x_t = d_{g_t^*}(x) \ge g_t^* = a_{t+1} - a_t.
+\]
+Summing over $t = 1, \dots, n - 1$ telescopes to
+\[
+  x_n = \sum_{t=1}^{n-1} (x_{t+1} - x_t) \ge \sum_{t=1}^{n-1} (a_{t+1} - a_t) = a_n.
+\]
+If $x_n = a_n$, every summand must satisfy equality: $x_{t+1} - x_t = a_{t+1} - a_t$ for all $t$. Since $x_1 = 0 = a_1$, induction gives $x_t = a_t$ for every $t \in \{1, \dots, n\}$.
+\end{proof}
+
+\section{Proof of Notik's Conjecture for All Planar Difference Sets}
+
+\begin{theorem}[Proof of Notik's Conjecture]\label{thm:singer}
+Let $D \subset \mathbb{Z}/q\mathbb{Z}$ be any cyclic $(q, n, 1)$ planar difference set ($n \ge 2$), cut at its largest cyclic gap $G$ to form $0 = a_1 < a_2 < \dots < a_n = q - G$. Then:
+\begin{enumerate}
+  \item $g_t^* \le G - 1$ for every $t \in \{1, \dots, n - 1\}$ (so $g_{\mathrm{int}} \le G - 1$),
+  \item $\{1, 2, \dots, G - 1\} \subseteq \Delta(a)$, and
+  \item $a$ is gap-complete, hence is the unique shortest point of its real chamber $C(a)$.
+\end{enumerate}
+In particular, every Singer ruler (for every prime power $m$ and every multiplier $t$ coprime to $m^2 + m + 1$) is the unique shortest point of its chamber.
+\end{theorem}
+
+\begin{proof}
+(1) Every internal gap satisfies $g_t^* \le G$. Because $a_1 - a_n \equiv q - (q - G) = G \pmod q$ is already realized by the ordered pair $(n, 1)$ in $D$, uniqueness of nonzero differences modulo $q$ prevents $a_{t+1} - a_t = G$ for any $t \in \{1, \dots, n - 1\}$. Thus $g_t^* \le G - 1$ for all $t$.
+
+(2) Let $1 \le d \le G - 1$. By existence of differences modulo $q$, there exist distinct $i, j \in \{1, \dots, n\}$ with $a_j - a_i \equiv d \pmod q$. If $j < i$, then $a_i - a_j = q - d \ge q - G + 1 = a_n + 1$, contradicting $a_i - a_j \le a_n - a_1 = a_n$. Hence $i < j$ and $a_j - a_i = d \in \Delta(a)$.
+
+(3) Combining (1) and (2) gives $\{1, \dots, g_{\mathrm{int}}\} \subseteq \{1, \dots, G - 1\} \subseteq \Delta(a)$, so $a$ is gap-complete and Theorem~\ref{thm:gap-complete} applies.
+\end{proof}
+
+\section{Closed-Form Positive Integer LP Dual Certificate}
+
+\begin{theorem}[Explicit Full-Rank Dual Certificate]\label{thm:dual}
+For any gap-complete integer Golomb ruler $a$ with internal gaps $g_1^*, \dots, g_{n-1}^*$ and $g_{\mathrm{int}} = \max_t g_t^*$, define
+\[
+  y_r := \#\{t \in \{1, \dots, n - 1\} : g_t^* \ge r\} \quad (1 \le r \le g_{\mathrm{int}}),
+  \qquad y_r := 0 \quad (r > g_{\mathrm{int}}).
+\]
+Then $y_r \in \mathbb{Z}_{\ge 1}$ for all $1 \le r \le g_{\mathrm{int}}$, $\sum_{r=1}^{g_{\mathrm{int}}} y_r = L = a_n$, $\sum_{r=1}^{g_{\mathrm{int}}} y_r A_r = (1, \dots, 1)$, and $\sum_{r=1}^{g_t^*} A_r = e_t$ for every $t \in \{1, \dots, n - 1\}$ (so $\operatorname{rank}\{A_1, \dots, A_{g_{\mathrm{int}}}\} = n - 1$).
+\end{theorem}
+
+\begin{proof}
+Positivity holds because $\max_t g_t^* = g_{\mathrm{int}} \ge r$. By layer-cake double counting, $\sum_{r=1}^{g_{\mathrm{int}}} y_r = \sum_{t=1}^{n-1} g_t^* = a_n = L$. Setting $I_0 = \emptyset$ and $y_{g_{\mathrm{int}}+1} = 0$, Abel summation yields
+\[
+  \sum_{r=1}^{g_{\mathrm{int}}} y_r A_r
+  = \sum_{r=1}^{g_{\mathrm{int}}} y_r (\mathbf{1}_{I_r} - \mathbf{1}_{I_{r-1}})
+  = \sum_{r=1}^{g_{\mathrm{int}}} (y_r - y_{r+1}) \mathbf{1}_{I_r}.
+\]
+Since $y_r - y_{r+1} = \#\{t : g_t^* = r\}$ and internal gaps are pairwise distinct, $y_r - y_{r+1} = 1$ iff $r = g_t^*$ for a unique $t$ (with $I_r = \{t\}$), and $0$ otherwise; hence the sum is $\sum_{t=1}^{n-1} e_t = (1, \dots, 1)$. Finally, $\sum_{r=1}^{g_t^*} A_r = \mathbf{1}_{I_{g_t^*}} = e_t$ for each $t$, proving full rank $n - 1$.
+\end{proof}
+
+\begin{remark}[Sharpness of the Largest-Gap Cut]
+If a $(q, n, 1)$ difference set is cut at any non-largest gap $g < G$, then $g \notin \Delta(a)$ while $G = g_{\mathrm{int}} > g$, so gap-completeness fails at $g$. For example, at $m = 11$ ($n = 12, q = 133$), cutting at $g = 18 < G = 32$ gives an integer ruler of length $115$ whose chamber contains a valid half-integral $1$-separated ruler of length $229/2 = 114.5$ (obtained by reducing the gap of length $32$ by $1/2$).
+\end{remark}
+
+\section{Formal and Computational Verification}
+The accompanying pure Lean~4.36 formalization (\texttt{SingerGolombChambers.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) proves Theorems~\ref{thm:gap-complete}--\ref{thm:dual} in full generality over an arbitrary \texttt{OrderedAddGroup}, together with direct kernel verification of concrete Singer rulers for $m \in \{2, 3, 4, 5, 7\}$. The standalone Python~3 verifier (\texttt{verify.py}) independently constructs Singer difference sets over $\mathbb{F}_{m^3}$ for all $16$ prime powers $m \le 29$, certifies $339$ distinct Singer rulers via Theorem~\ref{thm:dual}, confirms the $m = 11$ non-largest-gap shrinkage $115 \to 229/2$, and certifies the optimal Golomb rulers for $n = 3, \dots, 10$.
+
+\begin{thebibliography}{1}
+\bibitem{Notik2026}
+E.~Notik, \emph{Golomb rulers with real marks: the real and integer optima agree up to ten marks}, arXiv:2611.22656v1 [math.CO], November 17, 2026.
+\end{thebibliography}
+
+\end{document}

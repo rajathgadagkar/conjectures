@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131926"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f1f5f9; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .label { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2e8f0; }
+      .mono-sm { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #cbd5e1; }
+      .teal { fill: #34d399; }
+      .sky { fill: #38bdf8; }
+      .amber { fill: #fbbf24; }
+      .rose { fill: #fb7185; }
+      .violet { fill: #c4b5fd; }
+      .muted { fill: #64748b; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" rx="14" fill="url(#bg)"/>
+  <rect x="0" y="0" width="960" height="4" rx="2" fill="url(#accentBar)"/>
+
+  <!-- Header -->
+  <text x="28" y="37" class="title">Chamber Uniqueness of Singer Golomb Rulers (Notik, arXiv:2611.22656)</text>
+  <text x="28" y="57" class="sub">Unconditional proof for all cyclic (q, n, 1) planar difference sets cut at largest gap G, with closed-form integer duals</text>
+
+  <!-- LEFT PANEL: Cyclic Cut & Prefix Completeness -->
+  <rect x="24" y="76" width="444" height="394" rx="10" fill="#161d2b" stroke="#263147" stroke-width="1.2"/>
+  <text x="42" y="102" class="sec">1. Largest-Gap Cut Forces Prefix {1, ..., G-1}</text>
+  <text x="42" y="120" class="sub">Singer m = 4 (n = 5, q = 21): a = [0, 2, 7, 8, 11], G = 10</text>
+
+  <!-- Circle diagram of Z_21 centered at (246, 232), radius 82 -->
+  <circle cx="246" cy="232" r="82" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M 233.8 313.1 A 82 82 0 0 1 246 150" fill="none" stroke="#fb7185" stroke-width="4.5" stroke-dasharray="6,4"/>
+  <path d="M 246 150 A 82 82 0 0 1 233.8 313.1" fill="none" stroke="#34d399" stroke-width="3.2"/>
+
+  <!-- Center label -->
+  <text x="246" y="226" text-anchor="middle" class="mono sky">Z_21</text>
+  <text x="246" y="244" text-anchor="middle" class="mono-sm muted">q = m^2+m+1</text>
+
+  <!-- Largest gap callout -->
+  <text x="114" y="222" text-anchor="middle" class="mono rose">CUT HERE</text>
+  <text x="114" y="239" text-anchor="middle" class="mono-sm rose">G = 10 (max gap)</text>
+  <text x="114" y="255" text-anchor="middle" class="mono-sm muted">10 not in Delta(a)</text>
+
+  <!-- Mark nodes on circle -->
+  <circle cx="246" cy="150" r="6" fill="#38bdf8" stroke="#0d1117" stroke-width="2"/>
+  <text x="246" y="138" text-anchor="middle" class="mono sky">0</text>
+
+  <circle cx="292.2" cy="164.3" r="6" fill="#34d399" stroke="#0d1117" stroke-width="2"/>
+  <text x="307" y="162" class="mono teal">2</text>
+
+  <circle cx="317.0" cy="273.0" r="6" fill="#34d399" stroke="#0d1117" stroke-width="2"/>
+  <text x="331" y="278" class="mono teal">7</text>
+
+  <circle cx="301.8" cy="292.1" r="6" fill="#34d399" stroke="#0d1117" stroke-width="2"/>
+  <text x="315" y="305" class="mono teal">8</text>
+
+  <circle cx="233.8" cy="313.1" r="6" fill="#38bdf8" stroke="#0d1117" stroke-width="2"/>
+  <text x="228" y="331" text-anchor="middle" class="mono sky">11 (= L)</text>
+
+  <!-- Gap labels around right arc -->
+  <text x="275" y="150" class="mono-sm amber">g=2</text>
+  <text x="334" y="220" class="mono-sm amber">g=5 (g_int)</text>
+  <text x="322" y="294" class="mono-sm amber">1</text>
+  <text x="273" y="324" class="mono-sm amber">g=3</text>
+
+  <!-- Difference spectrum bar 1..11 -->
+  <text x="42" y="362" class="label">Pairwise difference spectrum Delta(a) in {1, ..., L}:</text>
+
+  <g transform="translate(42, 372)">
+    <rect x="0"   y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="16"  y="18" text-anchor="middle" class="mono teal">1</text>
+    <rect x="37"  y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="53"  y="18" text-anchor="middle" class="mono teal">2</text>
+    <rect x="74"  y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="90"  y="18" text-anchor="middle" class="mono teal">3</text>
+    <rect x="111" y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="127" y="18" text-anchor="middle" class="mono teal">4</text>
+    <rect x="148" y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="164" y="18" text-anchor="middle" class="mono teal">5</text>
+    <rect x="185" y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="201" y="18" text-anchor="middle" class="mono teal">6</text>
+    <rect x="222" y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="238" y="18" text-anchor="middle" class="mono teal">7</text>
+    <rect x="259" y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="275" y="18" text-anchor="middle" class="mono teal">8</text>
+    <rect x="296" y="0" width="32" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="312" y="18" text-anchor="middle" class="mono teal">9</text>
+    <rect x="333" y="0" width="32" height="28" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="349" y="18" text-anchor="middle" class="mono rose">10</text>
+    <rect x="370" y="0" width="32" height="28" rx="5" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="386" y="18" text-anchor="middle" class="mono sky">11</text>
+  </g>
+
+  <!-- Legend below spectrum -->
+  <text x="42" y="422" class="mono-sm teal">d &lt; G =&gt; q - d &gt; L =&gt; q - d not in Delta(a) =&gt; d in Delta(a)</text>
+  <text x="42" y="440" class="mono-sm amber">Internal gaps {1, 2, 3, 5} all satisfy g_t* &lt;= g_int &lt; G</text>
+  <text x="42" y="458" class="mono-sm rose">Gap G = 10 missing since q - G = 11 = a_n - a_0 in Delta(a)</text>
+
+  <!-- RIGHT PANEL: Primal Telescoping, Dual Certificate, and Sharpness -->
+  <rect x="484" y="76" width="452" height="394" rx="10" fill="#161d2b" stroke="#263147" stroke-width="1.2"/>
+  <text x="502" y="102" class="sec">2. Primal Proof, Closed-Form Dual &amp; Sharpness</text>
+
+  <!-- Subcard A: Primal Telescoping -->
+  <rect x="500" y="114" width="420" height="106" rx="8" fill="#111827" stroke="#1f3a52" stroke-width="1.2"/>
+  <text x="514" y="135" class="label sky">Theorems A &amp; B: Primal Telescoping (over any ordered group)</text>
+  <text x="514" y="155" class="mono-sm">1. {1..g_int} subset Delta(a) =&gt; d_r(x) &gt;= r (1 &lt;= r &lt;= g_int)</text>
+  <text x="514" y="174" class="mono-sm">2. Every gap g_t* &lt;= g_int =&gt; x_{t+1} - x_t &gt;= g_t* for all t</text>
+  <text x="514" y="193" class="mono-sm teal">3. Telescoping: x_n - x_1 &gt;= L, equality iff x_t = a_t for all t</text>
+  <text x="514" y="210" class="sub">Proves Notik's Conjecture for all prime powers m &amp; multipliers</text>
+
+  <!-- Subcard B: Explicit Integer Dual Certificate -->
+  <rect x="500" y="232" width="420" height="118" rx="8" fill="#111827" stroke="#2e2354" stroke-width="1.2"/>
+  <text x="514" y="253" class="label violet">Theorem C: Closed-Form Integer Dual Certificate (No LP Needed)</text>
+  <text x="514" y="273" class="mono-sm">y_r = #{t : g_t* &gt;= r} for 1 &lt;= r &lt;= g_int  (all y_r &gt;= 1)</text>
+  <text x="514" y="292" class="mono-sm">Abel sum: sum_{r=1}^{g_int} y_r A_r = sum_t e_t = (1, ..., 1)</text>
+  <text x="514" y="311" class="mono-sm">Layer-cake: sum y_r = L,  rank({A_1, ..., A_{g_int}}) = n - 1</text>
+  <text x="514" y="334" class="mono-sm amber">m = 4: y = (4, 3, 2, 1, 1), sum(y) = 11 = L, full rank 4</text>
+
+  <!-- Subcard C: Sharpness -->
+  <rect x="500" y="362" width="420" height="94" rx="8" fill="#111827" stroke="#4c1d24" stroke-width="1.2"/>
+  <text x="514" y="383" class="label rose">Sharpness: Why Cutting at the Largest Gap G Is Necessary</text>
+  <text x="514" y="403" class="mono-sm">Any cut g &lt; G puts a hole at g not in Delta(a) below G = g_int.</text>
+  <text x="514" y="422" class="mono-sm">At m = 11 (n = 12, q = 133), cutting at g = 18 &lt; G = 32</text>
+  <text x="514" y="441" class="mono-sm rose">shrinks length 115 -&gt; 229/2 = 114.5 inside its own chamber.</text>
+
+  <!-- Bottom Verification Footer -->
+  <rect x="24" y="484" width="912" height="38" rx="8" fill="#111827" stroke="#263147" stroke-width="1.2"/>
+  <text x="42" y="508" class="mono-sm teal">Lean 4.36 Core:</text>
+  <text x="150" y="508" class="body">Theorems A, B, C + m = 2..7 witnesses (zero Mathlib, zero sorry)</text>
+  <text x="546" y="508" class="mono-sm sky">Python Verifier:</text>
+  <text x="658" y="508" class="body">339 Singer rulers (m &lt;= 29) + sharp cut</text>
+</svg>
