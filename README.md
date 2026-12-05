@@ -28,6 +28,7 @@ This repository collects self-contained resolutions of open problems across math
 | 14 | Combinatorial Commutative Algebra | [Zanello, Question 9(2)–(3) (Log-Concavity of Stanley's Pure `O`-Sequences)](results/zanello-pure-o-sequences-log-concavity/) | [arXiv:2210.09447](https://arxiv.org/abs/2210.09447) (*J. Commut. Algebra* 2024) | **Question 9(2) Proved & Question 9(3) Resolved (Zero Gaps)** — proves exact threshold `t_0(r) = 2` with zero gaps for **every** `r ≥ 4` via a unified `t`-monomial family (`a = 5·2^{r-4}(C(d+10,2) - 20) > C(K+1,2)`), and proves log-concavity failure for **every** `t ≥ 4` in `r = 3` via balanced 3-corner simplex unions (leaving only `(3,2)` and `(3,3)` open in all of `ℕ²`) | [Proof](results/zanello-pure-o-sequences-log-concavity/proof.md) · [Audit](results/zanello-pure-o-sequences-log-concavity/audit.md) · [PDF](results/zanello-pure-o-sequences-log-concavity/paper.pdf) · [Lean 4](results/zanello-pure-o-sequences-log-concavity/PureOSequenceLogConcavity.lean) · [Python](results/zanello-pure-o-sequences-log-concavity/verify.py) |
 | 15 | Extremal Graph Theory | [Wei–Zhang–Zhao, Conjecture 1.5 (`C_k`-Isolation Number Size Bound)](results/wei-zhang-zhao-cycle-isolation/) | [arXiv:2310.17337](https://arxiv.org/abs/2310.17337) (*DMAA* 2026) | **Disproved (All `k ≥ 9` & Unbounded Ratio → +∞)** — constructs subdivided `K_4` family `G(a,b,c)` (`m = 2k, ι = 2 > (2k+1)/(k+2)`) for every `k ≥ 9`, chained copies with additive excess `(q+2)/(k+2) → +∞`, and `3`-subdivided torus `H_t = (T_{4t})_3` (`(m_t+1)/(k_t+2) < 4` yet `ι ≥ t + 1`, ratio `> (t+1)/4 → +∞`), plus 3-regular `GP(8, 2)` at `k = 11` | [Proof](results/wei-zhang-zhao-cycle-isolation/proof.md) · [Audit](results/wei-zhang-zhao-cycle-isolation/audit.md) · [PDF](results/wei-zhang-zhao-cycle-isolation/paper.pdf) · [Lean 4](results/wei-zhang-zhao-cycle-isolation/CycleIsolationCounterexamples.lean) · [Python](results/wei-zhang-zhao-cycle-isolation/verify.py) |
 | 16 | Number Theory / Combinatorics | [Ashburn, Conjecture 15 (Minimal Multiplicity in the Kimberling Array `⌊k φ^n⌋`)](results/ashburn-kimberling-lucas-minimality/) | [arXiv:2610.05776](https://arxiv.org/abs/2610.05776) (Oct 2026) | **Proved (All `v ≥ 2`)** — proves the stronger **Pairwise Intersection Theorem** (`N ∈ R_i ∩ R_j` with `1 ≤ i < j` implies `N ≥ L_{2i+1}`, sharp iff `i` is odd) via pure `ℤ[√5]` Galois-conjugate parity obstruction; combined with `R_m ∩ R_{m+1} = ∅`, yields `a(N) ≥ v ⇒ N ≥ L_{4v-5}` with exact equality `a(L_{4v-5}) = v` | [Proof](results/ashburn-kimberling-lucas-minimality/proof.md) · [Audit](results/ashburn-kimberling-lucas-minimality/audit.md) · [PDF](results/ashburn-kimberling-lucas-minimality/paper.pdf) · [Lean 4](results/ashburn-kimberling-lucas-minimality/KimberlingLucasMinimality.lean) · [Python](results/ashburn-kimberling-lucas-minimality/verify.py) |
+| 17 | Spectral Graph Theory | [Suvagiya, Minimum Spectral Radius Conjecture for Signed `C_n(1, 2)`](results/suvagiya-signed-circulant-spectral-radius/) | [arXiv:2607.18334](https://arxiv.org/abs/2607.18334) (Jul 2026) | **Disproved (All `n = 8m ≥ 32`)** — explicit anti-periodic period-8 signing `σ*` (`s = [+1,+1,-1,+1,-1,-1,+1,-1]`) has exact Bloch radius `√(4 + √(10 + 2√5)) ≈ 2.79360 < 2.79452 ≈ ρ_-(32) ≤ ρ_-(8m)` (asymptotic gap `0.03482 > 0`), certified over `ℤ` via an exact Fejér–Riesz + Gershgorin SOS certificate (`1000‖Ax‖² ≤ 7809‖x‖²`) with 25% balanced 4-cycles | [Proof](results/suvagiya-signed-circulant-spectral-radius/proof.md) · [Audit](results/suvagiya-signed-circulant-spectral-radius/audit.md) · [PDF](results/suvagiya-signed-circulant-spectral-radius/paper.pdf) · [Lean 4](results/suvagiya-signed-circulant-spectral-radius/SignedCirculantCounterexample.lean) · [Python](results/suvagiya-signed-circulant-spectral-radius/verify.py) |
 
 ---
 
@@ -161,6 +162,14 @@ In *On three conjectures of Kimberling concerning the array `⌊k φ^n⌋`* (`ar
   <img src="assets/kimberling_lucas_minimality.svg" alt="Galois-Norm Proof of Ashburn Conjecture 15 on Lucas Minimality in the Kimberling Array" width="880" />
 </p>
 
+### 17. Refutation of Suvagiya's Conjecture on Signed Circulants `C_n(1, 2)` (`arXiv:2607.18334v1`)
+
+In *Signed circulants at the Ramanujan bound* (`arXiv:2607.18334v1`, July 19, 2026), Vaibhav Suvagiya proved that the twisted quadrilateral-unbalanced signings of `C_n(1, 2)` (even `n ≥ 10`) attain spectral radius `ρ_-(n) = 2√(cos²(π/n) + cos²(2π/n)) → 2√2 ≈ 2.82843`, verified exhaustively for `n ∈ {8, 10, 12, 14, 16, 18}` that `ρ_-(n)` is the global minimum, and conjectured this for all even `n`. We **disprove this conjecture for all `n = 8m ≥ 32`** via the anti-periodic period-8 signing `σ*` (step-1 edges `+1`, step-2 edges repeating `[+1, +1, -1, +1, -1, -1, +1, -1]`). Its exact `8 × 8` Bloch characteristic polynomial `P(λ², cos θ) = y⁴ - 16y³ + (80 - 4c)y² + (32c - 128)y + (38 - 26c + 4c²)` yields `ρ(A_{σ*}) = √(4 + √(10 + 2√5)) ≈ 2.79360 < 2.79452 ≈ ρ_-(32) ≤ ρ_-(8m)` with constant asymptotic gap `0.03482 > 0`. Remarkably, 25% of the quadrilaterals in `σ*` are balanced (4th moment `24 > 20`), refuting 4-cycle frustration minimality. An exact integer Fejér–Riesz + Gershgorin sum-of-squares certificate (`D = 3000`, min integer margin `1,508,000`) proves `1000‖A_{σ*} x‖² ≤ 7809‖x‖²` unconditionally in pure Lean 4 core.
+
+<p align="center">
+  <img src="assets/signed_circulant_counterexample.svg" alt="Period-8 Counterexample Refuting Suvagiya Signed Circulant Spectral Radius Conjecture" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -171,7 +180,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 16 self-contained results (one per conjecture)
+│   └── <slug>/                        # 17 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

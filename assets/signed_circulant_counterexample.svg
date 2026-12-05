@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="540" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="500" y="40" text-anchor="middle" fill="#f0f6fc" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Refutation of Suvagiya Conjecture on Signed Circulants C_n(1, 2)</text>
+  <text x="500" y="64" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">DISPROVED for all n = 8m &gt;= 32: period-8 signing beats rho_-(n) with constant asymptotic gap 0.03482</text>
+
+  <!-- Left Panel: Period-8 Signing & Bloch Formula -->
+  <rect x="28" y="86" width="460" height="426" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="258" y="112" text-anchor="middle" fill="#58a6ff" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Period-8 Signing sigma* (s_{i+4} = -s_i)</text>
+
+  <!-- 8-vertex block diagram -->
+  <rect x="46" y="126" width="424" height="108" rx="8" fill="#0d1117" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="258" y="148" text-anchor="middle" fill="#79c0ff" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step-1 edges: all +1   |   Step-2 signs s_0..s_7:</text>
+  <!-- 8 nodes -->
+  <circle cx="80" cy="182" r="14" fill="#238636" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="80" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">+1</text>
+  <text x="80" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s0</text>
+
+  <circle cx="131" cy="182" r="14" fill="#238636" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="131" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">+1</text>
+  <text x="131" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s1</text>
+
+  <circle cx="182" cy="182" r="14" fill="#da3633" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="182" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">-1</text>
+  <text x="182" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s2</text>
+
+  <circle cx="233" cy="182" r="14" fill="#238636" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="233" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">+1</text>
+  <text x="233" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s3</text>
+
+  <circle cx="284" cy="182" r="14" fill="#da3633" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="284" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">-1</text>
+  <text x="284" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s4</text>
+
+  <circle cx="335" cy="182" r="14" fill="#da3633" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="335" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">-1</text>
+  <text x="335" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s5</text>
+
+  <circle cx="386" cy="182" r="14" fill="#238636" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="386" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">+1</text>
+  <text x="386" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s6</text>
+
+  <circle cx="437" cy="182" r="14" fill="#da3633" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="437" y="187" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">-1</text>
+  <text x="437" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11">s7</text>
+
+  <!-- Exact Bloch Box -->
+  <rect x="46" y="248" width="424" height="118" rx="8" fill="#0d1117" stroke="#d29922" stroke-width="1.2"/>
+  <text x="62" y="270" fill="#e3b341" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="700">Exact Bloch Characteristic Polynomial (y = lambda^2)</text>
+  <text x="62" y="292" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">P(y, c) = y^4 - 16y^3 + (80-4c)y^2 + (32c-128)y</text>
+  <text x="62" y="310" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">          + (38 - 26c + 4c^2),   c = cos(theta)</text>
+  <text x="62" y="332" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">rho(sigma*) = sqrt(4 + sqrt(10 + 2*sqrt(5)))</text>
+  <text x="62" y="352" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="11.5">            = 2.79360449  &lt;  2.82842712 = 2*sqrt(2)</text>
+
+  <!-- Lean 4 SOS Box -->
+  <rect x="46" y="380" width="424" height="116" rx="8" fill="#0d2217" stroke="#3fb950" stroke-width="1.4"/>
+  <text x="62" y="402" fill="#3fb950" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="700">Pure Lean 4 Integer Fejer-Riesz + Gershgorin Proof</text>
+  <text x="62" y="424" fill="#f0f6fc" font-family="ui-monospace, Menlo, monospace" font-size="12">1000 * ||A x||^2 &lt;= 7809 * ||x||^2   (all m &gt;= 1)</text>
+  <text x="62" y="446" fill="#c9d1d9" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12">Min integer Gershgorin margin (D=3000): +1,508,000</text>
+  <text x="62" y="466" fill="#c9d1d9" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12">Exact bound: rho_-(32)^2 &gt; 7.8092 &gt; 7.809 &gt;= rho^2</text>
+  <text x="62" y="486" fill="#7ee787" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">25% balanced 4-cycles (4th moment 24 &gt; 20)</text>
+
+  <!-- Right Panel: Spectral Radius Crossover Chart & Table -->
+  <rect x="512" y="86" width="460" height="426" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="742" y="112" text-anchor="middle" fill="#f85149" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Crossover at n = 32: rho(sigma*) &lt; rho_-(n)</text>
+
+  <!-- Mini plot area: x in [560..940], y in [140..300] -->
+  <!-- y range: 2.74 (y=295) to 2.84 (y=145), scale: 1500 px per 0.1 => 150 px per 0.1 -->
+  <rect x="556" y="132" width="396" height="176" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <!-- Gridlines -->
+  <line x1="566" y1="162" x2="942" y2="162" stroke="#21262d" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="552" y="166" text-anchor="end" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">2.83</text>
+  <line x1="566" y1="207" x2="942" y2="207" stroke="#21262d" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="552" y="211" text-anchor="end" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">2.80</text>
+  <line x1="566" y1="252" x2="942" y2="252" stroke="#21262d" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="552" y="256" text-anchor="end" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">2.77</text>
+
+  <!-- Asymptote 2*sqrt(2) = 2.8284 -> y = 162 + (2.83 - 2.8284)*1500 = 164.4 -->
+  <line x1="566" y1="164" x2="942" y2="164" stroke="#f85149" stroke-width="1.2" stroke-dasharray="6,4" opacity="0.7"/>
+  <text x="938" y="158" text-anchor="end" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="10">2*sqrt(2) = 2.8284</text>
+
+  <!-- rho_-(n) curve: n=24(2.7684->254), n=32(2.7945->215), n=40(2.8067->197), n=48(2.8133->187), n=64(2.8199->177), n=80(2.8230->172) -->
+  <polyline fill="none" stroke="#ff7b72" stroke-width="2.5" points="586,254 646,215 706,197 766,187 846,177 926,172"/>
+  <circle cx="586" cy="254" r="3.5" fill="#ff7b72"/>
+  <circle cx="646" cy="215" r="4" fill="#ff7b72"/>
+  <circle cx="706" cy="197" r="3.5" fill="#ff7b72"/>
+  <circle cx="766" cy="187" r="3.5" fill="#ff7b72"/>
+  <circle cx="846" cy="177" r="3.5" fill="#ff7b72"/>
+  <circle cx="926" cy="172" r="3.5" fill="#ff7b72"/>
+
+  <!-- Period-8 untwisted line: 2.7936 -> y = 207 + (2.80 - 2.7936)*1500 = 216.6 -->
+  <line x1="566" y1="217" x2="942" y2="217" stroke="#3fb950" stroke-width="2.5"/>
+  <text x="938" y="232" text-anchor="end" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">period-8 sigma*: 2.7936</text>
+
+  <!-- Period-8 twisted curve: n=24(2.7775->241), n=32(2.7843->231), n=40(2.7876->226), n=48(2.7894->223), n=64(2.7912->220), n=80(2.7921->219) -->
+  <polyline fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="5,3" points="586,241 646,231 706,226 766,223 846,220 926,219"/>
+  <text x="588" y="286" fill="#79c0ff" font-family="ui-monospace, Menlo, monospace" font-size="10">twisted period-8 (blue dashed)</text>
+
+  <!-- X-axis labels -->
+  <text x="586" y="302" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">n=24</text>
+  <text x="646" y="302" text-anchor="middle" fill="#e3b341" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">n=32</text>
+  <text x="706" y="302" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">n=40</text>
+  <text x="766" y="302" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">n=48</text>
+  <text x="846" y="302" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">n=64</text>
+  <text x="926" y="302" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="10">n=80</text>
+
+  <!-- Bottom Right Table -->
+  <rect x="530" y="324" width="424" height="24" rx="4" fill="#21262d"/>
+  <text x="564" y="340" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">n</text>
+  <text x="644" y="340" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">rho_-(n)</text>
+  <text x="744" y="340" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">sigma* (p=8)</text>
+  <text x="862" y="340" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">Violation Gap</text>
+
+  <text x="564" y="368" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">32</text>
+  <text x="644" y="368" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.794518</text>
+  <text x="744" y="368" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.793604</text>
+  <text x="862" y="368" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">-0.000913</text>
+
+  <line x1="530" y1="377" x2="954" y2="377" stroke="#21262d" stroke-width="1"/>
+  <text x="564" y="394" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">40</text>
+  <text x="644" y="394" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.806687</text>
+  <text x="744" y="394" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.793604</text>
+  <text x="862" y="394" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">-0.013082</text>
+
+  <line x1="530" y1="403" x2="954" y2="403" stroke="#21262d" stroke-width="1"/>
+  <text x="564" y="420" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">48</text>
+  <text x="644" y="420" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.813315</text>
+  <text x="744" y="420" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.793604</text>
+  <text x="862" y="420" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">-0.019711</text>
+
+  <line x1="530" y1="429" x2="954" y2="429" stroke="#21262d" stroke-width="1"/>
+  <text x="564" y="446" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">64</text>
+  <text x="644" y="446" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.819918</text>
+  <text x="744" y="446" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.793604</text>
+  <text x="862" y="446" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">-0.026314</text>
+
+  <line x1="530" y1="455" x2="954" y2="455" stroke="#21262d" stroke-width="1"/>
+  <text x="564" y="472" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, Menlo, monospace" font-size="11.5">80</text>
+  <text x="644" y="472" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.822979</text>
+  <text x="744" y="472" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="11.5">2.793604</text>
+  <text x="862" y="472" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">-0.029375</text>
+
+  <line x1="530" y1="481" x2="954" y2="481" stroke="#30363d" stroke-width="1.2"/>
+  <text x="564" y="498" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">inf</text>
+  <text x="644" y="498" text-anchor="middle" fill="#ff7b72" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">2.828427</text>
+  <text x="744" y="498" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">2.793604</text>
+  <text x="862" y="498" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">-0.034823</text>
+</svg>
