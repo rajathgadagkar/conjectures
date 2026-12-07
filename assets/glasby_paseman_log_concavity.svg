@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131926"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f1f5f9; }
+      .sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .label { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e2e8f0; }
+      .mono-sm { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #cbd5e1; }
+      .teal { fill: #34d399; }
+      .sky { fill: #38bdf8; }
+      .amber { fill: #fbbf24; }
+      .rose { fill: #fb7185; }
+      .violet { fill: #c4b5fd; }
+      .muted { fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="url(#bg)"/>
+  <rect x="0" y="0" width="960" height="4" rx="2" fill="url(#accentBar)"/>
+
+  <!-- Header -->
+  <text x="28" y="37" class="title">Generalized Glasby-Paseman Sequences (Byun-Poznanovic, arXiv:2604.14639)</text>
+  <text x="28" y="57" class="sub">Complete proof of Conjecture 1.1(a)-(b) for l = 2 and all a &gt; 0 via Legendre-Turan log-convexity, plus sharp l &gt;= 5 threshold</text>
+
+  <!-- LEFT PANEL: Proof Architecture for l = 2, all a > 0 -->
+  <rect x="24" y="76" width="452" height="394" rx="10" fill="#161d2b" stroke="#263147" stroke-width="1.2"/>
+  <text x="42" y="102" class="sec">1. Proof for l = 2 and ALL a in R_+ (Zero Exceptions)</text>
+  <text x="42" y="120" class="sub">g_{m,2,a}(r) = N_2(m, r; x) / D_2(r; x) with x = a^2 &gt; 0</text>
+
+  <!-- Box 1: Numerator -->
+  <rect x="40" y="134" width="420" height="92" rx="8" fill="#111827" stroke="#1f3a52" stroke-width="1.2"/>
+  <text x="54" y="154" class="label sky">Theorem 2: Strict Log-Concavity of Numerator N_l(m, r; x)</text>
+  <text x="54" y="174" class="mono-sm">S_r^2 - S_{r-1}S_{r+1} = c_r c_0 + sum(c_r c_{i+1}-c_{r+1} c_i)</text>
+  <text x="54" y="193" class="mono-sm teal">Holds strictly (&gt; 0) for ALL m &gt;= 2, l &gt;= 1, x &gt; 0</text>
+  <text x="54" y="212" class="sub">Follows from cross-ratio C(m,i)C(m,r+1) &lt;= C(m,i+1)C(m,r)</text>
+
+  <!-- Box 2: Denominator -->
+  <rect x="40" y="238" width="420" height="122" rx="8" fill="#111827" stroke="#14532d" stroke-width="1.2"/>
+  <text x="54" y="258" class="label teal">Theorem 1: Strict Log-Convexity of D_2(r; x) = sum C(r,i)^2 x^i</text>
+  <text x="54" y="278" class="mono-sm">(r+1) D_{r+1} = (2r+1)(1+x) D_r - r(1-x)^2 D_{r-1}</text>
+  <text x="54" y="298" class="mono-sm">r(r+1)T_r = (r^2-1)(1-x)^2 T_{r-1} + D_{r-1}(4x D_{r-1} + ...)</text>
+  <text x="54" y="318" class="mono-sm amber">Pascal bound D_r &gt;= (1+x) D_{r-1} =&gt; 2nd term &gt;= 4x D_{r-1}^2 &gt; 0</text>
+  <text x="54" y="338" class="mono-sm teal">T_1 = 2x &gt; 0 =&gt; T_r = D_{r-1} D_{r+1} - D_r^2 &gt; 0 (all r &gt;= 1)</text>
+
+  <!-- Box 3: Conclusion -->
+  <rect x="40" y="372" width="420" height="84" rx="8" fill="#111827" stroke="#2e2354" stroke-width="1.2"/>
+  <text x="54" y="392" class="label violet">Theorem 3: Ratio of Log-Concave / Log-Convex</text>
+  <text x="54" y="412" class="mono-sm">N_2(m, r)^2 D_2(r-1) D_2(r+1) &gt; N_2(m, r-1) N_2(m, r+1) D_2(r)^2</text>
+  <text x="54" y="432" class="mono-sm teal">Strictly log-concave &amp; unimodal for ALL m &gt;= 1, ALL a &gt; 0</text>
+  <text x="54" y="448" class="sub">Extends Byun-Poznanovic from single point a = 1 to all a in R_+</text>
+
+  <!-- RIGHT PANEL: Phase Diagram & Thresholds in (l, a) -->
+  <rect x="492" y="76" width="444" height="394" rx="10" fill="#161d2b" stroke="#263147" stroke-width="1.2"/>
+  <text x="510" y="102" class="sec">2. Denominator Regime &amp; Exact Failure Thresholds</text>
+  <text x="510" y="120" class="sub">D_l(2; 1)^2 - D_l(1; 1) D_l(3; 1) = 4^l + 4 * 2^l - 4 * 3^l</text>
+
+  <!-- Table of l = 1..8 -->
+  <rect x="508" y="134" width="412" height="222" rx="8" fill="#111827" stroke="#263147" stroke-width="1.2"/>
+  <text x="524" y="156" class="mono sky">l</text>
+  <text x="560" y="156" class="mono sky">D_l(2)^2 - D_l(1)D_l(3)</text>
+  <text x="735" y="156" class="mono sky">D_l log-convex?</text>
+  <text x="842" y="156" class="mono sky">m = 3 LC?</text>
+  <line x1="516" y1="164" x2="912" y2="164" stroke="#334155" stroke-width="1"/>
+
+  <text x="524" y="184" class="mono">1</text>
+  <text x="560" y="184" class="mono muted">0 (exact log-linear)</text>
+  <text x="735" y="184" class="mono teal">YES (all a)</text>
+  <text x="842" y="184" class="mono teal">YES</text>
+
+  <text x="524" y="206" class="mono teal">2</text>
+  <text x="560" y="206" class="mono teal">-4 (&lt; 0, all a &gt; 0)</text>
+  <text x="735" y="206" class="mono teal">PROVED ALL a</text>
+  <text x="842" y="206" class="mono teal">YES</text>
+
+  <text x="524" y="228" class="mono">3</text>
+  <text x="560" y="228" class="mono">-12 (&lt; 0)</text>
+  <text x="735" y="228" class="mono amber">at r=2 (not coeff)</text>
+  <text x="842" y="228" class="mono teal">YES</text>
+
+  <text x="524" y="250" class="mono">4</text>
+  <text x="560" y="250" class="mono">-4 (&lt; 0)</text>
+  <text x="735" y="250" class="mono amber">at r=2 (not coeff)</text>
+  <text x="842" y="250" class="mono teal">YES</text>
+
+  <text x="524" y="272" class="mono rose">5</text>
+  <text x="560" y="272" class="mono rose">+180 (&gt; 0, BREAKS)</text>
+  <text x="735" y="272" class="mono rose">NO (fails r=2)</text>
+  <text x="842" y="272" class="mono teal">YES</text>
+
+  <text x="524" y="294" class="mono rose">6</text>
+  <text x="560" y="294" class="mono rose">+1,436 (&gt; 0)</text>
+  <text x="735" y="294" class="mono rose">NO (fails r=2,4)</text>
+  <text x="842" y="294" class="mono amber">m=5 fails</text>
+
+  <text x="524" y="316" class="mono rose">7</text>
+  <text x="560" y="316" class="mono rose">+8,148 (&gt; 0)</text>
+  <text x="735" y="316" class="mono rose">NO (fails r=2,4)</text>
+  <text x="842" y="316" class="mono amber">m=5 fails</text>
+
+  <text x="524" y="338" class="mono rose">8+</text>
+  <text x="560" y="338" class="mono rose">&gt; 4^l - 4*3^l &gt; 0</text>
+  <text x="735" y="338" class="mono rose">NO (all l &gt;= 5)</text>
+  <text x="842" y="338" class="mono rose">NO (l&gt;=8)</text>
+
+  <!-- Subcard: Theorem 4 explanation -->
+  <rect x="508" y="368" width="412" height="88" rx="8" fill="#111827" stroke="#4c1d24" stroke-width="1.2"/>
+  <text x="522" y="388" class="label rose">Theorem 4: Exact Mechanism of Finite-m Exceptions</text>
+  <text x="522" y="408" class="mono-sm">For l &gt;= 5: 4*3^l &lt; 4^l =&gt; D_l(2;1)^2 &gt; D_l(1;1) D_l(3;1)</text>
+  <text x="522" y="427" class="mono-sm">For l &gt;= 8: 2(1+2*3^l)^2 &lt; (1+3^l)(2+2^l)^2 (m = 3 fails)</text>
+  <text x="522" y="446" class="sub">Explains "all but finitely many m" in Conjecture 1.1(b)</text>
+
+  <!-- Footer -->
+  <rect x="24" y="484" width="912" height="38" rx="8" fill="#111827" stroke="#263147" stroke-width="1.2"/>
+  <text x="42" y="508" class="mono-sm teal">Lean 4.36 Core:</text>
+  <text x="150" y="508" class="body">Theorems 1-4 proved unconditionally (zero Mathlib, zero sorry)</text>
+  <text x="556" y="508" class="mono-sm sky">Python Verifier:</text>
+  <text x="668" y="508" class="body">192 exact l=2 sequences + l=5..30 bounds</text>
+</svg>

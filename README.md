@@ -30,6 +30,7 @@ This repository collects self-contained resolutions of open problems across math
 | 16 | Number Theory / Combinatorics | [Ashburn, Conjecture 15 (Minimal Multiplicity in the Kimberling Array `⌊k φ^n⌋`)](results/ashburn-kimberling-lucas-minimality/) | [arXiv:2610.05776](https://arxiv.org/abs/2610.05776) (Oct 2026) | **Proved (All `v ≥ 2`)** — proves the stronger **Pairwise Intersection Theorem** (`N ∈ R_i ∩ R_j` with `1 ≤ i < j` implies `N ≥ L_{2i+1}`, sharp iff `i` is odd) via pure `ℤ[√5]` Galois-conjugate parity obstruction; combined with `R_m ∩ R_{m+1} = ∅`, yields `a(N) ≥ v ⇒ N ≥ L_{4v-5}` with exact equality `a(L_{4v-5}) = v` | [Proof](results/ashburn-kimberling-lucas-minimality/proof.md) · [Audit](results/ashburn-kimberling-lucas-minimality/audit.md) · [PDF](results/ashburn-kimberling-lucas-minimality/paper.pdf) · [Lean 4](results/ashburn-kimberling-lucas-minimality/KimberlingLucasMinimality.lean) · [Python](results/ashburn-kimberling-lucas-minimality/verify.py) |
 | 17 | Spectral Graph Theory | [Suvagiya, Minimum Spectral Radius Conjecture for Signed `C_n(1, 2)`](results/suvagiya-signed-circulant-spectral-radius/) | [arXiv:2607.18334](https://arxiv.org/abs/2607.18334) (Jul 2026) | **Disproved (All `n = 8m ≥ 32`)** — explicit anti-periodic period-8 signing `σ*` (`s = [+1,+1,-1,+1,-1,-1,+1,-1]`) has exact Bloch radius `√(4 + √(10 + 2√5)) ≈ 2.79360 < 2.79452 ≈ ρ_-(32) ≤ ρ_-(8m)` (asymptotic gap `0.03482 > 0`), certified over `ℤ` via an exact Fejér–Riesz + Gershgorin SOS certificate (`1000‖Ax‖² ≤ 7809‖x‖²`) with 25% balanced 4-cycles | [Proof](results/suvagiya-signed-circulant-spectral-radius/proof.md) · [Audit](results/suvagiya-signed-circulant-spectral-radius/audit.md) · [PDF](results/suvagiya-signed-circulant-spectral-radius/paper.pdf) · [Lean 4](results/suvagiya-signed-circulant-spectral-radius/SignedCirculantCounterexample.lean) · [Python](results/suvagiya-signed-circulant-spectral-radius/verify.py) |
 | 18 | Combinatorics / Discrete Optimization | [Notik, Section 7 Conjecture (Chamber Uniqueness of Singer Golomb Rulers)](results/notik-singer-golomb-chambers/) | [arXiv:2611.22656](https://arxiv.org/abs/2611.22656) (Nov 2026) | **Proved (All Prime Powers `m` & All Planar Difference Sets)** — cutting any cyclic `(q, n, 1)` difference set at its largest gap `G` forces `g_int ≤ G - 1` and complete prefix `{1, …, G - 1} ⊆ Δ(a)`, yielding a 5-line telescoping uniqueness proof over any ordered group (`ℝ`) and a closed-form positive integer LP dual `y_r = #{t : g_t* ≥ r}` of full rank `n - 1` | [Proof](results/notik-singer-golomb-chambers/proof.md) · [Audit](results/notik-singer-golomb-chambers/audit.md) · [PDF](results/notik-singer-golomb-chambers/paper.pdf) · [Lean 4](results/notik-singer-golomb-chambers/SingerGolombChambers.lean) · [Python](results/notik-singer-golomb-chambers/verify.py) |
+| 19 | Combinatorics / Polynomials | [Byun–Poznanović, Conjecture 1.1(a)–(b) (Generalized Glasby–Paseman Sequences, `ℓ = 2`, All `a > 0`)](results/byun-poznanovic-glasby-paseman-log-concavity/) | [arXiv:2604.14639](https://arxiv.org/abs/2604.14639) (Apr 2026) | **Proved for `ℓ = 2`, All `a ∈ ℝ₊`, All `m ≥ 1` (Zero Exceptions)** — proves strict log-convexity of `D_2(r; x) = ∑ C(r,i)² x^i` via its exact Legendre 3-term recurrence and Turán identity (`r(r+1)T_r = (r²-1)(1-x)²T_{r-1} + D_{r-1}((1+x)D_r - (1-x)²D_{r-1})`), plus exact failure thresholds `ℓ ≥ 5` (denominator) and `ℓ ≥ 8` (`m = 3`) | [Proof](results/byun-poznanovic-glasby-paseman-log-concavity/proof.md) · [Audit](results/byun-poznanovic-glasby-paseman-log-concavity/audit.md) · [PDF](results/byun-poznanovic-glasby-paseman-log-concavity/paper.pdf) · [Lean 4](results/byun-poznanovic-glasby-paseman-log-concavity/GlasbyPasemanLogConcavity.lean) · [Python](results/byun-poznanovic-glasby-paseman-log-concavity/verify.py) |
 
 ---
 
@@ -179,6 +180,15 @@ In *Golomb rulers with real marks: the real and integer optima agree up to ten m
   <img src="assets/singer_golomb_chambers.svg" alt="Proof of Notik Conjecture on Chamber Uniqueness of Singer Golomb Rulers" width="880" />
 </p>
 
+### 19. Proof of Byun–Poznanović Conjecture 1.1(a)–(b) for `ℓ = 2` and All `a > 0` (`arXiv:2604.14639v1`)
+
+In *Unimodality and log-concavity of generalized Glasby-Paseman sequences* (`arXiv:2604.14639v1`, April 16, 2026), Seok Hyun Byun and Svetlana Poznanović introduce the two-parameter sequence `g_{m,ℓ,a}(r) = (∑_{i=0}^r C(m,i)^ℓ a^{ℓi}) / (∑_{i=0}^r C(r,i)^ℓ a^{ℓi})`, conjecture unimodality for all `m, ℓ ∈ ℤ₊, a ∈ ℝ₊` (Conjecture 1.1(a)) and log-concavity for all sufficiently large `m` (Conjecture 1.1(b)), and prove the conjecture only at the single point `(ℓ, a) = (2, 1)`. We **prove Conjecture 1.1(a)–(b) unconditionally for `ℓ = 2` and every `a ∈ ℝ₊` and every `m ≥ 1` (zero exceptions)**. Writing `x = a² > 0`, we derive the exact Legendre three-term recurrence `(r+1)D_2(r+1;x) = (2r+1)(1+x)D_2(r;x) - r(1-x)²D_2(r-1;x)` from a two-line binomial absorption identity and deduce the exact Legendre–Turán identity `r(r+1)T_r = (r²-1)(1-x)²T_{r-1} + D_{r-1}((1+x)D_r - (1-x)²D_{r-1})`. Combined with the Pascal growth bound `D_2(r;x) ≥ (1+x)D_2(r-1;x)`, this gives `T_r(x) > 0` for all `r ≥ 1, x > 0`; pairing with strict log-concavity of the weighted partial sums `N_ℓ(m,r;x)` proves strict log-concavity (hence unimodality) of `g_{m,2,a}`. Conversely, we prove that denominator log-convexity fails at `a = 1, r = 2` for every `ℓ ≥ 5` (`4^ℓ + 4·2^ℓ > 4·3^ℓ`) and `g_{3,ℓ,1}` fails log-concavity at `r = 2` for every `ℓ ≥ 8`, explaining the finite-`m` exceptions in Conjecture 1.1(b).
+
+<p align="center">
+  <img src="assets/glasby_paseman_log_concavity.svg" alt="Proof of Byun-Poznanovic Conjecture 1.1(a)-(b) for l = 2 and all a > 0" width="880" />
+</p>
+
+
 ---
 
 ## Repository Structure
@@ -189,7 +199,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 18 self-contained results (one per conjecture)
+│   └── <slug>/                        # 19 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit
