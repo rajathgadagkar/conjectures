@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#131a30"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="16" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="560" y="42" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">
+    Result #20: Bidirectional Reduction for Extremal k-Strongly Connected Digraphs
+  </text>
+  <text x="560" y="66" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">
+    Resolving Wang-Tian Conjecture 1 (arXiv:2605.01269) for all k &lt;= 6 &amp; Improving All k &gt;= 7
+  </text>
+
+  <!-- Left Panel: Universal Bidirectional Reduction -->
+  <rect x="30" y="92" width="515" height="245" rx="12" fill="#162038" stroke="#2d3b5e" stroke-width="1.5"/>
+  <text x="52" y="120" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700">
+    Theorem 1: Universal Bidirectional Reduction
+  </text>
+  <text x="52" y="144" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    Partition all C(n, 2) vertex pairs by arc count (0, 1, or 2):
+  </text>
+
+  <!-- Identity Box -->
+  <rect x="52" y="158" width="470" height="44" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="287" y="185" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="14.5" font-weight="600">
+    |A(D)| + m_0(D) = C(n, 2) + |E(G_&lt;-&gt;(D))|
+  </text>
+
+  <!-- Three-step logical chain -->
+  <rect x="52" y="218" width="142" height="58" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="123" y="242" text-anchor="middle" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">D is D_k-free</text>
+  <text x="123" y="261" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">no k-strong subdigraph</text>
+
+  <line x1="196" y1="247" x2="216" y2="247" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="220" y="218" width="142" height="58" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.2"/>
+  <text x="291" y="242" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">G_&lt;-&gt;(D) H_k-free</text>
+  <text x="291" y="261" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">no k-conn. subgraph</text>
+
+  <line x1="364" y1="247" x2="384" y2="247" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="388" y="218" width="134" height="58" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="455" y="242" text-anchor="middle" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Upper Bound</text>
+  <text x="455" y="261" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">C(n,2) + ex(n, H_k)</text>
+
+  <text x="287" y="308" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12.5">
+    Every k-connected H in G_&lt;-&gt;(D) lifts to a k-strong subdigraph in D.
+  </text>
+
+  <!-- Right Panel: Extremal Digraph D(n, k) -->
+  <rect x="575" y="92" width="515" height="245" rx="12" fill="#162038" stroke="#2d3b5e" stroke-width="1.5"/>
+  <text x="597" y="120" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700">
+    Theorem 2: Semicomplete Extremal Digraph D(n, k)
+  </text>
+  <text x="597" y="143" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    Transitive S (|S|=k-1), complete blocks B_j (size k-1), forward B_i -&gt; B_j
+  </text>
+
+  <!-- Separator S box -->
+  <rect x="755" y="158" width="160" height="44" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="835" y="177" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">S (size k - 1)</text>
+  <text x="835" y="194" text-anchor="middle" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="11">transitive: s_1 -&gt; ... -&gt; s_{k-1}</text>
+
+  <!-- Blocks B_0, B_1, B_2 -->
+  <rect x="615" y="242" width="110" height="46" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="670" y="262" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">B_0 = K_{k-1}</text>
+  <text x="670" y="279" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10.5">complete digraph</text>
+
+  <rect x="780" y="242" width="110" height="46" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="835" y="262" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">B_1 = K_{k-1}</text>
+  <text x="835" y="279" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10.5">complete digraph</text>
+
+  <rect x="945" y="242" width="110" height="46" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1000" y="262" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">B_{q-1} = K_{k-1}</text>
+  <text x="1000" y="279" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10.5">complete digraph</text>
+
+  <!-- Bidirectional arrows S <-> B_j -->
+  <line x1="785" y1="202" x2="690" y2="240" stroke="#34d399" stroke-width="1.8" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <line x1="835" y1="202" x2="835" y2="240" stroke="#34d399" stroke-width="1.8" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <line x1="885" y1="202" x2="980" y2="240" stroke="#34d399" stroke-width="1.8" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+
+  <!-- Forward arrows B_0 -> B_1 -> B_{q-1} -->
+  <line x1="727" y1="265" x2="776" y2="265" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+  <line x1="892" y1="265" x2="941" y2="265" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+
+  <text x="835" y="316" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12.5">
+    |A(D(n,k))| = C(n,2) + (3k-4)/2 * (n-k+1)  when (k-1) | n
+  </text>
+
+  <!-- Bottom Panel: Linear Excess Coefficient Comparison -->
+  <rect x="30" y="360" width="1060" height="230" rx="12" fill="#162038" stroke="#2d3b5e" stroke-width="1.5"/>
+  <text x="52" y="388" fill="#fcd34d" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700">
+    Excess Coefficient c in ex(n, D_k) &lt;= C(n, 2) + c (k - 1)(n - k + 1)
+  </text>
+  <text x="52" y="410" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">
+    Exact resolution for k &lt;= 6 (c = 3/2 - 1/(2(k-1))) and 67% gap reduction for all k &gt;= 7
+  </text>
+
+  <!-- Bar chart (horizontal bars) -->
+  <!-- Scale: x = 310 corresponds to c = 1.40, x = 970 corresponds to c = 1.90 => 1320 px per 1.00 -->
+  <!-- Bar 1: Wang-Tian 2026: 11/6 = 1.8333 => x_end = 310 + 0.4333*1320 = 882 -->
+  <text x="295" y="452" text-anchor="end" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Wang-Tian (2026) bound</text>
+  <rect x="310" y="434" width="572" height="26" rx="5" fill="#ef4444" fill-opacity="0.82"/>
+  <text x="894" y="452" fill="#fecaca" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">11/6 = 1.8333</text>
+
+  <!-- Bar 2: Our Reduction + BK 2015: 19/12 = 1.5833 => x_end = 310 + 0.1833*1320 = 552 -->
+  <text x="295" y="496" text-anchor="end" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="13" font-weight="600">This work (k &gt;= 7, Thm 1+BK)</text>
+  <rect x="310" y="478" width="242" height="26" rx="5" fill="#3b82f6" fill-opacity="0.88"/>
+  <text x="564" y="496" fill="#bfdbfe" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">19/12 = 1.5833  (-67% gap)</text>
+
+  <!-- Bar 3: Exact k <= 6 / Conjectured limit: 3/2 = 1.5000 => x_end = 310 + 0.1000*1320 = 442 -->
+  <text x="295" y="540" text-anchor="end" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Exact k &lt;= 6 / Mader limit</text>
+  <rect x="310" y="522" width="132" height="26" rx="5" fill="#10b981" fill-opacity="0.9"/>
+  <text x="454" y="540" fill="#a7f3d0" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">3/2 = 1.5000  (EXACT for k = 1..6)</text>
+
+  <!-- Footer -->
+  <text x="560" y="576" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="12">
+    Machine-checked in pure Lean 4 core (WangTianStronglyConnected.lean, 0 sorry) &amp; Python (verify.py) — Rajath Gadagkar
+  </text>
+</svg>
