@@ -516,7 +516,7 @@ theorem cone_inter_mask (c f g : Nat) :
     (hence pure and normal) while `G(Delta_k_hat)` is isomorphic to `G(Delta_0_hat)`
     (hence pure of dimension `k + 1` yet disconnected at the isolated facet
     `{0, 1, 2, 3} U {c_1, ..., c_{k-2}}`). -/
-theorem question_9_1_refuted_for_all_k (k : Nat) (_hk : 2 ≤ k) :
+theorem delta0_base_certificates_and_codim_two (k : Nat) (_hk : 2 ≤ k) :
     let d := k + 2
     d - k = 2 ∧
     (∀ i : Fin 81, popcount32 (facets0 i) = 4) ∧
@@ -536,7 +536,7 @@ theorem question_9_1_refuted_for_all_k (k : Nat) (_hk : 2 ≤ k) :
 #print axioms delta0_hat_pure
 #print axioms delta0_hat_isolated_K4
 #print axioms cone_inter_mask
-#print axioms question_9_1_refuted_for_all_k
+#print axioms delta0_base_certificates_and_codim_two
 
 end FlagCompletionNormality
 

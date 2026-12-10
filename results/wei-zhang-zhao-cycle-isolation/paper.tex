@@ -8,15 +8,15 @@
 \newtheorem{conjecture}{Conjecture}
 \newtheorem{remark}{Remark}
 
-\title{Universal and Unbounded Counterexamples to the Wei--Zhang--Zhao Conjecture on $C_k$-Isolation}
+\title{Universal and Unbounded Counterexamples to the Wei–Zhang–Zhao Conjecture on $C_k$-Isolation}
 \author{Rajath Gadagkar}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For a simple graph $G$ and an integer $k \ge 3$, the $C_k$-isolation number $\iota(G, C_k)$ is the minimum cardinality of a vertex subset $D \subseteq V(G)$ such that $G - N[D]$ contains no $k$-cycle $C_k$. Following sharp size bounds for $k = 3$ (Borg, Fenech, and Kaemawichanurat, 2022) and $k = 4$ (Wei, Zhang, and Zhao, \texttt{arXiv:2310.17337v1}; \emph{Discrete Math.\ Algorithms Appl.}, 2026), Wei, Zhang, and Zhao conjectured that every connected graph $G \not\cong C_k$ of size $m$ satisfies $\iota(G, C_k) \le (m + 1)/(k + 2)$. We refute this conjecture in three progressively stronger ways: (i) an explicit subdivided $K_4$ family $G(a, b, c)$ of size $m = 2k$ with $\iota(G(a, b, c), C_k) = 2 > (2k + 1)/(k + 2)$ for every integer $k \ge 9$; (ii) chained copies $G_q(a, b, c)$ achieving unbounded additive excess $(q + 2)/(k + 2) \to +\infty$ for every $k \ge 9$; and (iii) a $3$-subdivided torus family $H_t = (C_{4t} \square C_{4t})_3$ with $m_t = 96t^2$ and $k_t = 24t^2 + 6t$ for which $(m_t + 1)/(k_t + 2) < 4$ uniformly while $\iota(H_t, C_{k_t}) \ge t + 1 \to +\infty$, showing that the ratio $\iota(G, C_k) / \bigl((m+1)/(k+2)\bigr)$ is unbounded. All core constructions and inequalities are formally verified in Lean~4.
+For a simple graph $G$ and an integer $k \ge 3$, the $C_k$-isolation number $\iota(G, C_k)$ is the minimum cardinality of a vertex subset $D \subseteq V(G)$ such that $G - N[D]$ contains no $k$-cycle $C_k$. Following sharp size bounds for $k = 3$ (Borg, Fenech, and Kaemawichanurat, 2022) and $k = 4$ (Wei, Zhang, and Zhao, arXiv:2310.17337v1; Discrete Math. Algorithms Appl., 2026), Wei, Zhang, and Zhao conjectured that every connected graph $G \not\cong C_k$ of size $m$ satisfies $\iota(G, C_k) \le (m + 1)/(k + 2)$. We refute this conjecture for all $k \ge 9$ (the cases $k \in \{5, 6, 7, 8\}$ remain open) in three progressively stronger ways: (i) an explicit subdivided $K_4$ family $G(a, b, c)$ of size $m = 2k$ with $\iota(G(a, b, c), C_k) = 2 > (2k + 1)/(k + 2)$ for every integer $k \ge 9$; (ii) chained copies $G_q(a, b, c)$ achieving unbounded additive excess $(q + 2)/(k + 2) \to +\infty$ for every $k \ge 9$; and (iii) a $3$-subdivided torus family $H_t = (C_{4t} \square C_{4t})_3$ with $m_t = 96t^2$ and $k_t = 24t^2 + 6t$ for which $(m_t + 1)/(k_t + 2) < 4$ uniformly while $\iota(H_t, C_{k_t}) \ge t + 1 \to +\infty$, showing that the ratio $\iota(G, C_k) / \bigl((m+1)/(k+2)\bigr)$ is unbounded. In pure Lean 4 core (CycleIsolationCounterexamples.lean), we formally verify the single-vertex deletion lemma for $G(a, b, c)$, the distinctness and avoidance properties of the comb vertex list in Lemma 3, and the arithmetic inequalities of Theorems 1, 2, and 4; the cycle adjacency property in Lemma 3, the lifting in Theorem 4, and the bounds on $\iota$ are proved in the text and checked computationally in Python (verify.py) for small parameters.
 \end{abstract}
 
 \section{Introduction}
@@ -32,7 +32,7 @@ If $G \not\cong C_k$ is a connected graph of size $m$, then
 \]
 \end{conjecture}
 
-In this paper we completely refute Conjecture~\ref{conj:wzz}: it fails for every $k \ge 9$, admits arbitrarily large additive excess for every $k \ge 9$, and fails by an arbitrarily large multiplicative factor as $k \to \infty$.
+In this paper we refute Conjecture~\ref{conj:wzz} as a universal statement: it fails for every $k \ge 9$, admits arbitrarily large additive excess for every $k \ge 9$, and fails by an arbitrarily large multiplicative factor as $k \to \infty$. The small cases $k \in \{5, 6, 7, 8\}$ remain open.
 
 \section{Universal Refutation for Every $k \ge 9$}
 
@@ -59,7 +59,7 @@ Fix $k \ge 9$ and $a, b, c \ge 3$ with $a + b + c = k$. For each $q \ge 1$, let 
 \end{theorem}
 
 \begin{proof}
-The size is $m_q = 2kq + 3(q - 1) = (2k + 3)q - 3$. Because consecutive copies are separated by paths of length~$3$, for every $x \in V(G_q)$ the closed neighborhood $N_{G_q}[x]$ intersects at most one copy $V(G^{(i)})$, and any such intersection is contained in $N_{G^{(i)}}[y]$ for some $y \in V(G^{(i)})$. By Theorem~\ref{thm:k4}, each copy requires at least $2$ distinct vertices of any $C_k$-isolating set, so $\iota(G_q, C_k) \ge 2q$. Choosing $\{0^{(i)}, 1^{(i)}\}$ in every copy leaves a forest, so $\iota(G_q, C_k) = 2q$. Finally, $2q(k + 2) - (m_q + 1) = q + 2$.
+The size is $m_q = 2kq + 3(q - 1) = (2k + 3)q - 3$. Because consecutive copies are separated by paths of length~$3$, for every $x \in V(G_q)$ the closed neighborhood $N_{G_q}[x]$ intersects at most one copy $V(G^{(i)})$, and whenever $N_{G_q}[x] \cap V(G^{(i)}) \neq \emptyset$, there exists $y_x \in V(G^{(i)})$ such that $N_{G_q}[x] \cap V(G^{(i)}) \subseteq N_{G^{(i)}}[y_x]$. Therefore, for any $C_k$-isolating set $D$ of $G_q$, the projected sets $D_i = \{y_x : x \in D,\; N_{G_q}[x] \cap V(G^{(i)}) \neq \emptyset\}$ are $C_k$-isolating sets of $G^{(i)}$ and arise from pairwise disjoint subsets of $D$. By Theorem~\ref{thm:k4}, $|D_i| \ge 2$ for each $i$, so $|D| \ge \sum_{i=1}^q |D_i| \ge 2q$, giving $\iota(G_q, C_k) \ge 2q$. Choosing $\{0^{(i)}, 1^{(i)}\}$ in every copy leaves a forest, so $\iota(G_q, C_k) = 2q$. Finally, $2q(k + 2) - (m_q + 1) = q + 2$.
 \end{proof}
 
 \section{Unbounded Multiplicative Violation via the Torus Comb Cycle}
@@ -85,8 +85,11 @@ The torus $T_{4t}$ has $32t^2$ edges, so $H_t$ has $m_t = 96t^2$ edges and branc
 \end{proof}
 
 \begin{remark}
-Degree-$2$ subdivisions are not required for refutation: direct verification shows that the $3$-regular Generalized Petersen graph $GP(8, 2)$ ($n = 16$, $m = 24$) satisfies $\iota(GP(8, 2), C_{11}) \ge 2 > 25/13 \approx 1.9231$.
+Degree-$2$ subdivisions are not required for refutation: the $3$-regular Generalized Petersen graph $GP(8, 2)$ ($n = 16$, $m = 24$) satisfies $\iota(GP(8, 2), C_{11}) \ge 2 > 25/13 \approx 1.9231$. Indeed, labeling the outer $8$-cycle $u_0, \dots, u_7$, the inner vertices $v_i \sim v_{i \pm 2}$ (indices mod $8$), and the spokes $u_i v_i$, there are two vertex orbits (outer and inner): the $11$-cycle $v_1 u_1 u_2 u_3 u_4 u_5 u_6 u_7 v_7 v_5 v_3$ avoids $N[v_0]$, and the $11$-cycle $u_3 v_3 v_1 v_7 v_5 u_5 u_6 v_6 v_4 v_2 u_2$ avoids $N[u_0]$.
 \end{remark}
+
+\section{Verification Scope}
+In the linked repository, \texttt{CycleIsolationCounterexamples.lean} (pure Lean~4 core, zero Mathlib, zero \texttt{sorry}) formally verifies the single-vertex deletion lemma for $G(a, b, c)$ (\texttt{subdivK4\_survives\_single\_deletion}), the distinctness and $S$-avoidance of the comb vertex list in Lemma~\ref{lem:comb} (\texttt{torus\_comb\_cycle\_exists}), and the arithmetic inequalities of Theorems~\ref{thm:k4}, \ref{thm:chain}, and~\ref{thm:torus}. The torus adjacency of consecutive vertices in Lemma~\ref{lem:comb}, the $3$-subdivision lifting in Theorem~\ref{thm:torus}, and the isolation-number bounds on $\iota$ are proved on paper above and checked computationally in \texttt{verify.py} for small parameters.
 
 \begin{thebibliography}{9}
 \bibitem{BFK2022}

@@ -24,23 +24,24 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Q}{\mathbb{Q}}
 
-\title{Accumulation Points and Infinite Cantor--Bendixson Rank of the Group-Theoretical Gauss Function}
+\title{Subgroup-Type Counting and Formal Algebraic Verification for Accumulation Points of the Group-Theoretical Gauss Function}
 \author{Rajath Gadagkar}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For a finite group $G$, Fasol\u{a} and T\u{a}rn\u{a}uceanu introduced the group-theoretical Gauss function
+For a finite group $G$, Fasola and Tarnauceanu introduced the group-theoretical Gauss function
 \[
-  f(G) = \frac{1}{|G|} \sum_{H \le G} |\Aut(H)|.
+  f(G) = \frac{1}{|G|} \sum_{H \le G} |\operatorname{Aut}(H)|.
 \]
-In a recent preprint (\href{https://arxiv.org/abs/2611.34371}{arXiv:2611.34371v1}), T\u{a}rn\u{a}uceanu resolved three open problems on $f$ and left open the problem of determining the accumulation points of $\im(f)$ and deciding whether $\im(f)$ is closed and discrete in $[1,\infty)$. We resolve the discreteness question in the negative and establish an infinite hierarchy of accumulation points. For every prime $p$ and all integers $a \ge b \ge 1$, we prove the exact closed-form evaluation
+Following Tarnauceanu's open question (Remark 3.4 of arXiv:2611.34371v1) on the accumulation points and discreteness of $\operatorname{Im}(f)$, Rey Sanchez (arXiv:2611.36760v1, November 27, 2026) established the closed-form evaluation of $f(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b})$ by counting injective homomorphisms, proved that $\operatorname{Im}(f)$ is not discrete ($3 \in \operatorname{Im}(f)'$), constructed integer and non-integer rational accumulation points, proved that $\operatorname{Im}(f)^{(r)}$ is infinite for every finite $r \ge 1$, noted the modular-group family $M_{2^n}$, and corrected the $D_8$ entry of Table 1 of arXiv:2611.34371v1. In this note, we give an alternative, elementary derivation of the closed form
 \[
-  f(\Z_{p^a} \times \Z_{p^b}) = L(p,b) - \frac{C(p,b)}{p^{a+b}},
+  f(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = L(p,b) - \frac{C(p,b)}{p^{a+b}}, \qquad
+  L(p,b) = 1 + \frac{p(p^{2b}-1)}{p+1},\quad C(p,b) = \frac{p(p^{4b}-1)}{(p+1)(p^2+1)},
 \]
-where $L(p,b) = 1 + \frac{p(p^{2b}-1)}{p+1}$ and $C(p,b) = \frac{p(p^{4b}-1)}{(p+1)(p^2+1)}$ are explicit positive integers. Consequently, $f(\Z_{p^a}\times\Z_{p^b})$ increases strictly to $L(p,b)$ as $a\to\infty$; in particular, $f(\Z_{2^a}\times\Z_2) = 3 - 2^{-a} \to 3$, showing that $3 \in \im(f)'$ and $\im(f)$ is not discrete. Combining this closed form with coprime multiplicativity yields infinitely many integer and non-integer rational accumulation points, and proves that for every $r \ge 1$ and any $r$ distinct primes $p_1,\dots,p_r$, the product $\prod_{i=1}^r L(p_i, b_i)$ lies in the $r$-th Cantor--Bendixson derived set $\im(f)^{(r)}$. Thus $\im(f)$ has Cantor--Bendixson rank at least $\omega$. Every closed-form identity, monotonicity bound, and derived-set theorem is formally verified in pure Lean~4 core.
+by directly counting subgroups of each isomorphism type via Lemmas 2.1 and 2.2, and record the resulting iterated derived-set construction $\prod_{i=1}^r L(p_i, b_i) \in \operatorname{Im}(f)^{(r)}$ (with additional Table 1 corrections for $D_{12}$ and $A_4$). In pure Lean 4 core (GaussGroupAccumulation.lean), taking the formulas of Lemmas 2.1 and 2.2 as definitions for every integer $p \ge 2$, we formally verify the summation to $p^{a+b}L(p,b) - C(p,b)$, strict monotonicity, convergence to $L(p,b)$, and the iterated derived-set statement for the explicit rational product set; Lemmas 2.1 and 2.2, equation (1), coprime multiplicativity, and membership in $\operatorname{Im}(f)$ are proved on paper, and verify.py performs brute-force Cayley-table checks on eight finite groups $\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}$ with $p \le 3$ and order at most $32$ (plus $M_{16}, M_{32}, D_8$).
 \end{abstract}
 
 \section{Introduction}
@@ -55,14 +56,13 @@ Because every element $g \in G$ generates a unique cyclic subgroup $\langle g \r
 \end{equation}
 so $f(G) \ge 1$ with equality if and only if $G$ is cyclic, and $f(G_1 \times G_2) = f(G_1) f(G_2)$ whenever $\gcd(|G_1|, |G_2|) = 1$ (see \cite{FT23}).
 
-In \cite{Tar26}, T\u{a}rn\u{a}uceanu proved that $\min \{f(G) : G \text{ noncyclic } p\text{-group}\} = \frac{5}{2}$ (attained uniquely at $\Z_2 \times \Z_2$), classified all groups with $f(G) = 2$, and showed $\im(f) \cap (2, \frac{5}{2}) = \emptyset$. At the close of Remark~3.4 of \cite{Tar26}, he posed the following open problem:
-\begin{quote}
-  \emph{It remains an open problem to determine the accumulation points of $\im(f)$ (or to decide whether $\im(f)$ is closed and discrete in $[1,\infty)$).}
-\end{quote}
+In \cite{Tar26}, T\u{a}rn\u{a}uceanu proved that $\min \{f(G) : G \text{ noncyclic } p\text{-group}\} = \frac{5}{2}$ (attained uniquely at $\Z_2 \times \Z_2$), classified all groups with $f(G) = 2$, and showed $\im(f) \cap (2, \frac{5}{2}) = \emptyset$. At the close of Remark~3.4 of \cite{Tar26}, he posed the open problem of determining the accumulation points of $\im(f)$ and deciding whether $\im(f)$ is closed and discrete in $[1,\infty)$.
 
-We settle the discreteness question negatively and construct rich infinite families of accumulation points across all finite Cantor--Bendixson levels.
+That discreteness question was resolved in the negative by Rey Sanchez~\cite{Rey26}, who proved the closed form for $f(\Z_{p^a} \times \Z_{p^b})$ by counting injective homomorphisms (Theorem~3.1), deduced $f(\Z_{2^k} \times \Z_2) = 3 - 2^{-k} \to 3$ and non-discreteness (Corollary~3.2, Theorem~4.1), constructed integer and non-integer rational accumulation points (Theorem~4.2, Corollary~4.5), proved the iterated derived-set inclusion $\prod_{i=1}^r L(p_i, b_i) \in \im(f)^{(r)}$ (Theorem~4.3 and Remark~4.4), noted the modular-$2$-group family $M_{2^n}$ (Remark~5.5), and corrected the $D_8$ entry of Table~1 of~\cite{Tar26} (Section~6).
 
-\begin{theorem}[Exact closed form for rank-$2$ abelian $p$-groups]\label{thm:closed-form}
+The present note provides an alternative, direct proof of the closed form of~\cite{Rey26} by enumerating subgroups of $\Z_{p^a} \times \Z_{p^b}$ by isomorphism type (Lemmas~\ref{lem:aut} and~\ref{lem:sub}), gives a short proof of the modular-$2$-group identity and notes two further Table~1 corrections ($D_{12}$ and $A_4$) in Remark~\ref{rem:nonab}, and documents a pure Lean~4 verification of the resulting algebraic summation and derived-set steps in Section~\ref{sec:verif}.
+
+\begin{theorem}[Exact closed form for rank-$2$ abelian $p$-groups; cf.\ \cite{Rey26}, Theorem~3.1]\label{thm:closed-form}
 For every prime $p$ and all integers $a \ge b \ge 1$,
 \[
   S(\Z_{p^a} \times \Z_{p^b}) = p^{a+b} L(p,b) - C(p,b),
@@ -82,7 +82,7 @@ In particular, for $b=1$ we have $f(\Z_{p^a} \times \Z_p) = (p^2 - p + 1) - (p -
 \]
 \end{theorem}
 
-\begin{corollary}[Non-discreteness and accumulation points]\label{cor:acc}
+\begin{corollary}[Non-discreteness and accumulation points; cf.\ \cite{Rey26}, Corollary~3.2, Theorems~4.1--4.2, Corollary~4.5]\label{cor:acc}
 For every prime $p$ and every $b \ge 1$, the sequence $a \mapsto f(\Z_{p^a} \times \Z_{p^b})$ ($a \ge b$) is strictly increasing and converges to $L(p,b)$. Hence:
 \begin{enumerate}
   \item $3 \in \im(f)'$, so $\im(f)$ is \emph{not} discrete in $[1,\infty)$.
@@ -93,15 +93,15 @@ For every prime $p$ and every $b \ge 1$, the sequence $a \mapsto f(\Z_{p^a} \tim
 
 Recall that for a subset $X \subseteq \mathbb{R}$, the \emph{Cantor--Bendixson derived set} $X'$ is the set of accumulation points of $X$, and the iterated derived sets are defined inductively by $X^{(0)} = X$ and $X^{(r+1)} = (X^{(r)})'$.
 
-\begin{theorem}[Infinite Cantor--Bendixson rank]\label{thm:cb}
+\begin{theorem}[Iterated derived sets; cf.\ \cite{Rey26}, Theorem~4.3 and Remark~4.4]\label{thm:cb}
 For every integer $r \ge 1$, any $r$ pairwise distinct primes $p_1,\dots,p_r$, and any integers $b_1,\dots,b_r \ge 1$,
 \[
   \prod_{i=1}^{r} L(p_i, b_i) \in \im(f)^{(r)}.
 \]
-In particular, $\im(f)^{(r)}$ is infinite for every $r \ge 1$, so the Cantor--Bendixson rank of $\im(f)$ is at least $\omega$.
+In particular, $\im(f)^{(r)}$ is infinite (and hence nonempty) for every finite $r \ge 1$.
 \end{theorem}
 
-\section{Proof of Theorem~\ref{thm:closed-form}}
+\section{Alternative Proof of Theorem~\ref{thm:closed-form} via Subgroup-Type Counting}
 
 Fix a prime $p$ and integers $a \ge b \ge 1$, and set $G = \Z_{p^a} \times \Z_{p^b}$ (of order $p^{a+b}$). Every noncyclic subgroup $H \le G$ has rank $2$, so $H \cong \Z_{p^r} \times \Z_{p^s}$ for unique integers $1 \le s \le b$ and $s \le r \le a$.
 
@@ -202,20 +202,25 @@ For every $a \ge b_1$, let $c_a = f(\Z_{p_1^a} \times \Z_{p_1^{b_1}}) = L(p_1, b
 As $a \to \infty$, the sequence $c_a P$ increases strictly to $L(p_1, b_1) P = \prod_{i=1}^r L(p_i, b_i)$. Therefore $\prod_{i=1}^r L(p_i, b_i) \in (I_F^{(r-1)})' = I_F^{(r)}$. Taking $F = \emptyset$ yields $\prod_{i=1}^r L(p_i, b_i) \in \im(f)^{(r)}$.
 \end{proof}
 
-\begin{remark}[Non-abelian witnesses and a minor Table~1 correction]
-The non-abelian modular $2$-groups $M_{2^{a+1}} = \langle x, y \mid x^{2^a} = y^2 = 1,\, yxy = x^{1+2^{a-1}} \rangle$ ($a \ge 3$) have the same subgroup lattice and automorphism orders as $\Z_{2^a} \times \Z_2$, so $f(M_{2^{a+1}}) = 3 - 2^{-a} \to 3$ as well. We also note a minor arithmetic slip in Table~1 (and the base case of Theorem~3.1) of \cite{Tar26}: for $D_8$, summing the displayed terms $1 + 5\cdot 1 + (2 + 2\cdot 6) + 8$ gives $S(D_8) = 28$ and $f(D_8) = \frac{7}{2}$ rather than $\frac{11}{4}$ (while $f(\Z_4 \times \Z_2) = \frac{11}{4}$ remains exact).
+\begin{remark}[Non-abelian witnesses and Table~1 corrections]\label{rem:nonab}
+As also observed in~\cite[Remark~5.5]{Rey26}, the non-abelian modular $2$-groups $M_{2^{a+1}} = \langle x, y \mid x^{2^a} = y^2 = 1,\, yxy = x^{1+2^{a-1}} \rangle$ ($a \ge 3$) satisfy $f(M_{2^{a+1}}) = 3 - 2^{-a} \to 3$: indeed, every proper noncyclic subgroup of $M_{2^{a+1}}$ lies in $\langle x^2, y \rangle \cong \Z_{2^{a-1}} \times \Z_2$ (matching the proper noncyclic subgroups of $\Z_{2^a} \times \Z_2$), and $|\Aut(M_{2^{a+1}})| = 2^{a+1} = |\Aut(\Z_{2^a} \times \Z_2)|$. (By contrast, for odd primes $p$, lattice isomorphism alone does not preserve $f$.)
+
+In Table~1 of~\cite{Tar26}, as noted in~\cite[Section~6]{Rey26}, $S(D_8) = 28$ gives $f(D_8) = \frac{7}{2}$ rather than $\frac{11}{4}$ (while $f(\Z_4 \times \Z_2) = \frac{11}{4}$). Likewise, for $D_{12}$ and $A_4$, direct counting gives $S(D_{12}) = 12 + 3\cdot 6 + 2\cdot 6 + 12 = 54$, so $f(D_{12}) = \frac{9}{2}$, and $S(A_4) = 12 + 6 + 24 = 42$, so $f(A_4) = \frac{7}{2}$.
 \end{remark}
 
-\section{Formal Verification}
+\section{Verification Scope}\label{sec:verif}
 
-All algebraic identities, monotonicity inequalities, $\varepsilon$-$\delta$ convergence proofs, and the Cantor--Bendixson derived-set theorem (Theorem~\ref{thm:cb}) are formally verified in pure Lean~4 core (\texttt{GaussGroupAccumulation.lean}, zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}). An independent Python script (\texttt{verify.py}) additionally verifies Theorem~\ref{thm:closed-form}, $M_{16}, M_{32}, D_8$, and coprime multiplicativity directly from brute-force Cayley-table subgroup and automorphism enumerations.
+In the linked repository, \texttt{GaussGroupAccumulation.lean} (pure Lean~4 core, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) takes the formulas of Lemmas~\ref{lem:aut} and~\ref{lem:sub} as definitions (\texttt{autAb2} and \texttt{numCycSubgroupsAb2}) and, for every integer $p \ge 2$, formally verifies four statements: (1)~the summation identity $S_{\mathrm{ab2}}(p, a, b) = p^{a+b} L(p, b) - C(p, b)$; (2)~strict monotonicity in $a$; (3)~convergence to $L(p, b)$; and (4)~the iterated derived-set inclusion for the explicit set \texttt{AbelianProdIm} of finite products of $S_{\mathrm{ab2}}$ values (where \texttt{validFactors} and \texttt{validSpec} require $p \ge 2$ and distinctness rather than primality or coprimality). Lemmas~\ref{lem:aut} and~\ref{lem:sub}, equation~\eqref{eq:noncyc}, coprime multiplicativity of $f$, and membership of \texttt{AbelianProdIm} (for distinct primes) in $\im(f)$ are proved on paper above. The standalone script \texttt{verify.py} performs brute-force Cayley-table subgroup and automorphism enumerations for eight finite groups $\Z_{p^a} \times \Z_{p^b}$ with $p \le 3$ and order at most $32$ (as well as $M_{16}, M_{32}, D_8$), plus formula evaluations over $280$ triples.
 
 \begin{thebibliography}{9}
 \bibitem{FT23}
 G.~Fasol\u{a} and M.~T\u{a}rn\u{a}uceanu, \emph{On a group-theoretical generalization of the Gauss formula}, Czechoslovak Math.\ J.\ \textbf{73} (148) (2023), 311--317.
 
+\bibitem{Rey26}
+A.~Rey Sanchez, \emph{Accumulation points and small values of the group-theoretical Gauss function}, \texttt{arXiv:2611.36760v1} [math.GR], November 27, 2026.
+
 \bibitem{Tar26}
-M.~T\u{a}rn\u{a}uceanu, \emph{On some problems regarding a group-theoretical generalization of the Gauss formula}, arXiv:2611.34371v1 [math.GR], November 2026.
+M.~T\u{a}rn\u{a}uceanu, \emph{On some problems regarding a group-theoretical generalization of the Gauss formula}, \texttt{arXiv:2611.34371v1} [math.GR], November 2026.
 \end{thebibliography}
 
 \end{document}

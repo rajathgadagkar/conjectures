@@ -8,64 +8,66 @@
 
 \title{Improved Rational and Polynomial Diagonal Compositions over $\mathbb{Q}$ for Degrees $d = 3$ and $d = 5$}
 \author{Rajath Gadagkar}
-\date{November 30, 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Huang, Liu, Lu, and Tang (\texttt{arXiv:2611.11750v1}, November 2026) refuted Becker's conjecture on rational compositions of sums of $d$-th powers over $\mathbb{Q}$ for every odd $d > 2$ by constructing polynomial compositions of size $[r, s, 2^{d-1}]$ (giving $4$ summands for $d = 3$ and $16$ summands for $d = 5$), and posed in Section~5 the open question of reducing the number of summands over $\mathbb{Q}$. We improve both bounds sharply over every characteristic-zero field $F$ (in particular $\mathbb{Q}$):
-\begin{enumerate}
-    \item For $d = 3$, Ryley's cubic identity yields an explicit rational composition of size $[r, s, 3]$ over $\mathbb{Q}(X, Y)$ for all $r, s \ge 1$, matching the algebraically closed bound $d = 3$ without any field extension and refuting Becker's conjecture over $\mathbb{Q}$ already at the minimal nontrivial size $[2, 2, 3]$.
-    \item For $d = 5$, a $6$-term multigrade fifth-power identity yields an explicit polynomial composition of size $[r, s, 6]$ over $\mathbb{Q}[X, Y]$ for all $r, s \ge 1$, improving the polynomial bound from $16$ to $6$ and refuting Becker's conjecture over $\mathbb{Q}$ for all $rs \ge 7$.
-\end{enumerate}
-Both identities are verified symbolically in Python~3 and formally proved over $\mathbb{Z}$ in pure Lean~4 with standard axioms only.
+Huang, Liu, Lu, and Tang (arXiv:2611.11750v1, November 2026) refuted Becker's conjecture on rational compositions of sums of $d$-th powers over $\mathbb{Q}$ for every odd $d > 2$ by constructing polynomial compositions of size $[r, s, 2^{d-1}]$ (giving $4$ summands for $d = 3$ and $16$ summands for $d = 5$), and posed in Section 5 the open question of reducing the number of summands over $\mathbb{Q}$. Using two known single-variable identities—Ryley's three-cube identity for $d = 3$ and Piezas's six-term fifth-power identity for $d = 5$—and substituting $T = S_d(X)S_d(Y)$ (scaled by a nonzero constant for $d = 5$), we obtain explicit diagonal compositions over every characteristic-zero field $F$ (in particular $\mathbb{Q}$): (1) For $d = 3$, we obtain a rational composition of size $[r, s, 3]$ over $\mathbb{Q}(X, Y)$ for all $r, s \ge 1$, achieving the $d$-term upper bound of Theorem 3.1 of arXiv:2611.11750v1 without adjoining roots (while the $4$-term polynomial bound of Theorem 3.2 for $d = 3$ is unchanged), and refuting Becker's conjecture over $\mathbb{Q}$ at $[2, 2, 3]$, the smallest nontrivial product $rs$ exceeding $n = 3$. (2) For $d = 5$, we obtain a polynomial composition of size $[r, s, 6]$ over $\mathbb{Q}[X, Y]$ for all $r, s \ge 1$, improving the polynomial upper bound of Theorem 3.2 from $16$ to $6$ and refuting Becker's conjecture over $\mathbb{Q}$ for all $rs \ge 7$. The two underlying integer polynomial identities and $C_1 \neq 0$ are formally proved over $\mathbb{Z}$ in pure Lean 4 (standard axioms only) and checked symbolically in Python 3.
 \end{abstract}
 
-\noindent\textbf{Disclosure.} Assisted by AI systems during literature synthesis, symbolic verification, and Lean~4 formalization. Both algebraic identities are formally verified in Lean~4 using standard axioms only; externally unrefereed.
+\noindent\textbf{Disclosure.} Assisted by AI systems during literature synthesis, symbolic verification, and Lean~4 formalization; externally unrefereed. In the linked repository, \texttt{BeckerCompositions.lean} (pure Lean~4 core, standard axioms only) formally proves the two underlying integer polynomial identities (Ryley's cubic identity over $\mathbb{Z}$ and the $6$-term multigrade fifth-power identity over $\mathbb{Z}$ together with $C_1 \neq 0$); the substitution into $F(X, Y)$ and nonvanishing of the resulting rational functions or polynomials $z_\nu$ are established in this note and are not formalized in Lean. The standalone script \texttt{verify.py} symbolically verifies both identities over $\mathbb{Q}[T]$ and checks the substituted compositions on test inputs.
 
 \section{Setup}
 
 For a field $F$ of characteristic zero, an integer $d \ge 2$, and independent tuples $X = (x_1, \dots, x_r)$ and $Y = (y_1, \dots, y_s)$, write $S_d(X) = x_1^d + \cdots + x_r^d$. A \emph{rational diagonal composition} of degree $d$ and size $[r, s, n]$ over $F$ is an identity
 \[
-    S_d(X)\,S_d(Y) = \sum_{\nu=1}^{n} z_\nu(X, Y)^d, \qquad z_\nu \in F(X, Y) \setminus \{0\}.
+    S_d(X)\,S_d(Y) = \sum_{\nu=1}^{n} z_\nu(X, Y)^d, \qquad z_\nu \in F(X, Y) \setminus \{0\},
 \]
-Theorem~3.2 of \texttt{arXiv:2611.11750v1} constructs polynomial compositions over $\mathbb{Q}$ of size $[r, s, 2^{d-1}]$ for every odd $d > 2$ ($n = 4$ for $d = 3$, $n = 16$ for $d = 5$).
+and a \emph{polynomial diagonal composition} requires $z_\nu \in F[X, Y] \setminus \{0\}$. Becker's conjecture (see~\cite{Shapiro2000} and~\cite{HLLT2026}) posited that no rational diagonal composition of size $[r, s, n]$ exists over $\mathbb{Q}$ when $n < rs$ and $d > 2$. Huang, Liu, Lu, and Tang~\cite{HLLT2026} constructed polynomial compositions of size $[r, s, d]$ over fields containing certain $d$-th roots (Theorem~3.1) and polynomial compositions of size $[r, s, 2^{d-1}]$ over $\mathbb{Q}$ for every odd $d > 2$ (Theorem~3.2, giving $n = 4$ for $d = 3$ and $n = 16$ for $d = 5$), and asked in Section~5 whether fewer summands suffice over $\mathbb{Q}$.
+
+Both results below take known representations of a single indeterminate $T$ as a sum of $d$-th powers over $\mathbb{Q}(T)$ or $\mathbb{Q}[T]$ (Ryley~\cite{Ryley1825} for $d = 3$, and Piezas~\cite{Piezas} for $d = 5$, alongside Choudhry's earlier parametric construction~\cite{Choudhry1989}) and perform the substitution $T = S_d(X)S_d(Y)$ (scaled by $1/C_1$ for $d = 5$).
 
 \section{Degree $d = 3$: Rational Compositions of Size $[r, s, 3]$ over $\mathbb{Q}$}
 
-\begin{theorem}[Sharp $3$-term cubic composition over $\mathbb{Q}$]\label{thm:d3}
-Let $F$ be any field of characteristic zero (in particular $F = \mathbb{Q}$). For all $r, s \ge 1$, there exists a rational diagonal composition of degree $3$ and size $[r, s, 3]$ over $F$. In particular, Becker's conjecture fails over $\mathbb{Q}$ at the minimal nontrivial size $[2, 2, 3]$.
+\begin{theorem}[$3$-term cubic rational composition over $\mathbb{Q}$]\label{thm:d3}
+Let $F$ be any field of characteristic zero (in particular $F = \mathbb{Q}$). For all $r, s \ge 1$, there exists a rational diagonal composition of degree $3$ and size $[r, s, 3]$ over $F(X, Y)$. This matches the $d$-term upper bound of Theorem~3.1 of~\cite{HLLT2026} over $\mathbb{Q}$ without adjoining roots (the $4$-term polynomial bound of Theorem~3.2 for $d = 3$ is unchanged), and refutes Becker's conjecture over $\mathbb{Q}$ already at $[2, 2, 3]$, the smallest nontrivial product $rs$ exceeding $n = 3$.
 \end{theorem}
 
 \begin{proof}
-For an indeterminate $N$, set $p = N^2 + 3$, $q = N^2 - 3$, and $r_0 = 36 N^2$. Since $p + q = 2N^2$ and $p^2 - q^2 = 12N^2$, we have $r_0 = 3(p^2 - q^2)$, and direct expansion gives Ryley's identity:
+For an indeterminate $N$, set $p = N^2 + 3$, $q = N^2 - 3$, and $r_0 = 36 N^2$. Since $p + q = 2N^2$ and $p^2 - q^2 = 12N^2$, we have $r_0 = 3(p^2 - q^2)$, and direct expansion gives Ryley's three-cube parametrization~\cite{Ryley1825} specialized at $k = 1$, $d = N$ (as reproduced in \texttt{arXiv:1802.06776}):
 \begin{align*}
     (p^3 + q r_0)^3 + (-p^3 + p r_0)^3 + (-q r_0)^3
     &= p^3 r_0 \Bigl(3p^3(p + q) + r_0\bigl(r_0 - 3(p^2 - q^2)\bigr)\Bigr) \\
     &= p^3 (36 N^2)(6 N^2 p^3) = N \cdot (6 N p^2)^3.
 \end{align*}
-Substituting $N = S_3(X)S_3(Y) \in F[X, Y] \setminus \{0\}$ (so $p = N^2 + 3 \neq 0$ and $6 N p^2 \neq 0$) and dividing by $(6 N p^2)^3$ gives $S_3(X)S_3(Y) = z_1^3 + z_2^3 + z_3^3$ with
+Substituting $N = S_3(X)S_3(Y) \in F[X, Y] \setminus \{0\}$ (so $p = N^2 + 3 \neq 0$, $q = N^2 - 3 \neq 0$, and $6 N p^2 \neq 0$, as $N$ is a nonconstant polynomial) and dividing by $(6 N p^2)^3$ gives $S_3(X)S_3(Y) = z_1^3 + z_2^3 + z_3^3$ with
 \[
     z_1 = \frac{p^3 + q r_0}{6 N p^2}, \qquad
     z_2 = \frac{-p^3 + p r_0}{6 N p^2}, \qquad
-    z_3 = \frac{-q r_0}{6 N p^2} \in F(X, Y) \setminus \{0\}. \qedhere
+    z_3 = \frac{-q r_0}{6 N p^2} \in F(X, Y) \setminus \{0\}.
 \]
+Each numerator is nonzero in $F[X, Y]$ since $p^3 + q r_0 = N^6 + 45N^4 - 81N^2 + 27$, $-p^3 + p r_0 = -N^6 + 27N^4 + 81N^2 - 27$, and $-q r_0 = -36N^4 + 108N^2$ are nonconstant polynomials in $N$.
 \end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:d3} provides an upper bound $n = 3$ for all $r, s \ge 1$ and does not assert minimality of $n = 3$ (for example, $(x_1^3 + x_2^3)y_1^3 = (x_1 y_1)^3 + (x_2 y_1)^3$ has size $[2, 1, 2]$).
+\end{remark}
 
 \section{Degree $d = 5$: Polynomial Compositions of Size $[r, s, 6]$ over $\mathbb{Q}$}
 
 \begin{theorem}[$6$-term quintic polynomial composition over $\mathbb{Q}$]\label{thm:d5}
-Let $F$ be any field of characteristic zero (in particular $F = \mathbb{Q}$). For all $r, s \ge 1$, there exists a polynomial diagonal composition of degree $5$ and size $[r, s, 6]$ over $F[X, Y]$. In particular, Becker's conjecture fails over $\mathbb{Q}$ whenever $rs \ge 7$ (improving Theorem~3.2 of \texttt{arXiv:2611.11750v1} from $n = 16$ to $n = 6$).
+Let $F$ be any field of characteristic zero (in particular $F = \mathbb{Q}$). For all $r, s \ge 1$, there exists a polynomial diagonal composition of degree $5$ and size $[r, s, 6]$ over $F[X, Y]$. In particular, Becker's conjecture fails over $\mathbb{Q}$ whenever $rs \ge 7$, improving the polynomial upper bound of Theorem~3.2 of~\cite{HLLT2026} from $n = 16$ to $n = 6$.
 \end{theorem}
 
 \begin{proof}
-Define the integers (from Choudhry's multigrade fifth-power solution)
+We use the six-term fifth-power representation of an indeterminate $T$ constructed by Piezas~\cite[Method~1]{Piezas} (independently of Choudhry's parametric construction~\cite{Choudhry1989}), with the nine-digit integer solution
 \begin{align*}
     (a, b, c) &= (-225478523,\; -172632729,\; 112165576), \\
     (d, e, f) &= (-291996273,\;  277027261,\; 100192381).
 \end{align*}
-Direct integer arithmetic verifies that
+(Note that~\cite{Piezas} prints $e = -277{,}027{,}261$; with the signs written in the identity below, the $k = 1$ equation holds only for $e = +277{,}027{,}261$.) Direct integer arithmetic verifies that
 \[
     a^k + b^k + 32 c^k = d^k + e^k + 32 f^k \qquad \text{for } k \in \{0, 1, 2, 3, 5\},
 \]
@@ -77,7 +79,24 @@ By the binomial theorem, for any indeterminate $T$,
 \[
     (T + a)^5 + (T + b)^5 + (2T + 2c)^5 + (-T - d)^5 + (-T - e)^5 + (-2T - 2f)^5 = C_1 T.
 \]
-Substituting $T = S_5(X)S_5(Y) / C_1 \in F[X, Y]$ expresses $S_5(X)S_5(Y)$ as a sum of $6$ fifth powers of nonzero polynomials in $F[X, Y]$.
+Substituting $T = S_5(X)S_5(Y) / C_1 \in F[X, Y]$ (which is nonconstant, so all six linear polynomials in $T$ are nonzero in $F[X, Y]$) expresses $S_5(X)S_5(Y)$ as a sum of $6$ fifth powers of nonzero polynomials in $F[X, Y]$.
 \end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Choudhry1989}
+A.~Choudhry, \emph{Representation of every rational number as an algebraic sum of fifth powers of rational numbers}, Enseign.\ Math.\ (2) \textbf{35} (1989), DOI: \texttt{10.5169/seals-57359}.
+
+\bibitem{HLLT2026}
+H.-L.~Huang, Y.~Liu, H.~Lu, and Y.~Tang, \emph{Becker's Conjecture on Compositions of Higher Degree Diagonal Forms}, \texttt{arXiv:2611.11750v1} [math.RA], 9~November 2026.
+
+\bibitem{Piezas}
+T.~Piezas~III, \emph{A Collection of Algebraic Identities --- 001b: Assorted Identities, Part 2 (Waring-like Problems)}, Method~1 (Six Rational Fifth Powers), \url{https://sites.google.com/view/tpiezas/001b-assorted-identities-part-2-waring-like-problems}.
+
+\bibitem{Ryley1825}
+S.~Ryley, The Ladies' Diary \textbf{122} (1825), 35.
+
+\bibitem{Shapiro2000}
+D.~B. Shapiro, \emph{Compositions of Quadratic Forms}, De Gruyter Expositions in Mathematics, vol.~33, Walter de Gruyter, Berlin, 2000.
+\end{thebibliography}
 
 \end{document}

@@ -10,7 +10,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Exact Bidirectional Reduction for Extremal $k$-Strongly Connected Digraphs: Resolving Wang--Tian Conjecture~1 for $k \le 6$}
+\title{Exact Bidirectional Reduction for Extremal $k$-Strongly Connected Digraphs: Resolving Wang–Tian Conjecture 1 for $k \le 6$}
 \author{Rajath Gadagkar}
 \date{December 2026}
 
@@ -18,15 +18,10 @@
 \maketitle
 
 \begin{abstract}
-Let $\mathcal{D}_k$ denote the family of $k$-strongly connected simple digraphs and $\mathcal{H}_k$ the family of $k$-connected simple undirected graphs. In \href{https://arxiv.org/abs/2605.01269}{arXiv:2605.01269} (May 2026), Qinglin Wang and Yingzhi Tian proved that $\operatorname{ex}(n, \mathcal{D}_k) \le \binom{n-k+1}{2} + \frac{17}{6}(k-1)(n-k+1)$ for $n \ge 3(k-1)$, and conjectured (Conjecture~1) that $\operatorname{ex}(n, \mathcal{D}_k) = \binom{n}{2} + \frac{3}{2}\left(k - \frac{4}{3}\right)(n - k + 1)$ for sufficiently large $n$.
+Let $\mathcal{D}_k$ denote the family of $k$-strongly connected simple digraphs and $\mathcal{H}_k$ the family of $k$-connected simple undirected graphs. In arXiv:2605.01269 (May 2026), Qinglin Wang and Yingzhi Tian proved that $\operatorname{ex}(n, \mathcal{D}_k) \le \binom{n-k+1}{2} + \frac{17}{6}(k-1)(n-k+1)$ for $n \ge 3(k-1)$, and conjectured (Conjecture 1) that $\operatorname{ex}(n, \mathcal{D}_k) = \binom{n}{2} + \frac{3}{2}\left(k - \frac{4}{3}\right)(n - k + 1)$ for sufficiently large $n$.
 
-We establish an elementary \emph{Universal Bidirectional Reduction}: for every $n$-vertex simple digraph $D$, the undirected graph $G_{\leftrightarrow}(D)$ of bidirectional pairs satisfies $|A(D)| + m_0(D) = \binom{n}{2} + |E(G_{\leftrightarrow}(D))|$, and if $D$ is $\mathcal{D}_k$-free then $G_{\leftrightarrow}(D)$ is $\mathcal{H}_k$-free. Consequently, $\operatorname{ex}(n, \mathcal{D}_k) \le \binom{n}{2} + \operatorname{ex}(n, \mathcal{H}_k)$ for all $k, n \ge 1$. Paired with an explicit semicomplete $\mathcal{D}_k$-free family $D(n, k)$ attaining $\binom{n}{2} + \frac{3k-4}{2}(n - k + 1) - \frac{r(k - 1 - r)}{2}$ arcs (where $r = (n - k + 1) \bmod (k - 1)$), this:
-\begin{enumerate}
-  \item proves Wang--Tian Conjecture~1 for all $k \in \{1, 2, 3, 4, 5, 6\}$ (including completely self-contained proofs for $k = 1, 2$ for all $n$, exact floor equality $\binom{n}{2} + \lfloor \frac{5}{2}(n-2)\rfloor$ for $k = 3$ and all $n \ge 4$, and exact equality for all sufficiently large $n$ with $(k-1) \mid n$ for $k \in \{4, 5, 6\}$ via Mader's Theorem);
-  \item strictly improves Wang and Tian's upper bound for all $k \ge 7$ and $n \ge \frac{5}{2}(k-1)$ from excess coefficient $\frac{11}{6} \approx 1.833$ down to $\frac{19}{12} \approx 1.583$ via Bernshteyn--Kostochka (2015), closing $67\%$ of the gap to $\frac{3}{2}$; and
-  \item proves that Mader's 1979 Conjecture implies Wang--Tian Conjecture~1 for every $k \ge 2$.
-\end{enumerate}
-All core theorems—the bidirectional identity and lifting, the $\mathcal{D}_k$-freeness and exact arc count of $D(n,k)$, the reduction to Mader's problem, and the complete self-contained resolutions of $k = 1$ and $k = 2$—are formally machine-checked in pure Lean~4 core with zero external dependencies and zero \texttt{sorry}.
+We establish an elementary Universal Bidirectional Reduction: for every $n$-vertex simple digraph $D$, the undirected graph $G_{\leftrightarrow}(D)$ of bidirectional pairs satisfies $|A(D)| + m_0(D) = \binom{n}{2} + |E(G_{\leftrightarrow}(D))|$, and if $D$ is $\mathcal{D}_k$-free then $G_{\leftrightarrow}(D)$ is $\mathcal{H}_k$-free. Consequently, $\operatorname{ex}(n, \mathcal{D}_k) \le \binom{n}{2} + \operatorname{ex}(n, \mathcal{H}_k)$ for all $k, n \ge 1$. Paired with an explicit semicomplete $\mathcal{D}_k$-free family $D(n, k)$ attaining $\binom{n}{2} + \frac{3k-4}{2}(n - k + 1) - \frac{r(k - 1 - r)}{2}$ arcs (where $r = (n - k + 1) \bmod (k - 1)$), this: (1) proves Wang–Tian Conjecture 1 for all $k \in \{1, 2, 3, 4, 5, 6\}$ (including completely self-contained proofs for $k = 1, 2$ for all $n$, exact floor equality $\binom{n}{2} + \lfloor \frac{5}{2}(n-2)\rfloor$ for $k = 3$ and all $n \ge 4$, and exact equality for all sufficiently large $n$ with $(k-1) \mid n$ for $k \in \{4, 5, 6\}$ via Mader's Theorem); (2) strictly improves Wang and Tian's upper bound for all $k \ge 7$ and $n \ge \frac{5}{2}(k-1)$ from excess coefficient $\frac{11}{6} \approx 1.833$ down to $\frac{19}{12} \approx 1.583$ via Bernshteyn–Kostochka (2015), closing $67\%$ of the gap to $\frac{3}{2}$; and (3) proves that Mader's 1979 Conjecture implies Wang–Tian Conjecture 1 for every $k \ge 2$.
+All core theorems—the bidirectional identity and lifting, the $\mathcal{D}_k$-freeness and exact arc count of $D(n,k)$, the reduction to Mader's problem, and the complete self-contained resolutions of $k = 1$ and $k = 2$—are formally machine-checked in pure Lean 4 core with zero external dependencies and zero sorry.
 \end{abstract}
 
 \section{Introduction}

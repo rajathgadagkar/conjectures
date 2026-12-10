@@ -5,44 +5,45 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 
-\title{Exact Slices and Matching Lower Bounds for Open Ordered and Cyclic Ramsey Conjectures}
+\title{Exact Upper Bound for $R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell)$ and Matching Lower Bound for $R_{\mathrm{ord}}(K_k, \mathrm{AP}_4)$}
 \author{Rajath Gadagkar}
-\date{November 30, 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In \emph{New results on cyclic and ordered Ramsey numbers} (\texttt{arXiv:2611.08375v1}, November 5, 2026), Kucheriya, Petr, and Yan resolved 12 of the 15 conjectures of Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c, and Sto\v{s}i\'c, leaving open Conjectures~4.13, 4.22, and 4.32 and remarking in Section~5 that no general matching lower bound constructions were known for Conjectures~4.13 and 4.22. We establish three infinite families covering all three remaining conjectures:
-(1)~$R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) = \ell + 1$ for all $\ell \ge 3$ (settling Conjecture~4.32 at $k = 2$);
-(2)~$R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) = R_{\mathrm{ord}}(K_k, \mathrm{AP}_3) = 2k - 1$ for all $k \ge 3$ (settling Conjectures~4.13 and 4.22 at $\ell = 3$); and
-(3)~$R_{\mathrm{ord}}(K_k, \mathrm{AP}_4) \ge \lceil 7k/2 \rceil - 3$ for all $k \ge 2$ (providing the first general matching lower bound for Conjecture~4.22 at $\ell = 4$ via a block blow-up of an explicit 7-vertex $(K_3, \mathrm{AP}_4)$-free template $G_7$).
-All proofs are completely formalized in pure Lean~4 core and independently verified in Python~3.
+In New results on cyclic and ordered Ramsey numbers (arXiv:2611.08375v1, November 2026), Kucheriya, Petr, and Yan resolved 12 of the 15 conjectures posed by Basic, Damnjanovic, Stevanovic, and Stosic (arXiv:2604.16188), leaving open Conjectures 4.13, 4.22, and 4.32 and remarking in Section 5 that no general matching lower bound constructions were known for Conjectures 4.13 and 4.22. We establish two new infinite-family results and include a short self-contained proof for the $\ell = 3$ slice: (1) We prove the upper bound $R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) \le \ell + 1$ for all $\ell \ge 3$, which combined with the lower bound of Proposition 3.9 in arXiv:2611.08375v1 settles Conjecture 4.32 at $k = 2$ ($R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) = \ell + 1$). (2) We prove $R_{\mathrm{ord}}(K_k, \mathrm{AP}_4) \ge \lceil 7k/2 \rceil - 3$ for all $k \ge 2$ via a consecutive block blow-up of an explicit 7-vertex $(K_3, \mathrm{AP}_4)$-free template $G_7$, providing the first general matching lower bound for Conjecture 4.22 at $\ell = 4$. (3) We also record a short self-contained proof that $R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) = R_{\mathrm{ord}}(K_k, \mathrm{AP}_3) = 2k - 1$ for all $k \ge 3$, noting that this slice already follows from Theorems 4.18 and 4.24 of arXiv:2604.16188 by reversing the vertex order and swapping colors. Lemma 1 and the core combinatorial steps (the boundary-edge intersection lemma, the greedy 2-coloring, the consecutive-pair construction, and the per-block properties and block-size formulas of the blow-up) are checked in pure Lean 4 core (standard axioms only); the reductions to the Ramsey-number definitions and the cross-block clique bound are proved by hand in this note, and Python 3 scripts check small parameters.
 \end{abstract}
 
 \section{Preliminaries}
-Following \cite{KPY26}, for integers $k, \ell \ge 1$:
+Following \cite{BDSS26,KPY26}, an \emph{ordered graph} is a graph on a linearly ordered vertex set $[N] = \{1, \dots, N\}$, and an \emph{ordered copy} of an ordered graph $H$ on $[m]$ inside $K_N^<$ is an order-preserving injection $\phi : [m] \to [N]$ ($i < j \implies \phi(i) < \phi(j)$) preserving edges. A \emph{cyclic copy} of $H$ inside the cyclically ordered complete graph $K_N^{\mathrm{cyc}}$ on $\mathbb{Z}/N\mathbb{Z}$ is an injection $\phi : [m] \to \mathbb{Z}/N\mathbb{Z}$ that is strictly increasing after some cyclic rotation of $\mathbb{Z}/N\mathbb{Z}$. For ordered graphs $H_1, H_2$, the \emph{ordered Ramsey number} $R_{\mathrm{ord}}(H_1, H_2)$ (resp.\ \emph{cyclic Ramsey number} $R_{\mathrm{cyc}}(H_1, H_2)$) is the least $N$ such that every red/blue edge-coloring of $K_N^<$ (resp.\ $K_N^{\mathrm{cyc}}$) contains a red ordered (resp.\ cyclic) copy of $H_1$ or a blue ordered (resp.\ cyclic) copy of $H_2$.
+
+For integers $k, \ell \ge 1$:
 \begin{itemize}
   \item $\mathrm{MP}_\ell$ and $\mathrm{MC}_k$ denote the monotone path on $[\ell]$ and monotone cycle on $[k]$;
   \item $\mathrm{AP}_\ell$ denotes the alternating path on $[\ell]$ (in particular $\mathrm{AP}_3$ has edges $\{1,3\},\{2,3\}$ and $\mathrm{AP}_4$ has edges $\{1,4\},\{2,4\},\{2,3\}$);
   \item $\mathrm{NM}_{2k}$ denotes the nested matching on $[2k]$ with edges $\{\{i, 2k+1-i\} : 1 \le i \le k\}$.
 \end{itemize}
-$R_{\mathrm{ord}}(H_1, H_2)$ and $R_{\mathrm{cyc}}(H_1, H_2)$ denote the ordered and cyclic Ramsey numbers, respectively.
+In particular, any two vertex-disjoint boundary edges $\{i, i+1\}$ and $\{j, j+1\}$ of the outer cycle $C_N$ in $K_N^{\mathrm{cyc}}$ appear in cyclic order $(i+1, j, j+1, i)$ (up to rotation), so the edges $\{i+1, i\}$ and $\{j, j+1\}$ form a cyclic copy of $\mathrm{NM}_4$.
 
 \section{Conjecture 4.32 at $k = 2$: $R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) = \ell + 1$}
 
-\begin{theorem}[Conjecture 4.32 for $k = 2$]
+\begin{theorem}[Conjecture 4.32 for $k = 2$]\label{thm:nm4}
 For every integer $\ell \ge 3$, $R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) = \ell + 1$.
 \end{theorem}
 
 \begin{proof}
 \textbf{Lower bound ($R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) \ge \ell + 1$).}
-On $N = \ell$ cyclically ordered vertices $0, 1, \dots, \ell - 1$, color only the two boundary edges $\{0, 1\}$ and $\{1, 2\}$ red, and all other edges blue. Every red edge is incident to vertex~$1$, so no two red edges are vertex-disjoint and hence there is no red cyclic $\mathrm{NM}_4$. On the other hand, any cyclic copy of $\mathrm{MP}_\ell$ on $\ell$ vertices must visit all $\ell$ vertices in clockwise order and thus uses $\ell - 1$ of the $\ell$ boundary edges of $C_\ell$, omitting only one boundary edge; therefore it must use at least one of $\{0, 1\}$ or $\{1, 2\}$, so there is no blue cyclic $\mathrm{MP}_\ell$.
+This is the $k = 2$ case of Proposition~3.9 in~\cite{KPY26}. Explicitly, on $N = \ell$ cyclically ordered vertices $0, 1, \dots, \ell - 1$, color only the two boundary edges $\{0, 1\}$ and $\{1, 2\}$ red, and all other edges blue. Every red edge is incident to vertex~$1$, so no two red edges are vertex-disjoint and hence there is no red cyclic $\mathrm{NM}_4$. Any cyclic copy of $\mathrm{MP}_\ell$ on $\ell$ vertices uses $\ell - 1$ of the $\ell$ boundary edges of $C_\ell$, omitting only one boundary edge, so it must use at least one of $\{0, 1\}$ or $\{1, 2\}$; hence there is no blue cyclic $\mathrm{MP}_\ell$.
 
-\textbf{Upper bound ($R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) \le \ell + 1$).}
-Let $N = \ell + 1 \ge 4$, and consider any red/blue coloring of $K_N^{\mathrm{cyc}}$ avoiding a red cyclic $\mathrm{NM}_4$. Restrict attention to the $N$ boundary edges $e_i = \{i, i + 1 \bmod N\}$ of the outer cycle $C_N$. Any two vertex-disjoint edges of $C_N$ are non-crossing and therefore form a cyclic copy of $\mathrm{NM}_4$. Hence every two red edges of $C_N$ must share a vertex.
+\textbf{Upper bound ($R_{\mathrm{cyc}}(\mathrm{NM}_4, \mathrm{MP}_\ell) \le \ell + 1$, new).}
+Let $N = \ell + 1 \ge 4$, and consider any red/blue coloring of $K_N^{\mathrm{cyc}}$ avoiding a red cyclic $\mathrm{NM}_4$. Restrict attention to the $N$ boundary edges $e_i = \{i, i + 1 \bmod N\}$ of the outer cycle $C_N$. As noted in Section~1, any two vertex-disjoint edges of $C_N$ form a cyclic copy of $\mathrm{NM}_4$. Hence every two red edges of $C_N$ must share a vertex.
 \begin{itemize}
   \item If no boundary edge is red, deleting vertex $0$ leaves the $\ell - 1$ blue edges $e_1, \dots, e_{\ell-1}$, forming a blue cyclic $\mathrm{MP}_\ell$.
   \item Otherwise, pick a red boundary edge $e_{i_0}$. Since $N \ge 4$, the edges $e_{i_0 - 1}$ and $e_{i_0 + 1}$ (indices modulo $N$) are vertex-disjoint, so they cannot both be red. If $e_{i_0 + 1}$ is red, then $e_{i_0}$ and $e_{i_0 + 1}$ are the only red boundary edges, sharing vertex $v = (i_0 + 1) \bmod N$; if $e_{i_0 + 1}$ is blue, then every red boundary edge is either $e_{i_0}$ or $e_{i_0 - 1}$, sharing vertex $v = i_0$.
@@ -50,25 +51,21 @@ Let $N = \ell + 1 \ge 4$, and consider any red/blue coloring of $K_N^{\mathrm{cy
 In every case, deleting $v$ removes all red boundary edges and leaves the remaining $N - 1 = \ell$ vertices connected in clockwise order by $N - 2 = \ell - 1$ blue boundary edges, forming a blue cyclic $\mathrm{MP}_\ell$.
 \end{proof}
 
-\section{Conjectures 4.13 and 4.22 at $\ell = 3$: $R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) = R_{\mathrm{ord}}(K_k, \mathrm{AP}_3) = 2k - 1$}
+\section{The $\ell = 3$ Slice via Order Reversal and Direct Proof}
 
-\begin{theorem}[Conjectures 4.13 and 4.22 for $\ell = 3$]
+\begin{proposition}[Consequence of Theorems~4.18 and~4.24 of~\cite{BDSS26}]\label{prop:ap3}
 For every integer $k \ge 3$, $R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) = R_{\mathrm{ord}}(K_k, \mathrm{AP}_3) = 2k - 1$.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-Since $\mathrm{MC}_k \subseteq K_k$, we have $R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) \le R_{\mathrm{ord}}(K_k, \mathrm{AP}_3)$.
+This follows directly from~\cite{BDSS26}: reversing the linear order of both graphs preserves ordered Ramsey numbers, fixes $K_k$ and $\mathrm{MC}_k$, and maps $\mathrm{AP}_3$ (edges $\{1,3\}, \{2,3\}$) to the start-central star $S_3^{sc}$ (edges $\{1,2\}, \{1,3\}$). Thus Theorem~4.24 of~\cite{BDSS26} ($R_{\mathrm{ord}}(K_a, S_b^{sc}) = 1 + (a-1)(b-1)$) at $a = k, b = 3$ gives $R_{\mathrm{ord}}(K_k, \mathrm{AP}_3) = 2k - 1$, and Theorem~4.18 of~\cite{BDSS26} ($R_{\mathrm{ord}}(S_a^{sc}, C_b^{\mathrm{mon}}) = 1 + (a-1)(b-1)$) at $a = 3, b = k$ after swapping colors gives $R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) = 2k - 1$.
 
-\textbf{Lower bound ($R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) \ge 2k - 1$).}
-On $N = 2k - 2$ ordered vertices $0 < 1 < \dots < 2k - 3$, color $\{u, v\}$ blue if $\lfloor u/2 \rfloor = \lfloor v/2 \rfloor$ (the $k - 1$ consecutive pairs $\{2i, 2i+1\}$) and red otherwise. Every vertex $c$ has at most one blue neighbor $u < c$, so there is no triple $a < b < c$ with $\{a,c\}, \{b,c\}$ both blue, i.e., no blue $\mathrm{AP}_3$. For any strictly increasing $k$-tuple $v_0 < v_1 < \dots < v_{k-1}$ in $\{0, \dots, 2k - 3\}$, the pigeonhole principle forces two consecutive vertices $v_j, v_{j+1}$ into the same pair $\{2i, 2i+1\}$, so $\{v_j, v_{j+1}\}$ is blue; hence there is no red $\mathrm{MC}_k$.
-
-\textbf{Upper bound ($R_{\mathrm{ord}}(K_k, \mathrm{AP}_3) \le 2k - 1$).}
-Consider any red/blue coloring of $K_{2k-1}^<$ with no blue $\mathrm{AP}_3$. Then every vertex $v \in \{0, \dots, 2k-2\}$ has at most one blue neighbor $u < v$. Define a greedy left-to-right 2-coloring $c : \{0, \dots, 2k-2\} \to \{0, 1\}$ by setting $c(v) = 1 - c(u)$ if $v$ has a unique left blue neighbor $u < v$, and $c(v) = 0$ otherwise. Every blue edge joins vertices of opposite colors. By pigeonhole, the larger color class has size at least $\lceil (2k-1)/2 \rceil = k$ and induces a red $K_k$.
+For completeness, we also give a direct six-line proof. Since $\mathrm{MC}_k \subseteq K_k$, we have $R_{\mathrm{ord}}(\mathrm{MC}_k, \mathrm{AP}_3) \le R_{\mathrm{ord}}(K_k, \mathrm{AP}_3)$. For the lower bound on $N = 2k - 2$ vertices $0 < \dots < 2k - 3$, color $\{u, v\}$ blue iff $\lfloor u/2 \rfloor = \lfloor v/2 \rfloor$ and red otherwise; each vertex has at most one left blue neighbor (so no blue $\mathrm{AP}_3$), and any $k$-subset hits some pair $\{2i, 2i+1\}$ (so no red $\mathrm{MC}_k$). For the upper bound on $K_{2k-1}^<$, any blue-$\mathrm{AP}_3$-free coloring gives every vertex at most one left blue neighbor, so the blue graph is $1$-degenerate and admits a greedy left-to-right $2$-coloring; the larger color class has size $\ge \lceil (2k-1)/2 \rceil = k$ and induces a red $K_k$.
 \end{proof}
 
 \section{Matching Lower Bound for Conjecture 4.22 at $\ell = 4$}
 
-\begin{lemma}
+\begin{lemma}\label{lem:g7}
 Let $G_7$ be the red/blue coloring of $K_7^<$ on $\{0, 1, \dots, 6\}$ whose red edge set is
 \[
   E_{\mathrm{red}}(G_7) = \bigl\{\{0,3\},\{0,5\},\{0,6\},\{1,4\},\{1,6\},\{2,3\},\{2,5\},\{2,6\},\{3,4\},\{4,5\}\bigr\}.
@@ -80,7 +77,7 @@ Then $G_7$ contains neither a red $K_3$ nor a blue $\mathrm{AP}_4$.
 Direct verification over all $\binom{7}{3} = 35$ triples and $\binom{7}{4} = 35$ quadruples (checked by Lean~4's kernel via \texttt{decide} in \texttt{OrderedCyclicRamsey.lean}).
 \end{proof}
 
-\begin{theorem}[Matching lower bound for Conjecture 4.22 at $\ell = 4$]
+\begin{theorem}[Matching lower bound for Conjecture 4.22 at $\ell = 4$]\label{thm:ap4}
 For every integer $k \ge 2$,
 \[
   R_{\mathrm{ord}}(K_k, \mathrm{AP}_4) \ge \left\lceil \frac{7k}{2} \right\rceil - 3.
@@ -94,17 +91,25 @@ Set $m = \lfloor (k - 1)/2 \rfloor$ and $e = 0$ if $k$ is odd, $e = 3$ if $k$ is
 \]
 Partition $\{0, 1, \dots, N - 1\}$ into $m$ consecutive blocks of size~$7$ (each colored identically to $G_7$) followed, when $k$ is even, by one trailing all-blue block of size~$3$; color every cross-block edge red.
 \begin{itemize}
-  \item \emph{No blue $\mathrm{AP}_4$:} Since all cross-block edges are red and $\mathrm{AP}_4$ is connected, any blue $\mathrm{AP}_4$ must lie entirely inside a single block. Inside a $G_7$ block this is impossible by the lemma; inside the trailing block of size $e \le 3$ there are fewer than $4$ vertices.
+  \item \emph{No blue $\mathrm{AP}_4$:} Since all cross-block edges are red and $\mathrm{AP}_4$ is connected, any blue $\mathrm{AP}_4$ must lie entirely inside a single block. Inside a $G_7$ block this is impossible by Lemma~\ref{lem:g7}; inside the trailing block of size $e \le 3$ there are fewer than $4$ vertices.
   \item \emph{No red $K_k$:} Any red clique can contain at most $2$ vertices from each $G_7$ block (since $G_7$ is red-$K_3$-free) and at most $1$ vertex from the trailing all-blue block, so its size is at most $2m + \mathbf{1}\{e = 3\} = k - 1 < k$.
 \end{itemize}
 Hence $R_{\mathrm{ord}}(K_k, \mathrm{AP}_4) \ge N + 1 = \lceil 7k/2 \rceil - 3$.
 \end{proof}
 
-\begin{thebibliography}{1}
+\section*{Verification Scope}
+In the linked repository, \texttt{OrderedCyclicRamsey.lean} (pure Lean~4 core, standard axioms only) formally proves Lemma~\ref{lem:g7} and the core combinatorial ingredients: the boundary-edge intersection lemma (\texttt{nm4\_mp\_upper}), the consecutive-pair and greedy $2$-coloring lemmas for $\mathrm{AP}_3$, the per-block clique/$\mathrm{AP}_4$ bounds of the blow-up (\texttt{blockRed\_block\_clique\_bounds}), and the arithmetic block-size and clique-count identities (\texttt{block\_size\_and\_clique\_formula}). The definitions of ordered/cyclic copies and Ramsey numbers, the reductions from coloring hypotheses to those lemmas, and the cross-block clique summation bound in Theorem~\ref{thm:ap4} are proved in this paper rather than formalized in Lean. The Python~3 script \texttt{verify.py} checks Theorem~\ref{thm:nm4} for $3 \le \ell \le 24$ (and boundary-edge patterns for $N \le 16$), tests the upper bound of Proposition~\ref{prop:ap3} on $450$ random colorings, and verifies the blow-up red-clique bound for $k \le 7$.
+
+\begin{thebibliography}{2}
+\bibitem{BDSS26}
+N.~Ba\v{s}i\'{c}, I.~Damnjanovi\'{c}, D.~Stevanovi\'{c}, and D.~Sto\v{s}i\'{c},
+\emph{Ordered and cyclic Ramsey numbers},
+\texttt{arXiv:2604.16188}, April 2026.
+
 \bibitem{KPY26}
 G.~Kucheriya, J.~Petr, and J.~Yan,
 \emph{New results on cyclic and ordered Ramsey numbers},
-arXiv:2611.08375v1, November 2026.
+\texttt{arXiv:2611.08375v1}, November 2026.
 \end{thebibliography}
 
 \end{document}

@@ -10,8 +10,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Resolution of Question 4 on Sumset Multiplicity Limits:\\
-Universal Oscillation and Residue-Class Piecewise Polynomiality}
+\title{Resolution of Question 4 on Sumset Multiplicity Limits: Universal Oscillation and Residue-Class Piecewise Polynomiality}
 \author{Rajath Gadagkar}
 \date{November 2026}
 
@@ -19,13 +18,13 @@ Universal Oscillation and Residue-Class Piecewise Polynomiality}
 \maketitle
 
 \begin{abstract}
-In \emph{Gaps in the Most Frequent Sizes of Integer Sumsets} (\texttt{arXiv:2611.07303v2}, Proposition~5.7 and Question~4), Awan, Miller, Nguyen, Senger, and Wong consider for $k \ge 3$, $h \ge 2$, and $q \ge k$ the multiplicity function
+In Gaps in the Most Frequent Sizes of Integer Sumsets (arXiv:2611.07303v2, Proposition 5.7 and Question 4), Awan, Miller, Nguyen, Senger, and Wong consider for $k \ge 3$, $h \ge 2$, and $q \ge k$ the multiplicity function
 \[
   \nu_q(s) \;=\; \#\Bigl\{(\mathbf{x}, A) \in \mathcal{X}_{h+1, k} \times \binom{[q]}{k} : \mathbf{x} \cdot \vec{A} = s\Bigr\},
 \]
 where $\mathcal{X}_{h+1,k} = \{\mathbf{x} \in \mathbb{Z}_{\ge 0}^k : \sum_{i=1}^k x_i = h+1\}$, and ask: (1) whether $\nu_q$ can be determined explicitly, (2) whether $\lim_{q \to \infty} q^{-(k-1)}\nu_q(\lfloor \sigma q \rfloor)$ exists for every $\sigma \in (0, h+1)$, and (3) if so, whether the limit is piecewise polynomial.
 
-We resolve all three parts completely. Setting $m := h + 1 \ge 3$, we first derive the exact bivariate generating function of $\nu_q(s)$ via positive-gap summation by parts and decompose $\nu_q(s)$ into $\gcd$-layers $\nu_q^{(d)}(s)$ indexed by divisors $d \mid m$. In particular, the top layer ($d = m$) evaluates identically to $\binom{q-1}{k-1}$ when $m \mid s$ ($1 \le s/m \le q$) and $0$ otherwise. Consequently, the unconditional limit \textbf{never exists} for any $\sigma \in (0, m)$, any $h \ge 2$, and any $k \ge 3$: the upper and lower limits always differ by at least $1/(k-1)! > 0$. Conversely, along every subsequence with fixed $g = \gcd(\lfloor \sigma q \rfloor, m)$ (in particular, along every fixed residue class modulo $m$), the limit \textbf{exists} and equals a continuous, symmetric \textbf{piecewise polynomial} $F_g(\sigma) = \sum_{d \mid g} L_d(\sigma)$ of degree $k - 1$ with knots at $1, \dots, m - 1$, expressed explicitly in terms of Curry--Schoenberg B-splines. We record explicit closed forms for $(h,k) = (2,3)$ and $(3,3)$, accompany the proof with a zero-\texttt{sorry} Lean~4 formalization, and verify all formulas computationally.
+We resolve all three parts completely. Setting $m := h + 1 \ge 3$, we first derive the exact bivariate generating function of $\nu_q(s)$ via positive-gap summation by parts and decompose $\nu_q(s)$ into $\gcd$-layers $\nu_q^{(d)}(s)$ indexed by divisors $d \mid m$. In particular, the top layer ($d = m$) evaluates identically to $\binom{q-1}{k-1}$ when $m \mid s$ ($1 \le s/m \le q$) and $0$ otherwise. Consequently, the unconditional limit never exists for any $\sigma \in (0, m)$, any $h \ge 2$, and any $k \ge 3$: the upper and lower limits always differ by at least $1/(k-1)! > 0$. Conversely, along every subsequence with fixed $g = \gcd(\lfloor \sigma q \rfloor, m)$ (in particular, along every fixed residue class modulo $m$), the limit exists and equals a continuous, symmetric piecewise polynomial $F_g(\sigma) = \sum_{d \mid g} L_d(\sigma)$ of degree $k - 1$ with knots at $1, \dots, m - 1$, expressed explicitly in terms of Curry–Schoenberg B-splines. We record explicit closed forms for $(h,k) = (2,3)$ and $(3,3)$, accompany the proof with a zero-sorry Lean 4 formalization, and verify all formulas computationally.
 \end{abstract}
 
 \section{Introduction and Main Results}

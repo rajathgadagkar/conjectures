@@ -14,20 +14,23 @@
 \maketitle
 
 \begin{abstract}
-In \texttt{arXiv:2611.20086v1} (November 2026), Bhardwaj, Cisto, and Deshpande studied the generalized Wilf's conjecture $(e(S) - d)\, n(S) \ge d\, g(S)$ for $T$-graded generalized numerical semigroups $S_T^d = \{ \mathbf{x} \in \mathbb{N}^d \mid x_1 + \dots + x_d \in T \}$ when $T = \langle a, b \rangle$ is two-generated, proving it for $d = 2$ (Theorem~5.5) and asymptotically for $d \ge 3$ under $a \ge 3$ and $\binom{b+d-1}{d-1} \ge d(2^{d-2}(a-1)(b-1) + 1)$ (Theorem~5.6).
+In arXiv:2611.20086v1 (November 2026), Bhardwaj, Cisto, and Deshpande studied the generalized Wilf's conjecture $(e(S) - d)\, n(S) \ge d\, g(S)$ for $T$-graded generalized numerical semigroups $S_T^d = \{ \mathbf{x} \in \mathbb{N}^d \mid x_1 + \dots + x_d \in T \}$ when $T = \langle a, b \rangle$ is two-generated, proving it for $d = 2$ (Theorem 5.5) and asymptotically for $d \ge 3$ under $a \ge 3$ and $\binom{b+d-1}{d-1} \ge d(2^{d-2}(a-1)(b-1) + 1)$ (Theorem 5.6).
 
-We eliminate all dimension, multiplicity, and asymptotic restrictions—and extend the result from two-generated semigroups to \emph{every} symmetric numerical semigroup $T \subsetneq \mathbb{N}$. Our proof rests on a 4-line \emph{Universal Gap-Nongap Shift Lemma}: for any proper numerical semigroup $T \subsetneq \mathbb{N}$ with non-gaps $s_1 < \dots < s_{n(T)}$ below $F(T)$ and gaps $h_1 < \dots < h_{g(T)}$, one always has $h_i \le s_i + 1$. For any symmetric $T$ and any $d \ge 1$, this yields the sharp binomial ratio bound $g(S_T^d) \le d\, n(S_T^d)$ (with equality iff $d = 1$ or $T = \langle 2, 3 \rangle$). Combining this with the universal embedding dimension lower bound $e(S_T^d) \ge \binom{d+1}{2} + \binom{d+2}{3} \ge d^2 + d$ establishes both the Generalized and Extended Wilf's conjectures for all symmetric-graded $S_T^d$. All results are formally verified in pure Lean~4 core.
+We eliminate all dimension, multiplicity, and asymptotic restrictions—and extend the result from two-generated semigroups to every symmetric numerical semigroup $T \subsetneq \mathbb{N}$. Our proof rests on a 4-line Universal Gap-Nongap Shift Lemma: for any proper numerical semigroup $T \subsetneq \mathbb{N}$ with non-gaps $s_1 < \dots < s_{n(T)}$ below $F(T)$ and gaps $h_1 < \dots < h_{g(T)}$, one always has $h_i \le s_i + 1$. For any symmetric $T$ and any $d \ge 1$, this yields the sharp binomial ratio bound $g(S_T^d) \le d\, n(S_T^d)$ (with equality iff $d = 1$ or $T = \langle 2, 3 \rangle$). Combining this with the universal embedding dimension lower bound $e(S_T^d) \ge \binom{d+1}{2} + \binom{d+2}{3} \ge d^2 + d$ establishes both the Generalized and Extended Wilf's conjectures for all symmetric-graded $S_T^d$. A pure Lean 4 core file (GeneralizedWilfGraded.lean) formally verifies Lemma 1, the binomial-sum inequality of Theorem 2, the bound $(p+1)^2 + (p+1) \le \binom{p+2}{p} + \binom{p+3}{p}$, and the inequality of Theorem 3 under an assumed lower bound on $e$; the identifications of these binomial sums with $g(S_T^d)$, $n(S_T^d)$, and $e(S_T^d)$, the lower bound on $e(S_T^d)$ from $|\operatorname{Msg}(T)| \ge 2$, and the equality characterization of Theorem 2 are proved on paper.
 \end{abstract}
 
 \section{Introduction}
-For a numerical semigroup $T \subsetneq \mathbb{N}$ with Frobenius number $F(T) = \max(\mathbb{N} \setminus T)$ and gap set $\mathcal{H}(T) = \mathbb{N} \setminus T$, the $T$-graded generalized numerical semigroup in $\mathbb{N}^d$ is
+For a numerical semigroup $T \subsetneq \mathbb{N}$ with Frobenius number $F(T) = \max(\mathbb{N} \setminus T)$ and gap set $\mathcal{H}(T) = \mathbb{N} \setminus T$, the $T$-graded generalized numerical semigroup in $\mathbb{N}^d$ (introduced in Cisto--Navarra~\cite[Definition~4.1]{CistoNavarra2025}) is
 \[
   S_T^d \;:=\; \bigl\{\, \mathbf{x} = (x_1, \dots, x_d) \in \mathbb{N}^d \;\bigm|\; |\mathbf{x}| := x_1 + \dots + x_d \in T \,\bigr\}.
 \]
-Its genus is $g(S_T^d) = \sum_{h \in \mathcal{H}(T)} \binom{h + d - 1}{d - 1}$, the number of non-gaps below gaps is $n(S_T^d) = \sum_{s \in T \cap [0, F(T)]} \binom{s + d - 1}{d - 1}$, and its embedding dimension is $e(S_T^d) = \sum_{a \in \operatorname{Msg}(T)} \binom{a + d - 1}{d - 1}$, where $\operatorname{Msg}(T)$ is the minimal generating set of $T$. The Generalized Wilf's Conjecture (Cisto et al., 2020; Conjecture~5.1 of \texttt{arXiv:2611.20086v1}) asserts that
+Its genus is $g(S_T^d) = \sum_{h \in \mathcal{H}(T)} \binom{h + d - 1}{d - 1}$ (see~\cite[Remark~4.2]{CistoNavarra2025}). Moreover, its set of sporadic elements (non-gaps below gaps in the coordinatewise order) is $N(S_T^d) = \{\mathbf{x} \in \mathbb{N}^d : |\mathbf{x}| \in T,\; |\mathbf{x}| < F(T)\}$, because every such $\mathbf{x}$ lies coordinatewise below the gap $\mathbf{x} + (F(T) - |\mathbf{x}|)\mathbf{e}_1$, whereas any $\mathbf{x}$ with $|\mathbf{x}| > F(T)$ lies below no gap; hence $n(S_T^d) = \sum_{s \in T \cap [0, F(T)]} \binom{s + d - 1}{d - 1}$. Likewise, any $\mathbf{x} \in S_T^d$ with $|\mathbf{x}| \in T \setminus (\operatorname{Msg}(T) \cup \{0\})$ splits as $\mathbf{x} = \mathbf{y} + \mathbf{z}$ with nonzero $\mathbf{y}, \mathbf{z} \in S_T^d$ (by splitting $|\mathbf{x}| = t_1 + t_2$ in $T \setminus \{0\}$ and greedily partitioning the coordinates), whereas no $\mathbf{x}$ with $|\mathbf{x}| \in \operatorname{Msg}(T)$ can split; thus the minimal generating set of $S_T^d$ is $\{\mathbf{x} \in \mathbb{N}^d : |\mathbf{x}| \in \operatorname{Msg}(T)\}$ and its embedding dimension is $e(S_T^d) = \sum_{a \in \operatorname{Msg}(T)} \binom{a + d - 1}{d - 1}$.
+
+The Generalized Wilf's Conjecture (Conjecture~5.1 of~\cite{BCD2026}) asserts that
 \[
   \bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d\, g(S_T^d).
 \]
+Cisto and Navarra~\cite[Proposition~4.8]{CistoNavarra2025} established this conjecture for $T = \langle 2, n \rangle$ and left $\langle m, n \rangle$ ($m > 2$) open; Bhardwaj, Cisto, and Deshpande~\cite{BCD2026} proved the two-generated case $T = \langle a, b \rangle$ for $d = 2$ and asymptotically for $d \ge 3$. Theorem~\ref{thm:wilf} below settles the conjecture unconditionally for every symmetric numerical semigroup $T$ and every $d \ge 1$.
 
 \section{Main Results}
 
@@ -75,7 +78,7 @@ Let $T \subsetneq \mathbb{N}$ be any symmetric numerical semigroup and let $d \g
 \[
   \bigl(e(S_T^d) - d\bigr)\, n(S_T^d) \;\ge\; d\, g(S_T^d),
 \]
-and hence also the Extended Wilf's Conjecture (Conjecture~5.2 of \texttt{arXiv:2611.20086v1}). In particular, both conjectures hold for $S_{\langle a, b \rangle}^d$ for all $d \ge 1$ and all coprime $2 \le a < b$.
+and hence also the Extended Wilf's Conjecture (Conjecture~5.2 of~\cite{BCD2026}). In particular, both conjectures hold for $S_{\langle a, b \rangle}^d$ for all $d \ge 1$ and all coprime $2 \le a < b$.
 \end{theorem}
 
 \begin{proof}
@@ -89,7 +92,15 @@ for all $d \ge 1$. Hence $e(S_T^d) - d \ge d^2$. Multiplying Theorem~\ref{thm:ra
 \]
 \end{proof}
 
-\section{Formal Verification}
-All three main results above are formalized in pure Lean~4 core (\texttt{GeneralizedWilfGraded.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) and cross-checked computationally in Python~3 (\texttt{verify.py}).
+\section{Verification Scope}
+In the linked repository, \texttt{GeneralizedWilfGraded.lean} (pure Lean~4 core, zero Mathlib, zero \texttt{sorry}, standard axioms only) formally proves four statements: (1)~Lemma~\ref{lem:shift}; (2)~the inequality of Theorem~\ref{thm:ratio} stated for the binomial sums $\sum_{h \in \mathcal{H}(T)} \binom{h+p}{p}$ and $\sum_{s \in T \cap [0, F(T)]} \binom{s+p}{p}$ (with $p = d - 1$) over a symmetric $T$; (3)~the arithmetic bound $(p+1)^2 + (p+1) \le \binom{p+2}{p} + \binom{p+3}{p}$; and (4)~the inequality of Theorem~\ref{thm:wilf} under an explicit hypothesis $\binom{p+2}{p} + \binom{p+3}{p} \le e$. Three components are proved on paper only: that these binomial sums equal $g(S_T^d)$, $n(S_T^d)$, and $e(S_T^d)$; the lower bound $e(S_T^d) \ge \binom{d+1}{2} + \binom{d+2}{3}$ deduced from $|\operatorname{Msg}(T)| \ge 2$; and the equality characterization in Theorem~\ref{thm:ratio}. The standalone script \texttt{verify.py} cross-checks the formulas and inequalities computationally on finite families of symmetric numerical semigroups.
+
+\begin{thebibliography}{9}
+\bibitem{BCD2026}
+O.~P.~Bhardwaj, C.~Cisto, and A.~Deshpande, \emph{On the generalized Wilf's conjecture for graded generalized numerical semigroups}, \texttt{arXiv:2611.20086v1}, November 2026.
+
+\bibitem{CistoNavarra2025}
+C.~Cisto and F.~Navarra, \emph{On some classes of generalized numerical semigroups}, An.\ \c{S}tiin\c{t}.\ Univ.\ Ovidius Constan\c{t}a Ser.\ Mat.\ \textbf{33} (2025), 153--175 (\texttt{arXiv:2212.12467}).
+\end{thebibliography}
 
 \end{document}

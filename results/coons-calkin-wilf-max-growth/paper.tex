@@ -11,7 +11,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Exact Maximal Order of $b_{\ell^2-2,\ell}(n)$ and the Resolution of Calkin--Wilf Open Problem CW2}
+\title{Exact Maximal Order of $b_{\ell^2-2,\ell}(n)$ and the Resolution of Calkin–Wilf Open Problem CW2}
 \author{Rajath Gadagkar}
 \date{November 30, 2026}
 
@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-For integers $\ell \ge 2$ and $k \ge 0$, let $b_{k,\ell}(n)$ denote the number of partitions of $n$ into powers of $\ell$ in which each part appears at most $k$ times. In their 1998 preprint, Calkin and Wilf posed nine open problems on $b_{k,\ell}(n)$; Michael Coons (\texttt{arXiv:2611.08109v1}, November 2026) resolved five of the eight remaining problems, leaving open Problem~CW2---whether $k = \ell^2 - 1$ is the first threshold at which $b_{k,\ell}(n)$ attains linear maximum growth---together with a question on the strict monotonicity of $\liminf_{n\to\infty} \frac{\log b_{k,\ell}(n)}{\log n}$ in $k$. We resolve both questions completely for every base $\ell \ge 2$. First, we prove an exact finite-interval maximum theorem:
+For integers $\ell \ge 2$ and $k \ge 0$, let $b_{k,\ell}(n)$ denote the number of partitions of $n$ into powers of $\ell$ in which each part appears at most $k$ times. In their 1998 preprint, Calkin and Wilf posed nine open problems on $b_{k,\ell}(n)$; Michael Coons (arXiv:2611.08109v1, November 2026) resolved five of the eight remaining problems, leaving open Problem CW2 — whether $k = \ell^2 - 1$ is the first threshold at which $b_{k,\ell}(n)$ attains linear maximum growth — together with a question on the strict monotonicity of $\liminf_{n\to\infty} \frac{\log b_{k,\ell}(n)}{\log n}$ in $k$. We resolve both questions completely for every base $\ell \ge 2$. First, we prove an exact finite-interval maximum theorem:
 \[
   \max_{0 \le n < \ell^{m+1}} b_{\ell^2 - 2, \ell}(n) = A_\ell(m) \qquad (m \ge 0),
 \]
@@ -28,7 +28,7 @@ where $A_\ell(0) = 1$, $A_\ell(1) = \ell$, and $A_\ell(m+2) = (\ell-1)\bigl(A_\e
   \limsup_{n\to\infty} \frac{\log b_{\ell^2 - 2, \ell}(n)}{\log n}
   = \log_\ell\!\left(\frac{\ell - 1 + \sqrt{\ell^2 + 2\ell - 3}}{2}\right) < 1,
 \]
-resolving CW2 affirmatively for all $\ell \ge 2$ and generalizing the Stern--Fibonacci theorem of Coons and Tyler ($\ell=2$). Second, we refute strict monotonicity of the limit inferior by proving $b_{k,\ell}(\ell^m - 1) = 1$ for all $\ell - 1 \le k \le 2\ell - 2$ and $m \ge 0$. All theorems are formally verified in pure Lean~4 core with zero external dependencies.
+resolving CW2 affirmatively for all $\ell \ge 2$ and generalizing the Stern–Fibonacci theorem of Coons and Tyler ($\ell=2$). Second, we refute strict monotonicity of the limit inferior by proving $b_{k,\ell}(\ell^m - 1) = 1$ for all $\ell - 1 \le k \le 2\ell - 2$ and $m \ge 0$. All theorems are formally verified in pure Lean 4 core with zero external dependencies.
 \end{abstract}
 
 \section{Introduction}

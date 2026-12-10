@@ -9,19 +9,19 @@
 
 \title{Left Accumulation at $-2$ and Sharp Dilworth-Number Multiplicity for Distance Eigenvalues of Connected Cographs}
 \author{Rajath Gadagkar}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve Open Problem~14.2 of Manna, Mandal, and Tura (\texttt{arXiv:2611.06981v1}, November~2026) on the distance spectra of connected cographs. First, we refute Part~(i) by proving that $-2$ is a left accumulation point of distance eigenvalues of connected cographs: for every $m \ge 1$, the connected cograph $G_m = K_1 \vee (H_m \cup H_m)$ on $4m+5$ vertices, where $H_m = K_1 \vee (mK_2 \cup K_1)$, has a distance eigenvalue $\lambda_m = -2 - \mu_m \in (-2 - \frac{1}{2m+1},\, -2 - \frac{1}{2m+2})$. Second, we resolve the sharpness question of Part~(ii) by proving that for every $k \ge 1$, $s \ge 2$, and every pair of positive integers $(r,t)$ satisfying $t(r - 2s + 2) = s(s-1)$, the connected cograph $G_{k,s,r,t} = K_r \vee (K_{s,\dots,s} \cup E_t)$ has exact Dilworth number $\nabla(G_{k,s,r,t}) = k$ and exact distance eigenvalue multiplicity $m_{G_{k,s,r,t}}(s-2) = k$. Our exact $3\times 3$ quotient determinant formula also explains why Lou--Lin's claimed family ($r = 1$) falls short by~$1$ for all $k \ge 2, s \ge 2$. All algebraic and combinatorial proofs are formally verified in pure Lean~4 core.
+We answer Part (i) of Open Problem 14.2 of Manna, Mandal, and Tura (arXiv:2611.06981v1, November 2026) in the negative and, for Part (ii), give an explicit infinite family attaining the bound of Theorem 6.4; the complete structural characterization asked for in Part (ii) remains open. First, we refute Part (i) by proving that $-2$ is a left accumulation point of distance eigenvalues of connected cographs: for every $m \ge 1$, the connected cograph $G_m = K_1 \vee (H_m \cup H_m)$ on $4m+5$ vertices, where $H_m = K_1 \vee (mK_2 \cup K_1)$, has a distance eigenvalue $\lambda_m = -2 - \mu_m \in (-2 - \frac{1}{2m+1},\, -2 - \frac{1}{2m+2})$. Second, for Part (ii), we prove that for every $k \ge 1$, $s \ge 2$, and every pair of positive integers $(r,t)$ satisfying $t(r - 2s + 2) = s(s-1)$, the connected cograph $G_{k,s,r,t} = K_r \vee (K_{s,\dots,s} \cup E_t)$ has exact Dilworth number $\nabla(G_{k,s,r,t}) = k$ and exact distance eigenvalue multiplicity $m_{G_{k,s,r,t}}(s-2) = k$. Our exact $3\times 3$ quotient determinant formula also explains why Lou–Lin's claimed family ($r = 1$) falls short by $1$ for all $k \ge 2, s \ge 2$. A pure Lean 4 core file (CographDistanceSpectra.lean) checks the integer identities used in the proofs (the cleared-denominator values of $p_m$, the quotient determinant and its $2 \times 2$ minor, the kernel vector, $P_4$-freeness, and the antichain and chain-cover relations); the existence of $\mu_m$, the eigenvalue and multiplicity counts, and the Dilworth-number conclusion are proved in the text and checked by exact computation in Python (verify.py) on $14$ instances.
 \end{abstract}
 
 \section{Introduction}
 A graph $G$ is a \emph{cograph} if it is $P_4$-free, equivalently if it is generated from $K_1$ by disjoint union $\cup$ and join $\vee$. Every connected cograph $G$ on $n$ vertices has diameter at most~$2$, so its distance matrix $D(G)$ satisfies $D(G) = 2(J - I) - A(G)$, where $A(G)$ is the adjacency matrix and $J$ is the all-ones matrix. The \emph{vicinal preorder} on $V(G)$ is defined by $u \preceq v \iff N(u) \subseteq N[v]$, and the \emph{Dilworth number} $\nabla(G)$ is the width of this preorder.
 
-By Theorems~6.4 and~6.5 (Lou--Lin) in the survey of Manna, Mandal, and Tura~\cite{MMT26}, no distance eigenvalue of a connected cograph lies in $(-2, -1)$, and every distance eigenvalue $\lambda \notin \{-1,-2\}$ satisfies $m_G(\lambda) \le \nabla(G)$. In Section~6 of~\cite{MMT26}, the authors observe that Lou--Lin's claimed sharpness family $K_1 \vee (K_{s,\dots,s} \cup E_{s^2 - s})$ fails to achieve $m_G(s-2) = k$ for $(k,s) \in \{(2,3),(3,3),(2,4)\}$, attaining only $k-1$. They formulate Open Problem~14.2:
+By Theorems~6.4 and~6.5 of Lou and Lin~\cite{LouLin21} (recalled in the survey of Manna, Mandal, and Tura~\cite{MMT26}), no distance eigenvalue of a connected cograph lies in $(-2, -1)$, and every distance eigenvalue $\lambda \notin \{-1,-2\}$ satisfies $m_G(\lambda) \le \nabla(G)$. In Section~6 of~\cite{MMT26}, the authors observe that Lou--Lin's claimed sharpness family $K_1 \vee (K_{s,\dots,s} \cup E_{s^2 - s})$ fails to achieve $m_G(s-2) = k$ for $(k,s) \in \{(2,3),(3,3),(2,4)\}$, attaining only $k-1$. They formulate Open Problem~14.2:
 \begin{enumerate}
   \item[(i)] Is there $\varepsilon > 0$ such that $(-2-\varepsilon, -2)$ contains no distance eigenvalue of any connected cograph?
   \item[(ii)] Characterize the connected cographs for which $m_G(\lambda) = \nabla(G)$ for some $\lambda \neq -1,-2$, and give an explicit infinite family attaining the bound of Theorem~6.4.
@@ -64,7 +64,7 @@ Define the antisymmetric lift $w \in \mathbb{R}^{V(G_m)}$ by $w(z) = 0$, $w = +u
 For any $\varepsilon > 0$, choosing $m > \frac{1}{2\varepsilon}$ yields $\lambda_m = -2 - \mu_m \in (-2-\varepsilon, -2)$.
 \end{proof}
 
-\section{Sharpness Resolution for Open Problem 14.2(ii)}
+\section{Sharpness Family for Open Problem 14.2(ii)}
 
 \begin{theorem}[Divisor-parameterized sharp family and Lou--Lin diagnosis]\label{thm:sharp}
 For every $k \ge 1$, $s \ge 2$, and positive integers $(r,t)$ satisfying
@@ -75,7 +75,7 @@ the graph $G_{k,s,r,t} = K_r \vee \bigl(K_{s,\dots,s} \cup E_t\bigr)$ (with $k$ 
 \[
   m_{G_{k,s,r,t}}(s-2) = k = \nabla(G_{k,s,r,t}).
 \]
-Conversely, for Lou--Lin's claimed family ($r = 1$, $t = s(s-1)$), $\det\bigl(Q_D - (s-2)I\bigr) = 2ks^2(s-1)^2 > 0$ for all $k \ge 2, s \ge 2$, so $m_G(s-2) = k - 1 < k$.
+Conversely, for Lou--Lin's claimed family~\cite{LouLin21} ($r = 1$, $t = s(s-1)$), $\det\bigl(Q_D - (s-2)I\bigr) = 2ks^2(s-1)^2 > 0$ for all $k \ge 2, s \ge 2$, so $m_G(s-2) = k - 1 < k$.
 \end{theorem}
 
 \begin{proof}
@@ -92,7 +92,7 @@ $G_{k,s,r,t}$ is built from $K_1$ by union and join and has a universal apex cli
     Q_D - (s-2)I = \begin{pmatrix} r+1-s & ks & t \\ r & ks & 2t \\ r & 2ks & 2t-s \end{pmatrix}.
   \]
 \end{itemize}
-Expanding the determinant yields
+Because the $3$-dimensional quotient subspace is $D$-invariant and the restriction of the symmetric matrix $D$ to it is similar to a symmetric matrix (via the diagonal matrix of square-root cell sizes), its contribution to the algebraic and geometric multiplicity $m_G(s-2)$ equals $\dim\ker(Q_D - (s-2)I)$. Expanding the determinant yields
 \[
   \det\bigl(Q_D - (s-2)I\bigr) = ks\bigl(s(s-1) - t(r - 2s + 2)\bigr).
 \]
@@ -102,14 +102,22 @@ Finally, when $r = 1$ and $t = s(s-1)$, the determinant evaluates to $ks\bigl(s(
 \end{proof}
 
 \begin{corollary}
-For every $k \ge 1$ and $s \ge 2$, the repaired Lou--Lin family $K_{2s-1} \vee (K_{s,\dots,s} \cup E_{s^2-s})$ attains $m_G(s-2) = \nabla(G) = k$. For $\lambda = 0$, the minimal-order family $K_4 \vee (K_{2,\dots,2} \cup K_1)$ on $2k+5$ vertices attains $m_G(0) = \nabla(G) = k$.
+For every $k \ge 1$ and $s \ge 2$, the repaired Lou--Lin family $K_{2s-1} \vee (K_{s,\dots,s} \cup E_{s^2-s})$ attains $m_G(s-2) = \nabla(G) = k$. For $\lambda = 0$ ($s = 2$), the minimal order within the family $G_{k,2,r,t}$ is $2k+5$, attained by both $(r,t) = (4,1)$ ($K_4 \vee (K_{2,\dots,2} \cup K_1)$) and $(r,t) = (3,2)$ ($K_3 \vee (K_{2,\dots,2} \cup E_2)$).
 \end{corollary}
 
 \begin{remark}
-While Theorem~\ref{thm:sharp} resolves the sharpness and infinite-family question of Open Problem~14.2(ii) for every $k \ge 1$ and every $\lambda \in \mathbb{Z}_{\ge 0}$, a complete structural characterization of all connected cographs attaining $m_G(\lambda) = \nabla(G)$ remains open.
+While Theorem~\ref{thm:sharp} gives an explicit infinite family attaining $m_G(\lambda) = \nabla(G) = k$ for every $k \ge 1$ and every $\lambda \in \mathbb{Z}_{\ge 0}$, a complete structural characterization of all connected cographs attaining $m_G(\lambda) = \nabla(G)$ remains open.
 \end{remark}
 
+\section{Verification Scope}
+In the linked repository, \texttt{CographDistanceSpectra.lean} (pure Lean~4 core, zero Mathlib, zero \texttt{sorry}) checks the integer identities used in the proofs above: the cleared-denominator sign values of $p_m$ at $1/(2m+2)$ and $1/(2m+1)$, the quotient determinant and its $2\times 2$ minor, the integer quotient kernel vector, $P_4$-freeness, and the antichain and chain-cover relations. The existence and uniqueness of the irrational root $\mu_m$, the distance-matrix eigenvalue and multiplicity counts, and the Dilworth-number conclusion $\nabla(G_{k,s,r,t}) = k$ are proved on paper above; \texttt{verify.py} checks the exact distance eigenvalues and multiplicities computationally on $14$ instances.
+
 \begin{thebibliography}{9}
+\bibitem{LouLin21}
+Z.~Lou and H.~Lin,
+\emph{Distance eigenvalues of cographs and their multiplicities},
+Linear Algebra Appl.\ \textbf{608} (2021), 1--12.
+
 \bibitem{MMT26}
 P.~Manna, S.~Mandal, and F.~C.~Tura,
 \emph{The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix},

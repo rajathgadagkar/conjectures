@@ -8,7 +8,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Log-Concavity and Unimodality of Generalized Glasby--Paseman Sequences for $\ell = 2$ and All $a > 0$}
+\title{Log-Concavity and Unimodality of Generalized Glasby–Paseman Sequences for $\ell = 2$ and All $a > 0$}
 \author{Rajath Gadagkar}
 \date{December 2026}
 
@@ -16,11 +16,11 @@
 \maketitle
 
 \begin{abstract}
-In \emph{Unimodality and log-concavity of generalized Glasby-Paseman sequences} (arXiv:2604.14639v1, April 2026), Seok Hyun Byun and Svetlana Poznanovi\'c introduce the two-parameter sequence
+In Unimodality and log-concavity of generalized Glasby-Paseman sequences (arXiv:2604.14639v1, April 2026), Seok Hyun Byun and Svetlana Poznanovic introduce the two-parameter sequence
 \[
   g_{m, \ell, a}(r) = \frac{\sum_{i=0}^{r} \binom{m}{i}^\ell a^{\ell i}}{\sum_{i=0}^{r} \binom{r}{i}^\ell a^{\ell i}} \qquad (0 \le r \le m),
 \]
-conjecture its unimodality for all $m, \ell \in \mathbb{Z}_+$ and $a \in \mathbb{R}_+$ (Conjecture 1.1(a)) and its log-concavity for all sufficiently large $m$ (Conjecture 1.1(b)), and prove the conjecture only at the single point $(\ell, a) = (2, 1)$. We prove Conjecture 1.1(a) and 1.1(b) unconditionally for $\ell = 2$ and \emph{every} $a \in \mathbb{R}_+$ and \emph{every} $m \ge 1$ (with zero finite-$m$ exceptions). The key ingredient is a purely algebraic proof of strict log-convexity of the denominator $D_2(r; x) = \sum_{i=0}^r \binom{r}{i}^2 x^i$ ($x = a^2 > 0$) via its exact Legendre three-term recurrence and Tur\'an identity. Conversely, we prove that denominator log-convexity fails at $r = 2, a = 1$ for every $\ell \ge 5$, and that $g_{3, \ell, 1}$ fails log-concavity at $r = 2$ for every $\ell \ge 8$, explaining the finite-$m$ exceptions in Conjecture 1.1(b). Every theorem is formally verified in pure Lean~4 core (zero Mathlib, zero \texttt{sorry}).
+conjecture its unimodality for all $m, \ell \in \mathbb{Z}_+$ and $a \in \mathbb{R}_+$ (Conjecture 1.1(a)) and its log-concavity for all sufficiently large $m$ (Conjecture 1.1(b)), and prove the conjecture only at the single point $(\ell, a) = (2, 1)$. We prove Conjecture 1.1(a) and 1.1(b) unconditionally for $\ell = 2$ and every $a \in \mathbb{R}_+$ and every $m \ge 1$ (with zero finite-$m$ exceptions). The key ingredient is a purely algebraic proof of strict log-convexity of the denominator $D_2(r; x) = \sum_{i=0}^r \binom{r}{i}^2 x^i$ ($x = a^2 > 0$) via its exact Legendre three-term recurrence and Turan identity. Conversely, we prove that denominator log-convexity fails at $r = 2, a = 1$ for every $\ell \ge 5$, and that $g_{3, \ell, 1}$ fails log-concavity at $r = 2$ for every $\ell \ge 8$, explaining the finite-$m$ exceptions in Conjecture 1.1(b). Every theorem is formally verified in pure Lean 4 core (zero Mathlib, zero sorry).
 \end{abstract}
 
 \section{Introduction}

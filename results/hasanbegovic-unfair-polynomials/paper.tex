@@ -7,7 +7,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 
-\title{Sharp Factorization Splitting and Improved Large-Gap Fairness Bounds for $0$--$1$ Polynomials}
+\title{Sharp Factorization Splitting and Improved Large-Gap Fairness Bounds for $0$–$1$ Polynomials}
 \author{Rajath Gadagkar}
 \date{November 2026}
 
@@ -15,29 +15,25 @@
 \maketitle
 
 \begin{abstract}
-We resolve both open questions posed at the end of Section~4 of Hasanbegovi\'c (\texttt{arXiv:2611.14596v1}, November 2026) on the Unfair $0$--$1$ Polynomial Conjecture for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$. First, we prove a general \emph{Two-Block Factorization Splitting Theorem}: for any $0$--$1$ polynomials $v, w$ of exact degrees $d_v, d_w$ with $v(0) = w(0) = 1$, $(d_v, d_w) \neq (0, 0)$, and
-\[
-  n \;\ge\; N^*(d_v, d_w) \;:=\; \max\bigl\{\,2d_v,\; 2d_w,\; d_v + d_w + \min(d_v, d_w)\,\bigr\},
-\]
-every normalized nonnegative factorization $f = gh$ splits cleanly across the gap: up to swapping $g$ and $h$, we have $\deg g \le \min(d_v, d_w)$, $h(x) = h_0(x) + x^{n - d_w} h_1(x)$, $v = g h_0$, and $w = g h_1$ with $h_0, h_1$ having nonnegative coefficients. Second, we exhibit explicit infinite families of $0$--$1$ factorizations at $n = N^*(d_v, d_w) - 1$ in every regime, proving that $N^*(d_v, d_w)$ is exactly sharp for factorization splitting.
+We address both open questions posed at the end of Section 4 of Hasanbegovic (arXiv:2611.14596v1, November 2026) on the Unfair $0$–$1$ Polynomial Conjecture for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$. First, we prove a Two-Block Factorization Splitting Theorem: for any $0$–$1$ polynomials $v, w$ of exact degrees $d_v, d_w$ with $v(0) = w(0) = 1$, $(d_v, d_w) \neq (0, 0)$, and $n \ge N^*(d_v, d_w) := \max\{2d_v, 2d_w, d_v + d_w + \min(d_v, d_w)\}$, every normalized nonnegative factorization $f = gh$ splits cleanly across the gap: up to swapping $g$ and $h$, we have $\deg g \le \min(d_v, d_w)$, $h(x) = h_0(x) + x^{n - d_w} h_1(x)$, $v = g h_0$, and $w = g h_1$ with $h_0, h_1$ having nonnegative coefficients. Second, we exhibit explicit infinite families of non-splitting $0$–$1$ factorizations at $n = N^*(d_v, d_w) - 1$ for all $(d_v, d_w)$ outside the five degenerate pairs $(1,0), (0,1), (1,1), (2,1), (1,2)$ where $n = N^* - 1$ causes block overlap, showing that $N^*(d_v, d_w)$ is sharp for factorization splitting.
 
-As immediate consequences, we strictly improve Hasanbegovi\'c's Theorem~4 bound $\max(d_w + 2d_v, 2d_w)$ and Corollary bound $d_v + d_w + \max(d_v, d_w)$ to the unified symmetric bound $N^*(d_v, d_w)$ (saving up to $\lfloor \tfrac{1}{2}\max(d_v, d_w) \rfloor$ in degree), obtain unconditional fairness and nonnegative irreducibility whenever $v$ and $w$ share no non-constant nonnegative factor (without assuming either block is fair), and establish an exact converse lifting criterion. All main theorems are formally verified in pure Lean~4 core over an arbitrary linearly ordered commutative semiring.
+As consequences, the unified symmetric threshold $N^*(d_v, d_w)$ never exceeds Hasanbegovic's Theorem 4 bound $\max(d_w + 2d_v, 2d_w)$ or Corollary bound $d_v + d_w + \max(d_v, d_w)$—and is strictly smaller than the Theorem 4 bound precisely when $d_v > d_w \ge 1$ and strictly smaller than the Corollary bound precisely when $1 \le \min(d_v, d_w) < \max(d_v, d_w)$—answering Question 1 affirmatively on those ranges. We also obtain unconditional fairness when $v$ and $w$ share no non-constant nonnegative factor, a sufficient lifting condition for $v$ to be fair (a partial answer to Question 2), and an exact characterization of fairness of $f$ for $n \ge N^*$ in terms of common factorizations of $v$ and $w$. In pure Lean 4 core (HasanbegovicPolynomials.lean), we machine-check Theorem 1, Corollary 2, Corollary 3 in the form of no nontrivial splitting, Corollary 4, the threshold inequalities, and a single sharpness witness at $(d_v, d_w) = (4, 3)$, $n = 9$ (over $\mathbb{N}$); the general sharpness families of Proposition 5 are proved on paper and cross-checked in Python 3.
 \end{abstract}
 
 \section{Introduction}
-A polynomial $f(x) = \sum_{i=0}^n a_i x^i$ is a \emph{$0$--$1$ polynomial} if $a_i \in \{0, 1\}$ for all $i$. The \emph{Unfair $0$--$1$ Polynomial Conjecture} (posed by Letac around 1969, following Krasner--Ranulac in 1937) asks whether every normalized factorization $f(x) = g(x) h(x)$ into polynomials $g, h$ with nonnegative real coefficients and $g(0) = h(0) = 1$ must have both $g$ and $h$ be $0$--$1$ polynomials. Equivalently, if two independent discrete random variables $X, Y$ have a uniformly distributed sum $X + Y$ on its support, must $X$ and $Y$ themselves be uniformly distributed?
+A polynomial $f(x) = \sum_{i=0}^n a_i x^i$ is a \emph{$0$--$1$ polynomial} if $a_i \in \{0, 1\}$ for all $i$. The \emph{Unfair $0$--$1$ Polynomial Conjecture} (posed by Letac around 1969, following Krasner--Ranulac~\cite{KrasnerRanulac1937}; see also Filaseta--Matthews~\cite{FilasetaMatthews2004} for related $0,1$-polynomials of the form $f(x)x^n + g(x)$) asks whether every normalized factorization $f(x) = g(x) h(x)$ into polynomials $g, h$ with nonnegative real coefficients and $g(0) = h(0) = 1$ must have both $g$ and $h$ be $0$--$1$ polynomials. Equivalently, if two independent discrete random variables $X, Y$ have a uniformly distributed sum $X + Y$ on its support, must $X$ and $Y$ themselves be uniformly distributed?
 
-In \texttt{arXiv:2611.14596v1}, Hasanbegovi\'c studied two-block $0$--$1$ polynomials
+In~\cite{Hasanbegovic2026}, Hasanbegovi\'c studied two-block $0$--$1$ polynomials
 \[
   f(x) = x^{n - d_w} w(x) + v(x), \qquad d_v = \deg v,\; d_w = \deg w,
 \]
-and proved (Theorem~4) that if $v$ is fair and $n \ge \max\{d_w + 2d_v, 2d_w\}$, then $f$ is fair; by reciprocal symmetry (Corollary), if either $v$ or $w$ is fair and $n \ge d_v + d_w + \max\{d_v, d_w\}$, then $f$ is fair. Section~4 concludes with two open questions:
+and proved (Theorem~4) that if $v$ is fair and $n \ge \max\{d_w + 2d_v, 2d_w\}$, then $f$ is fair; by reciprocal symmetry (Corollary), if either $v$ or $w$ is fair and $n \ge d_v + d_w + \max\{d_v, d_w\}$, then $f$ is fair. Section~4 of~\cite{Hasanbegovic2026} concludes with two open questions:
 \begin{enumerate}
   \item \emph{Can the bound on $n$ be improved?}
   \item \emph{Can we prove a converse? More precisely, if $f(x) = x^{n - d_w} w(x) + v(x)$ is fair, under what additional hypotheses must $v$ and $w$ also be fair?}
 \end{enumerate}
 
-We answer both questions by isolating the underlying algebraic mechanism: above the strictly smaller, symmetric threshold $N^*(d_v, d_w)$, every nonnegative factorization of $f$ splits cleanly into simultaneous factorizations of $v$ and $w$ with zero spillover across the gap.
+We isolate the underlying algebraic mechanism: above the symmetric threshold $N^*(d_v, d_w)$, every nonnegative factorization of $f$ splits cleanly into simultaneous factorizations of $v$ and $w$ with zero spillover across the gap. The threshold $N^*(d_v, d_w)$ never exceeds either of Hasanbegovi\'c's bounds: it is strictly smaller than the Theorem~4 bound $\max(d_w + 2d_v, 2d_w)$ precisely when $d_v > d_w \ge 1$, and strictly smaller than the Corollary bound $d_v + d_w + \max(d_v, d_w)$ precisely when $1 \le \min(d_v, d_w) < \max(d_v, d_w)$ (and equals both bounds when $d_v = d_w$ or $\min(d_v, d_w) = 0$). This answers Question~1 affirmatively on those ranges; for Question~2, Corollary~\ref{cor:converse} provides a partial answer (a sufficient condition forcing $v$ to be fair), and Corollary~\ref{cor:exact} gives an exact characterization of fairness of $f$ for $n \ge N^*$ via common nonnegative factorizations of $v$ and $w$.
 
 \section{Main Results}
 
@@ -56,7 +52,7 @@ where $h_0, h_1 \in R_{\ge 0}[x]$ and $h_0(0) = 1$.
 \end{theorem}
 
 \begin{proof}
-Write $g(x) = \sum_{i=0}^r b_i x^i$ and $h(x) = \sum_{j=0}^t c_j x^j$ with $b_r > 0$, $c_t > 0$. Since $f$ has degree $n$ and $b_0 = c_0 = 1$, we have $r + t = n$, $0 \le b_i, c_j \le a_i \in \{0, 1\}$, and $b_r = c_t = 1$. Moreover, for every $i > 0$, $b_i = 1 \implies c_i = 0$ (Lemma~2 of \texttt{arXiv:2611.14596v1}), since $1 \ge a_i \ge b_i c_0 + b_0 c_i = 1 + c_i$.
+Write $g(x) = \sum_{i=0}^r b_i x^i$ and $h(x) = \sum_{j=0}^t c_j x^j$ with $b_r > 0$, $c_t > 0$. Since $f$ has degree $n$ and $b_0 = c_0 = 1$, we have $r + t = n$, $0 \le b_i, c_j \le a_i \in \{0, 1\}$, and $b_r = c_t = 1$. Moreover, for every $i > 0$, $b_i = 1 \implies c_i = 0$ (Lemma~2 of~\cite{Hasanbegovic2026}), since $1 \ge a_i \ge b_i c_0 + b_0 c_i = 1 + c_i$.
 
 \emph{Step 1 (Upper-block separation).} Since $n \ge 2d_w$, we have $2s = 2(n - d_w) \ge n$. If $r \ge s$ and $t \ge s$, then $n = r + t \ge 2s \ge n$, forcing $n = 2d_w$ and $r = t = d_w > 0$ (as $n \ge s > d_v \ge 0$), so $b_{d_w} = c_{d_w} = 1$, contradicting Lemma~2. Thus $r < s$ or $t < s$; by symmetry assume $r < s$.
 
@@ -78,26 +74,47 @@ By Theorem~\ref{thm:split}, up to swapping $g$ and $h$, we have $v = g h_0$ and 
 \end{proof}
 
 \begin{corollary}[Unconditional Fairness for Factor-Disjoint Blocks]\label{cor:irred}
-Under the hypotheses of Theorem~\ref{thm:split}, if $v$ and $w$ share no non-constant common divisor with nonnegative coefficients (in particular, if $\gcd_{\mathbb{R}[x]}(v, w) = 1$), then $f$ has no nontrivial nonnegative factorization and is unconditionally fair—without assuming either $v$ or $w$ is fair.
+Under the hypotheses of Theorem~\ref{thm:split}, if $v$ and $w$ share no non-constant common divisor with nonnegative coefficients (in particular, if $\gcd_{\mathbb{R}[x]}(v, w) = 1$), then $f$ has no nontrivial normalized nonnegative factorization and is unconditionally fair—without assuming either $v$ or $w$ is fair.
 \end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:split}, any normalized nonnegative factorization $f = gh$ yields (up to swapping $g$ and $h$) a common nonnegative divisor $g$ of $v$ and $w$ with $g(0) = 1$. By hypothesis, $\deg g = 0$, so $g = 1$ and $h = f$, which is a $0$--$1$ polynomial.
+\end{proof}
 
-\begin{corollary}[Converse Lifting Criterion]\label{cor:converse}
+\begin{corollary}[Sufficient Converse Lifting Condition]\label{cor:converse}
 For any $s > d_v$, if $w(x) = v(x) q(x)$ for some $q \in R_{\ge 0}[x]$ with $q(0) = 1$ and $f(x) = x^s w(x) + v(x)$ is fair, then $v(x)$ is fair.
 \end{corollary}
 \begin{proof}
-Any normalized nonnegative factorization $v = g h_0$ lifts directly to $f = g (h_0 + x^s h_0 q)$.
+Any normalized nonnegative factorization $v = g h_0$ lifts directly to $f = g (h_0 + x^s h_0 q)$, whose factors are $0$--$1$ if $f$ is fair; since $\deg h_0 \le d_v < s$, $h_0$ is also $0$--$1$.
 \end{proof}
 
-\begin{proposition}[Exact Sharpness of $N^*(d_v, d_w)$]\label{prop:sharp}
-The threshold $N^*(d_v, d_w)$ in Theorem~\ref{thm:split} cannot be lowered by $1$ in any regime:
+\begin{corollary}[Exact Fairness Criterion for $n \ge N^*$]\label{cor:exact}
+Under the hypotheses of Theorem~\ref{thm:split}, $f(x) = x^s w(x) + v(x)$ is fair if and only if $g$, $h_0$, and $h_1$ are $0$--$1$ polynomials for every normalized nonnegative common factorization $v = g h_0$, $w = g h_1$ (with $g(0) = h_0(0) = h_1(0) = 1$).
+\end{corollary}
+\begin{proof}
+If $f$ is fair and $v = g h_0$, $w = g h_1$ is a normalized nonnegative common factorization, then $f = g(h_0 + x^s h_1)$ is a normalized nonnegative factorization of $f$, so $g$ and $h_0 + x^s h_1$ are $0$--$1$; because $\deg h_0 \le d_v < s$, the supports of $h_0$ and $x^s h_1$ are disjoint, so $h_0$ and $h_1$ are $0$--$1$. Conversely, by Theorem~\ref{thm:split}, every normalized nonnegative factorization of $f$ has this form (up to swapping factors), so if all such $g, h_0, h_1$ are $0$--$1$, then $f$ is fair.
+\end{proof}
+
+\begin{proposition}[Sharpness of $N^*(d_v, d_w)$]\label{prop:sharp}
+For every pair $(d_v, d_w)$ other than $(0,0)$ and the five degenerate pairs $(1,0), (0,1), (1,1), (2,1), (1,2)$ (where $n = N^* - 1$ gives $s = d_v$ and forces a coefficient $2$ at $x^s$), the threshold $N^*(d_v, d_w)$ in Theorem~\ref{thm:split} cannot be lowered by $1$:
 \begin{enumerate}
-  \item For $d_v \ge d_w \ge 2$ with $d_v < 2d_w$ ($N^* = d_v + 2d_w$), take $g(x) = 1 + x^{d_w - 1}$ and $h(x) = 1 + x^{d_v} + x^{d_v + d_w}$. Their product $f = (1 + x^{d_w - 1} + x^{d_v}) + x^{d_v + d_w - 1}(1 + x + x^{d_w})$ is $0$--$1$ of degree $n = N^* - 1$, yet $g(1) = 2 \nmid 3 = v(1)$.
-  \item For $d_v \ge 2d_w$ with $d_v \ge 2$ ($N^* = 2d_v$), take $g(x) = 1 + x^{d_v - 1}$ (when $d_w = 0$) or $g(x) = 1 + x^{d_v - d_w - 1} + x^{d_v - 1}$ (when $d_w \ge 1, d_v \ge d_w + 2$) and $h(x) = 1 + x^{d_v}$, giving degree $n = 2d_v - 1 = N^* - 1$ with $g \nmid v$.
-  \item For $d_w > d_v$, taking reciprocals of (1) and (2) gives non-splitting $0$--$1$ factorizations at $n = N^* - 1$.
+  \item For $d_v \ge d_w \ge 2$ with $d_v < 2d_w$ ($N^* = d_v + 2d_w$), take $g(x) = 1 + x^{d_w - 1}$ and $h(x) = 1 + x^{d_v} + x^{d_v + d_w}$. Then $f = gh = (1 + x^{d_w - 1} + x^{d_v}) + x^{d_v + d_w - 1}(1 + x + x^{d_w})$ is a $0$--$1$ polynomial of degree $n = N^* - 1$ with $v = 1 + x^{d_w - 1} + x^{d_v}$ and $w = 1 + x + x^{d_w}$. This factorization does not split: $\deg h = d_v + d_w > d_w = \min(d_v, d_w)$ excludes the swapped orientation, while $g \mid v$ in $\mathbb{R}[x]$ would imply $g \mid (v - g) = x^{d_v}$, impossible since $g(0) = 1$ and $\deg g = d_w - 1 \ge 1$.
+  \item For $d_v \ge 2d_w$ with $d_v \ge 2$ ($N^* = 2d_v$), take $h(x) = 1 + x^{d_v}$ and $g(x) = 1 + x^{d_v - 1}$ (when $d_w = 0$) or $g(x) = 1 + x^{d_v - d_w - 1} + x^{d_v - 1}$ (when $d_w \ge 1$, which implies $d_v \ge d_w + 2$ outside the excluded pair $(2,1)$). Then $f = gh$ is $0$--$1$ of degree $n = 2d_v - 1 = N^* - 1$, and both $\deg g = d_v - 1 > d_w$ and $\deg h = d_v > d_w$ exceed $\min(d_v, d_w) = d_w$, excluding both splitting orientations.
+  \item For $d_w > d_v$, applying the reciprocal map $p^*(x) = x^{\deg p} p(1/x)$ to cases (1) and (2) (with $d_v, d_w$ swapped) yields $f^* = g^* h^* = w^* + x^{n - d_v} v^*$ of degree $n = N^*(d_v, d_w) - 1$; since reciprocals preserve degrees and divisibility, a splitting of $f^* = g^* h^*$ would yield a splitting of $f = gh$, contradiction.
 \end{enumerate}
 \end{proposition}
 
-\section{Formal Verification}
-All results above are formalized in pure Lean~4 core (\texttt{HasanbegovicPolynomials.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) and cross-checked exhaustively in Python~3 (\texttt{verify.py}).
+\section{Verification Scope}
+In the linked repository, \texttt{HasanbegovicPolynomials.lean} (pure Lean~4 core, zero Mathlib, zero \texttt{sorry}, standard axioms only) formally verifies: Theorem~\ref{thm:split}; Corollary~\ref{cor:fair}; Corollary~\ref{cor:irred} in the form of \texttt{factor\_disjoint\_fair} (assuming no splitting with $\deg g \ge 1$ exists); Corollary~\ref{cor:converse}; the threshold inequalities \texttt{nStar\_le\_hasanbegovic\_thm4} and \texttt{nStar\_le\_hasanbegovic\_cor}; and the single sharpness witness $(d_v, d_w) = (4, 3)$, $n = 9$ (excluding quotients over $\mathbb{N}$). Corollary~\ref{cor:exact}, the full general families of Proposition~\ref{prop:sharp} (including non-divisibility over $\mathbb{R}[x]$), and the deduction of no splitting from $\gcd_{\mathbb{R}[x]}(v, w) = 1$ in Corollary~\ref{cor:irred} are proved on paper above; \texttt{verify.py} cross-checks the constructions on finite parameter ranges.
+
+\begin{thebibliography}{9}
+\bibitem{FilasetaMatthews2004}
+M.~Filaseta and M.~Matthews, Jr., \emph{On the irreducibility of $0,1$-polynomials of the form $f(x)x^n + g(x)$}, Colloq.\ Math.\ \textbf{99} (2004), no.~1, 1--5.
+
+\bibitem{Hasanbegovic2026}
+D.~Hasanbegovi\'c, \emph{On the unfair $0$-$1$ polynomial conjecture}, \texttt{arXiv:2611.14596v1}, November 2026.
+
+\bibitem{KrasnerRanulac1937}
+M.~Krasner and B.~Ranulac, \emph{Sur une propri\'et\'e des polyn\^omes de la division du cercle}, C.\ R.\ Acad.\ Sci.\ Paris \textbf{204} (1937), 397--399.
+\end{thebibliography}
 
 \end{document}
