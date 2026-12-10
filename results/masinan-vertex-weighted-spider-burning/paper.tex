@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Exact Capacity Bound for Vertex-Weighted Graph Burning of Spiders}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{Vertex-Weighted Graph Burning: Bounds and Algorithms} (\texttt{arXiv:2612.02839v1}, December 2026), Ali Abdoli Masinan, Ayda Ataiy, Hourieh Mehrabiun, and Mohammad Reza Rahmani conjectured that every connected vertex-weighted graph $G$ of order $n$ with maximum vertex weight $w_{\max}$ satisfies $b_w(G) \le \lceil \sqrt{n w_{\max}} \rceil$ (Conjecture~3.3), proved this bound for graphs containing a Hamiltonian path, and posed in Section~5 as an open problem whether every vertex-weighted spider $T$ of order $n$ satisfies $b_w(T) \le \lceil \sqrt{n w_{\max}} \rceil$.
+
+We resolve this open problem affirmatively by proving the stronger exact capacity bound
+\[
+b_w(T) \le \min\bigl\{ B \in \mathbb{Z}_{>0} : \operatorname{cap}_{w_{\max}}(B) \ge n \bigr\} \le \bigl\lceil \sqrt{n w_{\max}} \bigr\rceil,
+\]
+where $\operatorname{cap}_W(B) = \sum_{r=0}^{B-1}(2\lfloor r/W \rfloor + 1) = W q^2 + r(2q+1)$ for $B = qW + r$ ($0 \le r < W$). The proof reduces to uniform weight $W = w_{\max}$ and inducts on $B$ by combining leg peeling with a center-ball placement and a $1$-to-$1$ matching of remaining leg segments against the largest available balls. Passing to the Young-diagram transpose of the uncovered leg lengths reveals a \emph{Single-Active-Layer Phenomenon}: for every $W \ge 1$, at most one height layer $h = 2(\lfloor (M-t)/W \rfloor + 1)$ can ever incur positive deficit. This immediately bounds the total deficit by the number of unused unit-capacity balls for all $W \ge 2$ and isolates the unique $W = 1$ boundary configuration ($R$ legs of length $R + 2$), which is resolved directly by a four-line off-center shift (giving a self-contained proof of Bonato and Lidbetter's unweighted spider bound as well). All theorems are formally verified in pure Lean~4 core (\texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}).
+\end{abstract}
+
+\section{Introduction}
+
+Graph burning, introduced by Bonato, Janssen, and Roshanbin~\cite{BJR2016}, models the spread of social contagion in a graph $G = (V, E)$. Recently, Masinan, Ataiy, Mehrabiun, and Rahmani~\cite{MAMR2026} introduced \emph{vertex-weighted graph burning}, where each vertex $v \in V$ carries a positive integer transmission delay $w(v) \in \mathbb{Z}_{>0}$: once activated at round $a(v)$, vertex $v$ activates all of its neighbors at round $a(v) + w(v)$, while one new source vertex $x_t \in V$ is activated at each round $t = 1, 2, \dots, B$. By Lemma~2.5 of~\cite{MAMR2026}, the vertex-weighted burning number $b_w(G)$ satisfies $b_w(G) \le B$ if and only if there exists a burning sequence $(x_1, \dots, x_B) \in V^B$ such that every vertex $v \in V$ obeys
+\begin{equation}\label{eq:cover}
+d_w(x_i, v) \le B - i \quad \text{for some } i \in \{1, \dots, B\},
+\end{equation}
+where $d_w(u, v)$ is the minimum sum of vertex weights along a path from $u$ to $v$ excluding the endpoint $v$.
+
+Generalizing the celebrated Burning Number Conjecture ($b(G) \le \lceil \sqrt{n} \rceil$), Masinan et al.~\cite[Conjecture~3.3]{MAMR2026} conjectured that every connected vertex-weighted graph $G$ of order $n$ with $w_{\max} = \max_{v \in V} w(v)$ satisfies
+\[
+b_w(G) \le \bigl\lceil \sqrt{n w_{\max}} \bigr\rceil.
+\]
+They established this bound for graphs with a Hamiltonian path via the exact path burning capacity
+\begin{equation}\label{eq:cap}
+\operatorname{cap}_W(B) := \sum_{r=0}^{B-1} \bigl(2\lfloor r/W \rfloor + 1\bigr)
+\end{equation}
+and posed the following open problem in Section~5 of~\cite{MAMR2026}:
+\begin{quote}
+\emph{A natural next case beyond paths is a spider, a tree with exactly one vertex of degree at least three. Bonato and Lidbetter proved that every spider of order $n$ can be burned in at most $\lceil \sqrt{n} \rceil$ rounds in the ordinary model~\cite{BL2019}. Does every vertex-weighted spider $T$ of order $n$ satisfy $b_w(T) \le \lceil \sqrt{n w_{\max}} \rceil$?}
+\end{quote}
+
+We answer this question in the affirmative by establishing the sharper exact capacity bound.
+
+\begin{theorem}[Exact Capacity Bound for Vertex-Weighted Spiders]\label{thm:main}
+Let $T$ be a spider of order $n \ge 1$ (a tree with at most one vertex of degree at least $3$, including paths and $K_1$), let $w : V(T) \to \mathbb{Z}_{>0}$ be any vertex-weight function with $W = \max_{v \in V(T)} w(v)$, and let $B \ge 1$ be any integer such that $n \le \operatorname{cap}_W(B)$. Then $b_w(T) \le B$.
+\end{theorem}
+
+\begin{corollary}\label{cor:open-problem}
+Every vertex-weighted spider $T$ of order $n$ with maximum vertex weight $w_{\max}$ satisfies
+\[
+b_w(T) \le \min\bigl\{ B \in \mathbb{Z}_{>0} : \operatorname{cap}_{w_{\max}}(B) \ge n \bigr\} \le \bigl\lceil \sqrt{n w_{\max}} \bigr\rceil.
+\]
+\end{corollary}
+
+For $W = 1$, $\operatorname{cap}_1(B) = B^2$, so Theorem~\ref{thm:main} simultaneously yields a concise, self-contained proof of Bonato and Lidbetter's unweighted spider theorem~\cite{BL2019}.
+
+\section{Capacity Identity and Weight Monotonicity}
+
+\begin{lemma}\label{lem:cap}
+For all integers $W \ge 1$ and $B \ge 0$, write $B = qW + r$ with $0 \le r < W$. Then
+\[
+\operatorname{cap}_W(B) = W q^2 + r(2q + 1) \qquad \text{and} \qquad W \cdot \operatorname{cap}_W(B) - B^2 = r(W - r) \ge 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Splitting $\{0, \dots, B - 1\}$ into $q$ full blocks of length $W$ (with constant values $1, 3, \dots, 2q - 1$, summing to $W q^2$) plus $r$ final terms equal to $2q + 1$ yields $\operatorname{cap}_W(B) = W q^2 + r(2q + 1)$. Multiplying by $W$ gives
+\[
+W \cdot \operatorname{cap}_W(B) - B^2 = W^2 q^2 + 2 W q r + W r - (W^2 q^2 + 2 W q r + r^2) = r(W - r) \ge 0. \qedhere
+\]
+\end{proof}
+
+In particular, setting $B = \lceil \sqrt{n W} \rceil$ gives $n W \le B^2 \le W \cdot \operatorname{cap}_W(B)$, so $n \le \operatorname{cap}_W(B)$, showing that Corollary~\ref{cor:open-problem} follows immediately from Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:mono}
+If $w(v) \le W$ for all $v \in V(T)$, then $d_w(u, v) \le W \cdot \operatorname{dist}_T(u, v)$ for all $u, v \in V(T)$. Consequently, $b_w(T) \le b_W(T)$, where $b_W(T)$ denotes the burning number under uniform vertex weight $W$.
+\end{lemma}
+
+\begin{proof}
+In the tree $T$, the unique path from $u$ to $v$ contains $\operatorname{dist}_T(u, v)$ vertices excluding $v$, each contributing at most $W$ to $d_w(u, v)$. By~\eqref{eq:cover}, any valid uniform-weight burning sequence is valid for $w$.
+\end{proof}
+
+\section{The Single-Active-Layer Lemma}
+
+Fix $W \ge 1$ and $M \ge 1$, and write $M = W R + s$ with $R = \lfloor M/W \rfloor$ and $0 \le s < W$. For $0 \le i < M$, the $(i+1)$-st remaining ball has radius $\lfloor (M - 1 - i)/W \rfloor$ and path-covering capacity
+\[
+c_i := 2\left\lfloor \frac{M - 1 - i}{W} \right\rfloor + 1.
+\]
+For each integer height $h \ge 2$, define the threshold
+\[
+u_h := M - W \lfloor h/2 \rfloor.
+\]
+Then for every $0 \le i < M$ and every $h \ge 2$,
+\begin{equation}\label{eq:cap-iff}
+c_i < h \iff \left\lfloor \frac{M - 1 - i}{W} \right\rfloor < \left\lfloor \frac{h}{2} \right\rfloor \iff M - 1 - i < W \lfloor h/2 \rfloor \iff u_h \le i.
+\end{equation}
+
+Let $a_0 \ge a_1 \ge \dots \ge a_{t-1} \ge 1$ be a non-increasing sequence of integers with $t \le M$, $a_i \le R$, and
+\begin{equation}\label{eq:budget-raw}
+\sum_{i=0}^{t-1} a_i + t R \le \operatorname{cap}_W(M) + 2R.
+\end{equation}
+Set $d := M - t \ge 0$, and for $h \in \{2, \dots, R\}$ define the $h$-th Young-diagram layer width $w_h := |\{i \in \{0, \dots, t-1\} : a_i \ge h\}|$. Because $a$ is non-increasing and $1 \le a_i \le R$:
+\begin{enumerate}
+  \item $t \ge w_2 \ge w_3 \ge \dots \ge w_R \ge 0$, so $(h - 1) w_h \le \sum_{j=2}^h w_j \le \sum_{j=2}^R w_j = \sum_{i=0}^{t-1}(a_i - 1)$.
+  \item Substituting $t = M - d = WR + s - d$ and $\operatorname{cap}_W(M) = W R^2 + s(2R + 1)$ into $\sum_{j=2}^R w_j + t(R + 1) \le \operatorname{cap}_W(M) + 2R$ gives the exact budget bound
+  \begin{equation}\label{eq:B0}
+  \sum_{j=2}^R w_j \le B_0 := d(R + 1) + (s + 2 - W) R.
+  \end{equation}
+  \item Double-counting pairs $(i, h)$ with $c_i < h \le a_i$ via~\eqref{eq:cap-iff} and monotonicity of $a$ gives the exact \emph{Young-diagram transpose identity}:
+  \begin{equation}\label{eq:transpose}
+  D := \sum_{i=0}^{t-1} \max(0, a_i - c_i) = \sum_{h=2}^R \max(0, w_h - u_h).
+  \end{equation}
+\end{enumerate}
+
+\begin{lemma}[Single-Active-Layer Uniqueness]\label{lem:claim1}
+Set $q_0 := \lfloor d/W \rfloor + 1$. For every $W \ge 1$ and every $h \in \{2, \dots, R\}$ with $h \ne 2 q_0$, we have $w_h \le u_h$.
+\end{lemma}
+
+\begin{proof}
+If $h < 2 q_0$, then $\lfloor h/2 \rfloor \le q_0 - 1 = \lfloor d/W \rfloor$, so $W \lfloor h/2 \rfloor \le d$ and therefore $u_h = M - W \lfloor h/2 \rfloor \ge M - d = t \ge w_h$.
+
+Suppose now that $2 q_0 + 1 \le h \le R$, and write $q = \lfloor h/2 \rfloor \ge q_0$. We prove $(h - 1)(u_h + 1) > B_0$, which implies $w_h \le u_h$ because $(h - 1) w_h \le B_0$. Since $d \le W q_0 - 1$,~\eqref{eq:B0} yields
+\[
+B_0 \le (W q_0 - 1)(R + 1) + (s + 2 - W) R = W(q_0 - 1)R + (s + 1)R + W q_0 - 1.
+\]
+\emph{Subcase 1: $h = 2q + 1$ (odd).} Here $h - 1 = 2q$ and $R \ge 2q + 1$. Using $s + 1 \le W$ on the negative term $(s + 1)(2q - R) \ge W(2q - R)$, we obtain
+\begin{align*}
+(h - 1)(u_h + 1) - B_0
+&\ge 2q\bigl(W(R - q) + s + 1\bigr) - \bigl(W(q_0 - 1)R + (s + 1)R + W q_0 - 1\bigr) \\
+&\ge W\bigl((2q - q_0)R - 2q^2 + 2q - q_0\bigr) + 1 \\
+&\ge W\bigl((2q - q_0)(2q + 1) - 2q^2 + 2q - q_0\bigr) + 1 \\
+&= W\bigl(2q(q - q_0) + 4q - 2q_0\bigr) + 1 \ge 2W + 1 > 0.
+\end{align*}
+\emph{Subcase 2: $h = 2q$ (even).} Here $q \ge q_0 + 1 \ge 2$, $h - 1 = 2q - 1$, and $R \ge 2q$. Using $(s + 1)(2q - 1 - R) \ge W(2q - 1 - R)$, we obtain
+\begin{align*}
+(h - 1)(u_h + 1) - B_0
+&\ge (2q - 1)\bigl(W(R - q) + s + 1\bigr) - \bigl(W(q_0 - 1)R + (s + 1)R + W q_0 - 1\bigr) \\
+&\ge W\bigl((2q - q_0 - 1)R - 2q^2 + 3q - q_0 - 1\bigr) + 1 \\
+&\ge W\bigl((2q - q_0 - 1)(2q) - 2q^2 + 3q - q_0 - 1\bigr) + 1 \\
+&= W\bigl((2q + 1)(q - q_0) - 1\bigr) + 1 \ge 2qW + 1 > 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Deficit Bound]\label{lem:claim2}
+Under~\eqref{eq:budget-raw}, $D \le d = M - t$ holds in all cases except possibly when $W = 1$, $t = M = R \ge 2$, and $a_0 = a_1 = \dots = a_{R-1} = 2$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:transpose} and Lemma~\ref{lem:claim1}, $D = 0 \le d$ if $2 q_0 > R$, and $D = \max(0, w_{2 q_0} - u_{2 q_0})$ if $2 q_0 \le R$. Assume $2 q_0 \le R$.
+\begin{itemize}
+  \item If $d \ge W$, then $W q_0 \le d + W$, so $w_{2 q_0} - u_{2 q_0} \le (M - d) - (M - W q_0) = W q_0 - d \le W \le d$.
+  \item If $d < W$ and $2d \ge W$, then $q_0 = 1$, so $w_2 - u_2 \le (M - d) - (M - W) = W - d \le d$.
+  \item If $2d < W$ and $W \ge 2$, then $q_0 = 1$, $R \ge 2$, and $w_2 \le B_0$. Since $d \le (W - 1)/2$ and $s \le W - 1$, we have $d + s + 2 - 2W \le (1 - W)/2 < 0$, and hence
+  \begin{align*}
+  w_2 - u_2 - d &\le B_0 - (WR + s - W) - d = (d + s + 2 - 2W)R + (W - s) \\
+  &\le 2(d + s + 2 - 2W) + (W - s) = 2d + s + 4 - 3W \\
+  &\le (W - 1) + (W - 1) + 4 - 3W = 2 - W \le 0.
+  \end{align*}
+  \item Finally, if $W = 1$ and $d = 0$, then $s = 0$, $M = t = R \ge 2$, $q_0 = 1$, $u_2 = R - 1$, and $B_0 = R$. Unless $a_0 = \dots = a_{R-1} = 2$, some $a_i \ne 2$: if $a_i = 1$ then $w_2 \le t - 1 = R - 1 = u_2$, while if $a_i \ge 3$ then $w_3 \ge 1$ and $w_2 + w_3 \le B_0 = R$, again giving $w_2 \le R - 1 = u_2$. In both cases $D = 0 = d$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By Lemma~\ref{lem:mono}, it suffices to prove $b_W(T) \le B$ under uniform weight $W \ge 1$ whenever $n = 1 + \sum_{j=1}^k \ell_j \le \operatorname{cap}_W(B)$. We proceed by induction on $B \ge 1$.
+
+For $B = 1$, $\operatorname{cap}_W(1) = 1$, so $T = K_1$ and burning its single vertex takes $1$ round. Now let $B = M + 1 \ge 2$, with $R = \lfloor M/W \rfloor$ and $s = M \bmod W$.
+
+\paragraph{Case 0 ($R = 0$).} Then $M < W$ and $\operatorname{cap}_W(B) = B \ge n$. Assigning one source directly to each vertex of $T$ (padding with the center $c$ if $n < B$) burns $T$ in $B$ rounds.
+
+\paragraph{Case 1 (Peeling: some leg has $\ell_j \ge 2R + 1$).} Place the round-$1$ source (radius $R$) on leg $j$ at distance $R$ from its leaf, covering the last $2R + 1$ vertices of leg $j$. Deleting these $2R + 1$ vertices leaves a spider $T'$ of order $n - (2R + 1) \le \operatorname{cap}_W(B) - (2R + 1) = \operatorname{cap}_W(M)$, which can be burned in $M$ rounds by the induction hypothesis.
+
+\paragraph{Case 2 (All legs have $\ell_j \le 2R$).} Let the legs of length strictly greater than $R$ be $j_0, \dots, j_{t-1}$ with excess lengths $a_i = \ell_{j_i} - R \in \{1, \dots, R\}$ sorted as $a_0 \ge a_1 \ge \dots \ge a_{t-1} \ge 1$. Because $1 + t(R + 1) \le n \le \operatorname{cap}_W(B)$ and
+\[
+(M + 1)(R + 1) - (\operatorname{cap}_W(B) - 1) = (W - 1 - s) R + 1 \ge 1,
+\]
+we have $t(R + 1) < (M + 1)(R + 1)$ and hence $t \le M$. Moreover, $1 + tR + \sum_{i=0}^{t-1} a_i \le n \le \operatorname{cap}_W(M) + 2R + 1$, so~\eqref{eq:budget-raw} holds.
+
+\emph{Subcase 2a (Unique $W = 1$ boundary case: $W = 1$, $t = M = R \ge 2$, $a_0 = \dots = a_{R-1} = 2$).} Since $1 + R(R + 2) = (R + 1)^2 = \operatorname{cap}_1(R + 1)$, the spider $T$ consists of exactly $R$ legs of length $R + 2$. Place source $1$ (radius $R$) at distance $1$ from $c$ on leg $j_0$: it covers $c$, positions $1, \dots, R + 1$ on leg $j_0$ (leaving only its leaf at position $R + 2$), and positions $1, \dots, R - 1$ on every other leg $j_i$ ($1 \le i \le R - 1$, leaving three vertices $R, R + 1, R + 2$ on each). Place sources $2, \dots, R$ (radii $R - 1, \dots, 1 \ge 1$, path capacities $\ge 3$) at position $R + 1$ on legs $j_1, \dots, j_{R-1}$, and place source $R + 1$ (radius $0$) at the remaining leaf $(j_0, R + 2)$.
+
+\emph{Subcase 2b (General case).} Place source $1$ (radius $R$) at the center $c$, covering $c$ and positions $1, \dots, \min(R, \ell_j)$ on every leg. For each $i \in \{0, \dots, t - 1\}$, place source $i + 2$ (radius $r_i = \lfloor (M - 1 - i)/W \rfloor$, capacity $c_i = 2r_i + 1$) on leg $j_i$ at position $R + 1 + \min(r_i, a_i - 1)$, covering positions $R + 1, \dots, R + \min(c_i, a_i)$. The total number of remaining uncovered vertices across all legs is $D = \sum_{i=0}^{t-1}\max(0, a_i - c_i)$. By Lemma~\ref{lem:claim2}, $D \le M - t$, so placing the remaining $M - t$ unused sources (each of capacity at least $1$) directly on the $D$ uncovered vertices (padding with $c$ if $D < M - t$) covers every vertex of $T$. \qed
+
+\section{Formal Verification}
+
+The complete proof—including the exact capacity formula, the weighted-distance monotonicity lemma for arbitrary non-uniform weights $w : V(T) \to \mathbb{Z}_{>0}$, the Single-Active-Layer Lemmas~\ref{lem:claim1} and~\ref{lem:claim2}, the Young-diagram transpose identity, and the constructive induction proving Theorem~\ref{thm:main} and Corollary~\ref{cor:open-problem}—has been formally verified in pure Lean~4 core (\texttt{leanprover/lean4:v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) in \texttt{VertexWeightedSpiderBurning.lean}, relying only on standard Lean axioms. An independent zero-dependency Python~3 script (\texttt{verify.py}) additionally checks the algebraic lemmas across $313{,}950$ parameter tuples, exhaustively verifies the constructive burning algorithm on all $4{,}848$ spider-weight pairs with $n \le 18$ and $W \in \{1, 2, 3, 4\}$, and simulates the round-by-round diffusion process on $490$ extremal non-uniform vertex-weighted spiders.
+
+\begin{thebibliography}{9}
+\bibitem{BJR2016}
+A.~Bonato, J.~Janssen, and E.~Roshanbin,
+\emph{How to burn a graph},
+Internet Mathematics \textbf{12} (2016), no.~1--2, 85--100.
+
+\bibitem{BL2019}
+A.~Bonato and T.~Lidbetter,
+\emph{Bounds on the burning numbers of spiders and path-forests},
+Theoretical Computer Science \textbf{794} (2019), 12--19
+(\texttt{arXiv:1707.09968}).
+
+\bibitem{MAMR2026}
+A.~Abdoli Masinan, A.~Ataiy, H.~Mehrabiun, and M.~R.~Rahmani,
+\emph{Vertex-Weighted Graph Burning: Bounds and Algorithms},
+preprint, \texttt{arXiv:2612.02839v1} [cs.DS], December 2026.
+\end{thebibliography}
+
+\end{document}
