@@ -32,6 +32,7 @@ This repository collects self-contained resolutions of open problems across math
 | 18 | Combinatorics / Discrete Optimization | [Notik, Section 7 Conjecture (Chamber Uniqueness of Singer Golomb Rulers)](results/notik-singer-golomb-chambers/) | [arXiv:2611.22656](https://arxiv.org/abs/2611.22656) (Nov 2026) | **Proved (All Prime Powers `m` & All Planar Difference Sets)** — cutting any cyclic `(q, n, 1)` difference set at its largest gap `G` forces `g_int ≤ G - 1` and complete prefix `{1, …, G - 1} ⊆ Δ(a)`, yielding a 5-line telescoping uniqueness proof over any ordered group (`ℝ`) and a closed-form positive integer LP dual `y_r = #{t : g_t* ≥ r}` of full rank `n - 1` | [Proof](results/notik-singer-golomb-chambers/proof.md) · [Audit](results/notik-singer-golomb-chambers/audit.md) · [PDF](results/notik-singer-golomb-chambers/paper.pdf) · [Lean 4](results/notik-singer-golomb-chambers/SingerGolombChambers.lean) · [Python](results/notik-singer-golomb-chambers/verify.py) |
 | 19 | Combinatorics / Polynomials | [Byun–Poznanović, Conjecture 1.1(a)–(b) (Generalized Glasby–Paseman Sequences, `ℓ = 2`, All `a > 0`)](results/byun-poznanovic-glasby-paseman-log-concavity/) | [arXiv:2604.14639](https://arxiv.org/abs/2604.14639) (Apr 2026) | **Proved for `ℓ = 2`, All `a ∈ ℝ₊`, All `m ≥ 1` (Zero Exceptions)** — proves strict log-convexity of `D_2(r; x) = ∑ C(r,i)² x^i` via its exact Legendre 3-term recurrence and Turán identity (`r(r+1)T_r = (r²-1)(1-x)²T_{r-1} + D_{r-1}((1+x)D_r - (1-x)²D_{r-1})`), plus exact failure thresholds `ℓ ≥ 5` (denominator) and `ℓ ≥ 8` (`m = 3`) | [Proof](results/byun-poznanovic-glasby-paseman-log-concavity/proof.md) · [Audit](results/byun-poznanovic-glasby-paseman-log-concavity/audit.md) · [PDF](results/byun-poznanovic-glasby-paseman-log-concavity/paper.pdf) · [Lean 4](results/byun-poznanovic-glasby-paseman-log-concavity/GlasbyPasemanLogConcavity.lean) · [Python](results/byun-poznanovic-glasby-paseman-log-concavity/verify.py) |
 | 20 | Extremal Graph Theory / Digraphs | [Wang–Tian, Conjecture 1 (Extremal `k`-Strongly Connected Digraphs)](results/wang-tian-k-strongly-connected-digraphs/) | [arXiv:2605.01269](https://arxiv.org/abs/2605.01269) (May 2026) | **Proved for `k ≤ 6`; Strictly Improved for All `k ≥ 7`** — five-line universal bidirectional reduction `ex(n, D_k) ≤ C(n, 2) + ex(n, H_k)`, explicit semicomplete family `D(n, k)` matching Conjecture 1 whenever `k - 1` divides `n`, self-contained proofs for `k = 1, 2`, exact resolution for `k ≤ 6` via Mader, and `11/6 → 19/12` improvement for all `k ≥ 7` via Bernshteyn–Kostochka | [Proof](results/wang-tian-k-strongly-connected-digraphs/proof.md) · [Audit](results/wang-tian-k-strongly-connected-digraphs/audit.md) · [PDF](results/wang-tian-k-strongly-connected-digraphs/paper.pdf) · [Lean 4](results/wang-tian-k-strongly-connected-digraphs/WangTianStronglyConnected.lean) · [Python](results/wang-tian-k-strongly-connected-digraphs/verify.py) |
+| 21 | Partitions / Combinatorics | [Alanazi–Kalita–Mahanta–Saikia, Conjecture 10.3 (Fivefold Parity-Separated Partition Bound)](results/alanazi-parity-separated-fivefold/) | [arXiv:2611.38934](https://arxiv.org/abs/2611.38934) (Nov 2026) | **Proved Unconditionally (All Even `n = 2m ≥ 2`)** — elementary combinatorial proof of `q_eu^od(2m) > 5 q_od^eu(2m)` in Convention (A) via Remark 10.4 reduction, explicit injection `Ψ₁ : Q_od^eu(2m) ↪ P₂(m)` (disjoint `m₂`-intervals `[r²-r, r²+r-1]`), 3-copy injection `Γ : {0,1,2} × P₂(m) ↪ P(m-1)` for all `m ≥ 66` omitting `(m-17, 2, 2, 1¹²)`, and exact DP for `1 ≤ m ≤ 65` | [Proof](results/alanazi-parity-separated-fivefold/proof.md) · [Audit](results/alanazi-parity-separated-fivefold/audit.md) · [PDF](results/alanazi-parity-separated-fivefold/paper.pdf) · [Lean 4](results/alanazi-parity-separated-fivefold/AlanaziFivefoldBound.lean) · [Python](results/alanazi-parity-separated-fivefold/verify.py) |
 
 ---
 
@@ -197,6 +198,14 @@ In *Extremal Problems for the Family of `k`-Strongly Connected Digraphs* (`arXiv
   <img src="assets/wang_tian_k_strongly_connected.svg" alt="Bidirectional Reduction and Extremal Digraph Structure for Wang-Tian Conjecture 1" width="880" />
 </p>
 
+### 21. Elementary Combinatorial Proof of Alanazi–Kalita–Mahanta–Saikia Conjecture 10.3 (`arXiv:2611.38934v1`)
+
+In *Inequalities and Parity Biases involving Partitions with Parts Separated by Parity* (`arXiv:2611.38934v1`, November 28, 2026), Alanazi, Kalita, Mahanta, and Saikia study non-unitary partitions (all parts `≥ 2`) separated by parity and conjecture (Conjecture 10.3, first part) that in Convention (A), `q_eu^od(n) > 5 q_od^eu(n)` for every even `n = 2m ≥ 2`. We **prove this conjecture unconditionally for all `m ≥ 1`** by a completely elementary four-step combinatorial proof: (1) combining Theorem 1.7 and Remark 10.4 (`q_eu^od(2m) ≥ q_od^eu(2m) + p(m)`) reduces the claim to `4 q_od^eu(2m) < p(m)`; (2) an explicit injection `Ψ₁ : Q_od^eu(2m) ↪ P₂(m)` using pairwise disjoint `2`-multiplicity intervals `[r² - r, r² + r - 1]` (`r ≥ 3`) and `{3, 4, 5}` (`r = 2`) proves `q_od^eu(2m) ≤ p₂(m)` for all `m ≥ 1`; (3) a three-copy injection `Γ : {0, 1, 2} × P₂(m) ↪ P(m - 1)` for all `m ≥ 66` (11 main branches B1–B11 plus 8 small parametric families F1–F8, omitting `(m - 17, 2, 2, 1¹²)`) proves `3 p₂(m) < p(m - 1)` and hence `4 p₂(m) < p(m)`; and (4) exact dynamic programming settles `1 ≤ m ≤ 65` (with tightest ratio `6.00` at `n = 8`, growing to `62.36` at `n = 200`).
+
+<p align="center">
+  <img src="assets/alanazi_parity_separated_fivefold.svg" alt="Four-Step Combinatorial Proof of Alanazi-Kalita-Mahanta-Saikia Conjecture 10.3" width="880" />
+</p>
+
 
 ---
 
@@ -208,7 +217,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 20 self-contained results (one per conjecture)
+│   └── <slug>/                        # 21 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Elementary Combinatorial Proof of the Fivefold Parity-Separated Partition Inequality}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alanazi, Kalita, Mahanta, and Saikia (\texttt{arXiv:2611.38934v1}, November~2026) studied non-unitary partitions with parts separated by parity and conjectured (Conjecture~10.3, first part) that in Convention~(A),
+\[
+  q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n) \qquad \text{for every even } n \ge 2.
+\]
+We give a completely elementary, self-contained combinatorial proof of this conjecture for all even $n = 2m \ge 2$. Combining Theorem~1.7 and Remark~10.4 of Alanazi et~al.\ ($q_{eu}^{od}(2m) \ge q_{od}^{eu}(2m) + p(m)$) reduces the claim to $4\,q_{od}^{eu}(2m) < p(m)$. We prove this in two explicit injections: first, an explicit injection $\Psi_1 : Q_{od}^{eu,\mathrm{(A)}}(2m) \hookrightarrow P_2(m)$ into partitions of $m$ with all parts at least~$2$ (giving $q_{od}^{eu}(2m) \le p_2(m)$ for all $m \ge 1$); second, an explicit three-copy injection $\Gamma : \{0,1,2\} \times P_2(m) \hookrightarrow P(m-1)$ for all $m \ge 66$ whose image omits the witness partition $(m-17, 2, 2, 1^{12})$ (giving $3\,p_2(m) < p(m-1)$, hence $4\,p_2(m) < p(m)$). The finite range $1 \le m \le 65$ is settled by exact dynamic programming. All injections, explicit left-inverses, and arithmetic inequalities are independently verified in Python and formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction and Statement}
+
+Following Andrews~\cite{Andrews2018,Andrews2019} and Alanazi, Kalita, Mahanta, and Saikia~\cite{AKMS2026}, we consider non-unitary partitions (all parts $\ge 2$) in which even and odd parts are separated by size. In \textbf{Convention~(A)} of~\cite{AKMS2026}:
+\begin{itemize}
+  \item $Q_{eu}^{od,\mathrm{(A)}}(n)$ is the set of partitions of $n$ into parts $\ge 2$ whose even parts are unrestricted, whose odd parts are distinct and strictly larger than all even parts, and where pure-even partitions are included; its cardinality is $q_{eu}^{od}(n)$.
+  \item $Q_{od}^{eu,\mathrm{(A)}}(n)$ is the set of partitions of $n$ into parts $\ge 2$ whose odd parts are distinct ($\ge 3$), whose even parts are unrestricted and strictly larger than all odd parts, and which contain at least one odd part; its cardinality is $q_{od}^{eu}(n)$.
+\end{itemize}
+In~\cite[Conjecture~10.3]{AKMS2026}, the authors conjectured that in Convention~(A), $q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n)$ for every even $n \ge 2$ (and similarly $> 3\,q_{od}^{eu}(n)$ for odd $n \ge 13$). Our main result settles the even case unconditionally via explicit injections.
+
+\begin{theorem}\label{thm:main}
+In Convention~(A), for every integer $m \ge 1$,
+\[
+  q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m).
+\]
+\end{theorem}
+
+\section{Reduction to Two Explicit Injections}
+
+Let $P(m)$ denote the set of unrestricted partitions of $m$ ($|P(m)| = p(m)$), and let $P_2(m) \subseteq P(m)$ denote the set of partitions of $m$ with all parts $\ge 2$ ($|P_2(m)| = p_2(m) = p(m) - p(m-1)$ for $m \ge 1$). We write partitions in non-increasing order, use $x^c$ for $c$ copies of $x$, denote concatenation by $\,\|\,$, and write $m_t(\lambda)$ for the multiplicity of $t$ in $\lambda$.
+
+\begin{lemma}[Reduction via Theorem~1.7 and Remark~10.4 of~\cite{AKMS2026}]\label{lem:reduction}
+For every $m \ge 1$,
+\[
+  q_{eu}^{od}(2m) \ge q_{od}^{eu}(2m) + p(m).
+\]
+Consequently, $4\,q_{od}^{eu}(2m) < p(m)$ implies $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$. Moreover, if $q_{od}^{eu}(2m) \le p_2(m)$ and $3\,p_2(m) < p(m-1)$, then $4\,q_{od}^{eu}(2m) < p(m)$.
+\end{lemma}
+
+\begin{proof}
+The pure-even partitions of $2m$ contribute $p(m)$ to $q_{eu}^{od}(2m)$, while the staircase injection of~\cite[Theorem~1.7 and Remark~10.4]{AKMS2026} embeds $Q_{od}^{eu,\mathrm{(A)}}(2m)$ into the subset of $Q_{eu}^{od,\mathrm{(A)}}(2m)$ containing at least one odd part. Adding $4\,q_{od}^{eu}(2m) < p(m)$ gives $q_{eu}^{od}(2m) \ge q_{od}^{eu}(2m) + p(m) > 5\,q_{od}^{eu}(2m)$. For the second claim, $p(m) = p(m-1) + p_2(m) > 3\,p_2(m) + p_2(m) = 4\,p_2(m) \ge 4\,q_{od}^{eu}(2m)$.
+\end{proof}
+
+\section{Step 2: Injection $\Psi_1 : Q_{od}^{eu,\mathrm{(A)}}(2m) \hookrightarrow P_2(m)$}
+
+Every $\lambda \in Q_{od}^{eu,\mathrm{(A)}}(2m)$ has an even number $2r \ge 2$ of distinct odd parts $2a_1+1 > \dots > 2a_{2r}+1 \ge 3$ and $\ell \ge 0$ even parts $2b_1 \ge \dots \ge 2b_\ell > 2a_1 + 1$. Thus $Q_{od}^{eu,\mathrm{(A)}}(2m)$ is in bijection with pairs $(\mathbf{b}, \mathbf{a})$ satisfying
+\[
+  \mathbf{a} = (a_1 > \dots > a_{2r} \ge 1), \quad \mathbf{b} = (b_1 \ge \dots \ge b_\ell > a_1), \quad \sum_{j=1}^{\ell} b_j + \sum_{i=1}^{2r} a_i + r = m.
+\]
+
+\begin{proposition}\label{prop:psi1}
+For every $m \ge 1$, there is an explicit injection $\Psi_1 : Q_{od}^{eu,\mathrm{(A)}}(2m) \hookrightarrow P_2(m)$. Hence $q_{od}^{eu}(2m) \le p_2(m)$ for all $m \ge 1$.
+\end{proposition}
+
+\begin{proof}
+For $(\mathbf{b}, \mathbf{a})$ with $r = 1$ (so $a_1 > a_2 \ge 1$ and $\min(\mathbf{b}) \ge a_1 + 1$), define
+\[
+  \Psi_1(\mathbf{b}, (a_1, a_2)) = \mathbf{b} \,\|\, (a_1, a_2 + 1).
+\]
+This is non-increasing (as $a_1 \ge a_2 + 1$), has all parts $\ge 2$, sums to $\sum b_j + a_1 + a_2 + 1 = m$, and has $m_2 \in \{0, 1, 2\}$: specifically $m_2 = 2$ iff $(a_1, a_2) = (2, 1)$; $m_2 = 1$ iff $a_2 = 1, a_1 \ge 3$ (in which case $\lambda_{L-2} > \lambda_{L-1}$ if $L \ge 3$); and $m_2 = 0$ iff $a_2 \ge 2$ (in which case the last part has multiplicity at most $2$, since $\min(\mathbf{b}) > a_1 \ge a_2 + 1$).
+
+Now suppose $r \ge 2$. Set $d_i = a_i - (2r - i)$ for $1 \le i \le 2r$, so $d_1 \ge d_2 \ge \dots \ge d_{2r} \ge 1$ and $\sum_{i=1}^{2r} a_i + r = \sum_{i=1}^{2r} d_i + 2r^2$. Let $s = \#\{i : d_i \ge 2\} \in \{0, \dots, 2r\}$. Note that $\min(\mathbf{b}) \ge a_1 + 1 = d_1 + 2r \ge d_1 + 4$.
+\begin{enumerate}
+  \item \textbf{Case $s = 0$} ($\mathbf{a} = (2r, 2r-1, \dots, 1)$): set $\Psi_1(\mathbf{b}, \mathbf{a}) = \mathbf{b} \,\|\, ((2r)^{r+1})$. The sum is $\sum b_j + 2r(r+1) = \sum b_j + r(2r+1) + r = m$, $\min(\mathbf{b}) \ge 2r + 1 > 2r$, $m_2 = 0$, and the smallest part is even ($2r \ge 4$) with exact multiplicity $r + 1 \ge 3$.
+  \item \textbf{Case $r = 2, s = 4$} ($d_1 \ge d_2 \ge d_3 \ge d_4 \ge 2$, $\min(\mathbf{b}) \ge d_1 + 4 \ge 6$, target tail sum $d_1+d_2+d_3+d_4+8$):
+  \[
+    \Psi_1(\mathbf{b}, \mathbf{a}) = \begin{cases}
+      \mathbf{b} \,\|\, (d_1, d_2, d_3, d_4, 3, 3, 2) & \text{if } d_4 \ge 3 \quad (m_2 = 1,\text{ ends in } 3,3,2), \\
+      \mathbf{b} \,\|\, (d_1+1, d_2, d_3, 3, 3, 3) & \text{if } d_4 = 2,\, d_3 \ge 3 \quad (m_2 = 0,\text{ ends in } 3,3,3), \\
+      \mathbf{b} \,\|\, (d_1+1, d_2+1, 4, 4, 2) & \text{if } d_4 = d_3 = 2,\, d_2 \ge 3 \quad (m_2 = 1,\text{ ends in } 4,4,2), \\
+      \mathbf{b} \,\|\, (d_1+2, 5, 5, 2) & \text{if } d_4 = d_3 = d_2 = 2,\, d_1 \ge 3 \quad (m_2 = 1,\text{ ends in } 5,5,2), \\
+      \mathbf{b} \,\|\, (4, 4, 4, 4) & \text{if } d = (2,2,2,2) \quad (m_2 = 0,\text{ exact mult.\ } 4 \text{ of } 4).
+    \end{cases}
+  \]
+  Every subcase is non-increasing (as $\min(\mathbf{b}) \ge d_1 + 4$), sums to $m$, and is uniquely invertible.
+  \item \textbf{All remaining $r \ge 2, s \ge 1$} (i.e.\ $r = 2, s \in \{1,2,3\}$ or $r \ge 3, 1 \le s \le 2r$): set
+  \[
+    \Psi_1(\mathbf{b}, \mathbf{a}) = \mathbf{b} \,\|\, (d_1+1, \dots, d_s+1, 2^{r^2 + r - s}).
+  \]
+  Since $d_i = 1$ for $i > s$, the tail sum is $\sum_{i=1}^s (d_i+1) + 2(r^2+r-s) = \sum_{i=1}^{2r} d_i + 2r^2 = \sum_{i=1}^{2r} a_i + r$, and $\min(\mathbf{b}) \ge d_1 + 2r > d_1 + 1 \ge d_s + 1 \ge 3 > 2$. The multiplicity of~$2$ is $m_2 = r^2 + r - s$, which lies in $\{3, 4, 5\}$ for $r = 2$ and in $[r^2 - r,\, r^2 + r - 1]$ for $r \ge 3$. Because $r^2 + r - 1 < (r+1)^2 - (r+1)$ for all $r \ge 2$, these intervals are pairwise disjoint across all $r \ge 2$ and disjoint from $\{0, 1, 2\}$.
+\end{enumerate}
+Disjointness across all branches is immediate from $m_2$ and the tail signature:
+$m_2 \ge 3$ uniquely identifies Case~3 (and $(r, s)$ via the disjoint intervals);
+$m_2 = 2$ occurs only for $r = 1, (a_1, a_2) = (2, 1)$;
+$m_2 = 1$ separates $r = 1$ ($\lambda_{L-2} > \lambda_{L-1}$) from the three $r=2, s=4$ subcases ($\lambda_{L-2} = \lambda_{L-1} \in \{3, 4, 5\}$);
+and $m_2 = 0$ separates $r = 1$ (multiplicity of last part $\le 2$) from $r=2, s=4$ ending in $(3,3,3)$ (odd last part~$3$), from $r=2, s=4$ ending in $(4,4,4,4)$ (exact multiplicity $4$ of $4$), and from $s = 0$ (even last part $2r$ with exact multiplicity $r + 1$; at $r = 2$ this has multiplicity $3 \ne 4$). Thus $\Psi_1$ is injective.
+\end{proof}
+
+\section{Step 3: Three-Copy Injection $\Gamma : \{0,1,2\} \times P_2(m) \hookrightarrow P(m-1)$ for $m \ge 66$}
+
+Partition $P(m-1)$ into three disjoint sets by the multiplicity $k = m_1(\mu)$ of~$1$ and the largest part $> 1$:
+\begin{align*}
+  A_0(m) &= \{\mu \in P(m-1) : m_1(\mu) \le 1\}, \\
+  A_1(m) &= \{\mu \in P(m-1) : m_1(\mu) \ge 2,\; \max(\mu_{>1}) \le m_1(\mu) + 1\}, \\
+  S(m)   &= \{\mu = \nu \,\|\, (1^k) \in P(m-1) : k \ge 2,\; \nu \in P_2(m-1-k),\; \nu_1 \ge k + 2\}.
+\end{align*}
+
+\begin{proposition}\label{prop:gamma}
+For every $m \ge 66$, there is an explicit injection $\Gamma : \{0,1,2\} \times P_2(m) \hookrightarrow P(m-1)$ whose image omits $(m-17, 2, 2, 1^{12}) \in S(m)$. Consequently, $3\,p_2(m) < p(m-1)$ and $4\,p_2(m) < p(m)$ for all $m \ge 66$.
+\end{proposition}
+
+\begin{proof}
+We define $\Gamma(c, \lambda)$ for $c \in \{0, 1, 2\}$ and $\lambda = (\lambda_1 \ge \dots \ge \lambda_\ell \ge 2) \in P_2(m)$:
+\begin{itemize}
+  \item \textbf{Copy~0:} $\Gamma(0, \lambda) = (\lambda_1, \dots, \lambda_{\ell-1}, \lambda_\ell - 1)$, a bijection $P_2(m) \xrightarrow{\sim} A_0(m)$.
+  \item \textbf{Copy~1:} For $\lambda \ne (2^{m/2})$, $\Gamma(1, \lambda) = (\lambda_2, \dots, \lambda_\ell, 1^{\lambda_1 - 1})$, a bijection $P_2(m) \setminus \{(2^{m/2})\} \xrightarrow{\sim} A_1(m)$ (note $\lambda_1 \ge 3$ so $k = \lambda_1 - 1 \ge 2$ and $\max(\mu_{>1}) \le \lambda_1 = k+1$). When $m$ is even and $\lambda = (2^{m/2})$, set $\Gamma(1, (2^{m/2})) = (m-16, 2, 2, 1^{11}) \in S(m)$ (valid since $m - 16 \ge 50 \ge 13 = 11+2$).
+  \item \textbf{Copy~2:} We construct an injection $\Psi_2 : P_2(m) \hookrightarrow S(m)$ landing inside $k \ne 11, 12$ (and set $\Gamma(2, \lambda) = \nu \,\|\, (1^k)$ where $(k, \nu) = \Psi_2(\lambda)$).
+\end{itemize}
+Let $t = m_2(\lambda)$ and let $\lambda' = (\lambda_1 \ge \dots \ge \lambda_L)$ be the parts $\ge 3$ ($L = \ell - t$). Table~\ref{tab:branches} defines the 11 main branches B1--B11 of $\Psi_2$, whose output signatures $(k, m_2(\nu), \min(\nu_{>2}))$ are pairwise disjoint and each satisfies $\nu_1 \ge k + 2$ and $\sum \nu + k = m - 1$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Branch & Domain condition on $\lambda \in P_2(m)$ & $\Psi_2(\lambda) = (k, \nu)$ & Disjoint signature \\
+\midrule
+B1 & $t=0,\; \lambda_1 > \lambda_\ell$ & $(\lambda_\ell - 1,\; \lambda_{<\ell})$ & $m_2=0,\; \min(\nu) \ge k+1$ \\
+B2 & $t=2,\; \lambda_1 \ge 4$ & $(2,\; \mathrm{sort}(\lambda'_{<L} \,\|\, (\lambda'_L - 1, 2)))$ & $k=2,\; m_2 \in \{1,2\}$ \\
+B3 & $t \ge 3,\; \lambda_1 \ge 5$ & $(3,\; \lambda_{<\ell-1})$ & $k=3,\; m_2 \ge 1$ \\
+B4 & $t=1,\; \lambda'_L \ge 5,\; \lambda_1 > \lambda'_L$ & $(\lambda'_L - 1,\; \lambda'_{<L} \,\|\, (2))$ & $k \ge 4,\; m_2=1,\; \min(\nu_{>2}) \ge k+1$ \\
+B5 & $t=1,\; \lambda'_L=3,\; \lambda'_{L-1}\in\{3,4\},\; \lambda_1 \ge 6$ & $(4,\; \lambda'_{<L})$ & $k=4,\; m_2=0,\; \min(\nu)\in\{3,4\}$ \\
+B6 & $t=1,\; \lambda'_L=3,\; \lambda'_{L-1} \ge 7$ & $(5,\; \mathrm{sort}(\lambda'_{<L-1} \,\|\, (\lambda'_{L-1}-4, 3)))$ & $k=5,\; m_2=0,\; \min(\nu)=3$ \\
+B7 & $t=1,\; \lambda'_L=3,\; \lambda'_{L-1}=5,\; \lambda_1 \ge 7$ & $(5,\; \lambda'_{<L-1} \,\|\, (2,2))$ & $k=5,\; m_2=2$ \\
+B8 & $t=1,\; \lambda'_L=3,\; \lambda'_{L-1}=6,\; \lambda_1 \ge 7$ & $(5,\; \lambda'_{<L-1} \,\|\, (3,2))$ & $k=5,\; m_2=1,\; \min(\nu_{>2})=3$ \\
+B9 & $t=1,\; \lambda'_L=4,\; \lambda'_{L-1}\in\{4,5\},\; \lambda_1 \ge 7$ & $(5,\; \lambda'_{<L})$ & $k=5,\; m_2=0,\; \min(\nu)\in\{4,5\}$ \\
+B10 & $t=1,\; \lambda'_L=4,\; \lambda'_{L-1} \ge 7,\; (\lambda_1 \ge 8 \text{ or } L=2)$ & $(6,\; \mathrm{sort}(\lambda'_{<L-1} \,\|\, (\lambda'_{L-1}-4, 3)))$ & $k=6,\; m_2=0,\; \min(\nu)=3$ \\
+B11 & $t=1,\; \lambda'_L=4,\; \lambda'_{L-1}=6,\; \lambda_1 \ge 8$ & $(6,\; \lambda'_{<L-1} \,\|\, (3,2))$ & $k=6,\; m_2=1,\; \min(\nu_{>2})=3$ \\
+\bottomrule
+\end{tabular}
+\caption{Main branches B1--B11 of $\Psi_2 : P_2(m) \hookrightarrow S(m)$.}
+\label{tab:branches}
+\end{table}
+
+Every partition in $P_2(m)$ not covered by B1--B11 falls into one of eight small parametric families F1--F8, which we encode into the unused region $k \in \{7, 8, 9, 10\}$ and $m_2(\nu) \in \{2, 3, 4\}$ (completely disjoint from B1--B11, which have $k \le 6$ or $m_2 \le 1$):
+\begin{itemize}
+  \item \textbf{Single-parameter encoding} $\mathrm{enc}_1(m, k, u) = (k,\, (p_1, u+3, 2, 2, 2, 2))$ with $m_2 = 4$ and $p_1 = m - k - u - 12$:
+  \begin{itemize}
+    \item F1 ($t=0$, $(a^c)$ with $a \ge 3, c \ge 1$) and F2 ($(3^a, 2^2)$): $k = 7$, $u = c \le m/3$ for F1 and $u = 0$ for F2;
+    \item F4 ($t=1$, $(a^c, 2)$ with $a \ge 5, c \ge 1$): $k = 8$, $u = c \le (m-2)/5$;
+    \item F7 ($t=1$, $(6^a, 5^b, 3, 2)$ with $b \ge 1$ or $(6^a, 3, 2)$): $k = 9$, $u = a \le (m-5)/6$;
+    \item F8 ($t=1$, $(7^a, 6^b, 4, 2)$ with $b \ge 1$ or $(7^a, 4, 2)$): $k = 10$, $u = a \le (m-6)/7$.
+  \end{itemize}
+  \item \textbf{Two-parameter encoding} $\mathrm{enc}_2(m, k, u, v)$ with $m_2 \in \{2, 3\}$: if $u \ge v$, set $(k,\, (m-k-u-v-11,\, u+3, v+3, 2, 2))$ ($m_2 = 2$); if $u < v$, set $(k,\, (m-k-u-v-13,\, v+3, u+3, 2, 2, 2))$ ($m_2 = 3$):
+  \begin{itemize}
+    \item F3 ($t \ge 3$, $(4^a, 3^b, 2^t)$ with $4a+3b \le m-6$): $k = 7$, $(u, v) = (a, b)$;
+    \item F5 ($t = 1$, $(5^a, 4^b, 3^c, 2)$ with $c \ge 1, 5a+4b \le m-5$): $k = 8$, $(u, v) = (a, b)$;
+    \item F6 ($t = 1$, $(6^a, 5^b, 4^c, 2)$ with $c \ge 1, 6a+5b \le m-6$): $k = 9$, $(u, v) = (a, b)$.
+  \end{itemize}
+\end{itemize}
+For every family above, $m \ge 66$ implies both $p_1 \ge \max(u, v) + 3$ and $p_1 \ge k + 2$; the tightest bound is F1, where $2c + 7 + 15 \le \frac{2}{3}m + 22 \le m \iff m \ge 66$. Because every branch has a unique signature and an explicit left-inverse, $\Gamma$ is injective. Finally, $(m-17, 2, 2, 1^{12}) \in S(m)$ has $k = 12$ and $m_2 = 2$, which lies outside every branch of $\Gamma$, proving $3\,p_2(m) < p(m-1)$.
+\end{proof}
+
+\section{Step 4: Finite Range $1 \le m \le 65$ and Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $m \ge 66$, Propositions~\ref{prop:psi1} and~\ref{prop:gamma} combined with Lemma~\ref{lem:reduction} give $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$. For $1 \le m \le 65$, exact dynamic programming verifies $4\,q_{od}^{eu}(2m) < p(m)$ (and directly $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$) for every $m$ in this range; representative values are shown in Table~\ref{tab:values}. Applying Lemma~\ref{lem:reduction} completes the proof for all $m \ge 1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $n=2m$ & $q_{od}^{eu}(2m)$ & $p_2(m)$ & $p(m)$ & $q_{eu}^{od}(2m)$ & $q_{eu}^{od}(2m)/q_{od}^{eu}(2m)$ \\
+\midrule
+4 & 8 & 1 & 2 & 5 & 6 & 6.00 \\
+6 & 12 & 2 & 4 & 11 & 15 & 7.50 \\
+10 & 20 & 8 & 12 & 42 & 63 & 7.88 \\
+20 & 40 & 90 & 137 & 627 & 1{,}069 & 11.88 \\
+40 & 80 & 3{,}450 & 6{,}153 & 37{,}338 & 72{,}347 & 20.97 \\
+65 & 130 & 118{,}005 & 270{,}928 & 2{,}012{,}558 & 4{,}261{,}054 & 36.11 \\
+66 & 132 & 134{,}157 & 310{,}962 & 2{,}323{,}520 & 4{,}933{,}286 & 36.77 \\
+100 & 200 & 7{,}007{,}365 & 21{,}339{,}417 & 190{,}569{,}292 & 436{,}949{,}976 & 62.36 \\
+\bottomrule
+\end{tabular}
+\caption{Exact values of $q_{od}^{eu}(2m)$, $p_2(m)$, $p(m)$, and $q_{eu}^{od}(2m)$ in Convention~(A).}
+\label{tab:values}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Andrews2018}
+G.~E. Andrews, \emph{Integer partitions with even parts below odd parts and the mock theta functions}, Ann.\ Comb.\ \textbf{22} (2018), 433--445.
+
+\bibitem{Andrews2019}
+G.~E. Andrews, \emph{Partitions with parts separated by parity}, Ann.\ Comb.\ \textbf{23} (2019), 241--248.
+
+\bibitem{AKMS2026}
+A.~M. Alanazi, G.~Kalita, P.~J. Mahanta, and M.~P. Saikia, \emph{Inequalities and Parity Biases involving Partitions with Parts Separated by Parity}, \texttt{arXiv:2611.38934v1}, November 2026.
+\end{thebibliography}
+
+\end{document}
