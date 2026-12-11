@@ -7,7 +7,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Log-Concavity Failure for Pure $O$-Sequences in Every Codimension $r \ge 3$}
+\title{Log-Concavity Failure for Pure $O$-Sequences in Every Codimension $r \ge 4$}
 \author{Rajath Gadagkar}
 \date{December 2026}
 
@@ -15,7 +15,7 @@
 \maketitle
 
 \begin{abstract}
-We resolve Question 9(2) and Question 9(3) of Fabrizio Zanello (J. Commut. Algebra 16 (2024), 245–256; arXiv:2210.09447v2) on the log-concavity of Stanley's pure $O$-sequences. First, for every codimension $r \ge 4$ and every Cohen–Macaulay type $t \ge 2$, we construct a single unified infinite family of non-log-concave pure $O$-sequences, establishing the exact threshold $t_0(r) = 2$ with zero gaps. Second, for codimension $r = 3$ and every type $t \ge 4$, we construct a balanced three-corner simplex-union family of non-log-concave pure $O$-sequences, eliminating all gaps for $t \ge 4$. Together with known results for $r \le 2$ and $t = 1$, this settles the log-concavity classification of pure $O$-sequences across all $(r,t) \in \mathbb{N}^2$ except the two finite pairs $(3,2)$ and $(3,3)$. All combinatorial, disjointness, and inequality proofs are formally verified in pure Lean 4 core.
+We study Question 9(2) and Question 9(3) of Fabrizio Zanello (J. Commut. Algebra 16 (2024), 245--256; arXiv:2210.09447v2) on the log-concavity of Stanley's pure $O$-sequences. Our main new contribution (Theorem 2) constructs a single unified infinite family of non-log-concave pure $O$-sequences for every codimension $r \ge 4$ and every Cohen--Macaulay type $t \ge 2$, extending Zanello's Theorem 8(2) from $2 \le t \le r + 1$ to all $t \ge 2$ and establishing the exact threshold $t_0(r) = 2$ with zero gaps for every $r \ge 4$. For codimension $r = 3$, non-log-concave pure $O$-sequences for $t \ge 5$ were already established by Tsoukalas et al. (arXiv:2605.22763, May 2026) and $t = 4$ by Zanello; we also record an alternative balanced three-corner simplex-union construction for all $t \ge 4$ (Theorem 3, giving $t_0(3) \le 4$). Combined with Tsoukalas et al. for $(3,2)$ (log-concave) and the $(3,3)$ non-log-concave example of Stirner (December 2026), this yields $t_0(3) = 3$ with no gaps. In PureOSequenceLogConcavity.lean (pure Lean 4 core, zero Mathlib), we formally verify the sufficiency direction of Lemma 1, the exponent-level disjointness and union lemmas, the count $T_{d+9} - 20$, the generator count for $t \ge 6$, and the inequalities $a_4(r,d) > T_K$ and $a_3(t) > T_{d+2}$; the passage from the generators to the $h$-vector is proved by hand and checked by direct divisor enumeration in verify.py for $r = 3$, $4 \le t \le 14$ and for $(r,t) \in \{(4,2),\dots,(4,7),(5,2),\dots,(5,5),(6,2),(6,3)\}$.
 \end{abstract}
 
 \section{Introduction}
@@ -24,8 +24,12 @@ A finite integer sequence $h = (1, h_1 = r, h_2, \dots, h_e = t)$ is a \emph{pur
 In~\cite{Zan24}, Zanello proved that pure $O$-sequences are always log-concave for $t = 1$ in any codimension~$r$ (Proposition~7), and exhibited non-log-concave pure $O$-sequences for $(r,t) = (3,4)$ and for $r \ge 4$ with $2 \le t \le r+1$ (Theorem~8). He posed Question~9(2)--(3):
 \begin{enumerate}
   \item[(2)] For any given $r \ge 3$, does log-concavity for pure $O$-sequences fail in type~$t$ for all $t$ large enough?
-  \item[(3)] What is the smallest $t_0 = t_0(r)$ such that log-concavity fails for pure $O$-sequences of codimension $r \ge 3$ and any type $t \ge t_0$, and do any gaps occur?
+  \item[(3)] Assuming a positive answer to~(2), what is the smallest $t_0 = t_0(r)$ such that log-concavity fails for pure $O$-sequences of codimension $r \ge 3$ and any type $t \ge t_0$, and do any gaps occur?
 \end{enumerate}
+
+In May 2026, Tsoukalas et al.~\cite{Tso26} (and accompanying Lean formalizations in~\cite{APN26}) settled two codimension-$3$ regimes: every pure $O$-sequence of codimension~$3$ and type~$2$ is log-concave (theorem~\texttt{P5}), while non-log-concave pure $O$-sequences of codimension~$3$ exist for every type $t \ge 5$ (theorem~\texttt{P7}, using the degree-$3t$ generators $x^t y^t z^t$ and $x^{3t-i} y^i$ for $0 \le i \le t-2$, which have $(h_{3t-2}, h_{3t-1}, h_{3t}) = (t+5, t+2, t)$). Because that construction uses only three variables ($h_1 = 3$), it does not address codimension $r \ge 4$.
+
+The main new contribution of this note is Theorem~\ref{thm:r4}, which extends Zanello's Theorem~8(2) from $2 \le t \le r + 1$ to all $t \ge 2$ in every codimension $r \ge 4$, answering Question~9(2) and Question~9(3) for every $r \ge 4$ with $t_0(r) = 2$ and zero gaps. In Section~3, we also give an alternative balanced three-corner simplex-union construction for $r = 3$ and $t \ge 4$ (Theorem~\ref{thm:r3}), and in Remark~\ref{rem:classification} we summarize the complete classification together with~\cite{Tso26} and the $(3,3)$ example of Stirner~\cite{Sti26}.
 
 Write $T_n = \binom{n+1}{2} = n(n+1)/2$. We use Zanello's elementary criterion (Lemma~3 of~\cite{Zan24}):
 \begin{lemma}\label{lem:z3}
@@ -42,6 +46,8 @@ For every codimension $r \ge 4$ and every type $t \ge 2$, let $d = t - 2 \ge 0$,
 \]
 generate a pure $O$-sequence of codimension~$r$ and type~$t$ that fails log-concavity strictly at degree $e - (K - 1)$. Consequently, $t_0(r) = 2$ with zero gaps for every $r \ge 4$.
 \end{theorem}
+
+For $d = 0$ ($t = 2$), the generators $F = x_1^{r+10} x_2^{r+10} x_3^{e - 2r - 20}$ and $G_0 = x_1^{e - r - 8} x_2^4 x_3^4 x_4^4 x_5 \cdots x_r$ coincide exactly with Zanello's type-$2$ generators from Theorem~8(2) of~\cite{Zan24}; Theorem~\ref{thm:r4} extends this construction to all $t \ge 2$ via the family $\{G_j\}_{j=0}^d$.
 
 \begin{proof}
 Every variable $x_1,\dots,x_r$ divides $G_0$, so $h_1 = r$. Since $e - d - r - 8 = 2K + 2 > K$, the $t = d + 2$ generators are distinct of degree~$e$.
@@ -63,14 +69,16 @@ in degrees $e-K$, $e-(K-1)$, and $e-(K-2)$. Writing $s = r - 4 \ge 0$,
 for every $s \ge 0$ and $d \ge 0$ (by immediate induction on~$s$). Lemma~\ref{lem:z3} yields $h_{e-(K-1)}^2 < h_{e-K} h_{e-(K-2)}$.
 \end{proof}
 
-\section{Balanced Three-Corner Construction for $r = 3$ and Every $t \ge 4$}
+\section{Alternative Three-Corner Construction for $r = 3$ and $t \ge 4$}
+
+While non-log-concave pure $O$-sequences of codimension~$3$ were already established for $t = 4$ in~\cite{Zan24} and for all $t \ge 5$ in~\cite{Tso26,APN26}, we record an alternative balanced three-corner simplex-union construction that uses a constant plateau across three consecutive degrees.
 
 \begin{theorem}\label{thm:r3}
-For every type $t \ge 4$, there exists an infinite family of non-log-concave pure $O$-sequences of codimension~$3$ and type~$t$.
+For every type $t \ge 4$, there exists an infinite family of non-log-concave pure $O$-sequences of codimension~$3$ and type~$t$ (hence $t_0(3) \le 4$).
 \end{theorem}
 
 \begin{proof}
-For $t = 4$ we take Zanello's $\{x^4y^4z^{e-8}, x^{e-2}yz, xy^{e-2}z, xyz^{e-2}\}$ ($e \ge 14$, plateau $a = 12 > 10 = T_4$). For $t = 5$ we take $\{x^4y^4z^{e-8}, x^{e-2}yz, xy^{e-2}z, xz^{e-1}, yz^{e-1}\}$ ($e \ge 14$), giving $(h_{e-4}, h_{e-3}, h_{e-2}) = (26, 21, 17)$ with $a = 4 + 4 + 3 = 11 > 10 = T_4$.
+For $t = 4$ we take Zanello's $\{x^4y^4z^{e-8}, x^{e-2}yz, xy^{e-2}z, xyz^{e-2}\}$ ($e \ge 14$, plateau $a = 12 > 10 = T_4$). For $t = 5$ we take $\{x^4y^4z^{e-8}, x^{e-2}yz, xy^{e-2}z, xz^{e-1}, yz^{e-1}\}$ ($e \ge 14$); in degrees $e - k$ ($k \in \{2,3,4\}$), the blocks generated by $x^{e-2}yz$ and $xy^{e-2}z$ each contribute $4$ divisors, while the blocks generated by $xz^{e-1}$ and $yz^{e-1}$ each have $2$ divisors and share the common divisor $z^{e-k}$, so their union contributes $3$ rather than $4$. Together this gives the constant plateau $a = 4 + 4 + 3 = 11 > 10 = T_4$ and $(h_{e-4}, h_{e-3}, h_{e-2}) = (26, 21, 17)$.
 
 For $t \ge 6$, set $d_1 = \lfloor (t-4)/3 \rfloor$, $d_2 = \lfloor (t-3)/3 \rfloor$, $d_3 = \lfloor (t-2)/3 \rfloor$, $d = d_3 \ge 1$, and $e = 4d + 10$. Define the $t = 1 + (d_1+1)+(d_2+1)+(d_3+1)$ degree-$e$ monomials:
 \[
@@ -82,9 +90,12 @@ For $t \ge 6$, set $d_1 = \lfloor (t-4)/3 \rfloor$, $d_2 = \lfloor (t-3)/3 \rflo
 In degrees $e - k$ ($k \in \{d, d+1, d+2\}$), divisors of $F$ satisfy $a_1, a_2 \le d+2$ and $a_3 \le 2d+6$, whereas divisors of $\mathcal{G}_1, \mathcal{G}_2, \mathcal{G}_3$ are characterized by $a_2+a_3 \le d_1$ (forcing $a_1 \ge 2d+8$), $a_1+a_3 \le d_2$ (forcing $a_2 \ge 2d+8$), and $a_1+a_2 \le d_3$ (forcing $a_3 \ge 2d+8$). Hence all four blocks are pairwise disjoint and add the exact constant plateau $a_3(t) = T_{d_1+1} + T_{d_2+1} + T_{d_3+1}$ to $T_{d+3}, T_{d+2}, T_{d+1}$. For $t \in \{6,7\}$, $a_3(6) = 7 > 6 = T_3$ and $a_3(7) = 9 > 6$; for $t \ge 8$, $d \ge 2$ and $d_1, d_2 \ge d-1$, giving $2a_3(t) - 2T_{d+2} \ge 2d^2 - 4 > 0$. Lemma~\ref{lem:z3} completes the proof.
 \end{proof}
 
-\begin{remark}
-Combined with~\cite{Zan24}, log-concavity for pure $O$-sequences is now classified for every pair $(r,t) \in \mathbb{N}^2$ except the two finite codimension-$3$ cases $(3,2)$ and $(3,3)$.
+\begin{remark}\label{rem:classification}
+For $r = 3$, Theorem~\ref{thm:r3} alone gives $t_0(3) \le 4$. Combining this with Tsoukalas et al.~\cite{Tso26} (all $(3,2)$ pure $O$-sequences are log-concave) and the $(3,3)$ non-log-concave family posted by Stirner~\cite{Sti26} (for $e \ge 34$, the three monomials $x^{e-8}y^4z^4$, $x^{e-13}y^7z^6$, $x^{e-24}y^{12}z^{12}$ yield $(h_{e-10}, h_{e-9}, h_{e-8}) = (122, 111, 101)$ with $111^2 = 12321 < 12322 = 122 \cdot 101$) completes the classification across all $(r,t) \in \mathbb{N}^2$: $t_0(3) = 3$ with no gaps, and by Theorem~\ref{thm:r4}, $t_0(r) = 2$ with no gaps for every $r \ge 4$.
 \end{remark}
+
+\section{Verification Scope}
+The accompanying pure Lean~4 core file \texttt{PureOSequenceLogConcavity.lean} (zero Mathlib, zero \texttt{sorry}, standard axioms only) formally verifies the sufficiency direction of Lemma~\ref{lem:z3} ($a > T_{k+1} \implies (T_{k+1}+a)^2 < (T_{k+2}+a)(T_k+a)$), the exponent-level disjointness and union lemmas, the count $T_{d+9} - 20$, the generator count for $t \ge 6$, and the plateau inequalities $a_4(r,d) > T_K$ and $a_3(t) > T_{d+2}$. The passage from the monomial generators to the $h$-vector divisor counts is proved by hand in Sections~2--3, and independently cross-checked by direct divisor enumeration in \texttt{verify.py} for $r = 3$, $4 \le t \le 14$, and for $(r,t) \in \{(4,2),\dots,(4,7),(5,2),\dots,(5,5),(6,2),(6,3)\}$.
 
 \begin{thebibliography}{9}
 \bibitem{Sta77}
@@ -92,6 +103,15 @@ R.~P.~Stanley, \emph{Cohen--Macaulay complexes}, in Higher Combinatorics, M.~Aig
 
 \bibitem{Zan24}
 F.~Zanello, \emph{Log-concavity of level Hilbert functions and pure $O$-sequences}, J.\ Commut.\ Algebra \textbf{16} (2024), no.~2, 245--256; arXiv:2210.09447v2.
+
+\bibitem{Tso26}
+G.~Tsoukalas et al., \emph{AlphaProof Nexus results on Hilbert functions of pure $O$-sequences}, arXiv:2605.22763v1, May 2026.
+
+\bibitem{APN26}
+Google DeepMind, \texttt{google-deepmind/alphaproof-nexus-results}, \texttt{APNOutputs/AICollaborator/AlgebraicGeometry/hilbert\_functions\_5.lean} and \texttt{hilbert\_functions\_7.lean}, May 2026.
+
+\bibitem{Sti26}
+E.~Stirner, \texttt{github.com/estirner/pure-o-sequence-log-concavity}, December~7, 2026.
 \end{thebibliography}
 
 \end{document}

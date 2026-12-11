@@ -8,7 +8,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 
-\title{A Period-8 Counterexample to Suvagiya's Spectral Radius Conjecture for Signed Circulants $C_n(1, 2)$}
+\title{An Integer Fej\'er--Riesz Certificate and Exact Spectral Analysis for the Period-8 Signed Circulant $C_{8m}(1, 2)$}
 \author{Rajath Gadagkar}
 \date{December 2026}
 
@@ -16,24 +16,26 @@
 \maketitle
 
 \begin{abstract}
-In ``Signed circulants at the Ramanujan bound'' (arXiv:2607.18334v1), Vaibhav Suvagiya classified the four switching classes of signed circulant graphs $C_n(1,2)$ (even $n \ge 10$) in which every quadrilateral is unbalanced, showed that the two twisted classes attain spectral radius $\rho_-(n) = 2\sqrt{\cos^2(\pi/n)+\cos^2(2\pi/n)} < 2\sqrt{2}$, verified by exhaustive search for $n \in \{8, 10, 12, 14, 16, 18\}$ that $\rho_-(n)$ is the global minimum, and conjectured that $\rho_-(n)$ is the global minimum over all signings of $C_n(1,2)$ for all even $n$. We disprove this conjecture for all $n = 8m \ge 32$ using an explicit anti-periodic period-8 signing $\sigma^*$ whose step-1 edges are $+1$ and whose step-2 edges repeat $(+1,+1,-1,+1,-1,-1,+1,-1)$. We compute its exact $8 \times 8$ Bloch characteristic polynomial, proving $\rho(A_{\sigma_{8m}^*}) = \sqrt{4+\sqrt{10+2\sqrt{5}}} \approx 2.793604 < 2.794518 \approx \rho_-(32) \le \rho_-(8m)$ with constant asymptotic gap $2\sqrt{2}-\sqrt{4+\sqrt{10+2\sqrt{5}}} \approx 0.034823$. Notably, 25\% of the quadrilaterals in $\sigma^*$ are balanced (4th moment per vertex $24 > 20$), showing that minimal spectral radius does not minimize 4-cycle frustration. We also give an exact integer Fejér–Riesz sum-of-squares certificate formally verified in pure Lean 4 core without Mathlib.
+In the withdrawn preprint arXiv:2607.18334v1 (July 2026, merged into arXiv:2607.17343), Vaibhav Suvagiya studied signed circulant graphs $C_n(1,2)$ in which every quadrilateral is unbalanced, showed that the twisted classes attain spectral radius $\rho_-(n) = 2\sqrt{\cos^2(\pi/n)+\cos^2(2\pi/n)} < 2\sqrt{2}$, and conjectured that $\rho_-(n)$ is the global minimum for all even $n$. In arXiv:2607.17343v2 (September 2026, Theorem 26), Suvagiya refuted that conjecture for all $n = 8m \ge 32$ using the period-8 signing $\sigma_{8m}^*$ (step-1 edges $+1$, step-2 pattern $(+1,+1,-1,+1,-1,-1,+1,-1)$) and its $8 \times 8$ Bloch polynomial $P(y,c)$, and in arXiv:2607.17343v3 (December 2026, Theorem 28) introduced the antiperiodic twisted variant $\sigma_{8m}^-$ with strictly smaller spectral radius. Here we present an independent rederivation of Suvagiya's Theorem 26 together with three new contributions: (1) the explicit closed-form spectral radius $\rho(A_{\sigma_{8m}^*}) = \sqrt{4+\sqrt{10+2\sqrt{5}}} \approx 2.793604$ (asymptotic gap $2\sqrt{2}-\sqrt{4+\sqrt{10+2\sqrt{5}}} \approx 0.034823$); (2) the exact quadrilateral-flux and fourth-moment count ($25\%$ balanced quadrilaterals, fourth moment per vertex $24 > 20$), showing that for $n = 8m \ge 32$ no global spectral-radius minimizer lies in the family of signings where every quadrilateral is unbalanced; and (3) an elementary, real-analysis-free integer Fejér--Riesz sum-of-squares certificate ($1000\|A_{\sigma_{8m}^*} x\|^2 \le 7809\|x\|^2$) verified in pure Lean 4 core (SignedCirculantCounterexample.lean) for integer periodic vectors, with the analytic steps proved by hand.
 \end{abstract}
 
 \section{Introduction}
 
 Let $C_n(1,2)$ be the 4-regular circulant graph on $\mathbb{Z}/n\mathbb{Z}$ with step-1 edges $\{i,i+1\}$ and step-2 edges $\{i,i+2\}$. For a signing $\sigma: E(C_n(1,2)) \to \{\pm 1\}$, let $A_\sigma$ be its signed adjacency matrix and $\rho(A_\sigma) = \max\{|\lambda| : \lambda \in \operatorname{spec}(A_\sigma)\}$ its spectral radius.
 
-In \cite{Suvagiya2026}, Suvagiya analyzed the $\mathbb{F}_2$ parity system requiring every quadrilateral $Q_i = (i,i+1,i+3,i+2)$ to be unbalanced ($\sigma(Q_i) = -1$). For even $n \ge 10$, this system yields four switching classes, the two twisted classes achieving
+In the July 2026 preprint~\cite{Suvagiya2026w} (withdrawn on September~22, 2026 and merged into~\cite{Suvagiya2026v2}), Suvagiya analyzed the $\mathbb{F}_2$ parity system requiring every quadrilateral $Q_i = (i,i+1,i+3,i+2)$ to be unbalanced ($\sigma(Q_i) = -1$). For even $n \ge 10$, this system yields four switching classes, the two twisted classes achieving
 \[
 \rho_-(n) = 2\sqrt{\cos^2(\pi/n) + \cos^2(2\pi/n)} \;\longrightarrow\; 2\sqrt{2} \approx 2.82842712.
 \]
-After verifying by exhaustive enumeration of all $2^{n+1}$ switching classes for $n \in \{8,10,12,14,16,18\}$ that $\rho_-(n)$ is the global minimum, Suvagiya conjectured that $\rho(A_\sigma) \ge \rho_-(n)$ holds for every signing $\sigma$ of $C_n(1,2)$ and every even $n$, interpreting the lower bound as a flux-minimization principle in the spirit of Lieb's flux-phase theorem.
+After verifying by exhaustive enumeration for $n \in \{8,10,12,14,16,18\}$ that $\rho_-(n)$ is the global minimum,~\cite{Suvagiya2026w} conjectured that $\rho(A_\sigma) \ge \rho_-(n)$ for every signing $\sigma$ of $C_n(1,2)$ and every even $n$.
 
-We refute this conjecture for all $n = 8m \ge 32$ via a single periodic signing $\sigma^*$ whose spectral radius lies strictly below $2\sqrt{2}$ by a fixed positive constant.
+In Section~12.2, Theorem~26 of~\cite{Suvagiya2026v2} (September~22, 2026), Suvagiya himself refuted this conjecture for all $n = 8m \ge 32$ via the period-8 signing $\sigma_{8m}^*$ below, computing its Bloch characteristic polynomial $P(y,c)$, proving monotonicity in $c$, and establishing $\rho(A_{\sigma_{8m}^*}) < \rho_-(32) \le \rho_-(8m)$. In Theorem~28 of~\cite{Suvagiya2026v3} (December~1, 2026), Suvagiya further constructed an antiperiodic (twisted) variant $\sigma_{8m}^-$ with strictly smaller spectral radius below $r_* = \rho(A_{\sigma_{8m}^*})$.
 
-\section{The Period-8 Counterexample and Exact Bloch Spectrum}
+In this note we give a self-contained rederivation of Theorem~26 of~\cite{Suvagiya2026v2} and contribute: (i) the closed-form nested-radical evaluation $r_* = \sqrt{4 + \sqrt{10 + 2\sqrt{5}}}$; (ii) the exact quadrilateral-flux and fourth-moment count ($25\%$ balanced quadrilaterals, fourth moment $24 > 20$); and (iii) an exact integer Fej\'er--Riesz + Gershgorin sum-of-squares certificate proving $1000\|A_{\sigma_{8m}^*} x\|^2 \le 7809\|x\|^2$ for all $m \ge 1$ and all integer $8m$-periodic vectors $x$, formally verified in pure Lean~4 core.
 
-For every $m \ge 1$ and $n = 8m$, define $\sigma_{8m}^*$ on $C_{8m}(1,2)$ by setting $\sigma_{8m}^*(\{i,i+1\}) = +1$ for all $i$ and $\sigma_{8m}^*(\{i,i+2\}) = s_{i \bmod 8}$, where
+\section{The Period-8 Signing, Exact Bloch Spectrum, and Flux Count}
+
+Following Suvagiya~\cite[Theorem~26]{Suvagiya2026v2}, for every $m \ge 1$ and $n = 8m$, define $\sigma_{8m}^*$ on $C_{8m}(1,2)$ by setting $\sigma_{8m}^*(\{i,i+1\}) = +1$ for all $i$ and $\sigma_{8m}^*(\{i,i+2\}) = s_{i \bmod 8}$, where
 \[
 (s_0,s_1,s_2,s_3,s_4,s_5,s_6,s_7) = (+1,+1,-1,+1,-1,-1,+1,-1).
 \]
@@ -43,9 +45,9 @@ Observe that $s_{i+4} = -s_i$, and the quadrilateral fluxes $\sigma_{8m}^*(Q_i) 
 \]
 whereas every quadrilateral-unbalanced signing has 4th moment $20$.
 
-By translation invariance of period $8$, discrete Fourier transformation across the $m$ blocks of length $8$ unitarily block-diagonalizes $A_{\sigma_{8m}^*}$ into $m$ Hermitian $8 \times 8$ Bloch matrices $H(\theta_k)$ at $\theta_k = 2\pi k/m$ ($0 \le k < m$), where $H(z) = H_0 + z H_1 + z^{-1} H_1^T$.
+We also recall the antiperiodic (twisted) variant $\sigma_{8m}^-$ of Suvagiya~\cite[Theorem~28]{Suvagiya2026v3}, obtained from $\sigma_{8m}^*$ by reversing the signs of the three edges crossing the cell boundary between blocks $m-1$ and $0$ (namely $\{8m-1, 0\}$, $\{8m-2, 0\}$, and $\{8m-1, 1\}$). Under discrete Fourier transformation across the $m$ blocks of length $8$, $A_{\sigma_{8m}^*}$ block-diagonalizes into the $8 \times 8$ Hermitian Bloch matrices $H(\theta_k)$ at periodic momenta $\theta_k = 2\pi k / m$ ($z^m = +1$), whereas $A_{\sigma_{8m}^-}$ block-diagonalizes into $H(\theta_k^-)$ at antiperiodic momenta $\theta_k^- = (2k+1)\pi / m$ ($z^m = -1$), where $H(z) = H_0 + z H_1 + z^{-1} H_1^T$.
 
-\begin{theorem}[Exact Bloch spectrum]
+\begin{theorem}[Exact Bloch spectrum; cf.~\cite{Suvagiya2026v2}, Theorem~26]
 \label{thm:bloch}
 For every $z \in \mathbb{C}^\times$ with $c = \frac{1}{2}(z + z^{-1})$ and $y = \lambda^2$,
 \[
@@ -58,7 +60,7 @@ Consequently, for every $m \ge 1$,
 \end{theorem}
 
 \begin{proof}
-Because $H(z)$ has degree $1$ in $z, z^{-1}$ and $H_1^2 = 0$, the coefficients of $\det(\lambda I_8 - H(z))$ are Laurent polynomials in $z$ of degree at most $2$ symmetric under $z \leftrightarrow z^{-1}$, hence polynomials in $c = \frac{1}{2}(z+z^{-1})$ of degree at most $2$. Direct Faddeev--LeVerrier evaluation at five distinct rational values of $z$ uniquely establishes the stated polynomial $P(y,c)$.
+Because $H(z)$ has degree $1$ in $z, z^{-1}$ and $H_1^2 = 0$, the coefficients of $\det(\lambda I_8 - H(z))$ are Laurent polynomials in $z$ of degree at most $2$ symmetric under $z \leftrightarrow z^{-1}$, hence polynomials in $c = \frac{1}{2}(z+z^{-1})$ of degree at most $2$. Direct Faddeev--LeVerrier evaluation at five distinct rational values of $z$ uniquely establishes $P(y,c)$ (which agrees identically with $P(x,s)$ of~\cite[Theorem~26]{Suvagiya2026v2} under $s = 2c$ and $y = x^2$).
 
 At $c = 1$ ($\theta = 0$),
 \[
@@ -71,13 +73,13 @@ whose largest root is $y_{\max}(1) = 4 + \sqrt{10 + 2\sqrt{5}}$. For every $y \g
 so $P(y,c) \ge P(y,1) > 0$ for all $y > y_{\max}(1)$ and $c \in [-1,1]$. Since $H(\theta)$ is Hermitian, all eigenvalues are real, whence $\rho(H(\theta)) \le \sqrt{y_{\max}(1)}$ for all $\theta \in [0,2\pi)$, with equality at $\theta_0 = 0$.
 \end{proof}
 
-\begin{theorem}[Refutation of Suvagiya's conjecture for all $n = 8m \ge 32$]
+\begin{theorem}[Comparison with $\rho_-(8m)$ for all $n = 8m \ge 32$; cf.~\cite{Suvagiya2026v2}, Theorem~26]
 \label{thm:refute}
 For every integer $m \ge 4$ ($n = 8m \ge 32$),
 \[
 \rho\bigl(A_{\sigma_{8m}^*}\bigr) = \sqrt{4 + \sqrt{10 + 2\sqrt{5}}} < \rho_-(32) \le \rho_-(8m),
 \]
-with constant asymptotic gap $\lim_{m \to \infty}(\rho_-(8m) - \rho(A_{\sigma_{8m}^*})) = 2\sqrt{2} - \sqrt{4 + \sqrt{10+2\sqrt{5}}} \approx 0.03482263$.
+with constant asymptotic gap $\lim_{m \to \infty}(\rho_-(8m) - \rho(A_{\sigma_{8m}^*})) = 2\sqrt{2} - \sqrt{4 + \sqrt{10+2\sqrt{5}}} \approx 0.03482263$. In particular, for $n = 8m \ge 32$, no global spectral-radius minimizer lies in the family of signings where every quadrilateral is unbalanced.
 \end{theorem}
 
 \begin{proof}
@@ -92,7 +94,7 @@ Direct integer squaring yields $\sqrt{2} > 1.4142$, $\sqrt{2+\sqrt{2}} > 1.8477$
 \centering
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
-$n = 8m$ & $\rho_-(n)$ & $\rho(A_{\sigma_n^*})$ (untwisted) & $\rho(A_{\sigma_n^-})$ (twisted) & Gap $\rho_-(n) - \rho(A_{\sigma_n^*})$ \\
+$n = 8m$ & $\rho_-(n)$ & $\rho(A_{\sigma_n^*})$ (periodic,~\cite{Suvagiya2026v2}) & $\rho(A_{\sigma_n^-})$ (antiperiodic,~\cite{Suvagiya2026v3}) & Gap $\rho_-(n) - \rho(A_{\sigma_n^*})$ \\
 \midrule
 32 & 2.79451778 & 2.79360449 & 2.78426980 & $+0.00091329$ \\
 40 & 2.80668661 & 2.79360449 & 2.78755763 & $+0.01308212$ \\
@@ -102,23 +104,36 @@ $n = 8m$ & $\rho_-(n)$ & $\rho(A_{\sigma_n^*})$ (untwisted) & $\rho(A_{\sigma_n^
 $\infty$ & $2.82842712$ & $2.79360449$ & $2.79360449$ & $+0.03482263$ \\
 \bottomrule
 \end{tabular}
-\caption{Comparison of Suvagiya's conjectured minimum $\rho_-(n)$ with the period-8 counterexample family.}
+\caption{Comparison of $\rho_-(n)$ with the periodic signing $\sigma_n^*$~\cite[Theorem~26]{Suvagiya2026v2} and the antiperiodic twisted signing $\sigma_n^-$~\cite[Theorem~28]{Suvagiya2026v3}; values of $\rho(A_{\sigma_n^-})$ are computed as $\max_{0 \le k < m} \sqrt{y_{\max}(\cos((2k+1)\pi/m))}$ from $P(y,c) = 0$.}
 \end{table}
 
-\section{Exact Integer Fej\'er--Riesz Certificate and Lean~4 Verification}
+\section{Exact Integer Fej\'er--Riesz Certificate and Lean~4 Verification Scope}
 
-To provide a completely elementary, real-analysis-free proof suitable for pure Lean~4 core verification, we construct two explicit $8 \times 8$ integer matrices $U_0, U_1$ (denominator $D = 3000$, threshold $\alpha = 7809/1000 = 7.809 < 7.8092 < \rho_-(32)^2$) via Riccati block-Toeplitz spectral factorization of $\alpha I_8 - H(z)^2$. For every $m \ge 1$ and every $8m$-periodic vector $x$ with blocks $X_b \in \mathbb{Z}^8$,
+To provide a completely elementary, real-analysis-free upper bound suitable for pure Lean~4 core verification, we construct two explicit $8 \times 8$ integer matrices $U_0, U_1$ (denominator $D = 3000$, threshold $\alpha = 7809/1000 = 7.809 < 7.8092 < \rho_-(32)^2$) via Riccati block-Toeplitz spectral factorization of $\alpha I_8 - H(z)^2$. For every $m \ge 1$ and every $8m$-periodic vector $x$ with blocks $X_b \in \mathbb{Z}^8$,
 \[
 D^2\bigl(7809\|x\|^2 - 1000\|A_{\sigma_{8m}^*} x\|^2\bigr)
 = 1000\sum_{b=0}^{m-1}\|U_1 X_b + U_0 X_{b+1}\|_2^2 + \sum_{b=0}^{m-1}\bigl(X_b^T E_0 X_b + 2 X_b^T E_1 X_{b+1}\bigr),
 \]
-where the integer residual $(E_0, E_1)$ is symmetric ($E_0 = E_0^T$) and strictly diagonally dominant over $\mathbb{Z}$ with minimum Gershgorin margin $1{,}508{,}000 > 0$. By the periodic block Gershgorin theorem, the residual quadratic form is non-negative for every $m \ge 1$ and every $8m$-periodic $x$, proving $1000\|A_{\sigma_{8m}^*} x\|^2 \le 7809\|x\|^2$ unconditionally.
+where the integer residual $(E_0, E_1)$ is symmetric ($E_0 = E_0^T$) and strictly diagonally dominant over $\mathbb{Z}$ with minimum Gershgorin margin $1{,}508{,}000 > 0$. By the periodic block Gershgorin theorem, the residual quadratic form is non-negative for every $m \ge 1$ and every $8m$-periodic integer vector $x$, proving $1000\|A_{\sigma_{8m}^*} x\|^2 \le 7809\|x\|^2$ unconditionally over $\mathbb{Z}^{8m}$. By homogeneity and density of $\mathbb{Q}^{8m}$ in $\mathbb{R}^{8m}$, the same bound holds for all $x \in \mathbb{R}^{8m}$, hence $\rho(A_{\sigma_{8m}^*})^2 \le 7.809$.
 
-All components of this proof---including \texttt{period8\_rayleigh\_bound}, \texttt{rho\_minus\_32\_sq\_gt\_7809}, and \texttt{period8\_quadrilateral\_fluxes}---are formally verified in pure Lean~4 core (\texttt{SignedCirculantCounterexample.lean}) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean axioms.
+\paragraph{Verification scope.}
+The accompanying pure Lean~4 core file \texttt{SignedCirculantCounterexample.lean} (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only) formally verifies:
+\begin{itemize}
+  \item \texttt{period8\_rayleigh\_bound}: $1000\|A_{\sigma_{8m}^*} x\|^2 \le 7809\|x\|^2$ for all $m \ge 1$ and all $8m$-periodic integer vectors $x \in \mathbb{Z}^{8m}$;
+  \item \texttt{rho\_minus\_32\_sq\_gt\_7809}: the integer decimal squaring inequalities showing $4 + 1.9615 + 1.8477 = 7.8092 > 7.809$; and
+  \item \texttt{period8\_quadrilateral\_fluxes}: the exact 4-cycle flux pattern $(+1,-1,-1,-1,+1,-1,-1,-1)$ ($25\%$ balanced quadrilaterals).
+\end{itemize}
+Three analytic steps lie outside Lean~4 and are proved by hand in Sections~2--3: (1) the half-angle identity $\rho_-(32)^2 = 4 + 2\cos(\pi/16) + 2\cos(\pi/8)$, (2) the monotonicity of $\rho_-(8m)$ in $m \ge 4$, and (3) the passage from integer vectors to the operator norm on $\mathbb{R}^{8m}$. The independent script \texttt{verify.py} numerically cross-checks the Bloch polynomial $P(y,c)$, Table~1 eigenvalues, and Gershgorin margins.
 
-\begin{thebibliography}{1}
-\bibitem{Suvagiya2026}
-V.~Suvagiya, \emph{Signed circulants at the Ramanujan bound}, arXiv:2607.18334v1 [math.CO], July~19, 2026.
+\begin{thebibliography}{3}
+\bibitem{Suvagiya2026w}
+V.~Suvagiya, \emph{Signed circulants at the Ramanujan bound}, arXiv:2607.18334v1 [math.CO], July~19, 2026 (withdrawn September~22, 2026 and merged into arXiv:2607.17343).
+
+\bibitem{Suvagiya2026v2}
+V.~Suvagiya, \emph{Signed circulants at the Ramanujan bound}, arXiv:2607.17343v2 [math.CO], September~22, 2026.
+
+\bibitem{Suvagiya2026v3}
+V.~Suvagiya, \emph{Signed circulants at the Ramanujan bound}, arXiv:2607.17343v3 [math.CO], December~1, 2026.
 \end{thebibliography}
 
 \end{document}
