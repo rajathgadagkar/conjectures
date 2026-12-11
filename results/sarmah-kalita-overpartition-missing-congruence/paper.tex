@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{An Elementary Bijective Proof of Sarmah--Kalita Conjecture 6.12 and Modulo 32 Periodicity for Missing Integers in Overpartitions}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $d(m)$ denote the number of positive divisors of $m$, and define
+$c(N) := \sum_{k=1}^{\lfloor \sqrt{N-1} \rfloor} (-1)^k d(N - k^2)$.
+In recent work on higher $2$-adic congruences for the parity bias $\overline{\mathcal{M}}(n)$ of missing integers in overpartitions (\texttt{arXiv:2612.14686v1}), Sarmah and Kalita conjectured (Conjecture~6.12) that for every integer $n \ge 2$,
+$c(2^n) \equiv 0, 1, 2, 1 \pmod{4}$ according as $n \equiv 0, 1, 2, 3 \pmod{4}$,
+and noted that this resolves their Question~1 at $k = 3$:
+$\overline{\mathcal{M}}(2^{n+8}) \equiv \overline{\mathcal{M}}(2^n) \pmod{32}$ for all $n \ge 2$.
+We prove Conjecture~6.12 unconditionally by an elementary argument.
+Splitting $c(2^n) = s_{\mathrm{even}}(n) - s_{\mathrm{odd}}(n)$, we establish a universal exact integer identity for $S_{\mathrm{odd}}(M) = \frac{1}{2}\sum_{k \text{ odd}} d(4M - k^2)$ valid for \emph{every} $M \ge 1$ via an explicit piecewise bijection $\Phi : B_{>}(M) \xrightarrow{\sim} A(M) \sqcup B_{<}(M)$ whose second branch is a self-inverse involution.
+For $M = 2^{n-2}$, this forces $s_{\mathrm{odd}}(n) \equiv 2 \pmod{4}$ for all $n \ge 2$.
+Combining this with $d(4m) = d(m) + 2\,d(\mathrm{odd}(m))$ and two infinite-descent lemmas for $j^2 + y^2 = 2^m$ and $j^2 + 2y^2 = 2^m$ yields an exact modulo~$4$ recurrence for $s_{\mathrm{even}}(n)$, completing the proof of Conjecture~6.12 and Question~1 ($k = 3$).
+All core algebraic, descent, and bijective steps are formally verified in pure Lean~4 core (v4.36.0) without external libraries or \texttt{sorry}.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\overline{\mathcal{M}}(n)$ denote the parity bias of missing integers in overpartitions of $n$, with generating function
+\[
+  \sum_{n=0}^{\infty} \overline{\mathcal{M}}(n)\,q^n = \frac{(-3q; q)_\infty}{(-q; q)_\infty}.
+\]
+In~\cite{SarmahKalita2026}, Sarmah and Kalita derive higher $2$-adic congruences for $\overline{\mathcal{M}}(n)$ modulo $8$ and $16$, and establish the modulo $32$ expansion (Theorem~6.8, Eq.~(6.2)):
+\begin{equation}\label{eq:mod32}
+  \overline{\mathcal{M}}(n) \equiv 2a(n) + 4b(n) + 8c(n) + 16\delta(n) \pmod{32},
+\end{equation}
+where $d(m)$ is the number of positive divisors of $m$ and
+\[
+  c(N) := \sum_{k=1}^{\lfloor \sqrt{N-1} \rfloor} (-1)^k \, d(N - k^2) \qquad (N \ge 1).
+\]
+They prove $\delta(2^{n+4}) \equiv \delta(2^n) \pmod{2}$ (Theorem~6.9), verify $c(2^n) \pmod{4}$ computationally up to $n \le 30$, and pose the following conjecture and question:
+
+\begin{itemize}
+  \item \textbf{Conjecture 6.12 (\cite{SarmahKalita2026}).} For every integer $n \ge 2$,
+  \[
+    c(2^n) \equiv
+    \begin{cases}
+      0 \pmod{4} & \text{if } n \equiv 0 \pmod{4},\\
+      1 \pmod{4} & \text{if } n \equiv 1 \pmod{4},\\
+      2 \pmod{4} & \text{if } n \equiv 2 \pmod{4},\\
+      1 \pmod{4} & \text{if } n \equiv 3 \pmod{4}.
+    \end{cases}
+  \]
+  \item \textbf{Question 1 (\cite{SarmahKalita2026}, $k = 3$).} Does $\overline{\mathcal{M}}(2^{n+8}) \equiv \overline{\mathcal{M}}(2^n) \pmod{32}$ hold for all $n \ge 2$?
+\end{itemize}
+
+In this note we prove Conjecture~6.12 unconditionally for all $n \ge 2$, and deduce Question~1 for $k = 3$ as an immediate corollary.
+
+\section{Decomposition of $c(2^n)$}
+
+For $n \ge 1$, split $c(2^n) = s_{\mathrm{even}}(n) - s_{\mathrm{odd}}(n)$, where
+\[
+  s_{\mathrm{even}}(n) := \sum_{\substack{1 \le k < 2^{n/2} \\ k \text{ even}}} d(2^n - k^2),
+  \qquad
+  s_{\mathrm{odd}}(n) := \sum_{\substack{1 \le k < 2^{n/2} \\ k \text{ odd}}} d(2^n - k^2).
+\]
+Directly, $s_{\mathrm{even}}(1) = 0$, $s_{\mathrm{odd}}(1) = d(1) = 1$, $s_{\mathrm{even}}(2) = 0$, and $s_{\mathrm{odd}}(2) = d(3) = 2$.
+For $n \ge 2$, writing $k = 2j$ gives
+\[
+  s_{\mathrm{even}}(n) = \sum_{1 \le j < 2^{(n-2)/2}} d\bigl(4(2^{n-2} - j^2)\bigr).
+\]
+In $s_{\mathrm{odd}}(n)$, every odd $k$ satisfies $k^2 \equiv 1 \pmod{4}$, so $2^n - k^2 \equiv 3 \pmod{4}$ is odd and never a perfect square. Pairing each divisor $a \mid (2^n - k^2)$ with $b = (2^n - k^2)/a \ne a$ gives $s_{\mathrm{odd}}(n) = 2\,S_{\mathrm{odd}}(2^{n-2})$, where for any integer $M \ge 1$ we set
+\[
+  T_M := \bigl\{(k, a, b) \in \mathbb{Z}_{>0}^3 : k, a, b \text{ odd},\; a < b,\; k^2 + ab = 4M\bigr\},
+  \qquad
+  S_{\mathrm{odd}}(M) := |T_M|.
+\]
+
+\section{An Exact Bijective Identity for $S_{\mathrm{odd}}(M)$}
+
+\begin{theorem}[Universal Odd-Sum Identity]\label{thm:sodd}
+For every integer $M \ge 1$,
+\[
+  S_{\mathrm{odd}}(M) = \mathbf{1}_{M = s^2} \cdot s + |B_{\mathrm{eq}}(M)| + 2|B_{>}(M)|,
+\]
+where
+\[
+  |B_{\mathrm{eq}}(M)| = \#\bigl\{d \mid M : d \text{ odd},\; M/d \text{ even},\; d^2 < M\bigr\}.
+\]
+In particular, $S_{\mathrm{odd}}(M) \equiv \mathbf{1}_{M = s^2} \cdot s + |B_{\mathrm{eq}}(M)| \pmod{2}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Reduction to $(k, u, w)$ triples.}
+For $(k, a, b) \in T_M$, since $k^2 \equiv 1 \pmod{4}$ we have $ab = 4M - k^2 \equiv 3 \pmod{4}$, so $a$ and $b$ are odd of opposite residues modulo~$4$. Thus $a + b \equiv 0 \pmod{4}$ and $b - a \equiv 2 \pmod{4}$. The map $(k, a, b) \mapsto (k, u, w)$ with $u := (b - a)/2$ and $w := (b + a)/4$ is a bijection from $T_M$ onto
+\[
+  \mathrm{KUW}_M := \bigl\{(k, u, w) \in \mathbb{Z}_{>0}^3 : k, u \text{ odd},\; u < 2w,\; 4w^2 + k^2 = 4M + u^2\bigr\},
+\]
+with explicit inverse $(k, u, w) \mapsto (k, 2w - u, 2w + u)$.
+
+\emph{Step 2: Partition by $k$ vs.\ $u$.}
+Partition $\mathrm{KUW}_M$ into three disjoint subsets:
+\begin{enumerate}
+  \item $k = u$: then $w^2 = M$, so $M = s^2$ is a square, $w = s$ is unique, and $k = u \in \{1, 3, \dots, 2s-1\}$, contributing exactly $\mathbf{1}_{M = s^2} \cdot s$ triples.
+  \item $k > u$: since $k, u$ are odd, $(k-u)/2$ and $(k+u)/2$ are positive integers of opposite parity. Letting $\{e, o\} = \{(k-u)/2, (k+u)/2\}$ with $e \ge 2$ even and $o \ge 1$ odd yields a bijection onto
+  \[
+    A(M) := \bigl\{(e, o, w) \in \mathbb{Z}_{>0}^3 : e \ge 2 \text{ even},\; o \ge 1 \text{ odd},\; w^2 + eo = M,\; |e - o| < 2w\bigr\}.
+  \]
+  \item $k < u$: letting $\{e, o\} = \{(u-k)/2, (u+k)/2\}$ with $e \ge 2$ even and $o \ge 1$ odd yields a bijection onto
+  \[
+    B(M) := \bigl\{(e, o, w) \in \mathbb{Z}_{>0}^3 : e \ge 2 \text{ even},\; o \ge 1 \text{ odd},\; w^2 - eo = M,\; e + o < 2w\bigr\}.
+  \]
+\end{enumerate}
+Split $B(M) = B_{<}(M) \sqcup B_{\mathrm{eq}}(M) \sqcup B_{>}(M)$ according to $w < e$, $w = e$, and $w > e$.
+
+\emph{Step 3: Exact bijection $\Phi : B_{>}(M) \xrightarrow{\sim} A(M) \sqcup B_{<}(M)$.}
+For $(e, o, w) \in B_{>}(M)$, since $o$ is odd we have $4w \ne 4e + o$. Define $\Phi(e, o, w)$ by two branches:
+\begin{itemize}
+  \item \emph{Branch 1 ($4w > 4e + o$):} $\Phi(e, o, w) := (e,\, 2w - e - o,\, w - e)$.
+  Here $w' = w - e \ge 1$, $o' = 2w - e - o \ge 1$ is odd (as $e + o < 2w$), and
+  \[
+    (w')^2 + eo' = (w - e)^2 + e(2w - e - o) = w^2 - eo = M.
+  \]
+  Moreover $o' - e = 2(w - e) - o < 2w'$ and $e - o' = 2e + o - 2w < 2(w - e) = 2w'$ (equivalent to $4w > 4e + o$), so $\Phi(e, o, w) \in A(M)$.
+  Its two-sided inverse on $A(M)$ is $(e, o', w') \mapsto (e,\, 2w' + e - o',\, w' + e)$, which satisfies $w' + e > e$, $(w'+e)^2 - e(2w'+e-o') = (w')^2 + eo' = M$, $2w'+e-o' > 0$, $e + (2w'+e-o') < 2(w'+e)$, and $4(w'+e) > 4e + (2w'+e-o')$.
+
+  \item \emph{Branch 2 ($4w < 4e + o$):} $\Phi(e, o, w) := (e,\, 4e + o - 4w,\, 2e - w)$.
+  Since $e + o < 2w$ and $4w < 4e + o$, we have $2e + 2o < 4w < 4e + o$, so $o < 2e$ and $4w < 6e < 8e$, hence $w' = 2e - w \ge 1$ with $w' < e$. Also $o' = 4e + o - 4w \ge 1$ is odd, $e + o' = 5e + o - 4w < 4e - 2w = 2w'$ (equivalent to $e + o < 2w$), and
+  \[
+    (w')^2 - eo' = (2e - w)^2 - e(4e + o - 4w) = w^2 - eo = M.
+  \]
+  Thus $\Phi(e, o, w) \in B_{<}(M)$. The exact same formula $(e, o', w') \mapsto (e,\, 4e + o' - 4w',\, 2e - w')$ is a self-inverse bijection between $B_{>}(M) \cap \{4w < 4e + o\}$ and $B_{<}(M)$.
+\end{itemize}
+Consequently $|A(M)| + |B_{<}(M)| = |B_{>}(M)|$, which gives
+\[
+  S_{\mathrm{odd}}(M) = \mathbf{1}_{M = s^2} \cdot s + |B_{\mathrm{eq}}(M)| + 2|B_{>}(M)|.
+\]
+Finally, $(e, o, e) \in B_{\mathrm{eq}}(M)$ iff $e \ge 2$ is even, $1 \le o < e$ is odd, and $e(e - o) = M$; setting $d = e - o$ bijects $B_{\mathrm{eq}}(M)$ onto odd divisors $d \mid M$ with $M/d$ even and $d^2 < M$.
+\end{proof}
+
+\begin{corollary}\label{cor:sodd_pow2}
+For every integer $n \ge 2$, $S_{\mathrm{odd}}(2^{n-2})$ is odd and $s_{\mathrm{odd}}(n) \equiv 2 \pmod{4}$.
+\end{corollary}
+
+\begin{proof}
+At $n = 2$ ($M = 1$), $s = 1$ and $B_{\mathrm{eq}}(1) = \emptyset$, so $S_{\mathrm{odd}}(1) \equiv 1 \pmod{2}$.
+At $n \ge 3$ ($M = 2^{n-2} \ge 2$), any square root $s$ of $M$ is even, while the unique odd divisor $d = 1$ of $2^{n-2}$ gives the unique element $(2^{n-2}, 2^{n-2} - 1, 2^{n-2}) \in B_{\mathrm{eq}}(2^{n-2})$. Hence $S_{\mathrm{odd}}(2^{n-2}) \equiv 1 \pmod{2}$ and $s_{\mathrm{odd}}(n) = 2\,S_{\mathrm{odd}}(2^{n-2}) \equiv 2 \pmod{4}$.
+\end{proof}
+
+\section{Recurrence for $s_{\mathrm{even}}(n) \pmod{4}$ and Proof of Main Results}
+
+Write every positive integer $m$ as $m = 2^{\nu_2(m)}\mathrm{odd}(m)$ with $\mathrm{odd}(m)$ odd.
+
+\begin{lemma}\label{lem:div4}
+For every integer $m \ge 1$, $d(4m) = d(m) + 2\,d(\mathrm{odd}(m))$.
+Moreover, $d(\mathrm{odd}(m))$ is odd if and only if $m = y^2$ or $m = 2y^2$ for some integer $y \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Multiplicativity of $d$ gives $d(4m) - d(m) = \bigl((\nu_2(m)+3) - (\nu_2(m)+1)\bigr)d(\mathrm{odd}(m)) = 2\,d(\mathrm{odd}(m))$.
+Furthermore, $d(\mathrm{odd}(m))$ is odd iff $\mathrm{odd}(m) = s^2$ is a square, which holds iff $m = 2^{\nu_2(m)}s^2$ is a square ($\nu_2(m)$ even) or twice a square ($\nu_2(m)$ odd).
+\end{proof}
+
+\begin{lemma}[Diophantine Descent]\label{lem:descent}
+For every integer $m \ge 0$:
+\begin{enumerate}
+  \item The number of pairs $(j, y) \in \mathbb{Z}_{>0}^2$ satisfying $j^2 + y^2 = 2^m$ is $1$ if $m$ is odd (uniquely $j = y = 2^{(m-1)/2}$) and $0$ if $m$ is even.
+  \item There are no pairs $(j, y) \in \mathbb{Z}_{>0}^2$ satisfying $j^2 + 2y^2 = 2^m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Immediate for $m \in \{0, 1\}$. For $m \ge 2$, $j^2 + y^2 \equiv 0 \pmod{4}$ forces $j, y$ both even, reducing to $(j/2)^2 + (y/2)^2 = 2^{m-2}$ and concluding by induction.
+(2) Immediate for $m \in \{0, 1\}$. For $m \ge 2$, $j^2 = 2^m - 2y^2$ is even, so $j = 2j'$ and $y^2 + 2(j')^2 = 2^{m-1}$, concluding by induction.
+\end{proof}
+
+\begin{proposition}\label{prop:even_rec}
+For every integer $n \ge 3$,
+\[
+  s_{\mathrm{even}}(n) \equiv s_{\mathrm{even}}(n-2) + s_{\mathrm{odd}}(n-2) + 2\,\mathbf{1}_{n \text{ odd}} \pmod{4}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:div4},
+\[
+  s_{\mathrm{even}}(n) = \sum_{1 \le j < 2^{(n-2)/2}} d(2^{n-2} - j^2) + 2 \sum_{1 \le j < 2^{(n-2)/2}} d\bigl(\mathrm{odd}(2^{n-2} - j^2)\bigr).
+\]
+The first sum equals $s_{\mathrm{even}}(n-2) + s_{\mathrm{odd}}(n-2)$. Modulo~$4$, the second sum is $2$ times the number of $j \ge 1$ for which $2^{n-2} - j^2$ is a positive square $y^2$ or twice a positive square $2y^2$. By Lemma~\ref{lem:descent}, this count equals $\mathbf{1}_{n \text{ odd}}$.
+\end{proof}
+
+\begin{theorem}[Conjecture 6.12]\label{thm:conj612}
+For every integer $n \ge 2$,
+\[
+  c(2^n) \equiv
+  \begin{cases}
+    0 \pmod{4} & \text{if } n \equiv 0 \pmod{4},\\
+    1 \pmod{4} & \text{if } n \equiv 1 \pmod{4},\\
+    2 \pmod{4} & \text{if } n \equiv 2 \pmod{4},\\
+    1 \pmod{4} & \text{if } n \equiv 3 \pmod{4}.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+We first prove by induction on $n \ge 2$ that $s_{\mathrm{even}}(n) \equiv 2, 3, 0, 3 \pmod{4}$ for $n \equiv 0, 1, 2, 3 \pmod{4}$.
+For $n = 2$, $s_{\mathrm{even}}(2) = 0$. For $n = 3$, Proposition~\ref{prop:even_rec} gives $s_{\mathrm{even}}(3) \equiv s_{\mathrm{even}}(1) + s_{\mathrm{odd}}(1) + 2 = 0 + 1 + 2 = 3 \pmod{4}$.
+For $n \ge 4$, Corollary~\ref{cor:sodd_pow2} gives $s_{\mathrm{odd}}(n-2) \equiv 2 \pmod{4}$, so Proposition~\ref{prop:even_rec} yields
+$s_{\mathrm{even}}(n) \equiv s_{\mathrm{even}}(n-2) + 2 \pmod{4}$ for $n$ even (alternating $0 \leftrightarrow 2 \pmod{4}$) and
+$s_{\mathrm{even}}(n) \equiv s_{\mathrm{even}}(n-2) + 4 \equiv s_{\mathrm{even}}(n-2) \equiv 3 \pmod{4}$ for $n$ odd.
+Subtracting $s_{\mathrm{odd}}(n) \equiv 2 \pmod{4}$ gives $c(2^n) = s_{\mathrm{even}}(n) - s_{\mathrm{odd}}(n) \equiv 0, 1, 2, 1 \pmod{4}$.
+\end{proof}
+
+\begin{corollary}[Question 1 for $k = 3$]
+For every integer $n \ge 2$, $\overline{\mathcal{M}}(2^{n+8}) \equiv \overline{\mathcal{M}}(2^n) \pmod{32}$.
+\end{corollary}
+
+\begin{proof}
+In~\eqref{eq:mod32}, $a(2^n) = \mathbf{1}_{n \text{ even}}$ has period~$2$, $b(2^n) \pmod{8}$ has period~$8$ (by Theorems~2.3 and~6.1--6.6 of~\cite{SarmahKalita2026}), $c(2^n) \pmod{4}$ has period~$4$ by Theorem~\ref{thm:conj612}, and $\delta(2^n) \pmod{2}$ has period~$4$ by Theorem~6.9 of~\cite{SarmahKalita2026}. Hence every summand of~\eqref{eq:mod32} at $2^n$ has period dividing~$8$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{SarmahKalita2026}
+B.~K.~Sarmah and G.~Kalita,
+\emph{Higher 2-adic Congruences for the parity bias of missing integers in overpartitions},
+arXiv:2612.14686v1 [math.NT], December 2026.
+\end{thebibliography}
+
+\end{document}
