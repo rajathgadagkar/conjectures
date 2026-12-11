@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+      .subcard { fill: #0d1117; stroke: #30363d; stroke-width: 1; rx: 7; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #e6edf3; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: #8b949e; }
+      .sec-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #e6edf3; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #c9d1d9; }
+      .muted { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; fill: #8b949e; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #e6edf3; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.8px; fill: #c9d1d9; }
+      .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 700; fill: #79c0ff; }
+      .badge-green { fill: #1f3d2b; stroke: #3fb950; stroke-width: 1; rx: 5; }
+      .badge-red { fill: #3d1f23; stroke: #f85149; stroke-width: 1; rx: 5; }
+      .badge-blue { fill: #182b44; stroke: #58a6ff; stroke-width: 1; rx: 5; }
+      .badge-amber { fill: #3b2a14; stroke: #f0883e; stroke-width: 1; rx: 5; }
+      .green-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #3fb950; }
+      .red-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #f85149; }
+      .blue-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #58a6ff; }
+      .amber-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #f0883e; }
+      .purple-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #d2a8ff; }
+      .th { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #8b949e; }
+      .td { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.2px; fill: #e6edf3; }
+      .td-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.2px; fill: #8b949e; }
+      .row-hi { fill: #1c2430; }
+      .row-drop { fill: #2b1d20; }
+      .divider { stroke: #30363d; stroke-width: 1; }
+    </style>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="660" class="bg" />
+
+  <!-- Left-Aligned Header -->
+  <text x="32" y="42" class="title">Exact Least Period of G_k(q) — Andrews &amp; El Bachraoui (Remark 1)</text>
+  <text x="32" y="64" class="subtitle">arXiv:2612.08279v1 · Unconditional Closed Form via Cyclotomic Phase-Switching &amp; Finite q-Chu-Vandermonde</text>
+
+  <!-- Top Banner: Main Theorem -->
+  <rect x="32" y="84" width="896" height="92" class="card" />
+  <rect x="48" y="98" width="140" height="22" class="badge-blue" />
+  <text x="58" y="113" class="blue-txt">THEOREM 1 (ALL k ≥ 2)</text>
+  <text x="202" y="113" class="muted">G_k(q) = q S_k(q²),   (1 - x^(2k-1)) S_{k+1}(x) = (1 - x^(k-1)) S_k(x) + x^(k-1),   S_2(x) = 1/(1 - x)</text>
+  <text x="48" y="144" class="formula">P_min(G_k)  =  2 · lcm( {1} ∪ { d ≥ 3 odd : ⌊(2k - 3) / d⌋ is odd } )</text>
+  <text x="48" y="164" class="muted">Divides every positive period of G_k(q) · Formally verified in pure Lean 4 core (4,901 lines, zero Mathlib, standard axioms only)</text>
+
+  <!-- Left Panel: Cyclotomic Phase-Switching Mechanism -->
+  <rect x="32" y="194" width="444" height="436" class="card" />
+  <text x="50" y="220" class="sec-title">Cyclotomic Phase-Switching at Primitive Odd Root ζ_d</text>
+  <text x="50" y="238" class="muted">d = 2m + 1 ≥ 3 · Canonical form S_k(x) = P_k(x) / Q_k(x) in Q[x]/(Φ_d)</text>
+
+  <!-- Phase 1 Box (Even Phase) -->
+  <rect x="50" y="256" width="408" height="106" class="subcard" />
+  <rect x="64" y="268" width="182" height="22" class="badge-green" />
+  <text x="74" y="283" class="green-txt">EVEN PHASE · ⌊(2k-3)/d⌋ = 2a</text>
+  <text x="256" y="283" class="muted">k = ad + 2 + r  (0 ≤ r ≤ m - 1)</text>
+  <text x="64" y="308" class="mono">v_ζ(Q_k) = a  ≤  v_ζ(P_k)   ⇒   NO POLE at ζ</text>
+  <text x="64" y="328" class="body">At k = ad + 1 → ad + 2, factor (1 - x^(ad)) raises v_ζ(P)</text>
+  <text x="64" y="346" class="body">from a - 1 to a, clearing the previous cycle's simple pole.</text>
+
+  <!-- Down Arrow: Pole Creation -->
+  <line x1="68" y1="362" x2="68" y2="394" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red)" />
+  <text x="82" y="382" class="red-txt">k = ad+m+1 → ad+m+2: (1 - x^((2a+1)d)) creates simple pole</text>
+
+  <!-- Phase 2 Box (Odd Phase) -->
+  <rect x="50" y="400" width="408" height="118" class="subcard" />
+  <rect x="64" y="412" width="194" height="22" class="badge-red" />
+  <text x="74" y="427" class="red-txt">ODD PHASE · ⌊(2k-3)/d⌋ = 2a + 1</text>
+  <text x="268" y="427" class="muted">k = ad+m+2+s  (0 ≤ s ≤ m)</text>
+  <text x="64" y="452" class="mono">v_ζ(Q_k) = a + 1,  v_ζ(P_k) = a   ⇒   SIMPLE POLE</text>
+  <text x="64" y="472" class="body">Simple pole forces ζ^M = 1 (i.e. d | M). Leading ratio:</text>
+  <text x="64" y="491" class="mono-sm">Res_ζ(S_k) ∝ u_a · N_0(ζ) ≠ 0  (x^(k-1) Q_k drops out)</text>
+  <text x="64" y="508" class="muted">At s = m, ratio picks up ω_2(ζ), closing cycle via ω_1 ω_2 = 1.</text>
+
+  <!-- Non-vanishing Engine Box -->
+  <rect x="50" y="532" width="408" height="82" class="subcard" />
+  <text x="64" y="552" class="purple-txt">EXACT NON-VANISHING ENGINE (CHAR 0)</text>
+  <text x="64" y="572" class="mono-sm">q-Chu-Vandermonde:  N_0(ζ) = ω_1(ζ) · (-ζ^(-m))^m  ≠  0</text>
+  <text x="64" y="590" class="mono-sm">Cycle: u_0 = 1,  u_{a+1} = 1 + ((a+1)/(2a+1)) u_a &gt; 0</text>
+  <text x="64" y="606" class="muted">Values of u_a:  1,  2,  7/3,  12/5,  83/35,  146/63, ...</text>
+
+  <!-- Right Panel: Exact Least Period Table & Non-Monotonicity -->
+  <rect x="492" y="194" width="436" height="436" class="card" />
+  <text x="510" y="220" class="sec-title">P_min(G_k) vs. Andrews–El Bachraoui Bound 2 N_k</text>
+  <text x="510" y="238" class="muted">Direct power-series &amp; divisibility check (equality only at k ∈ {2,3,4,6} for k ≤ 500)</text>
+
+  <!-- Table Container -->
+  <rect x="510" y="254" width="400" height="252" class="subcard" />
+
+  <!-- Table Header -->
+  <text x="524" y="274" class="th">k</text>
+  <text x="550" y="274" class="th">2k-3</text>
+  <text x="594" y="274" class="th">Active d ≥ 3</text>
+  <text x="772" y="274" class="th" text-anchor="end">P_min</text>
+  <text x="844" y="274" class="th" text-anchor="end">2 N_k</text>
+  <text x="898" y="274" class="th" text-anchor="end">Ratio</text>
+  <line x1="510" y1="282" x2="910" y2="282" class="divider" />
+
+  <!-- Row k=2 -->
+  <text x="524" y="302" class="td">2</text>
+  <text x="556" y="302" class="td-muted">1</text>
+  <text x="594" y="302" class="td-muted">∅</text>
+  <text x="772" y="302" class="td" text-anchor="end">2</text>
+  <text x="844" y="302" class="td-muted" text-anchor="end">2</text>
+  <text x="898" y="302" class="green-txt" text-anchor="end">1</text>
+
+  <!-- Row k=3 -->
+  <text x="524" y="328" class="td">3</text>
+  <text x="556" y="328" class="td-muted">3</text>
+  <text x="594" y="328" class="td">{3}</text>
+  <text x="772" y="328" class="td" text-anchor="end">6</text>
+  <text x="844" y="328" class="td-muted" text-anchor="end">6</text>
+  <text x="898" y="328" class="green-txt" text-anchor="end">1</text>
+
+  <!-- Row k=4 -->
+  <text x="524" y="354" class="td">4</text>
+  <text x="556" y="354" class="td-muted">5</text>
+  <text x="594" y="354" class="td">{3, 5}</text>
+  <text x="772" y="354" class="td" text-anchor="end">30</text>
+  <text x="844" y="354" class="td-muted" text-anchor="end">30</text>
+  <text x="898" y="354" class="green-txt" text-anchor="end">1</text>
+
+  <!-- Row k=5 (Remark 1 highlight) -->
+  <rect x="511" y="364" width="398" height="26" class="row-hi" />
+  <text x="524" y="381" class="blue-txt">5</text>
+  <text x="556" y="381" class="td">7</text>
+  <text x="594" y="381" class="td">{5, 7} (3 off)</text>
+  <text x="772" y="381" class="blue-txt" text-anchor="end">70</text>
+  <text x="844" y="381" class="td-muted" text-anchor="end">210</text>
+  <text x="898" y="381" class="amber-txt" text-anchor="end">1/3</text>
+
+  <!-- Row k=6 -->
+  <text x="524" y="408" class="td">6</text>
+  <text x="556" y="408" class="td-muted">9</text>
+  <text x="594" y="408" class="td">{3, 5, 7, 9}</text>
+  <text x="772" y="408" class="td" text-anchor="end">630</text>
+  <text x="844" y="408" class="td-muted" text-anchor="end">630</text>
+  <text x="898" y="408" class="green-txt" text-anchor="end">1</text>
+
+  <!-- Row k=7 -->
+  <text x="524" y="434" class="td">7</text>
+  <text x="552" y="434" class="td-muted">11</text>
+  <text x="594" y="434" class="td">{3, 7, 9, 11}</text>
+  <text x="772" y="434" class="td" text-anchor="end">1,386</text>
+  <text x="844" y="434" class="td-muted" text-anchor="end">6,930</text>
+  <text x="898" y="434" class="amber-txt" text-anchor="end">1/5</text>
+
+  <!-- Row k=8 -->
+  <text x="524" y="460" class="td">8</text>
+  <text x="552" y="460" class="td-muted">13</text>
+  <text x="594" y="460" class="td">{3, 7, 9, 11, 13}</text>
+  <text x="772" y="460" class="td" text-anchor="end">18,018</text>
+  <text x="844" y="460" class="td-muted" text-anchor="end">90,090</text>
+  <text x="898" y="460" class="amber-txt" text-anchor="end">1/5</text>
+
+  <!-- Row k=9 (Non-monotonic drop) -->
+  <rect x="511" y="470" width="398" height="28" class="row-drop" />
+  <text x="524" y="489" class="red-txt">9</text>
+  <text x="552" y="489" class="td">15</text>
+  <text x="594" y="489" class="td">{3,5,9,11,13,15}</text>
+  <text x="772" y="489" class="red-txt" text-anchor="end">12,870</text>
+  <text x="844" y="489" class="td-muted" text-anchor="end">90,090</text>
+  <text x="898" y="489" class="red-txt" text-anchor="end">1/7</text>
+
+  <!-- Key Highlights below table -->
+  <rect x="510" y="520" width="400" height="94" class="subcard" />
+  <rect x="524" y="532" width="134" height="20" class="badge-amber" />
+  <text x="533" y="546" class="amber-txt">KEY CONSEQUENCES</text>
+  <text x="524" y="570" class="body">• Remark 1 (k = 5): d = 3 hits ⌊7/3⌋ = 2, dropping 210 → 70.</text>
+  <text x="524" y="588" class="body">• Non-monotonic: at k = 9, d = 7 clears, so 12,870 &lt; 18,018.</text>
+  <text x="524" y="606" class="body">• Pole at x = 1: average ρ_{k+1} = ((k-1)ρ_k + 1)/(2k-1) &gt; 0.</text>
+</svg>
