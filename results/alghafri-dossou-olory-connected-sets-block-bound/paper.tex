@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Unconditional Proof of the Alghafri--Dossou-Olory Block Bound\\for Connected Induced Subgraphs}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B$ be a $2$-connected graph of order $k \ge 3$ and let $S \subseteq V(B)$ be a nonempty subset of size $\ell$. Alghafri and Dossou-Olory (\texttt{arXiv:2612.00029v1}, Conjecture~51) conjectured that the number $N(B)_S$ of connected induced subgraphs of $B$ containing $S$ satisfies $N(B)_S \ge 1 + \mu_\ell(k - \ell)$, where $\mu_\ell(m) = \min\{\sum_{i=1}^\ell \binom{g_i+1}{2} : g_i \in \mathbb{Z}_{\ge 0},\, \sum_{i=1}^\ell g_i = m\}$, proving it only when $\ell \ge k/2$, when $S$ lies on a common cycle, or when $k \le 9$. We prove Conjecture~51 unconditionally for all $2$-connected graphs $B$ and all nonempty $S \subseteq V(B)$ by establishing a strictly stronger, self-closing \emph{Pair-Hitting Generalization}: for any finite multiset $\mathcal{P} = \{P_1,\dots,P_q\}$ of $2$-element subsets of $V(B)$, the number $N(B)_{S;\mathcal{P}}$ of connected vertex sets containing $S$ and intersecting every $P_i$ satisfies $N(B)_{S;\mathcal{P}} \ge 1 + \mu_{\ell+q}(k - \ell)$. The proof proceeds by induction on the cyclomatic number $\beta(B) = |E(B)| - |V(B)| + 1$ via Whitney's ear decomposition, closing all five ear-step subcases through elementary properties of $\mu$. Every algebraic and block-partition inequality is formally verified over $\mathbb{N}$ in pure Lean~4 core (v4.36.0, zero \texttt{sorry}) and independently checked computationally in Python~3.
+\end{abstract}
+
+\section{Introduction}
+For a graph $G$, let $\mathcal{C}(G)$ denote the collection of nonempty vertex subsets $X \subseteq V(G)$ such that the induced subgraph $G[X]$ is connected, and for $S \subseteq V(G)$ write
+\[
+N(G)_S := \big|\{X \in \mathcal{C}(G) : S \subseteq X\}\big|.
+\]
+Define $T(n) := \binom{n+1}{2} = n(n+1)/2$, and for integers $k \ge 1$ and $m \ge 0$ write $m = qk + \rho$ with $0 \le \rho < k$ and set
+\[
+\mu_k(m) := \min\left\{\sum_{i=1}^k T(g_i) : g_i \in \mathbb{Z}_{\ge 0},\; \sum_{i=1}^k g_i = m\right\}
+= (k - \rho)\,T(q) + \rho\,T(q+1).
+\]
+In their study of graphs with a prescribed number of cut vertices and the fewest connected induced subgraphs, Alghafri and Dossou-Olory~\cite{ADO2026} posed the following conjecture (Section~8.4, Open Problem~(3)).
+
+\begin{conjecture}[Alghafri--Dossou-Olory, Conjecture~51~\cite{ADO2026}]\label{conj:51}
+Let $B$ be a $2$-connected graph of order $k \ge 3$ and let $S \subseteq V(B)$ be nonempty with $|S| = \ell \ge 1$. Then
+\[
+N(B)_S \ge 1 + \mu_\ell(k - \ell).
+\]
+\end{conjecture}
+
+Equality is attained whenever $B = C_k$ and the $\ell$ vertices of $S$ divide $C_k$ into gaps of lengths differing by at most $1$. The authors verified Conjecture~\ref{conj:51} when $\ell \ge k/2$, when $S$ lies on a common cycle of $B$ (in particular for $\ell \le 2$), and exhaustively for $k \le 9$ (Lemma~52 of~\cite{ADO2026}).
+
+Direct induction on an ear decomposition $B = B' \cup P$ runs into a structural obstacle: the connected sets of $B$ that contain the entire internal vertex set $W$ of the last ear $P = x w_1 \cdots w_t y$ correspond to connected sets $X' \in \mathcal{C}(B')$ containing $S' = S \cap V(B')$ that \emph{hit the $2$-element pair $\{x, y\}$}. Such a pair-hitting count is not of the form $N(B')_{S'}$, and simulating it by attaching a new degree-$2$ vertex adjacent to $x$ and $y$ fails to decrease the cyclomatic number.
+
+We resolve this obstruction completely by incorporating arbitrary pair-hitting constraints into the induction hypothesis.
+
+\begin{theorem}[Pair-Hitting Generalization / Theorem~51+]\label{thm:51plus}
+Let $B$ be a $2$-connected graph of order $k \ge 3$, let $S \subseteq V(B)$ be nonempty with $|S| = \ell \ge 1$, and let $\mathcal{P} = \{P_1, \dots, P_q\}$ ($q \ge 0$) be a finite multiset of $2$-element subsets of $V(B)$. Define
+\[
+N(B)_{S;\mathcal{P}} := \big|\{X \in \mathcal{C}(B) : S \subseteq X \text{ and } X \cap P_i \ne \emptyset \text{ for all } 1 \le i \le q\}\big|.
+\]
+Then
+\[
+N(B)_{S;\mathcal{P}} \ge 1 + \mu_{\ell + q}(k - \ell).
+\]
+\end{theorem}
+
+Setting $q = 0$ ($\mathcal{P} = \emptyset$) in Theorem~\ref{thm:51plus} yields Conjecture~\ref{conj:51} unconditionally.
+
+\section{Properties of $\mu_k(m)$}
+We record the elementary properties of $\mu_k(m)$ used in the proof; all are formally verified over $\mathbb{N}$ in \texttt{ConnectedSetsBlockBound.lean}.
+
+\begin{lemma}\label{lem:mu-props}
+For all integers $k, k_1, k_2 \ge 1$ and $m, m_1, m_2, c, d \ge 0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Step identity:} $\mu_k(m+1) = \mu_k(m) + \lfloor m/k \rfloor + 1$. In particular, $\mu_k(m) \ge m$, $\mu_k(m) = m$ for $m \le k$, and $\mu_k(m + c) \ge \mu_k(m) + c$.
+  \item \emph{Anti-monotonicity:} If $k_1 \le k_2$, then $\mu_{k_2}(m) \le \mu_{k_1}(m)$.
+  \item \emph{Discrete convexity and superadditivity:} For any $b_1,\dots,b_k \in \mathbb{Z}_{\ge 0}$, $\sum_{i=1}^k T(b_i) \ge \mu_k(\sum_{i=1}^k b_i)$. Consequently,
+  \[
+  \mu_{k_1 + k_2}(m_1 + m_2) \le \mu_{k_1}(m_1) + \mu_{k_2}(m_2).
+  \]
+  \item \emph{Exact quadratic identity:} Writing $r = m \bmod k$, we have
+  \[
+  2k\,\mu_k(m) = m^2 + km + r(k - r).
+  \]
+  \item \emph{Increment bound:} If $k_2 \le k_1$, then
+  \[
+  \mu_{k_1}(m + d) - \mu_{k_1}(m) \le \mu_{k_2}(d) + d\left\lceil \frac{m}{k_2} \right\rceil.
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) follows by comparing $(k-\rho)T(q)+\rho T(q+1)$ at $m$ and $m+1$ using $T(q+1)-T(q)=q+1$.
+(b) follows by summing $\lfloor j/k_2 \rfloor \le \lfloor j/k_1 \rfloor$ over $0 \le j < m$.
+(c) follows by summing the tangent-line inequality $T(b_i) + (q+1)q \ge T(q) + (q+1)b_i$ (equivalent to $(b_i-q)(b_i-q-1) \ge 0$) at $q = \lfloor (\sum b_i)/k \rfloor$; superadditivity follows by concatenating minimizing tuples.
+(d) is a direct expansion of $2k((k-r)T(q) + rT(q+1))$ with $m = kq + r$.
+(e) follows from (a) since for every $0 \le j < d$, $\lfloor (m+j)/k_1 \rfloor \le \lfloor (m+j)/k_2 \rfloor \le \lfloor j/k_2 \rfloor + \lceil m/k_2 \rceil$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:51plus}}
+If some $P_i \in \mathcal{P}$ intersects $S$, then $X \cap P_i \ne \emptyset$ holds automatically for every $X \supseteq S$. Dropping $P_i$ leaves $N(B)_{S;\mathcal{P}}$ unchanged while increasing the right-hand side from $1 + \mu_{\ell+q}(k-\ell)$ to $1 + \mu_{\ell+q-1}(k-\ell)$ by Lemma~\ref{lem:mu-props}(b). Thus we assume without loss of generality that $P_i \cap S = \emptyset$ for all $P_i \in \mathcal{P}$.
+
+We induct on the cyclomatic number $\beta(B) := |E(B)| - |V(B)| + 1 \ge 1$.
+
+\subsection{Base Case: $\beta(B) = 1$}
+Since $B$ is $2$-connected, $\delta(B) \ge 2$, so $|E(B)| = |V(B)|$ forces $B \cong C_k$ ($k \ge 3$). Removing $S$ splits $C_k$ into $\ell$ (possibly empty) maximal arcs (gaps) $G_1, \dots, G_\ell$ of lengths $g_1, \dots, g_\ell \ge 0$ summing to $k - \ell$. A set $X \supseteq S$ is connected in $C_k$ if and only if $V(C_k) \setminus X$ is either $\emptyset$ (giving $X = V(C_k)$, which hits all of $\mathcal{P}$) or a nonempty contiguous interval $I \subseteq G_i$ for a single gap $G_i$.
+
+Pairs of $\mathcal{P}$ with vertices in two distinct gaps can never be contained in a single-gap interval $I$ and therefore impose no constraint. Let $q_i$ be the number of pairs of $\mathcal{P}$ lying entirely within $G_i = (v_1, \dots, v_{g_i})$, so $\sum_{i=1}^\ell q_i \le q$. Tightening each pair $\{v_a, v_b\}$ ($1 \le a < b \le g_i$) to the adjacent pair $\{v_a, v_{a+1}\}$ can only forbid more omitted intervals $I$, because any contiguous interval containing $v_a$ and $v_b$ also contains $v_{a+1}$. At most $q_i$ adjacent cuts partition $G_i$ into $q_i + 1$ (possibly empty) blocks of sizes summing to $g_i$; every nonempty interval inside a single block is pair-free, yielding at least $\mu_{q_i + 1}(g_i)$ valid omitted intervals in $G_i$ by Lemma~\ref{lem:mu-props}(c). Summing over $i = 1,\dots,\ell$ and applying Lemma~\ref{lem:mu-props}(b)--(c):
+\[
+N(C_k)_{S;\mathcal{P}} \ge 1 + \sum_{i=1}^\ell \mu_{q_i + 1}(g_i)
+\ge 1 + \mu_{\ell + \sum q_i}(k - \ell) \ge 1 + \mu_{\ell + q}(k - \ell).
+\]
+
+\subsection{Inductive Step: $\beta(B) \ge 2$}
+By Whitney's theorem (Fact~5 of~\cite{ADO2026}), any two vertices of $B$ lie on a common cycle; choose a cycle $C \subseteq B$ containing $\min(\ell, 2)$ vertices of $S$ and extend $C$ to an open ear decomposition $C = B_0 \subset B_1 \subset \dots \subset B_h = B$ with $B_i$ $2$-connected and $\beta(B_i) = i + 1$. Set $B' := B_{h-1}$ (order $k' \ge 3$, $\beta(B') = \beta(B) - 1$) and let $P := P_h = x w_1 \cdots w_t y$ be the final ear with distinct endpoints $x, y \in V(B')$ and internal vertices $W := \{w_1, \dots, w_t\}$.
+
+If $t = 0$ (a chord $xy$), then $V(B') = V(B)$ and every connected subset of $B'$ is connected in $B$, so $N(B)_{S;\mathcal{P}} \ge N(B')_{S;\mathcal{P}} \ge 1 + \mu_{\ell+q}(k-\ell)$ by induction.
+
+Assume $t \ge 1$. Set $S' := S \cap V(B')$, $\ell' := |S'| \ge \min(\ell, 2) \ge 1$, $m' := k' - \ell' \ge 0$, $S_P := S \cap W$, $r := |S_P| \ge 0$, and $d := t - r \ge 0$ (so $k - \ell = m' + d$). Partition $\mathcal{P} = \mathcal{P}_{\mathrm{in}} \sqcup \mathcal{P}_{\mathrm{cross}} \sqcup \mathcal{P}_{\mathrm{ear}}$ into $q_0$ pairs inside $V(B')$, $q_1$ pairs crossing $V(B')$ and $W$, and $q_2$ pairs inside $W$. Set
+\[
+L := \ell' + q_0 \ge 1, \qquad R := r + q_2 \ge 0, \qquad c := |\{x, y\} \setminus S'| \in \{0, 1, 2\}.
+\]
+Note that $\ell + q = L + R + q_1$, $L + m' \ge \ell' + m' = k' \ge 3$, and $m' \ge c$.
+
+Define the following counts in $B'$:
+\begin{align*}
+\gamma_{xy} &:= N(B')_{S';\,\mathcal{P}_{\mathrm{in}} \cup \{\{x,y\}\}} \ge 1 + \mu_{L+1}(m'), \\
+\beta_{xy}  &:= N(B')_{S' \cup \{x,y\};\,\mathcal{P}_{\mathrm{in}}} \ge 1 + \mu_{L+c}(m' - c), \\
+\beta_x     &:= N(B')_{S' \cup \{x\};\,\mathcal{P}_{\mathrm{in}}}, \qquad
+\beta_y     := N(B')_{S' \cup \{y\};\,\mathcal{P}_{\mathrm{in}}}.
+\end{align*}
+The lower bounds on $\gamma_{xy}$ and $\beta_{xy}$ hold by the induction hypothesis on $B'$. Every $X'$ counted by $\gamma_{xy}$ yields a valid connected set $X' \cup W$ in $B$ (including all of $W$ automatically covers $S_P$ and hits $\mathcal{P}_{\mathrm{cross}}$ and $\mathcal{P}_{\mathrm{ear}}$). Moreover, because $B'$ is $2$-connected and every pair in $\mathcal{P}_{\mathrm{in}}$ has size $2$, deleting any single vertex $v \notin S'$ leaves a connected set $V(B') \setminus \{v\}$ hitting every pair in $\mathcal{P}_{\mathrm{in}}$; hence $y \notin S' \implies \beta_x - \beta_{xy} \ge 1$ and $x \notin S' \implies \beta_y - \beta_{xy} \ge 1$.
+
+When $R \ge 1$, tightening each $\{w_a, w_b\} \in \mathcal{P}_{\mathrm{ear}}$ ($a < b$) to $\{w_a, w_{a+1}\}$ yields $r$ vertex barriers and $q_2$ edge barriers partitioning $W \setminus S_P$ into $R + 1 \ge 2$ contiguous blocks $B_0, B_1, \dots, B_R$ (from $w_1$ to $w_t$) of sizes $b_0, \dots, b_R$ summing to $d$, where $B_0$ and $B_R$ are \emph{distinct} blocks (separated by at least one barrier since $R \ge 1$). We verify the five mutually exclusive subcases.
+
+\paragraph{Subcase 1: $R = 0$ and $q_1 = 0$.}
+Sets omitting $W$ give $N(B')_{S';\mathcal{P}_{\mathrm{in}}} \ge 1 + \mu_L(m')$. For sets meeting $W$, Lemma~10 of~\cite{ADO2026} restricted to $X' \in \mathcal{C}(B')$ containing $S'$ and hitting $\mathcal{P}_{\mathrm{in}}$ gives at least $(t-1)(\beta_x + \beta_y) + \gamma_{xy} + \binom{t-1}{2}\beta_{xy}$ sets. Using $V(B')$ and $V(B') \setminus \{v\}$ ($v \notin S'$), we have $\gamma_{xy} \ge m' + 1$, $\beta_x, \beta_y \ge \max(m', 1)$, and $\beta_{xy} \ge 1$. Thus
+\[
+N(B)_{S;\mathcal{P}} \ge 1 + \mu_L(m') + 2(t-1)\max(m',1) + (m'+1) + T(t-2).
+\]
+If $m' = 0$, the added terms equal $2t - 1 + T(t-2) = T(t) + t - 1 \ge \mu_L(t)$. If $m' = 1$, then $L \ge 2$ (as $L + m' \ge 3$), so $\mu_L(1+t) - \mu_L(1) \le \sum_{j=1}^t (\lfloor j/2 \rfloor + 1) \le T(t) < T(t) + 1 = 2(t-1) + 2 + T(t-2)$. If $m' \ge 2$, then $\mu_L(m'+t) - \mu_L(m') \le tm' + T(t)$, and the excess is $(t-1)(m'-2) \ge 0$.
+
+\paragraph{Subcase 2: $q_1 \ge 2$ (any $R \ge 0$).}
+Whole-ear sets give $\gamma_{xy} \ge 1 + \mu_{L+1}(m')$. Pairing $X' = V(B')$ (which hits all of $\mathcal{P}_{\mathrm{in}}$ and $\mathcal{P}_{\mathrm{cross}}$) with $W \setminus I$ for every nonempty interval $I$ in one of the $R+1$ blocks of $W \setminus S_P$ (for $R = 0$, every nonempty $I \subseteq W$, including $I = W$) yields at least $\mu_{R+1}(d)$ additional sets disjoint from the whole-ear family. By Lemma~\ref{lem:mu-props}(b)--(c),
+\[
+N(B)_{S;\mathcal{P}} \ge 1 + \mu_{L+1}(m') + \mu_{R+1}(d) \ge 1 + \mu_{L+R+2}(m'+d) \ge 1 + \mu_{L+R+q_1}(m'+d).
+\]
+
+\paragraph{Subcase 3: $R = 0$ and $q_1 = 1$.}
+Let the crossing pair be $\{u_1, v_1\}$ with $u_1 \in V(B') \setminus S'$ (so $m' \ge 1$) and $v_1 \in W$. Three disjoint valid families are: (i) whole-ear sets ($\gamma_{xy} \ge 1 + \mu_{L+1}(m')$); (ii) empty-ear sets $X \subseteq V(B')$ containing $S' \cup \{u_1\}$ and hitting $\mathcal{P}_{\mathrm{in}}$ (at least $1 + \mu_{L+1}(m'-1)$ by IH); and (iii) $V(B') \cup (W \setminus I)$ for proper nonempty intervals $I \subsetneq W$ ($T(t) - 1$ sets). Summing gives $1 + \mu_k(m') + \mu_k(m'-1) + T(t)$ where $k = L+1 \ge 2$. If $m' + t \le k$, this equals $1 + m' + (m'-1) + T(t) \ge 1 + m' + t = 1 + \mu_k(m'+t)$. If $m' + t \ge k + 1$, Lemma~\ref{lem:mu-props}(d) gives
+\[
+2k\big(\mu_k(m') + \mu_k(m'-1) + T(t) - \mu_k(m'+t)\big)
+= (m'-t)^2 + (k-2)(t^2 + m') - (k-1) + r_1(k-r_1) + r_2(k-r_2) - r_3(k-r_3),
+\]
+where $r_1 = m' \bmod k$, $r_2 = (m'-1) \bmod k$, $r_3 = (m'+t) \bmod k$. Since $r_1(k-r_1) + r_2(k-r_2) \ge k - 1$ always, the right-hand side is at least $(m'-t)^2 + (k-2)(t^2 + m') - r_3(k-r_3)$. For $k = 2$, either $m' = t$ (making $r_3 = 0$) or $(m'-t)^2 \ge 1 \ge r_3(2-r_3)$. For $k \ge 3$, $(k-2)(t^2+m') \ge (k-2)(k+1) \ge k^2/4 \ge r_3(k-r_3)$.
+
+\paragraph{Subcase 4: $R \ge 1$ and $q_1 = 0$.}
+Whole-ear sets contribute $\gamma_{xy} \ge 1 + \mu_{L+1}(m')$. Omitting a nonempty interval $I \subseteq B_j$ paired with any $X'$ counted by $\beta_{xy}$ yields $\beta_{xy} \sum_{j=0}^R T(b_j)$ sets. If $y \notin S'$, pairing $V(B') \setminus \{y\}$ with the $b_R$ nonempty suffixes of $B_R$ adds $b_R$ valid sets; if $x \notin S'$, pairing $V(B') \setminus \{x\}$ with the $b_0$ nonempty prefixes of $B_0$ adds $b_0$ valid sets. Because $B_0 \ne B_R$ and $T(b) + b = T(b+1) - 1$, Lemma~\ref{lem:mu-props}(c) yields
+\[
+\sum_{j=0}^R T(b_j) + \mathbf{1}_{x \notin S'} b_0 + \mathbf{1}_{y \notin S'} b_R \ge \mu_{R+1}(d + c) - c.
+\]
+Combining with $(\beta_{xy} - 1)\sum_{j=0}^R T(b_j) \ge \mu_{L+c}(m'-c)\mu_{R+1}(d)$, we obtain
+\[
+N(B)_{S;\mathcal{P}} \ge 1 + \mu_{L+1}(m') + \mu_{L+c}(m'-c)\mu_{R+1}(d) + \big(\mu_{R+1}(d+c) - c\big).
+\]
+We verify this is at least $1 + \mu_{L+R}(m' + d)$:
+\begin{itemize}[leftmargin=1.5em]
+  \item If $m' = c$, then $\mu_{L+1}(c) = c$ (as $c \le 2 \le L+1$), so the bound reduces to $1 + \mu_{R+1}(d+c) \ge 1 + \mu_{L+R}(d+c)$.
+  \item If $m' > c$ and $d = 0$, then $\mu_{L+1}(m') \ge \mu_{L+R}(m')$ since $R \ge 1$.
+  \item If $m' > c$ and $d \ge 1$: by Lemma~\ref{lem:mu-props}(a),(b),(e), $\mu_{L+1}(m') \ge \mu_{L+R}(m')$, $\mu_{R+1}(d+c) - c \ge \mu_{R+1}(d)$, and
+  \[
+  \mu_{L+R}(m' + d) - \mu_{L+R}(m') \le \mu_{R+1}(d) + d\left\lceil \frac{m'}{R+1} \right\rceil.
+  \]
+  Since $\mu_{L+c}(m'-c)\mu_{R+1}(d) \ge (m'-c)d$, the inequality holds immediately whenever $\lceil m'/(R+1) \rceil \le m' - c$, which holds for all $(c, m', R)$ except the single boundary case $(c, m', R) = (2, 3, 1)$. In that case, $\mu_2(d+2) - 2 = \mu_2(d) + d$, giving $2\mu_2(d) + d \ge \mu_2(d) + 2d \ge \mu_{L+1}(3+d) - \mu_{L+1}(3)$.
+\end{itemize}
+
+\paragraph{Subcase 5: $R \ge 1$ and $q_1 = 1$.}
+Let the crossing pair be $\{u_1, v_1\}$ with $u_1 \in V(B') \setminus S'$ and $v_1 \in W \setminus S_P$ (so $d \ge 1$). Whole-ear sets give $\gamma_{xy} \ge 1 + \mu_{L+1}(m')$, and pairing $X' = V(B')$ (which contains $u_1$) with every nonempty interval $I \subseteq B_j$ gives $\sum_{j=0}^R T(b_j) \ge \mu_{R+1}(d)$.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $m' > c$: each of the $\beta_{xy} - 1 \ge \mu_{L+c}(m'-c)$ choices of $X' \ne V(B')$ counted by $\beta_{xy}$ can be paired with any nonempty interval $I$ in $W \setminus (S_P \cup \{v_1\})$ avoiding $\mathcal{P}_{\mathrm{ear}}$ (so $v_1 \in X$ hits $\{u_1,v_1\}$). Deleting $v_1$ splits its block into two sub-blocks, yielding $R + 2$ blocks summing to $d - 1$ and hence at least $\mu_{R+2}(d-1)$ valid intervals. Using $\mu_{L+1}(m') + 1 \ge \mu_{L+2}(m'+1) \ge \mu_{L+R+1}(m'+1)$ and $\mu_{R+1}(d) - 1 \ge \mu_{R+2}(d-1)$, Lemma~\ref{lem:mu-props}(e) yields
+  \[
+  \mu_{L+R+1}(m'+d) - \mu_{L+R+1}(m'+1) \le \mu_{R+2}(d-1) + (d-1)\left\lceil \frac{m'+1}{R+2} \right\rceil.
+  \]
+  Since $\lceil (m'+1)/(R+2) \rceil \le m' - c$ holds for all $(c, m', R)$ except $(2, 3, 1)$, and at $(2, 3, 1)$ we have $\mu_{L+2}(4+d') - \mu_{L+2}(4) \le (\mu_2(d'+1) - 1) + d'$ (since $\lfloor (4+j)/(L+2) \rfloor \le \lfloor (4+j)/3 \rfloor \le \lfloor (j+1)/2 \rfloor + 1$), the bound $1 + \mu_{L+R+1}(m'+d)$ holds unconditionally.
+  \item If $m' = c \le 1$: for $c = 0$, $\mu_{R+1}(d) \ge \mu_{L+R+1}(d)$; for $c = 1$, $1 + \mu_{R+1}(d) \ge \mu_{R+2}(1+d) \ge \mu_{L+R+1}(1+d)$.
+  \item If $m' = c = 2$: since $x \ne y$, at least one of $x, y$ is distinct from $u_1$. If $u_1 \ne y$, then $V(B') \setminus \{y\}$ contains $S' \cup \{x, u_1\}$ and hits $\mathcal{P}_{\mathrm{in}}$ and $\{u_1, v_1\}$, adding $b_R$ suffix sets; symmetrically if $u_1 \ne x$, $V(B') \setminus \{x\}$ adds $b_0$ prefix sets. In either case $\sum T(b_j) + b_{\mathrm{end}} \ge \mu_{R+1}(d+1) - 1$, giving
+  \[
+  N(B)_{S;\mathcal{P}} \ge 1 + \mu_{L+1}(2) + \mu_{R+1}(d+1) - 1 = 1 + 1 + \mu_{R+1}(d+1) \ge 1 + \mu_{R+2}(2+d) \ge 1 + \mu_{L+R+1}(2+d).
+  \]
+\end{itemize}
+This completes the induction and proves Theorem~\ref{thm:51plus} and Conjecture~\ref{conj:51}. \qed
+
+\section{Formal and Computational Verification}
+All algebraic properties of $\mu_k(m)$, the cycle base-case inequality, the ear-block augmentation and vertex-splitting lemmas, and all five ear-step inequalities are formally proved universally over $\mathbb{N}$ in pure Lean~4 core (\texttt{ConnectedSetsBlockBound.lean}, Lean~v4.36.0, zero \texttt{sorry}, depending only on standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). An independent zero-dependency Python~3 script (\texttt{verify.py}) additionally checks all identities, wide parameter grids, cycles $C_3$--$C_9$ (confirming exact sharpness), theta graphs, the non-Hamiltonian Petersen graph, and 100 random minimally $2$-connected graphs ($6 \le n \le 11$, $q \in \{0,1,2,3,4\}$) with zero violations.
+
+\begin{thebibliography}{9}
+\bibitem{ADO2026}
+A.~Alghafri and A.~A.~V.~Dossou-Olory,
+\emph{Graphs with a given number of cut vertices and the fewest connected induced subgraphs},
+arXiv:2612.00029v1 [math.CO], November 2026.
+\end{thebibliography}
+
+\end{document}
