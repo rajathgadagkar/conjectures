@@ -1,151 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#f1f5f9"/>
-    </linearGradient>
     <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
     </marker>
     <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
     </marker>
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="920" height="430" rx="14" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="920" height="440" rx="12" fill="#0d1117"/>
+  <rect x="1" y="1" width="918" height="438" rx="11" fill="none" stroke="#30363d" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="460" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">
+  <text x="28" y="36" fill="#e6edf3" font-size="17.5" font-weight="700">
     Vertex-Weighted Spider Burning: Exact Capacity Bound b_w(T) ≤ min{B : cap_W(B) ≥ n} ≤ ⌈√(n w_max)⌉
   </text>
-  <text x="460" y="54" text-anchor="middle" font-size="12" fill="#475569">
+  <text x="28" y="57" fill="#8b949e" font-size="12.5">
     Masinan–Ataiy–Mehrabiun–Rahmani Open Problem (arXiv:2612.02839v1, Section 5) · Single-Active-Layer Proof
   </text>
 
   <!-- Left Panel: Peeling + Center Placement -->
-  <rect x="22" y="70" width="424" height="338" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="234" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">
+  <rect x="22" y="74" width="426" height="344" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="38" y="98" font-size="13.5" font-weight="700" fill="#e6edf3">
     1. Induction on B: Peeling vs. Center Placement
   </text>
 
   <!-- Peeling Sub-box -->
-  <rect x="38" y="106" width="392" height="86" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-  <text x="50" y="124" font-size="11.5" font-weight="700" fill="#1d4ed8">Case 1 (Peeling): Some leg has length ℓ_j ≥ 2R + 1</text>
+  <rect x="38" y="110" width="394" height="88" rx="8" fill="#0f1d2f" stroke="#58a6ff" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="50" y="128" font-size="11.5" font-weight="700" fill="#79c0ff">Case 1 (Peeling): Some leg has length ℓ_j ≥ 2R + 1</text>
   <!-- Leg drawing -->
-  <line x1="66" y1="154" x2="394" y2="154" stroke="#64748b" stroke-width="2.5"/>
-  <circle cx="66" cy="154" r="6" fill="#0f172a"/>
-  <text x="66" y="175" text-anchor="middle" font-size="10" fill="#334155">center c</text>
+  <line x1="66" y1="158" x2="394" y2="158" stroke="#6e7681" stroke-width="2.5"/>
+  <circle cx="66" cy="158" r="6" fill="#e6edf3"/>
+  <text x="66" y="179" text-anchor="middle" font-size="10" fill="#8b949e">center c</text>
   <!-- Remaining part -->
-  <circle cx="110" cy="154" r="4.5" fill="#94a3b8"/>
-  <circle cx="154" cy="154" r="4.5" fill="#94a3b8"/>
-  <text x="132" y="143" text-anchor="middle" font-size="10" fill="#475569">ℓ_j − (2R+1)</text>
+  <circle cx="110" cy="158" r="4.5" fill="#8b949e"/>
+  <circle cx="154" cy="158" r="4.5" fill="#8b949e"/>
+  <text x="132" y="147" text-anchor="middle" font-size="10" fill="#8b949e">ℓ_j − (2R+1)</text>
   <!-- Peeled ball -->
-  <rect x="192" y="138" width="214" height="32" rx="16" fill="#bfdbfe" fill-opacity="0.65" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,2"/>
-  <circle cx="212" cy="154" r="4.5" fill="#2563eb"/>
-  <circle cx="256" cy="154" r="4.5" fill="#2563eb"/>
-  <circle cx="300" cy="154" r="6.5" fill="#dc2626"/>
-  <circle cx="344" cy="154" r="4.5" fill="#2563eb"/>
-  <circle cx="388" cy="154" r="4.5" fill="#2563eb"/>
-  <text x="300" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">Round-1 ball (radius R, removes 2R+1 = cap(B) − cap(B−1))</text>
+  <rect x="192" y="142" width="214" height="32" rx="16" fill="#1f6feb" fill-opacity="0.25" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="212" cy="158" r="4.5" fill="#58a6ff"/>
+  <circle cx="256" cy="158" r="4.5" fill="#58a6ff"/>
+  <circle cx="300" cy="158" r="6.5" fill="#f85149"/>
+  <circle cx="344" cy="158" r="4.5" fill="#58a6ff"/>
+  <circle cx="388" cy="158" r="4.5" fill="#58a6ff"/>
+  <text x="300" y="187" text-anchor="middle" font-size="10" font-weight="600" fill="#79c0ff">Round-1 ball (radius R, removes 2R+1 = cap(B) − cap(B−1))</text>
 
   <!-- Center Placement Sub-box -->
-  <rect x="38" y="204" width="392" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="50" y="223" font-size="11.5" font-weight="700" fill="#0f172a">Case 2 (All ℓ_j ≤ 2R): Center Ball + 1-to-1 Matching</text>
+  <rect x="38" y="210" width="394" height="194" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="50" y="229" font-size="11.5" font-weight="700" fill="#e6edf3">Case 2 (All ℓ_j ≤ 2R): Center Ball + 1-to-1 Matching</text>
 
   <!-- Center ball circle -->
-  <circle cx="122" cy="300" r="48" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <circle cx="122" cy="300" r="7" fill="#dc2626"/>
-  <text x="122" y="319" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">center c</text>
-  <text x="122" y="332" text-anchor="middle" font-size="9.5" fill="#92400e">radius R</text>
+  <circle cx="122" cy="306" r="48" fill="#d29922" fill-opacity="0.16" stroke="#d29922" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <circle cx="122" cy="306" r="7" fill="#f85149"/>
+  <text x="122" y="325" text-anchor="middle" font-size="10" font-weight="700" fill="#e3b341">center c</text>
+  <text x="122" y="338" text-anchor="middle" font-size="9.5" fill="#d29922">radius R</text>
 
   <!-- Short leg (covered inside center ball) -->
-  <line x1="122" y1="300" x2="88" y2="270" stroke="#64748b" stroke-width="2"/>
-  <circle cx="88" cy="270" r="4" fill="#d97706"/>
-  <text x="72" y="260" font-size="9.5" fill="#64748b">ℓ ≤ R</text>
+  <line x1="122" y1="306" x2="88" y2="276" stroke="#8b949e" stroke-width="2"/>
+  <circle cx="88" cy="276" r="4" fill="#d29922"/>
+  <text x="72" y="266" font-size="9.5" fill="#8b949e">ℓ ≤ R</text>
 
   <!-- Long legs extending right -->
-  <line x1="129" y1="296" x2="310" y2="246" stroke="#475569" stroke-width="2"/>
-  <line x1="129" y1="300" x2="294" y2="296" stroke="#475569" stroke-width="2"/>
-  <line x1="129" y1="304" x2="262" y2="346" stroke="#475569" stroke-width="2"/>
+  <line x1="129" y1="302" x2="310" y2="252" stroke="#6e7681" stroke-width="2"/>
+  <line x1="129" y1="306" x2="294" y2="302" stroke="#6e7681" stroke-width="2"/>
+  <line x1="129" y1="310" x2="262" y2="352" stroke="#6e7681" stroke-width="2"/>
 
   <!-- Remaining segments a_1 >= a_2 >= ... >= a_t -->
-  <rect x="194" y="236" width="128" height="22" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="258" y="251" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">a₁ ≤ R  ← ball 1 (c₁)</text>
+  <rect x="194" y="242" width="128" height="22" rx="11" fill="#0f291a" stroke="#3fb950" stroke-width="1.4"/>
+  <text x="258" y="257" text-anchor="middle" font-size="10" font-weight="600" fill="#7ee787">a₁ ≤ R  ← ball 1 (c₁)</text>
 
-  <rect x="194" y="285" width="112" height="22" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="250" y="300" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">a₂  ← ball 2 (c₂)</text>
+  <rect x="194" y="291" width="112" height="22" rx="11" fill="#0f291a" stroke="#3fb950" stroke-width="1.4"/>
+  <text x="250" y="306" text-anchor="middle" font-size="10" font-weight="600" fill="#7ee787">a₂  ← ball 2 (c₂)</text>
 
-  <rect x="194" y="335" width="84" height="22" rx="11" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
-  <text x="236" y="350" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">a_t ← c_t</text>
+  <rect x="194" y="341" width="84" height="22" rx="11" fill="#2d1418" stroke="#f85149" stroke-width="1.4"/>
+  <text x="236" y="356" text-anchor="middle" font-size="10" font-weight="600" fill="#ffa198">a_t ← c_t</text>
 
   <!-- Deficit callout -->
-  <rect x="330" y="248" width="90" height="94" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="1.2"/>
-  <text x="375" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Deficit D</text>
-  <text x="375" y="285" text-anchor="middle" font-size="10" fill="#7c2d12">∑ max(0, aᵢ−cᵢ)</text>
-  <text x="375" y="305" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">D ≤ M − t</text>
-  <text x="375" y="323" text-anchor="middle" font-size="9.5" fill="#475569">M − t unused</text>
-  <text x="375" y="335" text-anchor="middle" font-size="9.5" fill="#475569">balls (cap ≥ 1)</text>
+  <rect x="330" y="254" width="90" height="94" rx="7" fill="#241a10" stroke="#f0883e" stroke-width="1.2"/>
+  <text x="375" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffa657">Deficit D</text>
+  <text x="375" y="291" text-anchor="middle" font-size="10" fill="#e6edf3">∑ max(0, aᵢ−cᵢ)</text>
+  <text x="375" y="311" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3fb950">D ≤ M − t</text>
+  <text x="375" y="329" text-anchor="middle" font-size="9.5" fill="#8b949e">M − t unused</text>
+  <text x="375" y="341" text-anchor="middle" font-size="9.5" fill="#8b949e">balls (cap ≥ 1)</text>
 
-  <text x="234" y="382" text-anchor="middle" font-size="10.5" fill="#334155">
+  <text x="235" y="390" text-anchor="middle" font-size="10.5" fill="#8b949e">
     Always t ≤ M, since (M+1)(R+1) − (cap_W(B) − 1) = (W − 1 − s)R + 1 ≥ 1
   </text>
 
   <!-- Right Panel: Single-Active-Layer Young Diagram -->
-  <rect x="464" y="70" width="434" height="338" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="681" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">
+  <rect x="464" y="74" width="434" height="344" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="480" y="98" font-size="13.5" font-weight="700" fill="#e6edf3">
     2. Single-Active-Layer Lemma (Young Diagram Transpose)
   </text>
 
   <!-- Formula bar -->
-  <rect x="480" y="106" width="402" height="38" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="681" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">
+  <rect x="480" y="110" width="402" height="38" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="681" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="#e6edf3">
     D = ∑_{h=2}^R max(0, w_h − u_h),   u_h = M − W⌊h/2⌋,   d = M − t
   </text>
-  <text x="681" y="137" text-anchor="middle" font-size="10.5" fill="#475569">
+  <text x="681" y="141" text-anchor="middle" font-size="10.5" fill="#8b949e">
     Budget: ∑_{h=2}^R w_h ≤ B₀ = d(R + 1) + (s + 2 − W)R
   </text>
 
   <!-- Young diagram bar chart (horizontal bars for layers h = 2..R) -->
   <!-- Axes -->
-  <line x1="534" y1="160" x2="534" y2="296" stroke="#334155" stroke-width="1.5"/>
-  <line x1="534" y1="296" x2="862" y2="296" stroke="#334155" stroke-width="1.5"/>
-  <text x="526" y="176" text-anchor="end" font-size="10" fill="#475569">h &lt; 2q₀</text>
-  <text x="526" y="218" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">h = 2q₀</text>
-  <text x="526" y="256" text-anchor="end" font-size="10" fill="#475569">h = 2q₀+1</text>
-  <text x="526" y="286" text-anchor="end" font-size="10" fill="#475569">h ≥ 2q₀+2</text>
+  <line x1="534" y1="164" x2="534" y2="302" stroke="#484f58" stroke-width="1.5"/>
+  <line x1="534" y1="302" x2="862" y2="302" stroke="#484f58" stroke-width="1.5"/>
+  <text x="526" y="180" text-anchor="end" font-size="10" fill="#8b949e">h &lt; 2q₀</text>
+  <text x="526" y="222" text-anchor="end" font-size="10.5" font-weight="700" fill="#ff7b72">h = 2q₀</text>
+  <text x="526" y="260" text-anchor="end" font-size="10" fill="#8b949e">h = 2q₀+1</text>
+  <text x="526" y="290" text-anchor="end" font-size="10" fill="#8b949e">h ≥ 2q₀+2</text>
 
   <!-- Layer h < 2q0: w_h <= t <= u_h -->
-  <rect x="535" y="164" width="210" height="20" rx="3" fill="#cbd5e1"/>
-  <line x1="775" y1="158" x2="775" y2="190" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="640" y="178" text-anchor="middle" font-size="10" fill="#1e293b">w_h ≤ t ≤ u_h  (0 deficit)</text>
-  <text x="782" y="178" font-size="10" font-weight="600" fill="#2563eb">u_h</text>
+  <rect x="535" y="168" width="210" height="20" rx="3" fill="#30363d"/>
+  <line x1="775" y1="162" x2="775" y2="194" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="640" y="182" text-anchor="middle" font-size="10" fill="#e6edf3">w_h ≤ t ≤ u_h  (0 deficit)</text>
+  <text x="782" y="182" font-size="10" font-weight="600" fill="#58a6ff">u_h</text>
 
   <!-- Unique active layer h = 2q0 -->
-  <rect x="535" y="204" width="160" height="22" rx="3" fill="#93c5fd"/>
-  <rect x="695" y="204" width="50" height="22" rx="3" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
-  <line x1="695" y1="198" x2="695" y2="232" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="615" y="219" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">u_{2q₀}</text>
-  <text x="720" y="219" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">≤ d</text>
-  <text x="753" y="219" font-size="10" font-weight="700" fill="#dc2626">ONLY active layer!</text>
+  <rect x="535" y="208" width="160" height="22" rx="3" fill="#1f6feb" fill-opacity="0.55"/>
+  <rect x="695" y="208" width="50" height="22" rx="3" fill="#f85149" fill-opacity="0.35" stroke="#f85149" stroke-width="1.5"/>
+  <line x1="695" y1="202" x2="695" y2="236" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="615" y="223" text-anchor="middle" font-size="10" font-weight="600" fill="#e6edf3">u_{2q₀}</text>
+  <text x="720" y="223" text-anchor="middle" font-size="10" font-weight="700" fill="#ffa198">≤ d</text>
+  <text x="753" y="223" font-size="10" font-weight="700" fill="#ff7b72">ONLY active layer!</text>
 
   <!-- Layer h = 2q0 + 1: blocked by Claim 1 -->
-  <rect x="535" y="242" width="122" height="20" rx="3" fill="#e2e8f0"/>
-  <line x1="695" y1="238" x2="695" y2="266" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="596" y="256" text-anchor="middle" font-size="9.5" fill="#334155">w_h ≤ u_h</text>
-  <text x="703" y="256" font-size="9.5" font-weight="600" fill="#0369a1">Claim 1: (h−1)(u_h+1) &gt; B₀</text>
+  <rect x="535" y="246" width="122" height="20" rx="3" fill="#21262d" stroke="#30363d"/>
+  <line x1="695" y1="242" x2="695" y2="270" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="596" y="260" text-anchor="middle" font-size="9.5" fill="#c9d1d9">w_h ≤ u_h</text>
+  <text x="703" y="260" font-size="9.5" font-weight="600" fill="#79c0ff">Claim 1: (h−1)(u_h+1) &gt; B₀</text>
 
   <!-- Layer h >= 2q0 + 2: blocked by Claim 1 -->
-  <rect x="535" y="272" width="84" height="18" rx="3" fill="#e2e8f0"/>
-  <line x1="638" y1="268" x2="638" y2="294" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="577" y="285" text-anchor="middle" font-size="9.5" fill="#334155">w_h ≤ u_h</text>
-  <text x="646" y="285" font-size="9.5" fill="#475569">all higher layers contribute 0</text>
+  <rect x="535" y="276" width="84" height="18" rx="3" fill="#21262d" stroke="#30363d"/>
+  <line x1="638" y1="272" x2="638" y2="298" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="577" y="289" text-anchor="middle" font-size="9.5" fill="#c9d1d9">w_h ≤ u_h</text>
+  <text x="646" y="289" font-size="9.5" fill="#8b949e">all higher layers contribute 0</text>
 
   <!-- Bottom summary box: Claim 2 + W=1 exception -->
-  <rect x="480" y="308" width="402" height="86" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
-  <text x="492" y="326" font-size="11" font-weight="700" fill="#166534">Claim 2 (Single-Layer Bound at h = 2q₀, q₀ = ⌊d/W⌋ + 1):</text>
-  <text x="492" y="343" font-size="10.2" fill="#14532d">• d ≥ W or 2d ≥ W:  w_{2q₀} − u_{2q₀} ≤ W q₀ − d ≤ d.</text>
-  <text x="492" y="359" font-size="10.2" fill="#14532d">• 2d &lt; W, W ≥ 2:  B₀ − (M − W) − d ≤ 2d + s + 4 − 3W ≤ 2 − W ≤ 0.</text>
-  <text x="492" y="376" font-size="10.2" font-weight="600" fill="#9a3412">• Unique W = 1 exception (t = M = R, all ℓ_j = R + 2): shift ball 1 by dist 1 on leg 1!</text>
-  <text x="492" y="389" font-size="9.5" fill="#475569">  Covers c + leg 1 (except leaf) + R−1 on all other legs; balls 2..R (cap ≥ 3) + ball R+1 (cap 1) finish.</text>
+  <rect x="480" y="314" width="402" height="90" rx="8" fill="#0f291a" stroke="#3fb950" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="492" y="332" font-size="11" font-weight="700" fill="#7ee787">Claim 2 (Single-Layer Bound at h = 2q₀, q₀ = ⌊d/W⌋ + 1):</text>
+  <text x="492" y="349" font-size="10.2" fill="#c9d1d9">• d ≥ W or 2d ≥ W:  w_{2q₀} − u_{2q₀} ≤ W q₀ − d ≤ d.</text>
+  <text x="492" y="365" font-size="10.2" fill="#c9d1d9">• 2d &lt; W, W ≥ 2:  B₀ − (M − W) − d ≤ 2d + s + 4 − 3W ≤ 2 − W ≤ 0.</text>
+  <text x="492" y="382" font-size="10.2" font-weight="600" fill="#ffa657">• Unique W = 1 exception (t = M = R, all ℓ_j = R + 2): shift ball 1 by dist 1 on leg 1!</text>
+  <text x="492" y="396" font-size="9.5" fill="#8b949e">  Covers c + leg 1 (except leaf) + R−1 on all other legs; balls 2..R (cap ≥ 3) + ball R+1 (cap 1) finish.</text>
 </svg>

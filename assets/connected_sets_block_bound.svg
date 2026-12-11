@@ -1,105 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#eef2ff"/>
-    </linearGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
     </marker>
   </defs>
 
-  <rect width="920" height="430" rx="14" fill="url(#bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Background -->
+  <rect width="920" height="440" rx="12" fill="#0d1117"/>
+  <rect x="1" y="1" width="918" height="438" rx="11" fill="none" stroke="#30363d" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+  <text x="28" y="36" fill="#e6edf3" font-size="18" font-weight="700">
     Unconditional Proof of Alghafri–Dossou-Olory Conjecture 51 (Theorem 51+)
   </text>
-  <text x="460" y="56" text-anchor="middle" font-size="13" fill="#475569">
+  <text x="28" y="57" fill="#8b949e" font-size="12.5">
     Pair-Hitting Generalization:  N(B)_{S; P}  ≥  1 + μ_{ℓ + q}(k − ℓ)   for every 2-connected B, S ≠ ∅, and q pair constraints P
   </text>
 
   <!-- Left Panel: Ear Decomposition B = B' ∪ P -->
-  <rect x="24" y="76" width="420" height="236" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="40" y="100" font-size="13.5" font-weight="700" fill="#1e293b">1. Ear Decomposition Step (β(B) = β(B′) + 1)</text>
+  <rect x="24" y="76" width="420" height="242" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="40" y="100" font-size="13.5" font-weight="700" fill="#e6edf3">1. Ear Decomposition Step (β(B) = β(B′) + 1)</text>
 
   <!-- B' region -->
-  <ellipse cx="145" cy="195" rx="95" ry="72" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="145" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">B′  (2-connected, β−1)</text>
-  <text x="145" y="163" text-anchor="middle" font-size="11" fill="#3b82f6">S′ (size ℓ′ ≥ 1),  P_in (q₀ pairs)</text>
+  <ellipse cx="145" cy="198" rx="95" ry="72" fill="#1f6feb" fill-opacity="0.14" stroke="#58a6ff" stroke-width="2"/>
+  <text x="145" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#79c0ff">B′  (2-connected, β−1)</text>
+  <text x="145" y="166" text-anchor="middle" font-size="11" fill="#58a6ff">S′ (size ℓ′ ≥ 1),  P_in (q₀ pairs)</text>
 
   <!-- Endpoints x, y -->
-  <circle cx="222" cy="155" r="7" fill="#1d4ed8"/>
-  <text x="208" y="149" font-size="12" font-weight="700" fill="#1e3a8a">x</text>
-  <circle cx="222" cy="235" r="7" fill="#1d4ed8"/>
-  <text x="208" y="252" font-size="12" font-weight="700" fill="#1e3a8a">y</text>
+  <circle cx="222" cy="158" r="7" fill="#58a6ff"/>
+  <text x="208" y="152" font-size="12" font-weight="700" fill="#e6edf3">x</text>
+  <circle cx="222" cy="238" r="7" fill="#58a6ff"/>
+  <text x="208" y="255" font-size="12" font-weight="700" fill="#e6edf3">y</text>
 
   <!-- Pair {x, y} dashed -->
-  <line x1="222" y1="163" x2="222" y2="227" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
-  <text x="172" y="199" font-size="11" font-weight="600" fill="#dc2626">γ_{xy}: +{x,y}</text>
+  <line x1="222" y1="166" x2="222" y2="230" stroke="#f85149" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="170" y="202" font-size="11" font-weight="600" fill="#ff7b72">γ_{xy}: +{x,y}</text>
 
   <!-- Ear path P -->
-  <path d="M 229 155 C 280 120, 385 120, 400 195 C 385 270, 280 270, 229 235" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <path d="M 229 158 C 280 123, 385 123, 400 198 C 385 273, 280 273, 229 238" fill="none" stroke="#3fb950" stroke-width="2.5"/>
   <!-- Internal vertices w1..wt -->
-  <circle cx="285" cy="133" r="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="285" y="121" text-anchor="middle" font-size="10.5" fill="#0f766e">w₁</text>
-  <circle cx="342" cy="138" r="6.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
-  <text x="342" y="125" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">S_P</text>
-  <circle cx="395" cy="176" r="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
-  <circle cx="395" cy="214" r="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
-  <line x1="395" y1="183" x2="395" y2="207" stroke="#dc2626" stroke-width="2.2"/>
-  <text x="415" y="199" font-size="10" font-weight="700" fill="#dc2626">cut</text>
-  <circle cx="342" cy="252" r="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
-  <circle cx="285" cy="257" r="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="285" y="275" text-anchor="middle" font-size="10.5" fill="#0f766e">w_t</text>
+  <circle cx="285" cy="136" r="6" fill="#2ea043" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="285" y="124" text-anchor="middle" font-size="10.5" fill="#7ee787">w₁</text>
+  <circle cx="342" cy="141" r="6.5" fill="#d29922" stroke="#f0b72f" stroke-width="1.5"/>
+  <text x="342" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e3b341">S_P</text>
+  <circle cx="395" cy="179" r="6" fill="#2ea043" stroke="#7ee787" stroke-width="1.5"/>
+  <circle cx="395" cy="217" r="6" fill="#2ea043" stroke="#7ee787" stroke-width="1.5"/>
+  <line x1="395" y1="186" x2="395" y2="210" stroke="#f85149" stroke-width="2.2"/>
+  <text x="415" y="202" font-size="10" font-weight="700" fill="#ff7b72">cut</text>
+  <circle cx="342" cy="255" r="6" fill="#2ea043" stroke="#7ee787" stroke-width="1.5"/>
+  <circle cx="285" cy="260" r="6" fill="#2ea043" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="285" y="278" text-anchor="middle" font-size="10.5" fill="#7ee787">w_t</text>
 
   <!-- Crossing pair {u1, v1} -->
-  <circle cx="115" cy="215" r="5.5" fill="#7c3aed"/>
-  <text x="98" y="220" font-size="10.5" font-weight="700" fill="#6d28d9">u₁</text>
-  <path d="M 121 215 Q 245 205, 336 249" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <text x="266" y="218" font-size="10.5" font-weight="600" fill="#6d28d9">P_cross (q₁)</text>
+  <circle cx="115" cy="218" r="5.5" fill="#bc8cff"/>
+  <text x="98" y="223" font-size="10.5" font-weight="700" fill="#d2a8ff">u₁</text>
+  <path d="M 121 218 Q 245 208, 336 252" fill="none" stroke="#bc8cff" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="266" y="221" font-size="10.5" font-weight="600" fill="#d2a8ff">P_cross (q₁)</text>
 
-  <text x="40" y="296" font-size="11" fill="#334155">
+  <text x="40" y="302" font-size="11" fill="#8b949e">
     L = ℓ′ + q₀,  R = |S_P| + q₂  ⇒  R+1 blocks B₀,…,B_R summing to d = t − r
   </text>
 
   <!-- Right Panel: Five Self-Closing Subcases -->
-  <rect x="464" y="76" width="432" height="236" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="480" y="100" font-size="13.5" font-weight="700" fill="#1e293b">2. Five Exhaustive Ear-Step Subcases (All Proved in Lean 4)</text>
+  <rect x="464" y="76" width="432" height="242" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="480" y="100" font-size="13.5" font-weight="700" fill="#e6edf3">2. Five Exhaustive Ear-Step Subcases (All Proved in Lean 4)</text>
 
   <!-- Subcase rows -->
-  <rect x="478" y="112" width="404" height="34" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="488" y="128" font-size="11.5" font-weight="700" fill="#166534">Subcase 1 (R = 0, q₁ = 0):</text>
-  <text x="642" y="128" font-size="11" fill="#14532d">Lemma 10 + 2-conn single-deletion bounds</text>
-  <text x="488" y="141" font-size="10.5" fill="#15803d">μ_L(m′) + 2(t−1)max(m′,1) + (m′+1) + T(t−2) ≥ μ_L(m′+t)</text>
+  <rect x="478" y="114" width="404" height="35" rx="6" fill="#0f291a" stroke="#3fb950" stroke-opacity="0.55"/>
+  <text x="488" y="130" font-size="11.5" font-weight="700" fill="#7ee787">Subcase 1 (R = 0, q₁ = 0):</text>
+  <text x="642" y="130" font-size="11" fill="#c9d1d9">Lemma 10 + 2-conn single-deletion bounds</text>
+  <text x="488" y="143" font-size="10.5" fill="#3fb950">μ_L(m′) + 2(t−1)max(m′,1) + (m′+1) + T(t−2) ≥ μ_L(m′+t)</text>
 
-  <rect x="478" y="151" width="404" height="34" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="488" y="167" font-size="11.5" font-weight="700" fill="#1e40af">Subcase 2 (q₁ ≥ 2, any R):</text>
-  <text x="642" y="167" font-size="11" fill="#1e3a8a">Whole ear + V(B′)∪(W\I), one-line superadd.</text>
-  <text x="488" y="180" font-size="10.5" fill="#1d4ed8">μ_{L+1}(m′) + μ_{R+1}(d) ≥ μ_{L+R+2}(m′+d) ≥ μ_{L+R+q₁}(m′+d)</text>
+  <rect x="478" y="154" width="404" height="35" rx="6" fill="#0f1d2f" stroke="#58a6ff" stroke-opacity="0.55"/>
+  <text x="488" y="170" font-size="11.5" font-weight="700" fill="#79c0ff">Subcase 2 (q₁ ≥ 2, any R):</text>
+  <text x="642" y="170" font-size="11" fill="#c9d1d9">Whole ear + V(B′)∪(W\I), one-line superadd.</text>
+  <text x="488" y="183" font-size="10.5" fill="#58a6ff">μ_{L+1}(m′) + μ_{R+1}(d) ≥ μ_{L+R+2}(m′+d) ≥ μ_{L+R+q₁}(m′+d)</text>
 
-  <rect x="478" y="190" width="404" height="34" rx="6" fill="#fefce8" stroke="#fde047"/>
-  <text x="488" y="206" font-size="11.5" font-weight="700" fill="#854d0e">Subcase 3 (R = 0, q₁ = 1):</text>
-  <text x="642" y="206" font-size="11" fill="#713f12">Exact quadratic 2k·μ_k(n) = n² + kn + r(k−r)</text>
-  <text x="488" y="219" font-size="10.5" fill="#a16207">μ_k(m′) + μ_k(m′−1) + T(t) ≥ μ_k(m′+t)   (k = L + 1 ≥ 2)</text>
+  <rect x="478" y="194" width="404" height="35" rx="6" fill="#241c0e" stroke="#d29922" stroke-opacity="0.6"/>
+  <text x="488" y="210" font-size="11.5" font-weight="700" fill="#e3b341">Subcase 3 (R = 0, q₁ = 1):</text>
+  <text x="642" y="210" font-size="11" fill="#c9d1d9">Exact quadratic 2k·μ_k(n) = n² + kn + r(k−r)</text>
+  <text x="488" y="223" font-size="10.5" fill="#d29922">μ_k(m′) + μ_k(m′−1) + T(t) ≥ μ_k(m′+t)   (k = L + 1 ≥ 2)</text>
 
-  <rect x="478" y="229" width="404" height="34" rx="6" fill="#fdf2f8" stroke="#f9a8d4"/>
-  <text x="488" y="245" font-size="11.5" font-weight="700" fill="#9d174d">Subcase 4 (R ≥ 1, q₁ = 0):</text>
-  <text x="642" y="245" font-size="11" fill="#831843">Distinct end-blocks B₀, B_R + increment bound</text>
-  <text x="488" y="258" font-size="10.5" fill="#be185d">μ_{L+1}(m′) + μ_{L+c}(m′−c)·μ_{R+1}(d) + (μ_{R+1}(d+c)−c) ≥ μ_{L+R}(m′+d)</text>
+  <rect x="478" y="234" width="404" height="35" rx="6" fill="#281420" stroke="#f778ba" stroke-opacity="0.55"/>
+  <text x="488" y="250" font-size="11.5" font-weight="700" fill="#ff9bce">Subcase 4 (R ≥ 1, q₁ = 0):</text>
+  <text x="642" y="250" font-size="11" fill="#c9d1d9">Distinct end-blocks B₀, B_R + increment bound</text>
+  <text x="488" y="263" font-size="10.5" fill="#f778ba">μ_{L+1}(m′) + μ_{L+c}(m′−c)·μ_{R+1}(d) + (μ_{R+1}(d+c)−c) ≥ μ_{L+R}(m′+d)</text>
 
-  <rect x="478" y="268" width="404" height="34" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="488" y="284" font-size="11.5" font-weight="700" fill="#5b21b6">Subcase 5 (R ≥ 1, q₁ = 1):</text>
-  <text x="642" y="284" font-size="11" fill="#4c1d95">Split block at v₁ (m′&gt;c) or u₁ ≠ x,y (m′=c)</text>
-  <text x="488" y="297" font-size="10.5" fill="#6d28d9">μ_{L+1}(m′) + μ_{R+1}(d) + μ_{L+c}(m′−c)·μ_{R+2}(d−1) ≥ μ_{L+R+1}(m′+d)</text>
+  <rect x="478" y="274" width="404" height="35" rx="6" fill="#1b142b" stroke="#bc8cff" stroke-opacity="0.55"/>
+  <text x="488" y="290" font-size="11.5" font-weight="700" fill="#d2a8ff">Subcase 5 (R ≥ 1, q₁ = 1):</text>
+  <text x="642" y="290" font-size="11" fill="#c9d1d9">Split block at v₁ (m′&gt;c) or u₁ ≠ x,y (m′=c)</text>
+  <text x="488" y="303" font-size="10.5" fill="#bc8cff">μ_{L+1}(m′) + μ_{R+1}(d) + μ_{L+c}(m′−c)·μ_{R+2}(d−1) ≥ μ_{L+R+1}(m′+d)</text>
 
   <!-- Bottom Banner: Base Case + Verification -->
-  <rect x="24" y="328" width="872" height="82" rx="10" fill="#0f172a"/>
-  <text x="44" y="352" font-size="13" font-weight="700" fill="#38bdf8">Base Case (β = 1, B = C_k)</text>
-  <text x="44" y="372" font-size="11.5" fill="#e2e8f0">
+  <rect x="24" y="334" width="872" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="44" y="358" font-size="13" font-weight="700" fill="#79c0ff">Base Case (β = 1, B = C_k)</text>
+  <text x="44" y="378" font-size="11.5" fill="#c9d1d9">
     Tighten each in-gap pair {v_a, v_b} → adjacent cut {v_a, v_{a+1}}  ⇒  q_i + 1 sub-blocks in gap G_i  ⇒  1 + ∑ μ_{q_i+1}(g_i) ≥ 1 + μ_{ℓ+q}(k − ℓ).
   </text>
-  <text x="44" y="394" font-size="11.5" fill="#86efac">
+  <text x="44" y="401" font-size="11.5" fill="#7ee787">
     Verification: Pure Lean 4.36.0 core (ConnectedSetsBlockBound.lean, zero sorry, standard axioms)  •  Python 3 brute-force + random 2-connected checks (0 violations).
   </text>
 </svg>
