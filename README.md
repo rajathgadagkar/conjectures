@@ -1,6 +1,6 @@
 # Conjectures
 
-**Formally verified proofs and refutations of open mathematical conjectures and questions from recent arXiv preprints.**
+**Formally verified proofs and refutations of open mathematical conjectures and questions from arXiv preprints and literature.**
 
 **Author:** Rajath Gadagkar
 
