@@ -24,11 +24,7 @@
 \maketitle
 
 \begin{abstract}
-We prove the exact closed-form conjecture of Baldi and Ko\v{c}vara (\texttt{arXiv:2612.07255v1}, Section~3.1, Problem~1) for the Putinar--Lasserre moment--SOS hierarchy on the cuspidal disk $\{(x,y) \in \mathbb{R}^2 : x^3 - y^2 \ge 0,\; 1 - x^2 - y^2 \ge 0\}$ with objective $\min x$. For every relaxation order $\omega \ge 2$, we prove that strong duality holds and that the exact optimal value is
-\[
-  f_\omega = -\frac{1}{(2\omega - 3)(2\omega - 1)}.
-\]
-The lower bound is established by an explicit integer-coefficient Putinar SOS certificate constructed from Chebyshev-type polynomials $C_k, S_k \in \mathbb{Z}[x]$ representing $\cos((2k+1)\theta)/\cos\theta$ and $\sin((2k+1)\theta)/\sin\theta$ at $x = \sin^2\theta$. The matching upper bound is established by an explicit $(m+1)$-atomic discrete probability measure supported on $[-1, 1] \times \{0\}$ at the roots of $(1 - x)R_{\omega-1}(x) = 0$, whose positive semidefiniteness for the cuspidal localizing matrix follows from root interlacing and weighted Cauchy--Schwarz via Lagrange interpolation. All algebraic polynomial identities, degree bounds, sign-change bounds on $(-1,0)$, and the weighted integer Cauchy--Schwarz lemma are formally verified in pure Lean~4 core (v4.36.0, zero Mathlib, zero \texttt{sorry}), and the dual moment/localizing matrices are independently checked in Python~3 for $\omega = 2, \dots, 11$.
+We prove the exact closed-form conjectures of Baldi and Ko\v{c}vara (arXiv:2612.07255v1, Section 3.1, Problems 1 and 2) for the Putinar--Lasserre moment--SOS hierarchy on the cuspidal disk $\{(x,y) \in \mathbb{R}^2 : x^3 - y^2 \ge 0,\; 1 - x^2 - y^2 \ge 0\}$ and the cuspidal half-plane $\{x^3 - y^2 \ge 0,\; 1 - x \ge 0\}$ with objective $\min x$. For every relaxation order $\omega \ge 2$, strong duality holds and the exact optimal value for both problems is $f_\omega = -1/((2\omega - 3)(2\omega - 1))$. The lower bound is established by an explicit integer-coefficient Putinar SOS certificate constructed from Chebyshev-type polynomials $C_k, S_k \in \mathbb{Z}[x]$ representing $\cos((2k+1)\theta)/\cos\theta$ and $\sin((2k+1)\theta)/\sin\theta$ at $x = \sin^2\theta$. The matching upper bound is established by an explicit $\omega$-atomic discrete probability measure supported on $(-1, 1] \times \{0\}$ at the roots of $(1 - x)R_{\omega-1}(x) = 0$, whose positive semidefiniteness for the cuspidal localizing matrix follows from root interlacing and weighted Cauchy--Schwarz via Lagrange interpolation. All algebraic polynomial identities, degree bounds, sign-change bounds on $(-1,0)$, and the weighted integer Cauchy--Schwarz lemma are formally verified in pure Lean 4 core (v4.36.0, zero Mathlib, zero sorry), and the dual moment and localizing matrices are independently checked in Python 3 for $\omega = 2, \dots, 11$.
 \end{abstract}
 
 \section{Introduction}
@@ -55,7 +51,7 @@ and its dual order-$\omega$ Lasserre moment relaxation is
     M_\omega(L) \succeq 0,\; M_{\omega-2}(g_1 L) \succeq 0,\; M_{\omega-1}(g_2 L) \succeq 0
   \Bigr\}.
 \end{equation}
-Using high-precision SDP computations, Baldi and Ko\v{c}vara observed the rational values $f_2 = -\frac{1}{3}$, $f_3 = -\frac{1}{15}$, $f_4 = -\frac{1}{35}$, $\dots$, and conjectured the exact closed-form formula $f_\omega = -\frac{1}{(2\omega-3)(2\omega-1)}$ for all $\omega \ge 2$. In this note we prove this conjecture completely.
+Using high-precision SDP computations, Baldi and Ko\v{c}vara observed the rational values $f_2 = -\frac{1}{3}$, $f_3 = -\frac{1}{15}$, $f_4 = -\frac{1}{35}$, $\dots$, and conjectured the exact closed-form formula $f_\omega = -\frac{1}{(2\omega-3)(2\omega-1)}$ for all $\omega \ge 2$ (as well as the same sequence for the half-plane variant $g_2^{\mathrm{hp}}(x,y) = 1 - x \ge 0$, Problem~2). In this note we prove both conjectures completely.
 
 \begin{theorem}\label{thm:main}
 For every integer $\omega \ge 2$, the order-$\omega$ Putinar SOS relaxation~\eqref{eq:sos} and Lasserre moment relaxation~\eqref{eq:mom} for~\eqref{eq:cusp} satisfy strong duality with exact optimal value
@@ -101,7 +97,7 @@ By Lemma~\ref{lem:cheb}(1), every coefficient of both numerators is even, so $R_
 \[
   2 Q_m(0) = (2m+1)(2m-1) - (2m-1)(2m+1) = 0,
 \]
-so $Q_m(x) = x P_m(x)$ for a unique integer polynomial $P_m \in \mathbb{Z}[x]$ with $\deg P_m \le m - 1$. Table~\ref{tab:examples} lists $R_m$ and $P_m$ for $m = 1, 2, 3$.
+so $Q_m(x) = x P_m(x)$ for a unique integer polynomial $P_m \in \mathbb{Z}[x]$ with $\deg P_m \le m - 1$. Table~\ref{tab:examples} lists $R_m$ and $P_m$ for $m = 1, 2, 3$ (verified directly in \texttt{verify.py}).
 
 \begin{table}[t]
 \centering
@@ -112,8 +108,8 @@ so $Q_m(x) = x P_m(x)$ for a unique integer polynomial $P_m \in \mathbb{Z}[x]$ w
 $\omega$ & $m$ & $f_\omega$ & $R_m(x)$ & $P_m(x)$ \\
 \midrule
 $2$ & $1$ & $-\frac{1}{3}$ & $1 + 2x$ & $2$ \\
-$3$ & $2$ & $-\frac{1}{15}$ & $1 + 12x - 24x^2$ & $16 - 24x$ \\
-$4$ & $3$ & $-\frac{1}{35}$ & $1 + 30x - 160x^2 + 160x^3$ & $60 - 240x + 160x^2$ \\
+$3$ & $2$ & $-\frac{1}{15}$ & $1 + 8x - 24x^2$ & $20 - 24x$ \\
+$4$ & $3$ & $-\frac{1}{35}$ & $1 + 18x - 144x^2 + 160x^3$ & $70 - 224x + 160x^2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -154,7 +150,7 @@ Multiply Proposition~\ref{prop:univ} by $2$, use $2(1-x) = (1-x)^2 + (1-x^2)$, a
 
 \section{Dual Moment Construction and Exact Tightness}
 
-To match Corollary~\ref{cor:primal}, we construct an explicit $(m+1)$-atomic probability measure $\mu_m$ supported on $[-1, 1] \times \{0\}$ whose moment functional is feasible for~\eqref{eq:mom} and achieves $L(x) = -\frac{1}{4m^2 - 1}$.
+To match Corollary~\ref{cor:primal}, we construct an explicit $(m+1)$-atomic probability measure $\mu_m$ supported on $(-1, 1] \times \{0\}$ whose moment functional is feasible for~\eqref{eq:mom} and achieves $L(x) = -\frac{1}{4m^2 - 1}$.
 
 \subsection{Root interlacing and sign structure}
 
@@ -170,7 +166,11 @@ Its derivative is $\Phi_m'(\theta) = (4m^2 - 1)\sin\theta\, e^{i 2m\theta}$, whe
   = \frac{4m^2 - 1}{2}\sin\theta\,\operatorname{Im}\!\Bigl((2m+1)e^{i\theta} - (2m-1)e^{-i\theta}\Bigr)
   = 2m(4m^2 - 1)\sin^2\theta > 0
 \]
-for all $\theta \in (0, \pi/2]$. Moreover, $|\Phi_m(\theta)|^2 = (4m^2-1)\sin^2\theta + 1 \ge 1$ on $[0, \pi/2]$ by Proposition~\ref{prop:univ}. Thus $\Phi_m(\theta)$ never vanishes on $[0, \pi/2]$, and its continuous argument $\arg \Phi_m(\theta)$ increases strictly from $\arg\Phi_m(0) = 0$ to $\arg\Phi_m(\pi/2) = (2m-1)\frac{\pi}{2}$ (since $\Phi_m(\pi/2) = (-1)^{m-1} 2m\,i$). Consequently, $\arg\Phi_m(\theta)$ takes the odd-half-integer values $(2j-1)\frac{\pi}{2}$ ($j = 1, \dots, m$) at unique angles
+for all $\theta \in (0, \pi/2]$. Moreover, $|\Phi_m(\theta)|^2 = (4m^2-1)\sin^2\theta + 1 \ge 1$ on $[0, \pi/2]$ by Proposition~\ref{prop:univ}. Factoring
+\[
+  \Phi_m(\theta) = e^{i(2m-1)\theta}\,\frac{(2m+1) - (2m-1)e^{2i\theta}}{2},
+\]
+the second factor has real part $\frac{1}{2}\bigl((2m+1) - (2m-1)\cos(2\theta)\bigr) \ge 1 > 0$ on $[0, \pi/2]$ and is positive real at both $\theta = 0$ (value $1$) and $\theta = \pi/2$ (value $2m$). Hence its continuous argument stays strictly in $(-\pi/2, \pi/2)$ and vanishes at both endpoints, so $\arg \Phi_m(\theta)$ increases strictly from $\arg\Phi_m(0) = 0$ to $\arg\Phi_m(\pi/2) = (2m-1)\frac{\pi}{2}$ (not merely modulo $2\pi$). Consequently, $\arg\Phi_m(\theta)$ takes the odd-half-integer values $(2j-1)\frac{\pi}{2}$ ($j = 1, \dots, m$) at unique angles
 \[
   0 < \psi_1 < \psi_2 < \dots < \psi_{m-1} < \psi_m = \frac{\pi}{2}.
 \]
@@ -227,21 +227,41 @@ Finally, applying $L$ to the identity of Corollary~\ref{cor:primal}, every term 
 Combining this with Corollary~\ref{cor:primal} and weak duality $f_\omega^{\mathrm{sos}} \le f_\omega^{\mathrm{mom}}$ completes the proof.
 \end{proof}
 
-\begin{remark}[Necessity of the ball constraint]
-If the constraint $1 - x^2 - y^2 \ge 0$ is omitted, then $f_\omega^{\mathrm{sos}} = -\infty$ for every $\omega \ge 1$. Indeed, evaluating $x - \gamma = \sigma_0(x,y) + \sigma_1(x,y)(x^3 - y^2)$ at $y = 0$ yields $x - \gamma = \sigma_0(x,0) + x^3 \sigma_1(x,0)$; since $\sigma_0(x,0)$ has even degree and $x^3\sigma_1(x,0)$ has odd degree $\ge 3$ unless $\sigma_1(x,0) \equiv 0$, no cancellation is possible and $\sigma_0(x,0) = x - \gamma$ is impossible for a sum of squares.
+\begin{corollary}[Cuspidal half-plane, Problem~2 of \cite{BK2026}]\label{cor:halfplane}
+Replacing $g_2(x,y) = 1 - x^2 - y^2$ by the half-plane constraint $g_2^{\mathrm{hp}}(x,y) := 1 - x \ge 0$ yields the exact same optimal value $f_\omega^{\mathrm{sos}} = f_\omega^{\mathrm{mom}} = -\frac{1}{(2\omega - 3)(2\omega - 1)}$ for every $\omega \ge 2$.
+\end{corollary}
+
+\begin{proof}
+Adding and subtracting $(y P_m(x))^2$ in Proposition~\ref{prop:univ} yields the order-$\omega$ Putinar SOS certificate
+\[
+  (4m^2 - 1)x + 1 = \bigl(y P_m(x)\bigr)^2 + P_m(x)^2(x^3 - y^2) + R_m(x)^2(1 - x),
+\]
+with $\deg((y P_m)^2) \le 2\omega - 2 \le 2\omega$, $\deg(P_m^2) \le 2\omega - 4$, and $\deg(R_m^2(1-x)) \le 2\omega - 1 \le 2\omega$. Conversely, the same probability measure $\mu_m$ is supported on $(-1, 1] \times \{0\}$, where $1 - x \ge 0$, so $M_{\omega-1}((1-x)L) \succeq 0$ and $L(x) = -\frac{1}{4m^2 - 1}$.
+\end{proof}
+
+\begin{remark}[Necessity of the bounding constraint]
+If the constraint $1 - x^2 - y^2 \ge 0$ (or $1 - x \ge 0$) is omitted, then $f_\omega^{\mathrm{sos}} = -\infty$ for every $\omega \ge 1$. Indeed, evaluating $x - \gamma = \sigma_0(x,y) + \sigma_1(x,y)(x^3 - y^2)$ at $y = 0$ yields $x - \gamma = \sigma_0(x,0) + x^3 \sigma_1(x,0)$; since $\sigma_0(x,0)$ has even degree and $x^3\sigma_1(x,0)$ has odd degree $\ge 3$ unless $\sigma_1(x,0) \equiv 0$, no cancellation is possible and $\sigma_0(x,0) = x - \gamma$ is impossible for a sum of squares.
+\end{remark}
+
+\begin{remark}[Relation to Henrion and Safey El Din \cite{HS2026}]
+Henrion and Safey El Din~\cite{HS2026} constructed a degree-four univariate polynomial optimization problem whose order-$r$ Lasserre relaxation error is exactly $1/(2r(r-1))$ and connected it to a bivariate POP with a cusp at the minimizer. Proposition~\ref{prop:univ} provides the analogous closed-form Chebyshev SOS certificate for Baldi and Ko\v{c}vara's cuspidal disk and half-plane problems, with exact $O(\omega^{-2})$ convergence rate $1/((2\omega-3)(2\omega-1))$.
 \end{remark}
 
 \section{Formal and Computational Verification}
 
 The accompanying Lean~4 file \texttt{CuspMomentSOS.lean} (pure Lean~4 core v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) formally proves Lemma~\ref{lem:cheb} (\texttt{pell\_identity}, \texttt{cross\_identity}, \texttt{C\_poly\_parity}, \texttt{S\_poly\_parity}, \texttt{C\_eval\_zero}, \texttt{S\_eval\_zero}), the degree bounds $\deg R_m \le m$ and $\deg P_m \le m - 1$ (\texttt{R\_poly\_length}, \texttt{P\_poly\_length}), Proposition~\ref{prop:univ} (\texttt{univariate\_sos\_identity}), Corollary~\ref{cor:primal} (\texttt{putinar\_sos\_certificate}), the sign change $R_m(0) = 1 > 0 > R_m(-1)$ (\texttt{R\_eval\_zero}, \texttt{R\_eval\_neg\_one\_neg}), and the weighted Lagrange--Cauchy--Schwarz inequality over $\mathbb{Z}$ (\texttt{weighted\_cauchy\_schwarz}).
 
-The analytic root-interlacing and real Lagrange-interpolation steps of Section~3 are proved on paper above and independently verified numerically in Python~3 (\texttt{verify.py}, standard library only): exact primal identities are checked for $\omega = 2, \dots, 16$, and the full bivariate moment and localizing matrices $M_\omega(L)$, $M_{\omega-2}(g_1 L)$, $M_{\omega-1}(g_2 L)$ are assembled and verified positive semidefinite via symmetric Jacobi eigendecomposition for $\omega = 2, \dots, 11$ (maximum objective error $6.81 \times 10^{-15}$, worst minimum eigenvalue $-8.67 \times 10^{-19}$).
+The analytic root-interlacing and real Lagrange-interpolation steps of Section~3 are proved on paper above and independently verified numerically in Python~3 (\texttt{verify.py}, standard library only): exact primal identities (including Table~\ref{tab:examples} and Corollary~\ref{cor:halfplane}) are checked for $\omega = 2, \dots, 16$, and the full bivariate moment and localizing matrices $M_\omega(L)$, $M_{\omega-2}(g_1 L)$, $M_{\omega-1}(g_2 L)$ are assembled and verified positive semidefinite via symmetric Jacobi eigendecomposition for $\omega = 2, \dots, 11$ (maximum objective error $6.81 \times 10^{-15}$, worst minimum eigenvalue $-8.67 \times 10^{-19}$).
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{2}
 \bibitem{BK2026}
 L.~Baldi and M.~Ko\v{c}vara,
 \emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming},
 \texttt{arXiv:2612.07255v1} [math.OC], December 4, 2026.
+\bibitem{HS2026}
+D.~Henrion and M.~Safey El Din,
+\emph{On the convergence rate of the Lasserre hierarchy for a univariate degree-four polynomial optimization problem},
+\texttt{arXiv:2609.20544} [math.OC], September 2026.
 \end{thebibliography}
 
 \end{document}

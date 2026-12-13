@@ -121,6 +121,14 @@ def verify_primal_identities(max_m: int = 15) -> None:
         assert len(R) - 1 == m, f"deg R_{m} = {len(R)-1} != {m}"
         assert len(P) - 1 == m - 1, f"deg P_{m} = {len(P)-1} != {m-1}"
 
+        # Verify exact Table 1 coefficients for m = 1, 2, 3
+        if m == 1:
+            assert R == [1, 2] and P == [2], f"Table 1 mismatch at m=1: R={R}, P={P}"
+        elif m == 2:
+            assert R == [1, 8, -24] and P == [20, -24], f"Table 1 mismatch at m=2: R={R}, P={P}"
+        elif m == 3:
+            assert R == [1, 18, -144, 160] and P == [70, -224, 160], f"Table 1 mismatch at m=3: R={R}, P={P}"
+
         # Univariate identity: (4 m^2 - 1) x + 1 = x^3 P_m(x)^2 + (1 - x) R_m(x)^2
         lhs = [1, 4 * m * m - 1]
         rhs = poly_add(
