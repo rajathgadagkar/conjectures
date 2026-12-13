@@ -152,6 +152,44 @@ def dihedral_table(m: int) -> list[list[int]]:
     return mult
 
 
+def a4_table() -> list[list[int]]:
+    """Alternating group A_4 of order 12 via even permutations of {0,1,2,3}."""
+    from itertools import permutations
+    elems = []
+    for perm in permutations(range(4)):
+        inv = sum(1 for i in range(4) for j in range(i + 1, 4) if perm[i] > perm[j])
+        if inv % 2 == 0:
+            elems.append(perm)
+    idx = {p: i for i, p in enumerate(elems)}
+    n = len(elems)
+    mult = [[0] * n for _ in range(n)]
+    for i, a in enumerate(elems):
+        for j, b in enumerate(elems):
+            c = tuple(a[b[k]] for k in range(4))
+            mult[i][j] = idx[c]
+    return mult
+
+
+def q8_x_z2_table() -> list[list[int]]:
+    """Direct product Q_8 x Z_2 of order 16."""
+    unit_mul = [
+        [(1, 0), (1, 1), (1, 2), (1, 3)],
+        [(1, 1), (-1, 0), (1, 3), (-1, 2)],
+        [(1, 2), (-1, 3), (-1, 0), (1, 1)],
+        [(1, 3), (1, 2), (-1, 1), (-1, 0)],
+    ]
+    q8 = [(1, 0), (-1, 0), (1, 1), (-1, 1), (1, 2), (-1, 2), (1, 3), (-1, 3)]
+    elems = [(q, z) for q in q8 for z in (0, 1)]
+    idx = {e: i for i, e in enumerate(elems)}
+    n = len(elems)
+    mult = [[0] * n for _ in range(n)]
+    for i, ((s1, u1), z1) in enumerate(elems):
+        for j, ((s2, u2), z2) in enumerate(elems):
+            su, u = unit_mul[u1][u2]
+            mult[i][j] = idx[((s1 * s2 * su, u), (z1 + z2) % 2)]
+    return mult
+
+
 def aut_ab2(p: int, r: int, s: int) -> int:
     """Exact |Aut(Z_{p^r} x Z_{p^s})| for r >= s >= 0."""
     if s == 0:
@@ -238,17 +276,24 @@ def main() -> None:
                 prev_f = cur_f
     print("      PASSED (280 (p, a, b) triples verified; strictly increasing toward L(p, b)).")
 
-    # [3/5] Check non-abelian 2-group family M_{2^n} and D_8 arithmetic note
-    print("[3/5] Checking non-abelian modular 2-groups M_{2^n} and D_8...")
+    # [3/5] Check non-abelian 2-group family M_{2^n} and Table 1 corrections (D_8, D_12, A_4, Q_8 x Z_2)
+    print("[3/5] Checking non-abelian modular 2-groups M_{2^n} and Table 1 groups (D_8, D_12, A_4, Q_8 x Z_2)...")
     for n in (4, 5):
         _, tot, f_val = exact_f_from_table(modular_2_table(n))
         expected = 3 - Fraction(1, 2 ** (n - 1))
         assert f_val == expected, f"M_{2**n} mismatch: {f_val} != {expected}"
         print(f"      M_{2**n}: S={tot}, f={f_val} = 3 - 1/{2**(n-1)}")
-    _, tot_d8, f_d8 = exact_f_from_table(dihedral_table(4))
-    assert tot_d8 == 28 and f_d8 == Fraction(7, 2)
-    print(f"      D_8: S={tot_d8}, f={f_d8} (exact brute-force verification).")
-    print("      PASSED (M_16, M_32 match 3 - 2^{-(n-1)}; D_8 verified).")
+    table1_checks = [
+        ("D_8", dihedral_table(4), 28, Fraction(7, 2)),
+        ("D_12", dihedral_table(6), 54, Fraction(9, 2)),
+        ("A_4", a4_table(), 42, Fraction(7, 2)),
+        ("Q_8 x Z_2", q8_x_z2_table(), 334, Fraction(167, 8)),
+    ]
+    for name, tbl, exp_S, exp_f in table1_checks:
+        _, tot, f_val = exact_f_from_table(tbl)
+        assert tot == exp_S and f_val == exp_f, f"{name} mismatch: S={tot}, f={f_val}"
+        print(f"      {name}: S={tot}, f={f_val} (exact brute-force verification).")
+    print("      PASSED (M_16, M_32, D_8, D_12, A_4, Q_8 x Z_2 all verified by brute force).")
 
     # [4/5] Check coprime multiplicativity on direct products & non-integer accumulation points
     print("[4/5] Checking coprime multiplicativity and non-integer accumulation points...")
@@ -256,7 +301,9 @@ def main() -> None:
     assert f_12 == Fraction(5, 2), f"Z_2 x Z_2 x Z_3 should have f=5/2, got {f_12}"
     _, tot_36, f_36 = exact_f_from_table(abelian_table([2, 2, 3, 3]))
     assert f_36 == Fraction(5, 2) * Fraction(19, 3), f"Multiplicativity failed: {f_36}"
-    print(f"      Z_2 x Z_2 x Z_3 x Z_3: S={tot_36}, f={f_36} = (5/2)*(19/3) (and Z_2 x Z_2 x Z_{{3^a}} x Z_3 -> (5/2)*7 = 35/2)")
+    limit_35_2 = Fraction(5, 2) * L_pb(3, 1)
+    assert limit_35_2 == Fraction(35, 2)
+    print(f"      Z_2 x Z_2 x Z_3 x Z_3: S={tot_36}, f={f_36} = (5/2)*(19/3); closed-form limit (5/2)*L(3,1) = {limit_35_2}")
     print("      PASSED (coprime multiplicativity verified by brute force).")
 
     # [5/5] Check finite-rank derived-set convergence for r = 1..5

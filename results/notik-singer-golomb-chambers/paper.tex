@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-In Golomb rulers with real marks: the real and integer optima agree up to ten marks (arXiv:2611.22656v1--v3, November--December 2026), Esther Notik partitions real $1$-separated Golomb rulers into polyhedral chambers indexed by the ordering of pairwise differences and conjectures that every Singer ruler cut at its largest cyclic gap is the unique shortest point of its chamber. This conjecture—and its extension to all cyclic perfect difference sets—was first proved by Ma and Zhang (Zenodo, November 22, 2026) and independently by Levinstein (Zenodo, November 25, 2026, with a Lean 4 formalization). We present an independent, self-contained proof formalized in pure Lean 4 core (zero Mathlib, zero sorry). Specifically, we isolate a general \emph{gap-complete} criterion valid for arbitrary integer Golomb rulers (Theorem 1), deduce chamber uniqueness for any cyclic $(q, n, 1)$ planar difference set cut at its largest gap (Theorem 2), and exhibit a closed-form positive integer LP dual certificate $y_r = \#\{t : g_t^* \ge r\}$ supported on the consecutive prefix rows $1, \dots, g_{\mathrm{int}}$ (distinct from the one-row-per-gap unit-triangular certificate of Ma and Zhang) of full rank $n - 1$ achieving primal length $L$ (Theorem 3). The Lean 4 development verifies Theorems 1--3 taking the planar-difference-set property as a hypothesis (Singer's construction itself is cited rather than formalized in Lean).
+In Golomb rulers with real marks: the real and integer optima agree up to ten marks (arXiv:2611.22656v1--v3, November--December 2026), Esther Notik partitions real $1$-separated Golomb rulers into polyhedral chambers indexed by the ordering of pairwise differences and conjectures that every Singer ruler cut at its largest cyclic gap is the unique shortest point of its chamber. This conjecture---and its extension to all cyclic perfect difference sets---was first proved by Ma and Zhang (Zenodo, November 22, 2026) and independently by Levinstein (Zenodo, November 25, 2026, with a Lean 4 formalization and the prefix-row positive integer dual certificate $y_r = \#\{t : g_t^* \ge r\}$). We present an independent, self-contained proof formalized in pure Lean 4 core (zero Mathlib, zero sorry). Specifically, we isolate a general \emph{gap-complete} criterion valid for arbitrary integer Golomb rulers (Theorem 1), deduce chamber uniqueness for any cyclic $(q, n, 1)$ planar difference set cut at its largest gap (Theorem 2), and extend Levinstein's prefix-row dual certificate $y_r = \#\{t : g_t^* \ge r\}$ (contrasting with the one-row-per-gap unit-triangular certificate of Ma and Zhang) to arbitrary gap-complete rulers with a complete written proof and Mathlib-free Lean 4 verification (Theorem 3). The Lean 4 development takes the planar-difference-set property and the interval-indicator identity $I_{g_t^*} = e_t$ as hypotheses and uses the consecutive-integer relaxation of $C(a)$.
 \end{abstract}
 
 \section{Introduction}
@@ -33,7 +33,7 @@ with ruler length $x_n - x_1 = \sum_{t=1}^{n-1} g_t = \mathbf{1} \cdot g$.
 
 For any prime power $m$, Singer's construction~\cite{Singer1938} yields a cyclic $(q, m+1, 1)$ planar (perfect) difference set $D \subset \mathbb{Z}/q\mathbb{Z}$ ($q = m^2 + m + 1$), in which every nonzero residue modulo $q$ appears uniquely as $d_j - d_i \pmod q$; the same holds for every multiplier $t \cdot D$ with $\gcd(t, q) = 1$. Cutting $\mathbb{Z}/q\mathbb{Z}$ at the largest cyclic gap $G$ between consecutive elements of $t \cdot D$ produces an integer Golomb ruler $0 = a_1 < a_2 < \dots < a_n = q - G$ ($n = m + 1$), called a \emph{Singer ruler}. In Section~7 of~\cite{Notik2026}, Notik verified via exact LP dual certificates for all $m \le 103$ ($24{,}450$ rulers) that every Singer ruler is the unique shortest point of its chamber and conjectured this for all prime powers $m$. The conjecture (and its generalization to all cyclic perfect difference sets) was first proved by H.~Ma and W.~Zhang~\cite{MaZhang2026} (as recorded in the abstract of Notik's revised version~\cite{Notik2026v3}), and an independent elementary proof with a Lean~4 formalization was given by S.~Levinstein~\cite{Levinstein2026}.
 
-In this note, we record an independent proof and Mathlib-free Lean~4 formalization. Compared with~\cite{MaZhang2026,Levinstein2026}, our formulation adds: (1)~the general \emph{gap-complete} criterion (Theorem~\ref{thm:gap-complete}) applicable to any integer Golomb ruler, not only cuts of difference sets; (2)~the explicit dual certificate $y_r = \#\{t : g_t^* \ge r\}$ supported on the prefix rows $1, \dots, g_{\mathrm{int}}$ (Theorem~\ref{thm:dual}), contrasting with the one-row-per-gap unit-triangular certificate of~\cite{MaZhang2026}; and (3)~a zero-dependency Lean~4 core formalization requiring no Mathlib.
+In this note, we record an independent proof and Mathlib-free Lean~4 formalization. Compared with~\cite{MaZhang2026,Levinstein2026}, our formulation adds: (1)~the general \emph{gap-complete} criterion (Theorem~\ref{thm:gap-complete}) applicable to any integer Golomb ruler, not only cuts of difference sets; (2)~the extension of Levinstein's prefix-row positive integer dual certificate $y_r = \#\{t : g_t^* \ge r\}$~\cite{Levinstein2026} (which contrasts with the one-row-per-gap unit-triangular certificate of~\cite{MaZhang2026}) from largest-gap cuts of planar difference sets to arbitrary gap-complete rulers, together with a complete written proof and Mathlib-free Lean verification (Theorem~\ref{thm:dual}); and (3)~a zero-dependency Lean~4 core formalization requiring no Mathlib.
 
 \section{Gap-Complete Rulers and Chamber Uniqueness}
 For an integer Golomb ruler $0 = a_1 < a_2 < \dots < a_n$, let $\Delta(a) = \{a_j - a_i : 1 \le i < j \le n\}$, let $g_t^* = a_{t+1} - a_t$ ($1 \le t \le n - 1$) be its internal gaps, and let $g_{\mathrm{int}} = \max_{1 \le t \le n - 1} g_t^*$.
@@ -42,13 +42,15 @@ For an integer Golomb ruler $0 = a_1 < a_2 < \dots < a_n$, let $\Delta(a) = \{a_
 An integer Golomb ruler $a$ is \emph{gap-complete} if $\{1, 2, \dots, g_{\mathrm{int}}\} \subseteq \Delta(a)$.
 \end{definition}
 
-\begin{theorem}[Gap-Complete Chamber Uniqueness]\label{thm:gap-complete}
+\begin{theorem}[Gap-Complete Chamber Uniqueness; generalizing~\cite{MaZhang2026,Levinstein2026}]\label{thm:gap-complete}
 Let $a = (a_1, \dots, a_n)$ be any gap-complete integer Golomb ruler. For every real $1$-separated ruler $x = (x_1, \dots, x_n)$ in the chamber $C(a)$ (indeed, over any linearly ordered abelian group with a unit):
 \begin{enumerate}
   \item $x_n \ge a_n$, and
   \item $x_n = a_n$ if and only if $x_t = a_t$ for all $t \in \{1, \dots, n\}$.
 \end{enumerate}
 \end{theorem}
+
+\noindent The proof below is the telescoping argument of Steps~2--3 of~\cite{Levinstein2026} and of~\cite{MaZhang2026}, with the difference-set property replaced by the general hypothesis of gap-completeness.
 
 \begin{proof}
 Since $\{1, 2, \dots, g_{\mathrm{int}}\} \subseteq \Delta(a)$, the first $g_{\mathrm{int}}$ differences of $a$ in increasing order are $d_r(a) = r$ for $1 \le r \le g_{\mathrm{int}}$. For any $x \in C(a)$, the chamber inequalities give $d_1(x) \ge 1$ and $d_{r+1}(x) \ge d_r(x) + 1$ ($1 \le r < g_{\mathrm{int}}$), so by induction $d_r(x) \ge r$ for all $1 \le r \le g_{\mathrm{int}}$. For every internal gap $t \in \{1, \dots, n - 1\}$, we have $1 \le g_t^* \le g_{\mathrm{int}}$, and $(t, t+1)$ is the unique pair realizing difference $g_t^*$ in $a$; hence
@@ -84,7 +86,7 @@ In particular, every Singer ruler (for every prime power $m$ and every multiplie
 
 \section{Closed-Form Positive Integer LP Dual Certificate}
 
-\begin{theorem}[Explicit Full-Rank Dual Certificate]\label{thm:dual}
+\begin{theorem}[Explicit Full-Rank Dual Certificate; cf.~\cite{Levinstein2026}]\label{thm:dual}
 For any gap-complete integer Golomb ruler $a$ with internal gaps $g_1^*, \dots, g_{n-1}^*$ and $g_{\mathrm{int}} = \max_t g_t^*$, define
 \[
   y_r := \#\{t \in \{1, \dots, n - 1\} : g_t^* \ge r\} \quad (1 \le r \le g_{\mathrm{int}}),
@@ -104,11 +106,19 @@ Since $y_r - y_{r+1} = \#\{t : g_t^* = r\}$ and internal gaps are pairwise disti
 \end{proof}
 
 \begin{remark}[Sharpness of the Largest-Gap Cut]
-If a $(q, n, 1)$ difference set is cut at any non-largest gap $g < G$, then $g \notin \Delta(a)$ while $G = g_{\mathrm{int}} > g$, so gap-completeness fails at $g$. For example, at $m = 11$ ($n = 12, q = 133$), cutting at $g = 18 < G = 32$ gives an integer ruler of length $115$ whose chamber contains a valid half-integral $1$-separated ruler of length $229/2 = 114.5$ (obtained by reducing the gap of length $32$ by $1/2$).
+If a $(q, n, 1)$ difference set is cut at any non-largest gap $g < G$, then $g \notin \Delta(a)$ while $G = g_{\mathrm{int}} > g$, so gap-completeness fails at $g$. For example, at $m = 11$ ($n = 12, q = 133$), taking the Singer difference set $D = \{12, 30, 34, 39, 45, 64, 96, 108, 122, 124, 125, 132\} \subset \mathbb{Z}/133\mathbb{Z}$ with multiplier $t = 1$ and cutting at the gap $30 - 12 = 18 < G = 32$ yields the $12$-mark integer ruler
+\[
+  a = (0, 4, 9, 15, 34, 66, 78, 92, 94, 95, 102, 115)
+\]
+of length $115$. Reducing the unique gap $66 - 34 = 32$ by $1/2$ (i.e., shifting the marks from $66$ onward down by $1/2$) gives the half-integral $1$-separated ruler
+\[
+  x = \bigl(0, 4, 9, 15, 34, \tfrac{131}{2}, \tfrac{155}{2}, \tfrac{183}{2}, \tfrac{187}{2}, \tfrac{189}{2}, \tfrac{203}{2}, \tfrac{229}{2}\bigr) \in C(a)
+\]
+of strictly smaller length $229/2 = 114.5$.
 \end{remark}
 
 \section{Formal and Computational Verification}
-The accompanying pure Lean~4.36 formalization (\texttt{SingerGolombChambers.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) proves Theorems~\ref{thm:gap-complete}--\ref{thm:dual} over an arbitrary \texttt{OrderedAddGroup}, taking the planar-difference-set property as a hypothesis (Singer's theorem~\cite{Singer1938} is cited rather than formalized in Lean), together with direct kernel verification of concrete Singer rulers for $m \in \{2, 3, 4, 5, 7\}$. The standalone Python~3 verifier (\texttt{verify.py}) independently constructs Singer difference sets over $\mathbb{F}_{m^3}$ for all $16$ prime powers $m \le 29$, certifies $339$ distinct Singer rulers via Theorem~\ref{thm:dual}, confirms the $m = 11$ non-largest-gap shrinkage $115 \to 229/2$, and certifies the optimal Golomb rulers for $n = 3, \dots, 10$.
+The accompanying pure Lean~4.36 formalization (\texttt{SingerGolombChambers.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only) verifies Theorems~\ref{thm:gap-complete}--\ref{thm:dual} over an arbitrary \texttt{OrderedAddGroup}, taking the planar-difference-set property as a hypothesis (Singer's theorem~\cite{Singer1938} is cited rather than formalized in Lean), together with direct kernel verification of concrete Singer rulers for $m \in \{2, 3, 4, 5, 7\}$. Two scoping details of the Lean formalization merit explicit note: (i)~\texttt{InChamber} retains only the chamber inequalities between consecutive integer differences, which is a relaxation of $C(a)$ and makes the Lean statement of Theorem~\ref{thm:gap-complete} strictly stronger; and (ii)~in \texttt{dual\_certificate\_feasible} and \texttt{dual\_support\_spans\_basis}, the interval indicators are parameterized as an arbitrary \texttt{I : Nat -> Nat -> Int} satisfying \texttt{I (a (t + 1) - a t) = e\_t} as a hypothesis, so the step $I_{g_t^*} = \{t\}$ (from the chamber ordering) is established on paper rather than inside Lean. The standalone Python~3 verifier (\texttt{verify.py}) independently constructs Singer difference sets over $\mathbb{F}_{m^3}$ for all $16$ prime powers $m \le 29$, certifies $339$ distinct Singer rulers via Theorem~\ref{thm:dual}, confirms the $m = 11$ non-largest-gap shrinkage $115 \to 229/2$, and certifies the optimal Golomb rulers for $n = 3, \dots, 10$.
 
 \begin{thebibliography}{9}
 \bibitem{Levinstein2026}
