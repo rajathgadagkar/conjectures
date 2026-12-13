@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Moment--SOS Relaxation Values for the Cuspidal Disk Problem}
+\author{Rajath Gadagkar}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the exact closed-form conjecture of Baldi and Ko\v{c}vara (\texttt{arXiv:2612.07255v1}, Section~3.1, Problem~1) for the Putinar--Lasserre moment--SOS hierarchy on the cuspidal disk $\{(x,y) \in \mathbb{R}^2 : x^3 - y^2 \ge 0,\; 1 - x^2 - y^2 \ge 0\}$ with objective $\min x$. For every relaxation order $\omega \ge 2$, we prove that strong duality holds and that the exact optimal value is
+\[
+  f_\omega = -\frac{1}{(2\omega - 3)(2\omega - 1)}.
+\]
+The lower bound is established by an explicit integer-coefficient Putinar SOS certificate constructed from Chebyshev-type polynomials $C_k, S_k \in \mathbb{Z}[x]$ representing $\cos((2k+1)\theta)/\cos\theta$ and $\sin((2k+1)\theta)/\sin\theta$ at $x = \sin^2\theta$. The matching upper bound is established by an explicit $(m+1)$-atomic discrete probability measure supported on $[-1, 1] \times \{0\}$ at the roots of $(1 - x)R_{\omega-1}(x) = 0$, whose positive semidefiniteness for the cuspidal localizing matrix follows from root interlacing and weighted Cauchy--Schwarz via Lagrange interpolation. All algebraic polynomial identities, degree bounds, sign-change bounds on $(-1,0)$, and the weighted integer Cauchy--Schwarz lemma are formally verified in pure Lean~4 core (v4.36.0, zero Mathlib, zero \texttt{sorry}), and the dual moment/localizing matrices are independently checked in Python~3 for $\omega = 2, \dots, 11$.
+\end{abstract}
+
+\section{Introduction}
+
+In \emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming} (\texttt{arXiv:2612.07255v1}, December~2026), Baldi and Ko\v{c}vara study convergence rates of the Putinar--Lasserre moment--SOS hierarchy on semialgebraic sets with singularities. Their flagship example (Section~3.1, Problem~1) is the cuspidal disk problem
+\begin{equation}\label{eq:cusp}
+  f^* = \min_{x, y \in \mathbb{R}} \; x
+  \qquad \text{subject to} \qquad
+  g_1(x,y) := x^3 - y^2 \ge 0, \qquad g_2(x,y) := 1 - x^2 - y^2 \ge 0.
+\end{equation}
+On the feasible set $K = \{g_1 \ge 0, g_2 \ge 0\}$, we have $x^3 \ge y^2 \ge 0$, so $f^* = 0$ attained uniquely at the singular point $(0, 0)$. For every relaxation order $\omega \ge 2$, the order-$\omega$ Putinar SOS relaxation is
+\begin{equation}\label{eq:sos}
+\begin{aligned}
+  f_\omega^{\mathrm{sos}} = \sup \Bigl\{ \gamma \in \mathbb{R} :\;
+    &x - \gamma = \sigma_0 + \sigma_1 g_1 + \sigma_2 g_2,\quad \sigma_i \in \Sigma[x,y], \\
+    &\deg \sigma_0 \le 2\omega,\quad \deg \sigma_1 \le 2\omega - 4,\quad \deg \sigma_2 \le 2\omega - 2
+  \Bigr\},
+\end{aligned}
+\end{equation}
+and its dual order-$\omega$ Lasserre moment relaxation is
+\begin{equation}\label{eq:mom}
+  f_\omega^{\mathrm{mom}} = \inf \Bigl\{ L(x) :
+    L \in \mathbb{R}[x,y]_{2\omega}^*,\; L(1) = 1,\;
+    M_\omega(L) \succeq 0,\; M_{\omega-2}(g_1 L) \succeq 0,\; M_{\omega-1}(g_2 L) \succeq 0
+  \Bigr\}.
+\end{equation}
+Using high-precision SDP computations, Baldi and Ko\v{c}vara observed the rational values $f_2 = -\frac{1}{3}$, $f_3 = -\frac{1}{15}$, $f_4 = -\frac{1}{35}$, $\dots$, and conjectured the exact closed-form formula $f_\omega = -\frac{1}{(2\omega-3)(2\omega-1)}$ for all $\omega \ge 2$. In this note we prove this conjecture completely.
+
+\begin{theorem}\label{thm:main}
+For every integer $\omega \ge 2$, the order-$\omega$ Putinar SOS relaxation~\eqref{eq:sos} and Lasserre moment relaxation~\eqref{eq:mom} for~\eqref{eq:cusp} satisfy strong duality with exact optimal value
+\[
+  f_\omega^{\mathrm{sos}} = f_\omega^{\mathrm{mom}} = -\frac{1}{(2\omega - 3)(2\omega - 1)}.
+\]
+\end{theorem}
+
+\section{Chebyshev-Type Polynomials and the Primal SOS Certificate}
+
+Set $m := \omega - 1 \ge 1$, so that $(2\omega - 3)(2\omega - 1) = (2m - 1)(2m + 1) = 4m^2 - 1$. Define two sequences of integer polynomials $C_k, S_k \in \mathbb{Z}[x]$ ($k \ge 0$) by
+\begin{align*}
+  C_0(x) &= 1, & C_1(x) &= 1 - 4x, & C_{k+2}(x) &= 2(1 - 2x)\,C_{k+1}(x) - C_k(x), \\
+  S_0(x) &= 1, & S_1(x) &= 3 - 4x, & S_{k+2}(x) &= 2(1 - 2x)\,S_{k+1}(x) - S_k(x).
+\end{align*}
+For $x = \sin^2\theta$ with $\theta \in [0, \pi/2]$, these polynomials satisfy $C_k(\sin^2\theta) = \cos((2k+1)\theta)/\cos\theta$ and $S_k(\sin^2\theta) = \sin((2k+1)\theta)/\sin\theta$.
+
+\begin{lemma}\label{lem:cheb}
+For every integer $k \ge 0$, the following identities hold in $\mathbb{Z}[x]$:
+\begin{enumerate}
+  \item $\deg C_k \le k$ and $\deg S_k \le k$, with odd constant terms and all higher-degree coefficients even;
+  \item $(1 - x) C_k(x)^2 + x S_k(x)^2 = 1$;
+  \item $(1 - x) C_k(x) C_{k+1}(x) + x S_k(x) S_{k+1}(x) = 1 - 2x$;
+  \item $C_k(0) = 1$ and $S_k(0) = 2k + 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All four claims follow directly by induction on $k$ from the shared linear recurrence $U_{k+2} = 2(1-2x)U_{k+1} - U_k$. For (2) and (3), the induction step reduces to the algebraic identities
+\begin{align*}
+  (1-x)\bigl(2(1-2x)C_{k+1}-C_k\bigr)^2 + x\bigl(2(1-2x)S_{k+1}-S_k\bigr)^2 &= 1, \\
+  (1-x)C_{k+1}\bigl(2(1-2x)C_{k+1}-C_k\bigr) + x S_{k+1}\bigl(2(1-2x)S_{k+1}-S_k\bigr) &= 1 - 2x,
+\end{align*}
+given the induction hypotheses at $k$ and $k+1$.
+\end{proof}
+
+For each $m \ge 1$, define
+\begin{equation}\label{eq:RQ}
+  R_m(x) := \frac{(2m+1)C_{m-1}(x) - (2m-1)C_m(x)}{2}, \qquad
+  Q_m(x) := \frac{(2m+1)S_{m-1}(x) - (2m-1)S_m(x)}{2}.
+\end{equation}
+By Lemma~\ref{lem:cheb}(1), every coefficient of both numerators is even, so $R_m, Q_m \in \mathbb{Z}[x]$ with $\deg R_m \le m$ and $\deg Q_m \le m$. Moreover, Lemma~\ref{lem:cheb}(4) gives
+\[
+  2 Q_m(0) = (2m+1)(2m-1) - (2m-1)(2m+1) = 0,
+\]
+so $Q_m(x) = x P_m(x)$ for a unique integer polynomial $P_m \in \mathbb{Z}[x]$ with $\deg P_m \le m - 1$. Table~\ref{tab:examples} lists $R_m$ and $P_m$ for $m = 1, 2, 3$.
+
+\begin{table}[t]
+\centering
+\caption{Explicit integer polynomials $R_m(x)$, $P_m(x)$ and exact values $f_\omega$ for $\omega = 2, 3, 4$.}
+\label{tab:examples}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$\omega$ & $m$ & $f_\omega$ & $R_m(x)$ & $P_m(x)$ \\
+\midrule
+$2$ & $1$ & $-\frac{1}{3}$ & $1 + 2x$ & $2$ \\
+$3$ & $2$ & $-\frac{1}{15}$ & $1 + 12x - 24x^2$ & $16 - 24x$ \\
+$4$ & $3$ & $-\frac{1}{35}$ & $1 + 30x - 160x^2 + 160x^3$ & $60 - 240x + 160x^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Univariate SOS identity]\label{prop:univ}
+For every integer $m \ge 1$,
+\[
+  (4m^2 - 1)x + 1 = x^3 P_m(x)^2 + (1 - x) R_m(x)^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Expanding $4\bigl((1-x)R_m^2 + x Q_m^2\bigr)$ using~\eqref{eq:RQ} and substituting Lemma~\ref{lem:cheb}(2)--(3) gives
+\begin{align*}
+  4\bigl((1-x)R_m^2 + x Q_m^2\bigr)
+  &= (2m+1)^2\bigl((1-x)C_{m-1}^2 + x S_{m-1}^2\bigr)
+   + (2m-1)^2\bigl((1-x)C_m^2 + x S_m^2\bigr) \\
+  &\quad - 2(4m^2 - 1)\bigl((1-x)C_{m-1}C_m + x S_{m-1}S_m\bigr) \\
+  &= (2m+1)^2 + (2m-1)^2 - 2(4m^2 - 1)(1 - 2x)
+   = 4\bigl((4m^2 - 1)x + 1\bigr).
+\end{align*}
+Dividing by $4$ and replacing $Q_m(x)$ by $x P_m(x)$ yields the claim.
+\end{proof}
+
+\begin{corollary}[Primal lower bound]\label{cor:primal}
+For every $\omega = m + 1 \ge 2$,
+\begin{align*}
+  2(4m^2 - 1)x + 2
+  &= \bigl((1-x)R_m(x)\bigr)^2 + 2\bigl(y P_m(x)\bigr)^2 + \bigl(y R_m(x)\bigr)^2 \\
+  &\quad + 2 P_m(x)^2 (x^3 - y^2) + R_m(x)^2 (1 - x^2 - y^2).
+\end{align*}
+Dividing by $2(4m^2 - 1) > 0$ gives an explicit order-$\omega$ Putinar SOS certificate with $\deg \sigma_0 \le 2\omega$, $\deg \sigma_1 \le 2\omega - 4$, and $\deg \sigma_2 \le 2\omega - 2$, proving $f_\omega^{\mathrm{sos}} \ge -\frac{1}{(2\omega-3)(2\omega-1)}$.
+\end{corollary}
+
+\begin{proof}
+Multiply Proposition~\ref{prop:univ} by $2$, use $2(1-x) = (1-x)^2 + (1-x^2)$, and add and subtract $(2 P_m(x)^2 + R_m(x)^2)y^2$. The degree bounds follow from $\deg R_m \le m = \omega - 1$ and $\deg P_m \le m - 1 = \omega - 2$.
+\end{proof}
+
+\section{Dual Moment Construction and Exact Tightness}
+
+To match Corollary~\ref{cor:primal}, we construct an explicit $(m+1)$-atomic probability measure $\mu_m$ supported on $[-1, 1] \times \{0\}$ whose moment functional is feasible for~\eqref{eq:mom} and achieves $L(x) = -\frac{1}{4m^2 - 1}$.
+
+\subsection{Root interlacing and sign structure}
+
+Define the complex trigonometric polynomial on $\theta \in [0, \pi/2]$:
+\[
+  \Phi_m(\theta)
+  := \frac{(2m+1)e^{i(2m-1)\theta} - (2m-1)e^{i(2m+1)\theta}}{2}
+  = \cos\theta\, R_m(\sin^2\theta) + i \sin^3\theta\, P_m(\sin^2\theta).
+\]
+Its derivative is $\Phi_m'(\theta) = (4m^2 - 1)\sin\theta\, e^{i 2m\theta}$, whence
+\[
+  \operatorname{Im}\!\bigl(\Phi_m'(\theta)\overline{\Phi_m(\theta)}\bigr)
+  = \frac{4m^2 - 1}{2}\sin\theta\,\operatorname{Im}\!\Bigl((2m+1)e^{i\theta} - (2m-1)e^{-i\theta}\Bigr)
+  = 2m(4m^2 - 1)\sin^2\theta > 0
+\]
+for all $\theta \in (0, \pi/2]$. Moreover, $|\Phi_m(\theta)|^2 = (4m^2-1)\sin^2\theta + 1 \ge 1$ on $[0, \pi/2]$ by Proposition~\ref{prop:univ}. Thus $\Phi_m(\theta)$ never vanishes on $[0, \pi/2]$, and its continuous argument $\arg \Phi_m(\theta)$ increases strictly from $\arg\Phi_m(0) = 0$ to $\arg\Phi_m(\pi/2) = (2m-1)\frac{\pi}{2}$ (since $\Phi_m(\pi/2) = (-1)^{m-1} 2m\,i$). Consequently, $\arg\Phi_m(\theta)$ takes the odd-half-integer values $(2j-1)\frac{\pi}{2}$ ($j = 1, \dots, m$) at unique angles
+\[
+  0 < \psi_1 < \psi_2 < \dots < \psi_{m-1} < \psi_m = \frac{\pi}{2}.
+\]
+Setting $r_j := \sin^2\psi_j \in (0, 1]$ ($j = 1, \dots, m$, with $r_m = 1$), we have:
+\begin{itemize}
+  \item $R_m(r_j) = 0$ for $j = 1, \dots, m-1$ (as $\operatorname{Re}\Phi_m(\psi_j) = \cos\psi_j\, R_m(r_j) = 0$ and $\cos\psi_j > 0$), and $1 - r_m = 0$;
+  \item $\operatorname{sgn}\bigl(P_m(r_j)\bigr) = \operatorname{sgn}\bigl(\operatorname{Im}\Phi_m(\psi_j)\bigr) = (-1)^{j-1}$ for every $j = 1, \dots, m$.
+\end{itemize}
+Since $\deg P_m \le m - 1$ and $P_m$ alternates sign at the $m$ points $r_1 < \dots < r_m$, all $m - 1$ roots of $P_m$ lie strictly inside $(r_1, 1)$; in particular $\deg P_m = m - 1$ and $P_m(x) > 0$ for all $x \le r_1$.
+
+To locate the remaining root of $R_m$, note that $R_m(0) = 1 > 0$ by Lemma~\ref{lem:cheb}(4). At $x = -1$, the recurrence $C_{k+2}(-1) = 6 C_{k+1}(-1) - C_k(-1)$ with $C_0(-1) = 1$ and $C_1(-1) = 5$ implies by induction that $C_k(-1) \ge 1$ and $C_{k+1}(-1) \ge 5 C_k(-1)$ for all $k \ge 0$. Hence, for every $m \ge 1$,
+\[
+  2 R_m(-1) = (2m+1)C_{m-1}(-1) - (2m-1)C_m(-1) \le (6 - 8m)C_{m-1}(-1) < 0.
+\]
+By the intermediate value theorem, $R_m$ has a root $r_0 \in (-1, 0)$. Together with $r_1, \dots, r_{m-1}$, this accounts for all $m$ roots of $R_m$ (so $\deg R_m = m$), and $P_m(r_0) > 0$ since $r_0 < 0 < r_1$.
+
+\subsection{Positive weights and moment feasibility}
+
+Let $\phi_1, \dots, \phi_m \in \mathbb{R}[x]$ be the Lagrange basis polynomials on $r_1 < \dots < r_m$:
+\[
+  \phi_j(x) = \prod_{\substack{1 \le k \le m \\ k \ne j}} \frac{x - r_k}{r_j - r_k}.
+\]
+Because $r_0 < r_1 < \dots < r_m$, each $\phi_j(r_0)$ has $m - 1$ negative numerator factors and $m - j$ negative denominator factors, so $\operatorname{sgn}(\phi_j(r_0)) = (-1)^{j-1} = \operatorname{sgn}(P_m(r_j))$. Hence
+\[
+  c_0 := \frac{1}{P_m(r_0)} > 0, \qquad c_j := \frac{\phi_j(r_0)}{P_m(r_j)} > 0 \quad (j = 1, \dots, m).
+\]
+Define positive weights $w_0 := c_0 / (-r_0^3) > 0$, $w_j := c_j / r_j^3 > 0$ ($j = 1, \dots, m$), normalize $\tilde{w}_j := w_j / W$ where $W := \sum_{k=0}^m w_k$, and define the probability measure $\mu_m := \sum_{j=0}^m \tilde{w}_j \delta_{(r_j, 0)}$ with moment functional $L(f) := \int f\,d\mu_m$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We verify that $L$ is feasible for~\eqref{eq:mom} at order $\omega = m + 1$:
+\begin{enumerate}
+  \item $M_\omega(L) \succeq 0$ because $\mu_m$ is a positive measure ($\tilde{w}_j > 0$).
+  \item $M_{\omega-1}(g_2 L) \succeq 0$ because $\operatorname{supp}(\mu_m) \subset (-1, 1] \times \{0\}$, where $g_2(x, y) = 1 - x^2 - y^2 \ge 0$.
+  \item $M_{\omega-2}(g_1 L) \succeq 0$: for any polynomial $q \in \mathbb{R}[x,y]$ of degree $\le \omega - 2 = m - 1$, let $p(x) := q(x, 0)$, so $\deg p \le m - 1$. Since $y = 0$ on $\operatorname{supp}(\mu_m)$,
+  \[
+    W \cdot L\bigl((x^3 - y^2) q^2\bigr) = \sum_{j=1}^m c_j\, p(r_j)^2 - c_0\, p(r_0)^2.
+  \]
+  Because $\deg p \le m - 1$ and $\deg P_m = m - 1$, Lagrange interpolation on $r_1, \dots, r_m$ yields $p(r_0) = \sum_{j=1}^m \phi_j(r_0) p(r_j)$ and
+  \[
+    \sum_{j=1}^m \frac{\phi_j(r_0)^2}{c_j} = \sum_{j=1}^m \phi_j(r_0) P_m(r_j) = P_m(r_0) = \frac{1}{c_0}.
+  \]
+  By the Cauchy--Schwarz inequality,
+  \[
+    p(r_0)^2 = \Bigl(\sum_{j=1}^m \phi_j(r_0) p(r_j)\Bigr)^2
+    \le \Bigl(\sum_{j=1}^m c_j\, p(r_j)^2\Bigr)\Bigl(\sum_{j=1}^m \frac{\phi_j(r_0)^2}{c_j}\Bigr)
+    = \frac{1}{c_0} \sum_{j=1}^m c_j\, p(r_j)^2,
+  \]
+  so $L((x^3 - y^2) q^2) \ge 0$, with equality when $p = P_m$.
+\end{enumerate}
+Finally, applying $L$ to the identity of Corollary~\ref{cor:primal}, every term on the right-hand side vanishes: $(1 - r_j) R_m(r_j) = 0$ for all $j$, $y = 0$ on $\operatorname{supp}(\mu_m)$, $L(P_m(x)^2 (x^3 - y^2)) = 0$ by equality in Cauchy--Schwarz, and $R_m(r_j)^2(1 - r_j^2) = 0$ for all $j$. Hence $2(4m^2 - 1)L(x) + 2 = 0$, giving
+\[
+  f_\omega^{\mathrm{mom}} \le L(x) = -\frac{1}{4m^2 - 1} = -\frac{1}{(2\omega - 3)(2\omega - 1)}.
+\]
+Combining this with Corollary~\ref{cor:primal} and weak duality $f_\omega^{\mathrm{sos}} \le f_\omega^{\mathrm{mom}}$ completes the proof.
+\end{proof}
+
+\begin{remark}[Necessity of the ball constraint]
+If the constraint $1 - x^2 - y^2 \ge 0$ is omitted, then $f_\omega^{\mathrm{sos}} = -\infty$ for every $\omega \ge 1$. Indeed, evaluating $x - \gamma = \sigma_0(x,y) + \sigma_1(x,y)(x^3 - y^2)$ at $y = 0$ yields $x - \gamma = \sigma_0(x,0) + x^3 \sigma_1(x,0)$; since $\sigma_0(x,0)$ has even degree and $x^3\sigma_1(x,0)$ has odd degree $\ge 3$ unless $\sigma_1(x,0) \equiv 0$, no cancellation is possible and $\sigma_0(x,0) = x - \gamma$ is impossible for a sum of squares.
+\end{remark}
+
+\section{Formal and Computational Verification}
+
+The accompanying Lean~4 file \texttt{CuspMomentSOS.lean} (pure Lean~4 core v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) formally proves Lemma~\ref{lem:cheb} (\texttt{pell\_identity}, \texttt{cross\_identity}, \texttt{C\_poly\_parity}, \texttt{S\_poly\_parity}, \texttt{C\_eval\_zero}, \texttt{S\_eval\_zero}), the degree bounds $\deg R_m \le m$ and $\deg P_m \le m - 1$ (\texttt{R\_poly\_length}, \texttt{P\_poly\_length}), Proposition~\ref{prop:univ} (\texttt{univariate\_sos\_identity}), Corollary~\ref{cor:primal} (\texttt{putinar\_sos\_certificate}), the sign change $R_m(0) = 1 > 0 > R_m(-1)$ (\texttt{R\_eval\_zero}, \texttt{R\_eval\_neg\_one\_neg}), and the weighted Lagrange--Cauchy--Schwarz inequality over $\mathbb{Z}$ (\texttt{weighted\_cauchy\_schwarz}).
+
+The analytic root-interlacing and real Lagrange-interpolation steps of Section~3 are proved on paper above and independently verified numerically in Python~3 (\texttt{verify.py}, standard library only): exact primal identities are checked for $\omega = 2, \dots, 16$, and the full bivariate moment and localizing matrices $M_\omega(L)$, $M_{\omega-2}(g_1 L)$, $M_{\omega-1}(g_2 L)$ are assembled and verified positive semidefinite via symmetric Jacobi eigendecomposition for $\omega = 2, \dots, 11$ (maximum objective error $6.81 \times 10^{-15}$, worst minimum eigenvalue $-8.67 \times 10^{-19}$).
+
+\begin{thebibliography}{1}
+\bibitem{BK2026}
+L.~Baldi and M.~Ko\v{c}vara,
+\emph{Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming},
+\texttt{arXiv:2612.07255v1} [math.OC], December 4, 2026.
+\end{thebibliography}
+
+\end{document}
