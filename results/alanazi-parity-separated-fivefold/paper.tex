@@ -24,7 +24,7 @@ Alanazi, Kalita, Mahanta, and Saikia (arXiv:2611.38934v1, November 2026) studied
 \[
   q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n) \qquad \text{for every even } n \ge 2.
 \]
-We give a completely elementary, self-contained combinatorial proof of this conjecture for all even $n = 2m \ge 2$. Combining Theorem 1.7 and Remark 10.4 of Alanazi et al. ($q_{eu}^{od}(2m) \ge q_{od}^{eu}(2m) + p(m)$) reduces the claim to $4\,q_{od}^{eu}(2m) < p(m)$. We prove this in two explicit injections: first, an explicit injection $\Psi_1 : Q_{od}^{eu,\mathrm{(A)}}(2m) \hookrightarrow P_2(m)$ into partitions of $m$ with all parts at least $2$ (giving $q_{od}^{eu}(2m) \le p_2(m)$ for all $m \ge 1$); second, an explicit three-copy injection $\Gamma : \{0,1,2\} \times P_2(m) \hookrightarrow P(m-1)$ for all $m \ge 66$ whose image omits the witness partition $(m-17, 2, 2, 1^{12})$ (giving $3\,p_2(m) < p(m-1)$, hence $4\,p_2(m) < p(m)$). The finite range $1 \le m \le 65$ is settled by exact dynamic programming. All injections, explicit left-inverses, and arithmetic inequalities are independently verified in Python and formalized in Lean 4.
+We give an elementary combinatorial proof of this conjecture for all even $n = 2m \ge 2$, combining the injection of Theorem 1.7 and Remark 10.4 of Alanazi et al. ($q_{eu}^{od}(2m) \ge q_{od}^{eu}(2m) + p(m)$) with two explicit injections and a finite computation. The reduction leaves $4\,q_{od}^{eu}(2m) < p(m)$. First, an explicit injection $\Psi_1 : Q_{od}^{eu,\mathrm{(A)}}(2m) \hookrightarrow P_2(m)$ into partitions of $m$ with all parts at least $2$ gives $q_{od}^{eu}(2m) \le p_2(m)$ for all $m \ge 1$. Second, an explicit three-copy injection $\Gamma : \{0,1,2\} \times P_2(m) \hookrightarrow P(m-1)$ for all $m \ge 66$ whose image omits $(m-17, 2, 2, 1^{12})$ gives $3\,p_2(m) < p(m-1)$, equivalently $p(m) < \frac{4}{3}p(m-1)$ and $4\,p_2(m) < p(m)$. The finite range $1 \le m \le 65$ is settled by exact dynamic programming (and also covered by Remark 10.4 of Alanazi et al. for $n \le 400$). In Lean 4 (AlanaziFivefoldBound.lean), we formally verify the arithmetic identities and bounds used in the branches and derive Theorem 1 from the two injection bounds taken as hypotheses; in Python (verify.py), we exhaustively check $\Psi_1$ and its left-inverse for $1 \le m \le 24$, $\Gamma$ and its left-inverse at $m = 66$, and exact dynamic programming for $1 \le m \le 200$.
 \end{abstract}
 
 \section{Introduction and Statement}
@@ -34,7 +34,7 @@ Following Andrews~\cite{Andrews2018,Andrews2019} and Alanazi, Kalita, Mahanta, a
   \item $Q_{eu}^{od,\mathrm{(A)}}(n)$ is the set of partitions of $n$ into parts $\ge 2$ whose even parts are unrestricted, whose odd parts are distinct and strictly larger than all even parts, and where pure-even partitions are included; its cardinality is $q_{eu}^{od}(n)$.
   \item $Q_{od}^{eu,\mathrm{(A)}}(n)$ is the set of partitions of $n$ into parts $\ge 2$ whose odd parts are distinct ($\ge 3$), whose even parts are unrestricted and strictly larger than all odd parts, and which contain at least one odd part; its cardinality is $q_{od}^{eu}(n)$.
 \end{itemize}
-In~\cite[Conjecture~10.3]{AKMS2026}, the authors conjectured that in Convention~(A), $q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n)$ for every even $n \ge 2$ (and similarly $> 3\,q_{od}^{eu}(n)$ for odd $n \ge 13$). Our main result settles the even case unconditionally via explicit injections.
+In~\cite[Conjecture~10.3]{AKMS2026}, the authors conjectured that in Convention~(A), $q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n)$ for every even $n \ge 2$ (the second part of Conjecture~10.3 states that in Convention~(BW), inequality~(1.16), $p_{ou}^{ed}(n) > 2\,p_{ed}^{ou}(n)$, holds for $n = 23$ and all $n \ge 25$; see also Remark~10.6 for odd $n$ in Convention~(A)). Our main result settles the first part of Conjecture~10.3 unconditionally via explicit injections.
 
 \begin{theorem}\label{thm:main}
 In Convention~(A), for every integer $m \ge 1$,
@@ -100,7 +100,7 @@ Now suppose $r \ge 2$. Set $d_i = a_i - (2r - i)$ for $1 \le i \le 2r$, so $d_1 
 Disjointness across all branches is immediate from $m_2$ and the tail signature:
 $m_2 \ge 3$ uniquely identifies Case~3 (and $(r, s)$ via the disjoint intervals);
 $m_2 = 2$ occurs only for $r = 1, (a_1, a_2) = (2, 1)$;
-$m_2 = 1$ separates $r = 1$ ($\lambda_{L-2} > \lambda_{L-1}$) from the three $r=2, s=4$ subcases ($\lambda_{L-2} = \lambda_{L-1} \in \{3, 4, 5\}$);
+$m_2 = 1$ separates $r = 1$ (either $L = 2$ with image $(a_1, 2)$, separated by length from the $r=2, s=4$ subcases which all have length $\ge 4$, or $L \ge 3$ with $\lambda_{L-2} > \lambda_{L-1}$) from the three $r=2, s=4$ subcases ($\lambda_{L-2} = \lambda_{L-1} \in \{3, 4, 5\}$);
 and $m_2 = 0$ separates $r = 1$ (multiplicity of last part $\le 2$) from $r=2, s=4$ ending in $(3,3,3)$ (odd last part~$3$), from $r=2, s=4$ ending in $(4,4,4,4)$ (exact multiplicity $4$ of $4$), and from $s = 0$ (even last part $2r$ with exact multiplicity $r + 1$; at $r = 2$ this has multiplicity $3 \ne 4$). Thus $\Psi_1$ is injective.
 \end{proof}
 
@@ -120,9 +120,9 @@ For every $m \ge 66$, there is an explicit injection $\Gamma : \{0,1,2\} \times 
 \begin{proof}
 We define $\Gamma(c, \lambda)$ for $c \in \{0, 1, 2\}$ and $\lambda = (\lambda_1 \ge \dots \ge \lambda_\ell \ge 2) \in P_2(m)$:
 \begin{itemize}
-  \item \textbf{Copy~0:} $\Gamma(0, \lambda) = (\lambda_1, \dots, \lambda_{\ell-1}, \lambda_\ell - 1)$, a bijection $P_2(m) \xrightarrow{\sim} A_0(m)$.
+  \item \textbf{Copy~0:} $\Gamma(0, \lambda) = (\lambda_1, \dots, \lambda_{\ell-1}, \lambda_\ell - 1)$, an injection $P_2(m) \hookrightarrow A_0(m)$ (its left-inverse increments the last part by $1$).
   \item \textbf{Copy~1:} For $\lambda \ne (2^{m/2})$, $\Gamma(1, \lambda) = (\lambda_2, \dots, \lambda_\ell, 1^{\lambda_1 - 1})$, a bijection $P_2(m) \setminus \{(2^{m/2})\} \xrightarrow{\sim} A_1(m)$ (note $\lambda_1 \ge 3$ so $k = \lambda_1 - 1 \ge 2$ and $\max(\mu_{>1}) \le \lambda_1 = k+1$). When $m$ is even and $\lambda = (2^{m/2})$, set $\Gamma(1, (2^{m/2})) = (m-16, 2, 2, 1^{11}) \in S(m)$ (valid since $m - 16 \ge 50 \ge 13 = 11+2$).
-  \item \textbf{Copy~2:} We construct an injection $\Psi_2 : P_2(m) \hookrightarrow S(m)$ landing inside $k \ne 11, 12$ (and set $\Gamma(2, \lambda) = \nu \,\|\, (1^k)$ where $(k, \nu) = \Psi_2(\lambda)$).
+  \item \textbf{Copy~2:} We construct an injection $\Psi_2 : P_2(m) \hookrightarrow S(m)$ such that no branch outputs $k \in \{11, 12\}$ with $m_2(\nu) = 2$ (and set $\Gamma(2, \lambda) = \nu \,\|\, (1^k)$ where $(k, \nu) = \Psi_2(\lambda)$).
 \end{itemize}
 Let $t = m_2(\lambda)$ and let $\lambda' = (\lambda_1 \ge \dots \ge \lambda_L)$ be the parts $\ge 3$ ($L = \ell - t$). Table~\ref{tab:branches} defines the 11 main branches B1--B11 of $\Psi_2$, whose output signatures $(k, m_2(\nu), \min(\nu_{>2}))$ are pairwise disjoint and each satisfies $\nu_1 \ge k + 2$ and $\sum \nu + k = m - 1$.
 
@@ -157,8 +157,8 @@ Every partition in $P_2(m)$ not covered by B1--B11 falls into one of eight small
   \begin{itemize}
     \item F1 ($t=0$, $(a^c)$ with $a \ge 3, c \ge 1$) and F2 ($(3^a, 2^2)$): $k = 7$, $u = c \le m/3$ for F1 and $u = 0$ for F2;
     \item F4 ($t=1$, $(a^c, 2)$ with $a \ge 5, c \ge 1$): $k = 8$, $u = c \le (m-2)/5$;
-    \item F7 ($t=1$, $(6^a, 5^b, 3, 2)$ with $b \ge 1$ or $(6^a, 3, 2)$): $k = 9$, $u = a \le (m-5)/6$;
-    \item F8 ($t=1$, $(7^a, 6^b, 4, 2)$ with $b \ge 1$ or $(7^a, 4, 2)$): $k = 10$, $u = a \le (m-6)/7$.
+    \item F7 ($t=1$, $(6^a, 5^b, 3, 2)$ with $a \ge 1, b \ge 0$; note $a=0$ is handled by F5): $k = 9$, $u = a \le (m-5)/6$;
+    \item F8 ($t=1$, $(7^a, 6^b, 4, 2)$ with $a \ge 1, b \ge 0$; note $a=0$ is handled by F6): $k = 10$, $u = a \le (m-6)/7$.
   \end{itemize}
   \item \textbf{Two-parameter encoding} $\mathrm{enc}_2(m, k, u, v)$ with $m_2 \in \{2, 3\}$: if $u \ge v$, set $(k,\, (m-k-u-v-11,\, u+3, v+3, 2, 2))$ ($m_2 = 2$); if $u < v$, set $(k,\, (m-k-u-v-13,\, v+3, u+3, 2, 2, 2))$ ($m_2 = 3$):
   \begin{itemize}
@@ -167,13 +167,13 @@ Every partition in $P_2(m)$ not covered by B1--B11 falls into one of eight small
     \item F6 ($t = 1$, $(6^a, 5^b, 4^c, 2)$ with $c \ge 1, 6a+5b \le m-6$): $k = 9$, $(u, v) = (a, b)$.
   \end{itemize}
 \end{itemize}
-For every family above, $m \ge 66$ implies both $p_1 \ge \max(u, v) + 3$ and $p_1 \ge k + 2$; the tightest bound is F1, where $2c + 7 + 15 \le \frac{2}{3}m + 22 \le m \iff m \ge 66$. Because every branch has a unique signature and an explicit left-inverse, $\Gamma$ is injective. Finally, $(m-17, 2, 2, 1^{12}) \in S(m)$ has $k = 12$ and $m_2 = 2$, which lies outside every branch of $\Gamma$, proving $3\,p_2(m) < p(m-1)$.
+For every family above, $m \ge 66$ implies both $p_1 \ge \max(u, v) + 3$ and $p_1 \ge k + 2$; the tightest bound is F1, where $2c + 7 + 15 \le \frac{2}{3}m + 22 \le m \iff m \ge 66$. Note that no branch of $\Psi_2$ outputs $k \in \{11, 12\}$ with $m_2(\nu) = 2$ (branches B1 and B4 have $m_2(\nu) \le 1$, all other B-branches have $k \le 6$, and F1--F8 have $k \in \{7,8,9,10\}$). Because every branch has a unique signature and an explicit left-inverse, $\Gamma$ is injective. Finally, $(m-17, 2, 2, 1^{12}) \in S(m)$ has $k = 12$ and $m_2 = 2$, which lies outside every branch of $\Gamma$, proving $3\,p_2(m) < p(m-1)$ (equivalently $p(m) < \frac{4}{3}p(m-1)$).
 \end{proof}
 
 \section{Step 4: Finite Range $1 \le m \le 65$ and Proof of Theorem~\ref{thm:main}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-For $m \ge 66$, Propositions~\ref{prop:psi1} and~\ref{prop:gamma} combined with Lemma~\ref{lem:reduction} give $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$. For $1 \le m \le 65$, exact dynamic programming verifies $4\,q_{od}^{eu}(2m) < p(m)$ (and directly $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$) for every $m$ in this range; representative values are shown in Table~\ref{tab:values}. Applying Lemma~\ref{lem:reduction} completes the proof for all $m \ge 1$.
+For $m \ge 66$, Propositions~\ref{prop:psi1} and~\ref{prop:gamma} combined with Lemma~\ref{lem:reduction} give $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$. For $1 \le m \le 65$, exact dynamic programming verifies $4\,q_{od}^{eu}(2m) < p(m)$ (and directly $q_{eu}^{od}(2m) > 5\,q_{od}^{eu}(2m)$) for every $m$ in this range (see also~\cite[Remark~10.4]{AKMS2026}, which reports $p(n/2) > 4\,q_{od}^{eu}(n)$ for all even $n \le 400$); representative values are shown in Table~\ref{tab:values}. Applying Lemma~\ref{lem:reduction} completes the proof for all $m \ge 1$.
 \end{proof}
 
 \begin{table}[ht]

@@ -1,7 +1,7 @@
 /-
   Formalization of Result #20:
   Exact Bidirectional Reduction for Extremal k-Strongly Connected Digraphs
-  and Resolution of Wang-Tian Conjecture 1 (arXiv:2605.01269) for k <= 6.
+  (arXiv:2605.01269).
 
   Author: Rajath Gadagkar
   Pure Lean 4 core (no Mathlib, no sorry, standard axioms only).
@@ -17,14 +17,15 @@
   3. `mader_bound_implies_wang_tian`:
      Any upper bound ex(n, H_k) <= M immediately implies ex(n, D_k) <= C(n, 2) + M.
   4. `extremalDigraph_dkFree` & `extremalDigraph_arcCount`:
-     For all k >= 2, q >= 0, r < k - 1, the explicit semicomplete digraph
-     D(n, k) on n = (q + 1)(k - 1) + r vertices is D_k-free and satisfies
+     For all k >= 2, q >= 0, r <= k - 1, the semicomplete digraph
+     D(n, k) = D_U(n, k) on n = (q + 1)(k - 1) + r vertices is D_k-free and satisfies
        2 * |A(D(n, k))| = n(n - 1) + (3k - 4)(n - k + 1) - r(k - 1 - r).
      When r = 0 (i.e. (k - 1) | n), it matches Wang-Tian Conjecture 1 exactly.
-  5. `ex_D1_exact` & `ex_D2_exact`:
-     Complete self-contained proofs (without external axioms) that
-       ex(n, D_1) = C(n, 2)             for all n >= 1,
-       ex(n, D_2) = C(n, 2) + (n - 1)   for all n >= 2.
+  5. `ex_D1_upper`, `ex_D2_upper`, & `ex_D2_sharp`:
+     Self-contained proofs (without external axioms) of the upper bound
+       |A(D)| <= C(n, 2) for D_1-free D (all n),
+     and the exact extremal value
+       ex(n, D_2) = C(n, 2) + (n - 1) for all n >= 2.
 -/
 
 namespace WangTianStronglyConnected
@@ -1050,7 +1051,7 @@ theorem h1Free_edgeCount_zero {n : Nat} (G : Graph n) (hG : HkFree G 1) :
       · exact GReach.step hu hv hadj_ji (GReach.refl hv)
       · exact GReach.refl hu
 
-/-- Theorem 3a: Exact extremal bound for k = 1: every D_1-free digraph has <= C(n, 2) arcs. -/
+/-- Theorem 3a (upper bound): every D_1-free digraph has <= C(n, 2) arcs. -/
 theorem ex_D1_upper {n : Nat} (D : Digraph n) (hD : DkFree D 1) :
     arcCount D ≤ choose2 n := by
   have h1 := arcCount_le_choose2_add_bidir D

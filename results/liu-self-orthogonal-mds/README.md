@@ -1,9 +1,8 @@
-# Refutation & Exact Threshold for Even-Characteristic `[q+2, 3]` Self-Orthogonal MDS Codes
+# Subiaco-Coordinate `[18, 3, 16]` Self-Orthogonal MDS Code on the Lunelli–Sce Hyperoval & Lean 4 Verification
 
 **Author:** Rajath Gadagkar  
-**Target Paper:** Shu Liu, *On Self-orthogonal MDS Codes*, [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048) (Nov 23, 2026)  
-**Target Statement:** **Conjecture 1** — *"For an even $q \ge 4$, there do not exist $q$-ary $[q + 2, 3]$ self-orthogonal MDS codes."*  
-**Status:** **REFUTED** (with exact sharp threshold: **TRUE** for $q \in \{4, 8\}$, **FALSE** for $q = 16$ and all $q = 2^m$ with odd $m \ge 5$)
+**Target Paper:** Shu Liu, *On Self-orthogonal MDS Codes*, [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048) (Nov 23, 2026); settled in W. Huang & S. Liu ([arXiv:2611.30048v2–v3](https://arxiv.org/abs/2611.30048)) and V. Genkin ([arXiv:2611.38114v1](https://arxiv.org/abs/2611.38114), Nov 27, 2026).  
+**Contribution:** Explicit Subiaco-coordinate ($d = \alpha$) generator matrix $G_{16}$ and squared weight vector on the Lunelli–Sce hyperoval over $\mathbb{F}_{16}$ with a full Lean 4 kernel check, plus the regular-hyperoval obstruction and the $i = 2, c = 1$ specialization of Genkin's Theorem 1.2 for odd $m \ge 5$.
 
 ![Exact threshold dichotomy for even-characteristic [q+2, 3] self-orthogonal MDS codes](../../assets/self_orthogonal_mds.svg)
 
@@ -11,7 +10,7 @@
 
 ## Summary of Results
 
-In [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048), Liu proved that no $[6, 3]$ self-orthogonal MDS code exists over $\mathbb{F}_4$ (Proposition 4.7) and conjectured that no $[q + 2, 3]$ self-orthogonal MDS code exists for any even prime power $q \ge 4$. We establish the complete geometric dichotomy explaining both why the conjecture holds for small $q$ and why it fails for $q \ge 16$:
+In [arXiv:2611.30048v1](https://arxiv.org/abs/2611.30048), Liu initially conjectured that no even-characteristic $[q + 2, 3]$ Euclidean self-orthogonal MDS code exists for $q \ge 4$. Huang and Liu (`arXiv:2611.30048v2–v3`) proved existence iff $q \ge 16$ and excluded all regular hyperovals; independently, V. Genkin (`arXiv:2611.38114v1`) gave explicit codes for $q = 16$ (Lunelli–Sce) and $q = 64$ (Proposition 4.1) and for all $m \ge 5$ except $m = 6$, including even $m \ge 8$ (Theorem 1.2). This folder provides a Subiaco-coordinate ($d = \alpha$) generator matrix $G_{16}$ over $\mathbb{F}_{16}$ with a full Lean 4 kernel check, together with the regular-hyperoval obstruction and the $i = 2, c = 1$ specialization of Genkin's Theorem 1.2:
 
 | Field $q = 2^m$ | Hyperoval Geometry in $\operatorname{PG}(2, q)$ | `[q+2, 3]` Self-Orthogonal MDS Code? | Mechanism |
 | :--- | :--- | :--- | :--- |

@@ -1,8 +1,8 @@
-# Accumulation Points & Infinite Cantor–Bendixson Rank of the Group-Theoretical Gauss Function
+# Subgroup-Type Counting and Formal Algebraic Verification for Accumulation Points of the Group-Theoretical Gauss Function
 
 **Author:** Rajath Gadagkar  
-**Target:** Open problem in Remark 3.4 of M. Tărnăuceanu, *On some problems regarding a group-theoretical generalization of the Gauss formula*, [`arXiv:2611.34371v1`](https://arxiv.org/abs/2611.34371) (November 25, 2026).  
-**Status:** Discreteness **Refuted** & Infinite Cantor–Bendixson Rank ($\ge \omega$) **Proved** (Lean 4 core + Python verified).
+**Target:** Open problem in Remark 3.4 of M. Tărnăuceanu, *On some problems regarding a group-theoretical generalization of the Gauss formula*, [`arXiv:2611.34371v1`](https://arxiv.org/abs/2611.34371) (November 25, 2026); resolved in A. Rey Sanchez, [`arXiv:2611.36760v1`](https://arxiv.org/abs/2611.36760) (November 27, 2026).  
+**Status:** Alternative subgroup-type counting proof of the closed form, full proof of the general-$b_i$ derived-set extension, and Lean 4 + Python verification of the algebraic summation and derived-set steps.
 
 ![Group-Theoretical Gauss Function Accumulation Points](../../assets/gauss_group_accumulation.svg)
 
@@ -14,19 +14,17 @@ $$
 f(G) = \frac{1}{|G|} \sum_{H \le G} |\operatorname{Aut}(H)|.
 $$
 
-In Remark 3.4 of `arXiv:2611.34371v1`, Tărnăuceanu left open the problem of determining the accumulation points of $\operatorname{Im}(f)$ and deciding whether $\operatorname{Im}(f)$ is closed and discrete in $[1, \infty)$.
+Following Tărnăuceanu's Remark 3.4 open problem and its resolution by Rey Sanchez (`arXiv:2611.36760v1`), this note provides an alternative direct derivation of the closed form for $f(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b})$ via subgroup-type counting (Lemmas 2.1–2.2), carries out in full the general-$b_i$ iterated derived-set inclusion $\prod_{i=1}^r L(p_i, b_i) \in \operatorname{Im}(f)^{(r)}$ indicated in Remark 4.4 of `arXiv:2611.36760v1`, gives a second proof of $f(M_{2^{a+1}}) = 3 - 2^{-a}$, and verifies the algebraic summation and derived-set steps in pure Lean 4 core (`GaussGroupAccumulation.lean`) and Python (`verify.py`).
 
-We refute discreteness unconditionally and establish an infinite hierarchy of accumulation points:
-
-1. **Exact Closed Form for All Rank-2 Abelian $p$-Groups:** For every prime $p$ and all $a \ge b \ge 1$,
+1. **Exact Closed Form for All Rank-2 Abelian $p$-Groups (cf. Rey Sanchez, Theorem 3.1):** For every prime $p$ and all $a \ge b \ge 1$,
 
 $$
 f(\mathbb{Z}_{p^a} \times \mathbb{Z}_{p^b}) = L(p, b) - \frac{C(p, b)}{p^{a+b}}, \qquad L(p, b) = 1 + \frac{p(p^{2b} - 1)}{p + 1}, \quad C(p, b) = \frac{p(p^{4b} - 1)}{(p + 1)(p^2 + 1)}.
 $$
 
-2. **Non-Discreteness ($3 \in \operatorname{Im}(f)'$):** Setting $p = 2, b = 1$ gives $f(\mathbb{Z}_{2^a} \times \mathbb{Z}_2) = 3 - 2^{-a} \to 3$ strictly from below (also attained by the non-abelian modular $2$-groups $M_{2^{a+1}}$ for $a \ge 3$).
+2. **Non-Discreteness ($3 \in \operatorname{Im}(f)'$):** Setting $p = 2, b = 1$ gives $f(\mathbb{Z}_{2^a} \times \mathbb{Z}_2) = 3 - 2^{-a} \to 3$ strictly from below (also attained by $M_{2^{a+1}}$ for $a \ge 3$, cf. Rey Sanchez, Theorem 3.4).
 3. **Integer & Non-Integer Rational Accumulation Points:** Every $L(p, b)$ lies in $\operatorname{Im}(f)'$, and by coprime multiplicativity so does $L(p, b)\,f(H)$ for every finite group $H$ with $p \nmid |H|$ (e.g., $\frac{5}{2} L(p, b) \in \operatorname{Im}(f)'$ for odd primes $p$, starting at $\frac{35}{2}$).
-4. **Infinite Cantor–Bendixson Rank ($\ge \omega$):** For every $r \ge 1$ and any $r$ distinct primes $p_1, \dots, p_r$, the product $\prod_{i=1}^r L(p_i, b_i)$ lies in the $r$-th derived set $\operatorname{Im}(f)^{(r)}$.
+4. **Iterated Derived-Set Hierarchy:** For every $r \ge 1$, any $r$ distinct primes $p_1, \dots, p_r$, and any $b_1, \dots, b_r \ge 1$, the product $\prod_{i=1}^r L(p_i, b_i)$ lies in $\operatorname{Im}(f)^{(r)}$.
 
 ## Files
 

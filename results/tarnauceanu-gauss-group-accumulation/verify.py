@@ -256,11 +256,11 @@ def main() -> None:
     assert f_12 == Fraction(5, 2), f"Z_2 x Z_2 x Z_3 should have f=5/2, got {f_12}"
     _, tot_36, f_36 = exact_f_from_table(abelian_table([2, 2, 3, 3]))
     assert f_36 == Fraction(5, 2) * Fraction(19, 3), f"Multiplicativity failed: {f_36}"
-    print(f"      Z_2 x Z_2 x Z_3 x Z_3: S={tot_36}, f={f_36} = (5/2)*(19/3) -> (5/2)*7 = 35/2")
+    print(f"      Z_2 x Z_2 x Z_3 x Z_3: S={tot_36}, f={f_36} = (5/2)*(19/3) (and Z_2 x Z_2 x Z_{{3^a}} x Z_3 -> (5/2)*7 = 35/2)")
     print("      PASSED (coprime multiplicativity verified by brute force).")
 
-    # [5/5] Check Cantor-Bendixson derived-set witnesses up to rank r = 5
-    print("[5/5] Checking Cantor-Bendixson derived-set witnesses for r = 1..5...")
+    # [5/5] Check finite-rank derived-set convergence for r = 1..5
+    print("[5/5] Checking finite-rank derived-set convergence for r = 1..5...")
     first_primes = [2, 3, 5, 7, 11]
     for r in range(1, 6):
         ps = first_primes[:r]
@@ -281,7 +281,7 @@ def main() -> None:
         for i in range(len(vals) - 1):
             assert vals[i] < vals[i + 1] < prod_L
         print(f"      r={r}, primes={ps}: limit in Im(f)^({r}) = {prod_L}, a=5 error = {float(prod_L - vals[-1]):.3e}")
-    print("      PASSED (Cantor-Bendixson rank >= omega witnesses verified).")
+    print("      PASSED (finite monotone convergence checks for r = 1..5 passed).")
     print("\nALL CHECKS PASSED.")
 
 

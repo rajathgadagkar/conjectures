@@ -25,7 +25,7 @@ $$
 a_3(t) = \binom{d_1 + 2}{2} + \binom{d_2 + 2}{2} + \binom{d_3 + 2}{2} > \binom{d_3 + 3}{2}
 $$
 
-   for all $t \ge 6$ (with explicit witnesses at $t = 4$ and $t = 5$), settling log-concavity failure for **every $t \ge 4$** with zero gaps. Only the two finite cases $(r, t) = (3, 2)$ and $(3, 3)$ remain open across all of $\mathbb{N}^2$.
+   for all $t \ge 6$ (with explicit witnesses at $t = 4$ and $t = 5$), giving an alternative proof of log-concavity failure for **every $t \ge 4$** in codimension $3$ (complementing Zanello for $t = 4$ and AlphaProof Nexus `hilbert_functions_7.lean` for $t \ge 5$). Combined with Tsoukalas et al. (`arXiv:2605.22763`, proving log-concavity for $(3, 2)$) and `estirner` (December 2026, giving a $(3, 3)$ non-log-concave family as well as an independent $r \ge 3$ construction), the complete classification across $\mathbb{N}^2$ is $t_0(3) = 3$ and $t_0(r) = 2$ for all $r \ge 4$, with no gaps.
 
 ## Files
 

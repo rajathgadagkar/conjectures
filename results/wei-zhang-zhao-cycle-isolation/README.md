@@ -1,8 +1,8 @@
-# Result #15: Refutation of Wei–Zhang–Zhao Conjecture 1.5 on $C_k$-Isolation
+# Result #15: Compact, Unbounded Additive, and Unbounded Multiplicative Counterexamples to the Wei–Zhang–Zhao Conjecture on $C_k$-Isolation
 
 **Author:** Rajath Gadagkar  
-**Status:** Disproved (universally for every $k \ge 9$, with unbounded additive and multiplicative violations)  
-**Target Problem:** Conjecture 1.5 of Xiaohua Wei, Gang Zhang, and Biao Zhao, *"On the $C_4$-isolation number of a graph"*, [arXiv:2310.17337v1](https://arxiv.org/abs/2310.17337) (Oct 2023), published in *Discrete Mathematics, Algorithms and Applications* ([DOI:10.1142/S1793830926500679](https://doi.org/10.1142/S1793830926500679), July 2026); cited as open in Borg & Scicluna (*Discrete Appl. Math.* 394, Dec 2026; [arXiv:2510.08361v1](https://arxiv.org/abs/2510.08361)).
+**Status:** Refutation sharpened for $k \ge 9$ (building on Liang & Wu, *Discrete Appl. Math.* 378, 2026, who proved the girth-restricted form for $k \in \{5, 6\}$ and refuted $k \ge 9$; $k \in \{7, 8\}$ remain open for the girth-restricted form and $k \in \{5, 6, 7, 8\}$ for the unrestricted form)  
+**Target Problem:** Conjecture 1.5 of Xiaohua Wei, Gang Zhang, and Biao Zhao, *"On the $C_4$-isolation number of a graph"*, [arXiv:2310.17337v1](https://arxiv.org/abs/2310.17337) (Oct 2023), published in *Discrete Mathematics, Algorithms and Applications* ([DOI:10.1142/S1793830926500679](https://doi.org/10.1142/S1793830926500679), July 2026); prior $k \ge 9$ refutation and $k \in \{5, 6\}$ girth-restricted proof by Y. Liang and B. Wu, *"Cycle isolation in graphs"*, *Discrete Appl. Math.* **378** (2026), 1–11 ([DOI:10.1016/j.dam.2025.06.058](https://doi.org/10.1016/j.dam.2025.06.058)).
 
 ![Refutation of Wei-Zhang-Zhao Conjecture 1.5 on C_k-Isolation](../../assets/cycle_isolation_counterexamples.svg)
 
@@ -20,39 +20,39 @@ $$
 
 ## Summary of Results
 
-We refute Conjecture 1.5 in three progressively stronger forms:
+Building on Liang and Wu's refutation for every $k \ge 9$, we construct four explicit counterexample families:
 
-1. **Universal Refutation for Every $k \ge 9$ (Subdivided $K_4$):** For any integers $a, b, c \ge 3$ with $a + b + c = k$ (e.g., $a = 3, b = 3, c = k - 6$), let $G(a, b, c)$ be the subdivision of $K_4$ in which opposite pairs of edges have path lengths $a, b, c$. Then $G(a, b, c)$ is connected, $G(a, b, c) \not\cong C_k$, has $n = 2k - 2$ vertices and $m = 2k$ edges, and satisfies
+1. **Compact Subdivided-$K_4$ Counterexamples for Every $k \ge 9$ (Both Forms):** For any integers $a, b, c \ge 3$ with $a + b + c = k$, let $G(a, b, c)$ be the subdivision of $K_4$ in which opposite pairs of edges have path lengths $a, b, c$. Then $G(a, b, c)$ is connected, $G(a, b, c) \not\cong C_k$, has $n = 2k - 2$ vertices and $m = 2k$ edges, has girth $k$ iff $a + b \ge c$, $a + c \ge b$, $b + c \ge a$ (e.g., balanced splits), and satisfies
 
 $$
 \iota\bigl(G(a, b, c), C_k\bigr) = 2 > \frac{2k + 1}{k + 2} = \frac{m + 1}{k + 2}.
 $$
 
-2. **Unbounded Additive Violation for Every $k \ge 9$ (Chained Copies):** Chaining $q \ge 1$ copies of $G(a, b, c)$ by $q - 1$ paths of length $3$ produces a connected graph $G_q(a, b, c) \not\cong C_k$ of size $m_q = (2k + 3)q - 3$ with $\iota(G_q(a, b, c), C_k) = 2q$ and additive excess
+2. **Unbounded Additive Violation for Every $k \ge 9$ (Both Forms):** Chaining $q \ge 1$ copies of $G(a, b, c)$ by $q - 1$ bridge paths of length $3$ preserves girth $k$ (since every cycle lies inside a single copy) and produces a connected graph $G_q(a, b, c) \not\cong C_k$ of size $m_q = (2k + 3)q - 3$ with $\iota(G_q(a, b, c), C_k) = 2q$ and additive excess
 
 $$
 \iota\bigl(G_q(a, b, c), C_k\bigr) - \frac{m_q + 1}{k + 2} = \frac{q + 2}{k + 2} \xrightarrow{q \to \infty} +\infty.
 $$
 
-3. **Unbounded Multiplicative Violation (Torus Comb Cycle):** On the $r \times r$ torus $T_r = C_r \square C_r$ with $r = 4t$ ($t \ge 1$), deleting *any* $t$ vertices leaves an untouched column $j^{\ast}$ and at least $t$ untouched consecutive row pairs, yielding an explicit simple **comb cycle** of exact length $c_t = 8t^2 + 2t$. Passing to the $3$-subdivision $H_t = (T_{4t})_3$ gives a connected graph $H_t \not\cong C_{k_t}$ with $m_t = 96t^2$ edges and $k_t = 24t^2 + 6t$ such that
+3. **Unbounded Multiplicative Violation (Unrestricted Form, Girth $12 < k_t$):** On the $r \times r$ torus $T_r = C_r \square C_r$ with $r = 4t$ ($t \ge 1$), deleting *any* $t$ vertices leaves an untouched column $j^{\ast}$ and at least $t$ untouched consecutive row pairs, yielding an explicit simple **comb cycle** of exact length $c_t = 8t^2 + 2t$. Passing to the $3$-subdivision $H_t = (T_{4t})_3$ gives a connected graph $H_t \not\cong C_{k_t}$ with $m_t = 96t^2$ edges, girth $12$, and $k_t = 24t^2 + 6t$ such that
 
 $$
 \frac{m_t + 1}{k_t + 2} = \frac{96t^2 + 1}{24t^2 + 6t + 2} < 4 \qquad \text{while} \qquad \iota(H_t, C_{k_t}) \ge t + 1,
 $$
 
-so no constant multiple $C \cdot (m + 1)/(k + 2)$ can bound $\iota(G, C_k)$:
+so no constant multiple $C \cdot (m + 1)/(k + 2)$ can bound $\iota(G, C_k)$ in the unrestricted form:
 
 $$
 \frac{\iota(H_t, C_{k_t})}{(m_t + 1)/(k_t + 2)} > \frac{t + 1}{4} \xrightarrow{t \to \infty} +\infty.
 $$
 
-4. **Small $3$-Regular Counterexample (No Degree-$2$ Subdivisions):** The Generalized Petersen graph $GP(8, 2)$ ($n = 16$, $m = 24$) is connected and $3$-regular with $\iota(GP(8, 2), C_{11}) \ge 2 > 25/13 \approx 1.9231$.
+4. **Small $3$-Regular Counterexample (Unrestricted Form, Girth $6 < 11$):** The Generalized Petersen graph $GP(8, 2)$ ($n = 16$, $m = 24$) is connected and $3$-regular with $\iota(GP(8, 2), C_{11}) \ge 2 > 25/13 \approx 1.9231$.
 
 ## Artifacts
 
 - [proof.md](proof.md) — Complete self-contained mathematical proof
 - [CycleIsolationCounterexamples.lean](CycleIsolationCounterexamples.lean) — Pure Lean 4 core formalization (zero Mathlib, zero `sorry`, zero `native_decide`)
-- [verify.py](verify.py) — Standalone Python 3.9+ stdlib-only verifier
+- [verify.py](verify.py) — Standalone Python 3.9+ stdlib-only verifier (for Theorems 2 and 4, tests single-vertex deletions and 25 randomly sampled deletion sets of size $t \le 4$)
 - [audit.md](audit.md) — Statement fidelity, Lean 4 axiom audit, and artifact checklist
 - [paper.tex](paper.tex) / [paper.pdf](paper.pdf) — Standalone LaTeX paper and compiled PDF
 - [../../assets/cycle_isolation_counterexamples.svg](../../assets/cycle_isolation_counterexamples.svg) — Overview diagram
