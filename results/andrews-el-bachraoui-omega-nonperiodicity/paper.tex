@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Elementary Proof of the Andrews--El Bachraoui Conjecture on Nonperiodicity of $q\omega(q)$ Modulo Every Integer $m \ge 2$}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture 1 of Andrews and El Bachraoui (arXiv:2612.08279v1, Section 6), showing unconditionally that the coefficients of $q\omega(q)$, where $\omega(q) = \sum_{n=0}^{\infty} q^{2n^2+2n}/(q; q^2)_{n+1}^2$ is Watson's third-order mock theta function, are not eventually periodic modulo any odd prime $p$, and indeed modulo any integer $m \ge 2$. The proof is completely elementary and uses no modular forms or analytic number theory. Multiplying by Euler's pentagonal series $(q^2; q^2)_\infty$ via Watson's Appell--Lerch identity yields coefficients $c(M)$ given by an exact finite divisor sum over $d \mid (4M - 1)$ with $3d^2 \le 4M - 1$. At the pentagonal-gap midpoints $M_k = 3k^2 + 3k + 1$ with $N = 2k + 1$ coprime to $3$, pairwise cancellation by $\chi_{-4}(3u) = -\chi_{-4}(u)$ collapses $c(M_k)$ to $\chi_{-4}(N) + 2\sum_{u \mid N^2,\, N/3 < u < N} \chi_{-4}(u)$. On the other hand, eventual periodicity of $q\omega(q)$ modulo a prime $p$ with period $T$ forces $c(M_k) \bmod p$ to depend only on $k \bmod 2pT$ for all sufficiently large $k$ via exact telescoping across the pentagonal gaps. Selecting two distinct primes $q_1, q_2 \equiv 1 \pmod{4pT}$ and an $L^1$-minimal exponent pair $(x_0, y_0)$ with $1/3 < q_1^{x_0} q_2^{y_0} < 1$ produces $N_1 = q_1$ and $N_2 = q_1^{|x_0|} q_2^{|y_0|}$ in the same residue class $1 \pmod{4pT}$ with $c(M_{k_1}) = 1$ and $c(M_{k_2}) = 3$, forcing $p \mid 2$. The same gap structure gives a two-line proof for $p = 2$, unifying all moduli $m \ge 2$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $(a; q)_k := \prod_{j=0}^{k-1} (1 - a q^j)$ and $(a; q)_\infty := \prod_{j=0}^{\infty} (1 - a q^j)$. Watson's third-order mock theta function is
+\[
+\omega(q) := \sum_{n=0}^{\infty} \frac{q^{2n^2 + 2n}}{(q; q^2)_{n+1}^2},
+\]
+and we write
+\[
+q\omega(q) = \sum_{n=1}^{\infty} a(n)\, q^n = q + 2q^2 + 3q^3 + 4q^4 + 6q^5 + 8q^6 + 10q^7 + \cdots.
+\]
+In their study of two-color partition generating functions and their limits \cite{AEB26}, Andrews and El Bachraoui recover $q\omega(q)$ as a limiting series, prove that $(a(n) \bmod 2)_{n \ge 1}$ is not eventually periodic (Corollary~3 of \cite{AEB26}), note that known linear congruences for mock theta functions \cite{AK15,And14} do not settle eventual periodicity, and formulate the following open problem in Section~6:
+
+\medskip
+\noindent\textbf{Conjecture 1 (\cite{AEB26}, Section 6).} \emph{For every odd prime $p$, the coefficients of $q\omega(q)$ are not eventually periodic modulo $p$.}
+\medskip
+
+A sequence $(a(n))_{n \ge 1}$ is \emph{eventually periodic modulo $m$} if there exist integers $N_0 \ge 1$ and $T \ge 1$ such that $a(n + T) \equiv a(n) \pmod m$ for all $n \ge N_0$. Our main result resolves Conjecture~1 unconditionally and unifies it with the $m = 2$ case.
+
+\begin{theorem}\label{thm:main}
+For every integer $m \ge 2$, the sequence $(a(n) \bmod m)_{n \ge 1}$ is not eventually periodic.
+\end{theorem}
+
+The proof requires neither mock modular forms nor Dirichlet's theorem on $L$-functions: it combines Watson's classical identity for $(q^2; q^2)_\infty \, q\omega(q)$ \cite{Wat36,Fin88}, Euler's pentagonal number theorem, elementary cyclotomic polynomials for primes $q \equiv 1 \pmod Q$, and a four-line pigeonhole/minimality argument on multiplicative approximations to $1/3 < q_1^x q_2^y < 1$. All algebraic, combinatorial, and telescoping components are formalized in pure Lean~4 core (\texttt{MockThetaOmegaNonperiodicity.lean}, Lean~v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms only) and independently verified in Python~3 (\texttt{verify.py}).
+
+\section{Divisor-Sum Representation and Exact Cancellation}
+
+Define the integer sequence $(c(M))_{M \in \mathbb{Z}}$ by $c(M) := 0$ for $M \le 0$ and
+\[
+\sum_{M=1}^{\infty} c(M)\, q^M := (q^2; q^2)_\infty \, q\omega(q).
+\]
+Let $\chi_{-4}(d) := (-1)^{(d-1)/2}$ for odd positive integers $d$.
+
+\begin{lemma}[Watson's identity and divisor-sum characterization]\label{lem:divisor}
+For every integer $M \ge 1$,
+\[
+c(M) = \sum_{\substack{d \mid (4M - 1) \\ 3d^2 < 4M - 1}} 2\chi_{-4}(d)
+     + \sum_{\substack{d \mid (4M - 1) \\ 3d^2 = 4M - 1}} \chi_{-4}(d).
+\]
+\end{lemma}
+
+\begin{proof}
+By Watson's classical Appell--Lerch identity for $\omega(q)$ \cite[p.~66]{Wat36} (see also \cite[eq.~(26.86)]{Fin88}),
+\[
+(q^2; q^2)_\infty \, q\omega(q)
+= \sum_{n=-\infty}^{\infty} \frac{(-1)^n q^{3n^2 + 3n + 1}}{1 - q^{2n+1}}
+= \sum_{n=0}^{\infty} (-1)^n q^{3n^2 + 3n + 1} \frac{1 + q^{2n+1}}{1 - q^{2n+1}},
+\]
+where the second equality pairs each negative index $n = -r - 1$ ($r \ge 0$) with $r$. Expanding $\frac{1 + q^{2n+1}}{1 - q^{2n+1}} = 1 + 2\sum_{k=1}^{\infty} q^{k(2n+1)}$ gives
+\[
+c(M) = \sum_{\substack{n \ge 0 \\ 3n^2 + 3n + 1 = M}} (-1)^n
+     + 2\sum_{\substack{n \ge 0,\; k \ge 1 \\ 3n^2 + 3n + 1 + k(2n+1) = M}} (-1)^n.
+\]
+We verify that $(n, k) \mapsto d := 2n + 1$ bijects pairs $(n, k) \in \mathbb{Z}_{\ge 0}^2$ with $3n^2 + 3n + 1 + k(2n+1) = M$ onto positive divisors $d \mid (4M - 1)$ with $3d^2 \le 4M - 1$, sending $k = 0$ precisely to $3d^2 = 4M - 1$:
+\begin{itemize}
+\item If $M = 3n^2 + 3n + 1 + k(2n+1)$, then
+\[
+4M - 1 = 12n^2 + 12n + 3 + 4k(2n+1) = (2n+1)\bigl(3(2n+1) + 4k\bigr).
+\]
+Hence $d = 2n + 1$ divides $4M - 1$ with quotient $e = 3d + 4k \ge 3d$, so $3d^2 \le de = 4M - 1$, with equality iff $k = 0$.
+\item Conversely, if $d \ge 1$ divides $4M - 1$ with $3d^2 \le 4M - 1$, write $e = (4M - 1)/d$. Since $4M - 1$ is odd, $d$ is odd, so $d = 2n + 1$ for a unique $n \ge 0$. From $de = 4M - 1 \equiv 3 \pmod 4$ and $d^2 \equiv 1 \pmod 4$, multiplying by $d$ gives $e \equiv 3d \pmod 4$. Since $3d^2 \le de$ gives $e \ge 3d$ (with equality iff $3d^2 = 4M - 1$), $k := (e - 3d)/4$ is a unique nonnegative integer recovering $3n^2 + 3n + 1 + k(2n+1) = M$.
+\end{itemize}
+Since $(-1)^n = (-1)^{(d-1)/2} = \chi_{-4}(d)$, the claimed formula follows.
+\end{proof}
+
+For each integer $k \ge 0$, define
+\[
+M_k := 3k^2 + 3k + 1 = \frac{3(2k+1)^2 + 1}{4}.
+\]
+
+\begin{lemma}[Exact cancellation at $M_k$]\label{lem:cancel}
+Let $k \ge 0$ and $N := 2k + 1$. If $3 \nmid N$, then
+\[
+c(M_k) = \chi_{-4}(N) + 2 \sum_{\substack{u \mid N^2 \\ N/3 < u < N}} \chi_{-4}(u).
+\]
+In particular, if $N = q > 3$ is prime with $q \equiv 1 \pmod 4$, then $c(M_k) = 1$.
+\end{lemma}
+
+\begin{proof}
+We have $4M_k - 1 = 3N^2$, so $3d^2 \le 4M_k - 1$ holds iff $d \le N$, with equality iff $d = N$. Because $\gcd(3, N) = 1$, every positive divisor $d \mid 3N^2$ is uniquely either $u$ or $3u$ for a positive (necessarily odd) divisor $u \mid N^2$. The unique equality term is $d = N$, contributing $\chi_{-4}(N)$.
+
+For strict divisors $d < N$, partition $\{u \mid N^2 : u < N\}$ into $A = \{u \mid N^2 : 3u < N\}$ and $B = \{u \mid N^2 : N/3 < u < N\}$ (note $3u \ne N$ since $3 \nmid N$). Every strict divisor of the form $3u < N$ satisfies $u \in A$, and for each $u \in A$ both $u$ and $3u$ appear in the strict sum with combined contribution
+\[
+2\chi_{-4}(u) + 2\chi_{-4}(3u) = 2\chi_{-4}(u) - 2\chi_{-4}(u) = 0.
+\]
+For each $u \in B$, only $u < N$ appears (since $3u > N$), contributing $2\chi_{-4}(u)$. Summing yields the first statement. If $N = q > 3$ is prime with $q \equiv 1 \pmod 4$, then the divisors of $q^2$ are $1, q, q^2$, so $B = \emptyset$ and $c(M_k) = \chi_{-4}(q) = 1$.
+\end{proof}
+
+\section{Pentagonal Gap Midpoints and Telescoping Periodicity}
+
+By Euler's pentagonal number theorem,
+\[
+E(q) := (q^2; q^2)_\infty = \sum_{j \in \mathbb{Z}} (-1)^j q^{e(j)}, \qquad e(j) := j(3j - 1) \ge 0.
+\]
+For every $k \ge 0$, the consecutive exponents $e(-k) = 3k^2 + k$ and $e(k+1) = 3k^2 + 5k + 2$ frame $M_k = 3k^2 + 3k + 1$ symmetrically:
+\[
+M_k - e(-k) = 2k + 1 = e(k+1) - M_k.
+\]
+
+\begin{lemma}[Telescoping periodicity modulo $p$]\label{lem:telescope}
+Suppose $(a(n) \bmod p)_{n \ge 1}$ is eventually periodic modulo a prime $p$ with period $T \ge 1$ and preperiod $N_0 \ge 1$, and set $D := N_0 + T - 1$. Then:
+\begin{enumerate}
+\item For all integers $k_1, k_2 > D/2$ with $k_1 \equiv k_2 \pmod{2pT}$, we have $c(M_{k_1}) \equiv c(M_{k_2}) \pmod p$.
+\item For every integer $k$ with $2k + 1 > D + T$, we have $c(M_k + T) \equiv c(M_k) \pmod p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Setting $a(n) := 0$ for $n \le 0$, eventual periodicity implies that in $\mathbb{F}_p[[q]]$,
+\[
+(1 - q^T)\, q\omega(q) \equiv P(q) := \sum_{i=0}^{D} p_i q^i \pmod p,
+\]
+with $p_0 = 0$ and $p_i = a(i) - a(i - T)$ for $1 \le i \le D$. Multiplying by $E(q) = (q^2; q^2)_\infty$ yields, for every integer $m \ge 1$,
+\begin{equation}\label{eq:diff}
+c(m) - c(m - T) \equiv [q^m]\bigl(P(q) E(q)\bigr)
+= \sum_{\substack{j \in \mathbb{Z},\; 0 \le i \le D \\ e(j) + i = m}} (-1)^j p_i \pmod p.
+\end{equation}
+
+For part~(2), if $2k + 1 > D + T$ and $0 \le i \le D$:
+\begin{itemize}
+\item whenever $|j| \le k$, we have $e(j) \le e(-k) = 3k^2 + k$, so $e(j) + i \le 3k^2 + k + D < M_k < M_k + T$;
+\item whenever $|j| \ge k + 1$, we have $e(j) \ge e(k+1) = 3k^2 + 5k + 2 = M_k + 2k + 1 > M_k + T$, so $e(j) + i > M_k + T$.
+\end{itemize}
+Thus the right-hand side of \eqref{eq:diff} vanishes at $m = M_k + T$, giving $c(M_k + T) \equiv c(M_k) \pmod p$.
+
+For part~(1), summing \eqref{eq:diff} over $m = M - rT$ for $r = 0, 1, \dots, \lfloor (M-1)/T \rfloor$ telescopes (using $c(m) = 0$ for $m \le 0$ and $p_0 = 0$) to
+\[
+c(M) \equiv \sum_{\substack{j \in \mathbb{Z},\; 0 \le i \le D \\ e(j) + i \le M \\ e(j) + i \equiv M \pmod T}} (-1)^j p_i \pmod p.
+\]
+Take $M = M_k$ with $2k + 1 > D$. By the inequalities above, for every $0 \le i \le D$ we have $e(j) + i < M_k$ when $|j| \le k$ and $e(j) + i > M_k$ when $|j| \ge k + 1$. Consequently, there are no boundary terms, and
+\[
+c(M_k) \equiv \sum_{j=-k}^{k} w_{M_k \bmod T}(j) \pmod p,
+\qquad
+w_r(j) := (-1)^j \sum_{\substack{0 \le i \le D \\ e(j) + i \equiv r \pmod T}} p_i.
+\]
+For every $j \in \mathbb{Z}$ and every residue $r$, we have $(-1)^{j + 2T} = (-1)^j$ and
+\[
+e(j + 2T) - e(j) = 2T(6j + 6T - 1) \equiv 0 \pmod T,
+\]
+so $w_r(j + 2T) = w_r(j)$. Hence shifting $k \mapsto k + 2pT$ adds two contiguous blocks of length $2pT$, each equal to $p$ complete periods of length $2T$:
+\[
+\sum_{j=-(k+2pT)}^{k+2pT} w_r(j) - \sum_{j=-k}^{k} w_r(j)
+= \sum_{j=k+1}^{k+2pT} w_r(j) + \sum_{j=-(k+2pT)}^{-(k+1)} w_r(j)
+= 2p \sum_{j=0}^{2T-1} w_r(j) \equiv 0 \pmod p.
+\]
+Moreover, $M_{k + 2pT} - M_k = 6pT(2k + 2pT + 1) \equiv 0 \pmod T$, so $M_{k + 2pT} \equiv M_k \pmod T$. Thus $c(M_{k + 2pT}) \equiv c(M_k) \pmod p$ for all $k > D/2$, and induction yields part~(1).
+\end{proof}
+
+\section{Minimal-Pair Construction and Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}[Primes $q \equiv 1 \pmod Q$ and minimal-pair uniqueness]\label{lem:minpair}
+\leavevmode
+\begin{enumerate}
+\item For every integer $Q \ge 2$, there exist infinitely many primes $q \equiv 1 \pmod Q$.
+\item For any two distinct primes $q_1, q_2 > 3$, the set
+\[
+\mathcal{S} := \left\{ (x, y) \in \mathbb{Z}^2 : \frac{1}{3} < q_1^x q_2^y < 1 \right\}
+\]
+is nonempty. If $(x_0, y_0) \in \mathcal{S}$ minimizes $|x| + |y|$ and $a := |x_0|$, $b := |y_0|$, then $a \ge 1$, $b \ge 1$, and $(x_0, y_0)$ is the unique element of $\mathcal{S} \cap ([-a, a] \times [-b, b])$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Given any finite set of primes $\{p_1, \dots, p_r\}$ containing all primes $\le Q$, set $A := Q \prod_{i=1}^r p_i$ and pick $m \ge 1$ large enough that $|\Phi_Q(mA)| > 1$, where $\Phi_Q(X) \in \mathbb{Z}[X]$ is the $Q$-th cyclotomic polynomial. Since $\Phi_Q(0) = 1$ for $Q \ge 2$, we have $\Phi_Q(mA) \equiv 1 \pmod{mA}$, so any prime divisor $q \mid \Phi_Q(mA)$ is coprime to $mA$ (hence $q \nmid Q$ and $q \notin \{p_1, \dots, p_r\}$). Let $d := \operatorname{ord}_q(mA)$. From $q \mid \Phi_Q(mA) \mid (mA)^Q - 1$ we get $d \mid Q$. If $d < Q$, then $(X^d - 1)\Phi_Q(X) \mid (X^Q - 1)$ in $\mathbb{Z}[X]$, so $mA \bmod q$ is a multiple root of $X^Q - 1$ in $\mathbb{F}_q$, forcing $Q(mA)^{Q-1} \equiv 0 \pmod q$, contradicting $\gcd(q, QmA) = 1$. Hence $d = Q$ and $Q \mid (q - 1)$.
+
+(2) Let $\alpha := \frac{\log q_1}{\log q_2}$. By unique factorization, $\alpha \notin \mathbb{Q}$. Choose an integer $K > \frac{\log q_2}{\log 3}$. By the pigeonhole principle applied to the $K + 1$ fractional parts $\{n\alpha\} \in [0, 1)$ ($0 \le n \le K$) across the $K$ intervals $[j/K, (j+1)/K)$, there exist $0 \le n_1 < n_2 \le K$ with $|\{n_2\alpha\} - \{n_1\alpha\}| < 1/K$. Setting $x_1 := n_2 - n_1 \ge 1$ and $y_1 := \lfloor n_1\alpha \rfloor - \lfloor n_2\alpha \rfloor$ gives
+\[
+0 < |x_1 \alpha + y_1| < \frac{1}{K} < \frac{\log 3}{\log q_2}
+\implies
+0 < |x_1 \log q_1 + y_1 \log q_2| < \log 3.
+\]
+Choosing $(x, y) = \pm(x_1, y_1)$ with $x\log q_1 + y\log q_2 < 0$ yields $1/3 < q_1^x q_2^y < 1$, so $\mathcal{S} \ne \emptyset$.
+
+Pick $(x_0, y_0) \in \mathcal{S}$ minimizing $|x| + |y|$, and set $a := |x_0|, b := |y_0|$. Since $q_1, q_2 > 3$, neither $q_2^{y_0}$ nor $q_1^{x_0}$ can lie in $(1/3, 1)$, so $a \ge 1$ and $b \ge 1$. For any $(x, y) \in \mathcal{S} \cap ([-a, a] \times [-b, b])$, minimality implies $|x| + |y| \ge a + b$, forcing $|x| = a$ and $|y| = b$. Of the four corners $(\pm a, \pm b)$:
+\begin{itemize}
+\item $q_1^a q_2^b > 1$, so $(a, b) \notin \mathcal{S}$;
+\item $q_1^{-a} q_2^{-b} < 1/9 < 1/3$, so $(-a, -b) \notin \mathcal{S}$;
+\item $q_1^{-x_0} q_2^{-y_0} = (q_1^{x_0} q_2^{y_0})^{-1} > 1$, so $(-x_0, -y_0) \notin \mathcal{S}$.
+\end{itemize}
+Therefore $(x, y) = (x_0, y_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume for contradiction that $(a(n) \bmod m)_{n \ge 1}$ is eventually periodic for some $m \ge 2$, and let $p \mid m$ be a prime divisor. Then $(a(n) \bmod p)_{n \ge 1}$ is eventually periodic with some period $T \ge 1$ and preperiod $N_0 \ge 1$; set $D := N_0 + T - 1$.
+
+\medskip
+\noindent\textbf{Case 1: $p = 2$.} Choose $k$ with $2k + 1 > D + T$ (whence $6k + 6 > T$). By Lemma~\ref{lem:telescope}(2), $c(M_k + T) \equiv c(M_k) \pmod 2$. By Lemma~\ref{lem:divisor}, $c(M)$ is odd iff $4M - 1 = 3d^2$ for some odd $d$, i.e., $M = M_n$ for some $n \ge 0$. Hence $c(M_k) \equiv 1 \pmod 2$, whereas $M_k < M_k + T < M_k + 6k + 6 = M_{k+1}$ implies $c(M_k + T) \equiv 0 \pmod 2$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 2: $p \ge 3$ is an odd prime.} By Lemma~\ref{lem:minpair}(1), choose two distinct primes $q_1, q_2 > \max(3, D)$ with
+\[
+q_1 \equiv q_2 \equiv 1 \pmod{4pT}.
+\]
+First, take $N_1 := q_1$ and $k_1 := (q_1 - 1)/2$. Then $k_1 > D/2$, $k_1 \equiv 0 \pmod{2pT}$, and $q_1 \equiv 1 \pmod 4$, so Lemma~\ref{lem:cancel} gives $c(M_{k_1}) = 1$.
+
+Second, let $(x_0, y_0) \in \mathcal{S}$ minimize $|x| + |y|$ for $(q_1, q_2)$, with $a = |x_0| \ge 1$ and $b = |y_0| \ge 1$ as in Lemma~\ref{lem:minpair}(2). Set $N_2 := q_1^a q_2^b$ and $k_2 := (N_2 - 1)/2$. Then $N_2 > q_1 > D$ (so $k_2 > D/2$), $N_2 \equiv 1 \pmod{4pT}$ (so $k_2 \equiv 0 \pmod{2pT}$), and $3 \nmid N_2$. Every positive divisor $u \mid N_2^2$ has the unique form $u = q_1^{a+x} q_2^{b+y}$ with $(x, y) \in [-a, a] \times [-b, b]$ and satisfies $\chi_{-4}(u) = 1$. Furthermore,
+\[
+\frac{N_2}{3} < u < N_2 \iff \frac{1}{3} < q_1^x q_2^y < 1 \iff (x, y) \in \mathcal{S} \cap \bigl([-a, a] \times [-b, b]\bigr).
+\]
+By Lemma~\ref{lem:minpair}(2), this intersection equals $\{(x_0, y_0)\}$, so Lemma~\ref{lem:cancel} gives
+\[
+c(M_{k_2}) = \chi_{-4}(N_2) + 2 \cdot 1 = 3.
+\]
+Since $k_1, k_2 > D/2$ and $k_1 \equiv k_2 \equiv 0 \pmod{2pT}$, Lemma~\ref{lem:telescope}(1) yields
+\[
+1 = c(M_{k_1}) \equiv c(M_{k_2}) = 3 \pmod p,
+\]
+so $p \mid 2$, contradicting that $p$ is odd.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Concrete minimal-pair witnesses $(q_1, q_2) \equiv (1, 1) \pmod{4pT}$ yielding $c(M_{k_1}) = 1$ and $c(M_{k_2}) = 3$ in the same residue class $k_1 \equiv k_2 \equiv 0 \pmod{2pT}$ (every row is asserted in \texttt{verify.py}).}
+\label{tab:witnesses}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$p$ & $T$ & $4pT$ & $q_1$ & $q_2$ & $(a, b)$ & $(x_0, y_0)$ & $N_2 = q_1^a q_2^b$ & $c(M_{k_1}),\, c(M_{k_2})$ \\
+\midrule
+$3$ & $1$ & $12$ & $13$ & $37$ & $(1, 1)$ & $(1, -1)$ & $481$ & $1,\; 3$ \\
+$3$ & $2$ & $24$ & $73$ & $97$ & $(1, 1)$ & $(1, -1)$ & $7081$ & $1,\; 3$ \\
+$5$ & $1$ & $20$ & $41$ & $61$ & $(1, 1)$ & $(1, -1)$ & $2501$ & $1,\; 3$ \\
+$5$ & $2$ & $40$ & $41$ & $241$ & $(3, 2)$ & $(-3, 2)$ & $4003000601$ & $1,\; 3$ \\
+$7$ & $1$ & $28$ & $29$ & $113$ & $(3, 2)$ & $(-3, 2)$ & $311423141$ & $1,\; 3$ \\
+$11$ & $1$ & $44$ & $89$ & $353$ & $(4, 3)$ & $(-4, 3)$ & $2759841511795457$ & $1,\; 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope of Formalization]
+The Lean~4 module \texttt{MockThetaOmegaNonperiodicity.lean} (Lean~v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) formally proves the Watson exponent-to-divisor bijection (\texttt{watson\_exp\_to\_divisor}, \texttt{divisor\_to\_watson\_exp}), the exact cancellation identity (\texttt{cDiv\_eq\_cCancel}, \texttt{cCancel\_prime\_eq\_one}), the pentagonal gap bounds (\texttt{pentExp\_lt\_Mval\_of\_le}, \texttt{pentExp\_gt\_Mval\_of\_gt}), the $2T$-periodicity and telescoping shift congruence (\texttt{pentExp\_shift\_mod}, \texttt{Mval\_shift\_mod}, \texttt{symSum\_shift\_mod}), the minimal-pair uniqueness lemma (\texttt{minimal\_pair\_unique}), the $p = 2$ gap exclusion (\texttt{Mval\_add\_T\_not\_Mval}), and the odd-modulus contradiction (\texttt{one\_ne\_three\_mod\_odd}). The classical power-series identities (Watson's identity and Euler's pentagonal number theorem), cyclotomic existence of primes $q \equiv 1 \pmod Q$, and pigeonhole nonemptiness of $\mathcal{S}$ are proved on paper above and independently checked in Python~3 (\texttt{verify.py}, stdlib only), including Watson's identity and the divisor-sum formula for all $M = 1, \dots, 500$, exact cancellation for all odd $N \le 400$ ($3 \nmid N$), telescoping periodicity on synthetic periodic models, and all six rows of Table~\ref{tab:witnesses}.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{AK15}
+S. Ahlgren and B. Kim,
+\emph{Mock theta functions and their congruences},
+in: \emph{Ramanujan 125}, Contemp. Math. \textbf{627}, Amer. Math. Soc. (2014), 1--11.
+
+\bibitem{And14}
+N. Andersen,
+\emph{Congruences for Watson's third-order mock theta functions},
+Proc. Amer. Math. Soc. \textbf{142} (2014), 3369--3381.
+
+\bibitem{AEB26}
+G. E. Andrews and M. El Bachraoui,
+\emph{Periodicity of two-color partitions and their limits},
+arXiv:2612.08279v1 [math.NT], December 4, 2026.
+
+\bibitem{Fin88}
+N. J. Fine,
+\emph{Basic Hypergeometric Series and Applications},
+Mathematical Surveys and Monographs \textbf{27}, Amer. Math. Soc., Providence, RI, 1988.
+
+\bibitem{Wat36}
+G. N. Watson,
+\emph{The Final Problem: An Account of the Mock Theta Functions},
+J. London Math. Soc. \textbf{11} (1936), 55--80.
+
+\end{thebibliography}
+
+\end{document}
