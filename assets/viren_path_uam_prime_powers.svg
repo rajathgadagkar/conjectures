@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="420" rx="14" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">
+    Uniform Average Mixing on Paths P_{p^k − 1} for All Odd Prime Powers p^k
+  </text>
+  <text x="460" y="60" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">
+    Kronecker Torus Decomposition G_{p^k} = T^{B₀} × (H_p)^B  ·  Four Orthogonal Even-Parity Measures  ·  Strict Haar Slack w₀ &gt; 0
+  </text>
+
+  <!-- Panel 1: Torus Decomposition -->
+  <rect x="24" y="82" width="276" height="236" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="162" y="106" text-anchor="middle" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">
+    1. Exact Torus G_{p^k}
+  </text>
+  <text x="40" y="130" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">
+    Odd indices: M = (p^k − 1)/2
+  </text>
+  <text x="40" y="150" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">
+    B₀ = (p−1)/2 free phases γ_a
+  </text>
+  <text x="40" y="170" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">
+    B  = (p^{k−1}−1)/2 blocks u_b
+  </text>
+  <rect x="38" y="186" width="248" height="44" rx="6" fill="#0d1117" stroke="#388bfd" stroke-width="1"/>
+  <text x="162" y="205" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="600">
+    u_{b,1} + … + u_{b,p} ≡ 0 (mod 2π)
+  </text>
+  <text x="162" y="222" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">
+    All +1 signs · Disjoint supports ⇒ zero torsion
+  </text>
+  <text x="40" y="252" fill="#7ee787" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">
+    Parity Separation (q odd):
+  </text>
+  <text x="40" y="270" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    s−r even ⇔ ±(x_i − x_j)  [target −1/(q−1)]
+  </text>
+  <text x="40" y="288" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    s−r odd  ⇔ ±(x_i + x_j)  [killed by +2πm/p]
+  </text>
+  <text x="40" y="306" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">
+    gcd(2, p) = 1 annihilates every odd-parity sum
+  </text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="302" y1="200" x2="322" y2="200" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Panel 2: Four Component Measures & Slack -->
+  <rect x="326" y="82" width="298" height="236" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="475" y="106" text-anchor="middle" fill="#d2a8ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">
+    2. Four Measures + Haar Slack
+  </text>
+
+  <text x="342" y="132" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    w₁ = (p−1)/(p^k−1)      Class 1: u_{b,j}−u_{b,j'}
+  </text>
+  <text x="342" y="152" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    w₂ = p(B−1)/(p^k−1)     Class 2: u_{b,j}−u_{b',j'}
+  </text>
+  <text x="342" y="172" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    w₃ = pB/(p^k−1)         Class 3: u_{b,j}−γ_a
+  </text>
+  <text x="342" y="192" fill="#f778ba" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    w₄ = (B₀−1)/(p^k−1)     Class 4: γ_a−γ_{a'}
+  </text>
+
+  <!-- Stacked weight bar for q = 9, 25, 27, 49 -->
+  <text x="342" y="218" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">
+    Weight budget (green = strictly positive Haar slack w₀):
+  </text>
+  <!-- q=9: sum=5/8, w0=3/8 -->
+  <text x="342" y="236" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">q=9 </text>
+  <rect x="378" y="226" width="144" height="12" rx="2" fill="#388bfd"/>
+  <rect x="522" y="226" width="86" height="12" rx="2" fill="#2ea043"/>
+  <text x="565" y="236" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5">3/8</text>
+
+  <!-- q=25: sum=35/36, w0=1/36 -->
+  <text x="342" y="255" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">q=25</text>
+  <rect x="378" y="245" width="222" height="12" rx="2" fill="#388bfd"/>
+  <rect x="600" y="245" width="8" height="12" rx="2" fill="#2ea043"/>
+  <text x="580" y="254" text-anchor="end" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5">w₀=1/36</text>
+
+  <!-- q=27: sum=23/26, w0=3/26 -->
+  <text x="342" y="274" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">q=27</text>
+  <rect x="378" y="264" width="203" height="12" rx="2" fill="#388bfd"/>
+  <rect x="581" y="264" width="27" height="12" rx="2" fill="#2ea043"/>
+  <text x="568" y="273" text-anchor="end" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5">w₀=3/26</text>
+
+  <!-- q=49: sum=43/48, w0=5/48 -->
+  <text x="342" y="293" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">q=49</text>
+  <rect x="378" y="283" width="206" height="12" rx="2" fill="#388bfd"/>
+  <rect x="584" y="283" width="24" height="12" rx="2" fill="#2ea043"/>
+  <text x="572" y="292" text-anchor="end" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5">w₀=5/48</text>
+
+  <text x="475" y="311" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600">
+    General k ≥ 2: w₀ = (p + 3) / (2(p^k − 1)) &gt; 0
+  </text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="626" y1="200" x2="646" y2="200" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Panel 3: Interior-Point Bridge -->
+  <rect x="650" y="82" width="246" height="236" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="773" y="106" text-anchor="middle" fill="#7ee787" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">
+    3. Interior Point ⇒ UAM
+  </text>
+
+  <!-- Convex hull schematic -->
+  <polygon points="773,126 862,162 848,228 708,234 686,168" fill="#1f6feb" fill-opacity="0.18" stroke="#58a6ff" stroke-width="1.5"/>
+  <!-- Origin 0 -->
+  <circle cx="773" cy="184" r="4.5" fill="#7ee787"/>
+  <text x="783" y="188" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">0 ∈ int(K)</text>
+  <!-- y in K -->
+  <circle cx="708" cy="156" r="4" fill="#d2a8ff"/>
+  <text x="716" y="154" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">y ∈ K</text>
+  <!-- Segment from y to 0 and c = (1-w0)y -->
+  <line x1="708" y1="156" x2="773" y2="184" stroke="#f0f6fc" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <circle cx="728" cy="165" r="5" fill="#ffa657" stroke="#f0f6fc" stroke-width="1"/>
+  <text x="733" y="176" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">c ∈ int(K)</text>
+
+  <text x="666" y="258" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">
+    • Carathéodory ⇒ finite-support μ
+  </text>
+  <text x="666" y="278" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">
+    • Mollifier ⇒ compact C^∞ density
+  </text>
+  <text x="666" y="302" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">
+    ∫ M(t) dμ(t) = J / (p^k − 1)
+  </text>
+
+  <!-- Footer bar -->
+  <rect x="24" y="336" width="872" height="64" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="460" y="360" text-anchor="middle" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">
+    Resolves Viren Conjecture 1.5 (arXiv:2612.12347) for All Odd Prime Powers q = 3, 5, 7, 9, 11, 25, 27, 49, 81, 121, 125, …
+  </text>
+  <text x="460" y="382" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+    Lean 4.36.0 (PathUAMPrimePowers.lean, zero sorry, standard axioms)  ·  Python 3 (verify.py, G_9 max |E[M]−J/8| = 3.19e-16)
+  </text>
+</svg>

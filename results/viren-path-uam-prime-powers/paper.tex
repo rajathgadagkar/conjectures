@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Uniform Average Mixing on Paths $P_{p^k-1}$ for All Odd Prime Powers $p^k$}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{Uniform Average Mixing on Paths: Computer-Assisted Certificates and Classification up to 63 Vertices} (\texttt{arXiv:2612.12347}, December 2026), Shourya Viren constructs finite rational-time certificates for uniform average mixing (UAM) on paths $P_{q-1}$ for all undecided moduli $q \le 64$, notes the failure of the one-parameter phase-ramp method at $q=9$, and conjectures (Conjecture~1.5) that for every $q \ge 3$, $P_{q-1}$ admits UAM if and only if no parity collision occurs among its Bohr frequencies. We prove this conjecture unconditionally for the entire infinite two-parameter family of odd prime powers $q = p^k$ ($p \ge 3$ prime, $k \ge 1$). Using the exact Kronecker torus decomposition $G_{p^k} = \mathbb{T}^{B_0} \times (H_p)^B$ ($B_0 = (p-1)/2$, $B = (p^{k-1}-1)/2$), we construct four explicit probability measures on $G_{p^k}$ targeting the four even-parity coherence classes, apply a diagonal $p$-torsion shift to annihilate all odd-parity sums, and prove that the total weight is strictly less than $1$ in every case---leaving strictly positive Haar slack $w_0 = (p+3)/(2(p^k-1)) > 0$ for all $(p,k) \ne (5,2)$ and $w_0 = 1/36$ at $q = 25$. This places the target coherence vector strictly in the interior of the closed convex hull of the Bohr cosine curve, yielding both an exact finite-support probability measure and a compactly supported $C^\infty$ sampling density on $\mathbb{R}$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $P_n$ be the path graph on $n = q - 1$ vertices ($q \ge 3$) with adjacency matrix $A$, continuous-time quantum walk $U(t) = e^{itA}$, and mixing matrix $M(t) = U(t) \circ \overline{U(t)}$. The path $P_n$ admits \emph{uniform average mixing} (UAM) if there exists a Borel probability measure $\mu$ on $\mathbb{R}$ such that $\int_{\mathbb{R}} M(t)\,d\mu(t) = \frac{1}{n} J$, where $J$ is the all-ones matrix. Baptista, Coutinho, and Marques established UAM on $P_3$ and $P_4$; Kang proved UAM whenever $q$ is a power of $2$, a prime, or twice a prime, and ruled out UAM whenever $6 \mid q$ ($q \ge 12$), $15 \mid q$, or $21 \mid q$ (parity collisions among Bohr frequencies). Viren~\cite{Viren2026} resolved all remaining moduli $q \le 64$ (starting with $P_8$, $q=9$) via interval-arithmetic rational-time certificates and posed Conjecture~1.5: for every $q \ge 3$, $P_{q-1}$ has UAM if and only if no parity collision occurs among its Bohr frequencies.
+
+\begin{theorem}\label{thm:main}
+For every odd prime $p \ge 3$ and every integer $k \ge 1$, the path $P_{p^k - 1}$ admits uniform average mixing, realized both by an exact finite-support probability measure $\mu = \sum_{j=1}^m p_j \delta_{t_j}$ on $\mathbb{R}$ (with $m \le |\mathcal{F}_{p^k}| + 1$, where $\mathcal{F}_{p^k}$ is the set of distinct positive Bohr frequencies of $P_{p^k-1}$) and by a compactly supported $C^\infty$ probability density on $\mathbb{R}$.
+\end{theorem}
+
+Theorem~\ref{thm:main} recovers Kang's prime family ($k=1$) and settles every higher odd prime power $q = p^k$ ($k \ge 2$, including $q = 9, 25, 27, 49, 81, 121, 125, \dots$) by a single explicit probabilistic construction on the Kronecker torus without computer assistance.
+
+\section{Target Coherences and Exact Torus Decomposition}
+
+Let $q = p^k$ ($p \ge 3$ prime, $k \ge 1$), $n = q - 1$, and $M = (q-1)/2$. The eigenvalues and orthonormal eigenvectors of $A(P_n)$ are $\theta_r = 2\cos(r\pi/q)$ and $v_r(u) = \sqrt{2/q}\sin(ru\pi/q)$ ($1 \le r, u \le n$). Expanding $M_{uw}(t) = |U_{uw}(t)|^2$ gives
+\[
+M_{uw}(t) = \sum_{r=1}^n v_r(u)^2 v_r(w)^2 + 2\sum_{1 \le r < s \le n} v_r(u)v_r(w)v_s(u)v_s(w)\cos((\theta_r - \theta_s)t).
+\]
+
+\begin{lemma}\label{lem:coherence}
+If a probability measure $\mu$ on $\mathbb{R}$ satisfies
+\[
+\int_{\mathbb{R}} \cos((\theta_r - \theta_s)t)\,d\mu(t) = c_{rs} := \begin{cases} 0 & \text{if } s - r \text{ is odd}, \\ -1/n & \text{if } s - r \text{ is even}, \end{cases} \qquad (1 \le r < s \le n),
+\]
+then $\int_{\mathbb{R}} M(t)\,d\mu(t) = \frac{1}{n} J$.
+\end{lemma}
+
+\begin{proof}
+Set $A_+(u,w) = \sum_{r\text{ even}} v_r(u)v_r(w)$ and $A_-(u,w) = \sum_{r\text{ odd}} v_r(u)v_r(w)$. Orthonormality gives $A_+ + A_- = \delta_{uw}$, and path reversal $v_r(q-u) = (-1)^{r-1}v_r(u)$ gives $A_- - A_+ = \delta_{u, q-w}$. Substituting $c_{rs}$ yields
+\[
+\int_{\mathbb{R}} M_{uw}(t)\,d\mu(t) = \left(1 + \frac{1}{n}\right)\sum_{r=1}^n v_r(u)^2 v_r(w)^2 - \frac{1}{n}\left(A_+(u,w)^2 + A_-(u,w)^2\right).
+\]
+Since $v_r(u)^2 = \frac{1}{q}(1 - \cos(2ru\pi/q))$, cosine orthogonality over $\mathbb{Z}/q\mathbb{Z}$ gives
+\[
+\sum_{r=1}^n v_r(u)^2 v_r(w)^2 = \frac{1}{q}\left(1 + \frac{1}{2}(\delta_{uw} + \delta_{u,q-w})\right).
+\]
+Because $q$ is odd, $u = w$ and $u = q - w$ are mutually exclusive. If $u \notin \{w, q-w\}$, then $A_+ = A_- = 0$ and the integral equals $\frac{q}{n}\cdot\frac{1}{q} = \frac{1}{n}$. If $u = w$ or $u = q - w$, then $A_+^2 + A_-^2 = \frac{1}{2}$ and the integral equals $\frac{q}{n}\cdot\frac{3}{2q} - \frac{1}{n}\cdot\frac{1}{2} = \frac{1}{n}$.
+\end{proof}
+
+Since $\theta_{q-r} = -\theta_r$ and $q$ is odd, the $M$ odd indices $\mathcal{O}_q = \{1, 3, \dots, q-2\}$ determine all $n$ phases via $\phi_{q-r} = -\phi_r$ on the Kronecker closure
+\[
+G_q := \overline{\{t(\theta_r)_{r \in \mathcal{O}_q} \bmod 2\pi : t \in \mathbb{R}\}} \subset \mathbb{T}^M.
+\]
+Crucially, every even-parity pair ($s - r$ even) has $\phi_r - \phi_s = \pm(x_i - x_j)$ ($i \ne j$), whereas every odd-parity pair ($s - r$ odd) has $\phi_r - \phi_s = \pm(x_i + x_j)$ (possibly $i = j$). Let $H_p := \{(v_1,\dots,v_p) \in \mathbb{T}^p : \sum_{j=1}^p v_j \equiv 0 \pmod{2\pi}\}$, $B_0 := (p-1)/2$, and $B := (p^{k-1}-1)/2$, so $M = B_0 + pB$.
+
+\begin{lemma}\label{lem:torus}
+The odd indices $\mathcal{O}_{p^k}$ partition into $B_0$ multiples of $p^{k-1}$ (phases $\gamma_1,\dots,\gamma_{B_0}$) and $B$ disjoint size-$p$ orbits under $r \mapsto \operatorname{fold}((r + 2tp^{k-1}) \bmod 2p^k)$ (phases $u_1,\dots,u_B \in \mathbb{T}^p$), where $\operatorname{fold}(v) = v$ for $v < p^k$ and $2p^k - v$ for $v > p^k$. Under these coordinates,
+\[
+G_{p^k} = \mathbb{T}^{B_0} \times (H_p)^B.
+\]
+\end{lemma}
+
+\begin{proof}
+Adding $2tp^{k-1} \pmod{2p^k}$ and folding via $2p^k - v$ preserves oddness and non-divisibility by $p^{k-1}$. Since $\cos((2p^k - v)\pi/p^k) = +\cos(v\pi/p^k)$, every orbit $\{r_{b,1},\dots,r_{b,p}\}$ satisfies
+\[
+\sum_{j=1}^p \theta_{r_{b,j}} = 2\sum_{t=0}^{p-1}\cos\!\left(\frac{r_0\pi}{p^k} + \frac{2\pi t}{p}\right) = 0,
+\]
+giving $B$ disjoint all-ones vectors $\mathbf{e}_1,\dots,\mathbf{e}_B$ in the relation lattice $\Lambda = \{\mathbf{n} \in \mathbb{Z}^M : \sum_{r \in \mathcal{O}_{p^k}} n_r \theta_r = 0\}$.
+
+Conversely, let $K^+ = \mathbb{Q}(\zeta_{2p^k})^+ = \mathbb{Q}(\theta_1)$, which has degree $[K^+:\mathbb{Q}] = \varphi(2p^k)/2 = p^{k-1}(p-1)/2 = B_0 + (p-1)B$. The $B_0$ free indices $r = (2a-1)p^{k-1}$ satisfy $\sum_{a=1}^{B_0} 2\cos((2a-1)\pi/p) = +1$, so $1 \in \operatorname{span}_{\mathbb{Q}}\{\theta_r : r \in \mathcal{O}_{p^k}\}$. By the Chebyshev product identity $2\cos\alpha\cos\beta = \cos(\alpha+\beta)+\cos(\alpha-\beta)$, every power $\theta_1^m$ lies in $\operatorname{span}_{\mathbb{Q}}\{\theta_r : r \in \mathcal{O}_{p^k}\}$, forcing $\dim_{\mathbb{Q}}\operatorname{span}_{\mathbb{Q}}\{\theta_r\} = B_0 + (p-1)B$ and $\operatorname{rank}_{\mathbb{Z}}(\Lambda) = B$. Since $\mathbf{e}_1,\dots,\mathbf{e}_B$ have pairwise disjoint supports and all-$+1$ entries, any $\mathbf{n} = \sum_{b=1}^B c_b \mathbf{e}_b \in \Lambda$ with $c_b \in \mathbb{Q}$ satisfies $c_b \in \mathbb{Z}$, so $\Lambda = \bigoplus_{b=1}^B \mathbb{Z}\mathbf{e}_b$ is saturated. By Kronecker's theorem, $G_{p^k} = \Lambda^\perp = \mathbb{T}^{B_0} \times (H_p)^B$.
+\end{proof}
+
+\section{Explicit Measures and Strictly Positive Haar Slack}
+
+\begin{lemma}\label{lem:diag}
+For any Borel probability measure $\nu$ on $G_{p^k}$, averaging over the diagonal shift $x_i \mapsto x_i + 2\pi m/p$ ($m \sim \operatorname{Unif}\{0,\dots,p-1\}$) yields a measure $\widetilde{\nu}$ supported on $G_{p^k}$ that preserves $\mathbb{E}[\cos(x_i - x_j)]$ for every even-parity pair and satisfies $\mathbb{E}_{\widetilde{\nu}}[\cos(x_i + x_j)] = 0$ for every odd-parity pair.
+\end{lemma}
+
+\begin{proof}
+Each block sum shifts by $p\cdot(2\pi m/p) = 2\pi m \equiv 0 \pmod{2\pi}$, so $\widetilde{\mathbf{x}} \in G_{p^k}$. Differences are invariant, while sums shift by $4\pi m/p$; since $p \ge 3$ is odd, $\gcd(2, p) = 1$, so $\frac{1}{p}\sum_{m=0}^{p-1} e^{i4\pi m/p} = 0$.
+\end{proof}
+
+The even-parity differences $x_i - x_j$ ($i \ne j$) form four disjoint classes: Class~1 ($u_{b,j}-u_{b,j'}$, $j \ne j'$), Class~2 ($u_{b,j}-u_{b',j'}$, $b \ne b'$), Class~3 ($u_{b,j}-\gamma_a$), and Class~4 ($\gamma_a - \gamma_{a'}$, $a \ne a'$). Because $p \ge 3$, any two distinct coordinates of $v \sim \mathrm{Haar}(H_p)$ are independent uniform on $\mathbb{T}$.
+
+We define four explicit component measures $\nu_1,\nu_2,\nu_3,\nu_4$ on $G_{p^k}$, each giving a negative constant on its own class and exact $0$ on the remaining three even classes:
+\begin{enumerate}
+\item \textbf{Class 1 ($k \ge 2$):} Each $u_b$ is an independent uniform permutation of $\{0, \frac{2\pi}{p}, \dots, \frac{2\pi(p-1)}{p}\}$ (sum $\pi(p-1) \equiv 0 \pmod{2\pi}$), and $\gamma_a \sim \mathrm{Unif}(\mathbb{T})$. Expectation is $-\frac{1}{p-1}$ on Class~1 and $0$ on Classes~2--4; weight $w_1 = \frac{p-1}{2M}$.
+\item \textbf{Class 4 ($B_0 \ge 2$):} $(\gamma_1,\dots,\gamma_{B_0})$ is a uniform permutation of $\{0, \frac{2\pi}{B_0}, \dots, \frac{2\pi(B_0-1)}{B_0}\}$, and $u_b \sim \mathrm{Haar}(H_p)$ independently. Expectation is $-\frac{1}{B_0-1}$ on Class~4 and $0$ on Classes~1--3; weight $w_4 = \frac{B_0-1}{2M}$ (and $w_4 = 0$ if $B_0 = 1$).
+\item \textbf{Class 3 ($k \ge 2$):} Since $k \ge 2$, $B \ge B_0$. Draw $u_1,\dots,u_B \sim \mathrm{Haar}(H_p)$ independently, a uniform injection $\sigma : \{1,\dots,B_0\} \hookrightarrow \{1,\dots,B\}$, and independent uniform $j_a \in \{1,\dots,p\}$, setting $\gamma_a = u_{\sigma(a), j_a} + \pi$. Injectivity of $\sigma$ keeps $\gamma_a$ and $\gamma_{a'}$ independent ($a \ne a'$), while $\Pr[\sigma(a)=b, j_a=j] = \frac{1}{pB}$ yields $-\frac{1}{pB}$ on Class~3 and $0$ on Classes~1, 2, 4; weight $w_3 = \frac{pB}{2M}$.
+\item \textbf{Class 2 ($B \ge 2$):}
+  \begin{itemize}
+  \item \emph{Case $B \ge 3$ (all $k \ge 2$ except $q \in \{9,25\}$):} Set $(c_1,\dots,c_p) = (+1,-1,\dots,+1,-1,+1,+1,-2) \in \mathbb{Z}^p$, so $\sum_m c_m = 0$ and $B \nmid c_m$ for all $m$. Draw $v \sim \mathrm{Haar}(H_p)$, a uniform $\sigma \in S_B$ with $\alpha_b = \frac{2\pi\sigma(b)}{B}$, independent uniform $\pi_b \in S_p$, and $\gamma_a \sim \mathrm{Unif}(\mathbb{T})$; set $u_{b,j} = v_{\pi_b(j)} + c_{\pi_b(j)}\alpha_b \in H_p$. For $b \ne b'$, $\pi_b(j) \ne \pi_{b'}(j')$ gives mean $0$, while $\pi_b(j) = \pi_{b'}(j') = m$ (probability $1/p$) cancels $v_m$ and leaves $\mathbb{E}[\cos(c_m(\alpha_b - \alpha_{b'}))] = -\frac{1}{B-1}$ since $B \nmid c_m$. Total: $-\frac{1}{p(B-1)}$ on Class~2, $0$ on Classes~1, 3, 4; weight $w_2 = \frac{p(B-1)}{2M}$.
+  \item \emph{Case $B = 2$ ($q = 25, p = 5, k = 2$):} Draw $v \sim \mathrm{Haar}(H_5)$ and independent uniform $\pi_1,\pi_2 \in S_5$; set $u_{1,j} = v_{\pi_1(j)}$ and $u_{2,j} = v_{\pi_2(j)} + d_{\pi_2(j)}$ with $d = (\pi,\pi,\pi,\pi,0)$ (sum $4\pi \equiv 0 \pmod{2\pi}$). Matching $\pi_1(j) = \pi_2(j') = m$ (probability $1/25$) gives $\frac{1}{25}\sum_m \cos(-d_m) = -\frac{3}{25}$ on Class~2 and $0$ on Classes~1, 3, 4; weight $w_2 = \frac{1/24}{3/25} = \frac{25}{72}$.
+  \end{itemize}
+\end{enumerate}
+
+Applying Lemma~\ref{lem:diag} to each $\nu_i$ and forming $\nu = w_0 \mu_{\mathrm{Haar}(G_{p^k})} + \sum_{i=1}^4 w_i \widetilde{\nu}_i$ yields strictly positive Haar slack $w_0 = 1 - \sum_{i=1}^4 w_i > 0$ in every case:
+\begin{itemize}
+\item For $k = 1$ ($q = p \ge 3$): $w_4 = \frac{p-3}{2(p-1)}$, so $w_0 = \frac{p+1}{2(p-1)} > \frac{1}{2} > 0$.
+\item For $q = 25$: $w_1 + w_2 + w_3 + w_4 = \frac{1}{6} + \frac{25}{72} + \frac{5}{12} + \frac{1}{24} = \frac{35}{36}$, so $w_0 = \frac{1}{36} > 0$.
+\item For all other $k \ge 2$ ($p \ge 3$, $(p,k) \ne (5,2)$): since $2M = p^k - 1 = 2B_0 + 2pB$,
+\[
+w_1 + w_2 + w_3 + w_4 = \frac{(p-1) + p(B-1) + pB + (B_0 - 1)}{p^k - 1} = 1 - \frac{B_0 + 2}{p^k - 1},
+\]
+so $w_0 = \frac{B_0 + 2}{p^k - 1} = \frac{p+3}{2(p^k - 1)} > 0$.
+\end{itemize}
+
+\section{Interior-Point Bridge to Finite-Support and Smooth Time Measures}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\mathcal{F}_q = \{\Delta_{rs} : 1 \le r < s \le n\}$ ($d = |\mathcal{F}_q|$), $\gamma(t) = (\cos(\omega t))_{\omega \in \mathcal{F}_q} \in \mathbb{R}^d$, and $K = \overline{\operatorname{conv}(\gamma(\mathbb{R}))}$. By Kronecker's theorem, $\widetilde{\gamma}(\phi) = (\cos(\phi_r - \phi_s))_{\omega = \Delta_{rs} \in \mathcal{F}_q}$ is well-defined and continuous on $G_q$ with $\widetilde{\gamma}(G_q) = \overline{\gamma(\mathbb{R})}$. Since $\mu_{\mathrm{Haar}(G_q)}$ integrates every nontrivial character to $0$, our measure $\nu$ gives $\mathbf{c} = (1 - w_0)\mathbf{y} + w_0 \cdot \mathbf{0}$ with $\mathbf{y} \in K$ and $w_0 \in (0, 1]$.
+
+We claim $\mathbf{0} \in \operatorname{int}(K)$. Otherwise, by the Separating Hyperplane Theorem there exists $\mathbf{a} \in \mathbb{R}^d \setminus \{\mathbf{0}\}$ with $f(t) := \sum_{\omega \in \mathcal{F}_q} a_\omega \cos(\omega t) \le 0$ for all $t \in \mathbb{R}$. Then for all $T > 0$,
+\[
+\int_0^T |f(t)|\,dt = -\int_0^T f(t)\,dt = -\sum_{\omega \in \mathcal{F}_q} \frac{a_\omega \sin(\omega T)}{\omega} \le \sum_{\omega \in \mathcal{F}_q} \frac{|a_\omega|}{\omega} =: C < \infty.
+\]
+Setting $A := \sum_\omega |a_\omega|$, we get $\frac{1}{T}\int_0^T f(t)^2\,dt \le \frac{AC}{T} \to 0$ as $T \to \infty$. Yet orthogonality of distinct positive cosines gives $\lim_{T\to\infty}\frac{1}{T}\int_0^T f(t)^2\,dt = \frac{1}{2}\sum_\omega a_\omega^2 > 0$, a contradiction.
+
+Hence $\mathbf{0} \in \operatorname{int}(K)$, and convexity gives $\mathbf{c} \in \operatorname{int}(K) = \operatorname{int}(\operatorname{conv}(\gamma(\mathbb{R})))$. By Carath\'eodory's theorem, $\mathbf{c}$ is a convex combination of at most $d+1$ points $\gamma(t_j)$, yielding an exact finite-support probability measure $\mu$ on $\mathbb{R}$. Moreover, $\mathbf{c}$ lies in the interior of a $d$-simplex $\operatorname{conv}\{\gamma(t_0),\dots,\gamma(t_d)\}$; convolving each $\delta_{t_j}$ with a sufficiently narrow compactly supported $C^\infty$ mollifier perturbs the vertices continuously, keeping $\mathbf{c}$ inside the perturbed simplex and yielding a compactly supported $C^\infty$ probability density on $\mathbb{R}$. Applying Lemma~\ref{lem:coherence} completes the proof.
+\end{proof}
+
+\section*{Verification}
+
+The algebraic core of the proof (index partition $M = B_0 + pB$, torus dimension $B_0 + (p-1)B = p^{k-1}(p-1)/2$, injection feasibility $B_0 \le B$, exact rational weight sums and strictly positive Haar slack $w_0 > 0$ for all odd prime powers including $q=25$, zero-sum non-divisible Class-2 shift vectors, orbit parity preservation, and $\gcd(2,p)=1$) is formally verified in pure Lean~4 core (\texttt{PathUAMPrimePowers.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only). An independent zero-dependency Python~3 script (\texttt{verify.py}) verifies the mixing-matrix identity, orbit decompositions for $q \le 343$, and exact finite-subgroup averaging on $G_9$ ($\max |\mathbb{E}[M_{uw}] - 1/8| = 3.19 \times 10^{-16}$).
+
+\begin{thebibliography}{9}
+\bibitem{Viren2026}
+S.~Viren, \emph{Uniform Average Mixing on Paths: Computer-Assisted Certificates and Classification up to 63 Vertices}, \texttt{arXiv:2612.12347} [quant-ph], December 2026.
+\end{thebibliography}
+
+\end{document}
