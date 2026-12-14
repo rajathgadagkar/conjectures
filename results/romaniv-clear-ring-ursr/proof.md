@@ -91,7 +91,7 @@ In particular, $p \notin U(R_{n+1})$ and $1 + pq \notin U(R_{n+1})$. Now let $w 
 $$(1 + pq) - p u t^k (x - t)^m = v t^a (x - t)^b$$
 for some $v \in U(R_n)$ and $a, b \in \mathbb{Z}$.
 - If $(k, m) = (0, 0)$, then $1 + p(q - u) \in U(R_{n+1}) \cap R_n = U(R_n)$, contradicting $\mathcal{I}(R_n)$.
-- If $(k, m) \neq (0, 0)$, pass to $K(s)$ where $K = \mathrm{Frac}(R_n)$ (which has characteristic $0$ since $R_n \supseteq \mathbb{Q}$) and substitute $t = xs$ (so $x - t = x(1 - s)$). Clearing denominators by $s^{-d_0} (1 - s)^{-e_0}$ (where $d_0 = \min(0, k, a)$ and $e_0 = \min(0, m, b)$) yields
+- If $(k, m) \neq (0, 0)$, pass to $K(s)$ where $K = \mathrm{Frac}(R_n)$ (which has characteristic $0$ since $R_n \supseteq \mathbb{Q}$) and substitute $t = xs$ (so $x - t = x(1 - s)$). Clearing denominators by $t^{-d_0}(x - t)^{-e_0} = x^{-d_0 - e_0} s^{-d_0} (1 - s)^{-e_0}$ (where $d_0 = \min(0, k, a)$ and $e_0 = \min(0, m, b)$) yields
 $$A s^{k_0} (1 - s)^{m_0} + B s^{k_1} (1 - s)^{m_1} = C s^{k_2} (1 - s)^{m_2},$$
 with $A = (1 + pq) x^{k_0 + m_0}$, $B = (-pu) x^{k_1 + m_1}$, and $C = v x^{k_2 + m_2}$. Note that $p \neq 0$ (since $p$ is an indeterminate in $R_0 \subseteq R_n$), $1 + pq \neq 0$ (same reason), $u, v, x \neq 0$, so $A, B, C \in K^\times$. Applying Lemma 4 yields six cases:
   - **Case 1** ($k_1 + m_1 = k_2 + m_2 = 1$, $B = -C$): $-pux = -vx \implies pu = v \implies p \in U(R_n)$.

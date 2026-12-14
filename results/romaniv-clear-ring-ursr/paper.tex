@@ -13,7 +13,6 @@
 \DeclareMathOperator{\sr}{sr}
 \DeclareMathOperator{\ursr}{ursr}
 \DeclareMathOperator{\Frac}{Frac}
-\DeclareMathOperator{\Id}{Id}
 
 \title{A Commutative $2$-Good Domain of Stable Range One\\
 without Unit-Regular Stable Range One}
@@ -24,7 +23,7 @@ without Unit-Regular Stable Range One}
 \maketitle
 
 \begin{abstract}
-We answer Question 2.4 of Oleh Romaniv (arXiv:2612.09557v1, Section 2) in the negative by constructing a countable commutative integral domain $R$ (a $\mathbb{Q}$-algebra obtained as an ascending union of countable unique factorization domains starting from $R_0 = \mathbb{Q}[p, q]$) which is $2$-good (hence clear), satisfies stable range one ($\sr(R) = 1$), and fails unit-regular stable range one ($\ursr(R) \neq 1$). The construction alternates two elementary UFD extensions: adjoining $t, t^{-1}, (x - t)^{-1}$ to represent a nonzero element $x$ as a sum of two units, and adjoining $z, (a + bz)^{-1}$ to unitize a unimodular pair $(a, b)$. Because $R$ is an integral domain, $U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$, and the unimodular pair $(a_0, b_0) = (1 + pq, -p)$ witnesses $\ursr(R) \neq 1$ provided the invariant $p \notin U(R_n)$, $1 + pq \notin U(R_n)$, and $1 + p(q - u) \notin U(R_n)$ for all $u \in U(R_n)$ is preserved at every stage. Preservation under the $2$-good extension reduces via a six-case characteristic-zero polynomial trinomial classification to $p \in U(R_n)$ or $1 + pq \in U(R_n)$, while preservation under the stable-range-one extension follows from linear independence of $1$ and $(a + bz)^k$ in $\Frac(R_n)[a + bz, (a + bz)^{-1}]$. All domain, polynomial, six-case classification, Laurent-binomial, and ascending-union steps are formally verified in pure Lean 4 core (zero Mathlib, zero sorry, standard axioms only), and independently checked in Python 3.
+We answer Question 2.4 of Oleh Romaniv (arXiv:2612.09557v1, Section 2) in the negative by constructing a countable commutative integral domain $R$ (a $\mathbb{Q}$-algebra obtained as an ascending union of countable unique factorization domains starting from $R_0 = \mathbb{Q}[p, q]$) which is $2$-good (hence clear), satisfies stable range one ($\mathrm{sr}(R) = 1$), and fails unit-regular stable range one ($\mathrm{ursr}(R) \neq 1$). The construction alternates two elementary UFD extensions: adjoining $t, t^{-1}, (x - t)^{-1}$ to represent a nonzero element $x$ as a sum of two units, and adjoining $z, (a + bz)^{-1}$ to unitize a unimodular pair $(a, b)$. Because $R$ is an integral domain, $U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$, and the unimodular pair $(a_0, b_0) = (1 + pq, -p)$ witnesses $\mathrm{ursr}(R) \neq 1$ provided the invariant $p \notin U(R_n)$, $1 + pq \notin U(R_n)$, and $1 + p(q - u) \notin U(R_n)$ for all $u \in U(R_n)$ is preserved at every stage. Preservation under the $2$-good extension reduces via a six-case characteristic-zero polynomial trinomial classification to $p \in U(R_n)$ or $1 + pq \in U(R_n)$, while preservation under the stable-range-one extension follows from linear independence of $1$ and $(a + bz)^k$ in $\mathrm{Frac}(R_n)[a + bz, (a + bz)^{-1}]$. All domain, polynomial, six-case classification, Laurent-binomial, and ascending-union steps are formally verified in pure Lean 4 core (zero Mathlib, zero sorry, standard axioms only), and independently checked in Python 3.
 \end{abstract}
 
 \section{Introduction}
@@ -142,13 +141,13 @@ Let $R_n \supseteq \mathbb{Q}[p, q]$ be a countable UFD satisfying $\mathcal{I}(
 \begin{proof}
 By Gauss's Lemma, $R_n[t]$ is a countable UFD with $U(R_n[t]) = U(R_n)$. Both $t$ and $x - t$ have degree $1$ in $t$ with unit leading coefficients ($\pm 1$), hence are irreducible (and thus prime) in $R_n[t]$. They are non-associated because $x - t = u t$ ($u \in U(R_n)$) yields $x = 0$ at $t = 0$. Therefore $R_{n+1}$ is a countable UFD with unit group as stated, and $U(R_{n+1}) \cap R_n = U(R_n)$.
 
-In particular, $p \notin U(R_{n+1})$ and $1 + pq \notin U(R_{n+1})$. Let $w = u t^k (x - t)^m \in U(R_{n+1})$ and suppose for contradiction that $1 + p(q - w) = v t^a (x - t)^b$ for some $v \in U(R_n)$ and $a, b \in \mathbb{Z}$. If $(k, m) = (0, 0)$, then $1 + p(q - u) \in U(R_{n+1}) \cap R_n = U(R_n)$, contradicting $\mathcal{I}(R_n)$. If $(k, m) \neq (0, 0)$, pass to $K(s)$ with $K = \Frac(R_n)$ (of characteristic $0$) via $t = xs$, $x - t = x(1 - s)$. Clearing denominators by $s^{-d_0}(1 - s)^{-e_0}$ (with $d_0 = \min(0, k, a)$, $e_0 = \min(0, m, b)$) yields
+In particular, $p \notin U(R_{n+1})$ and $1 + pq \notin U(R_{n+1})$. Let $w = u t^k (x - t)^m \in U(R_{n+1})$ and suppose for contradiction that $1 + p(q - w) = v t^a (x - t)^b$ for some $v \in U(R_n)$ and $a, b \in \mathbb{Z}$. If $(k, m) = (0, 0)$, then $1 + p(q - u) \in U(R_{n+1}) \cap R_n = U(R_n)$, contradicting $\mathcal{I}(R_n)$. If $(k, m) \neq (0, 0)$, pass to $K(s)$ with $K = \Frac(R_n)$ (of characteristic $0$) via $t = xs$, $x - t = x(1 - s)$. Clearing denominators by $t^{-d_0}(x - t)^{-e_0} = x^{-d_0 - e_0} s^{-d_0}(1 - s)^{-e_0}$ (with $d_0 = \min(0, k, a)$, $e_0 = \min(0, m, b)$) yields
 \[
   A s^{k_0}(1 - s)^{m_0} + B s^{k_1}(1 - s)^{m_1} = C s^{k_2}(1 - s)^{m_2},
 \]
 where $A = (1 + pq) x^{k_0 + m_0}$, $B = (-pu) x^{k_1 + m_1}$, and $C = v x^{k_2 + m_2}$ are all nonzero in $K$. By Lemma~\ref{lem:sixcase}:
 \begin{itemize}
-  \item In Cases 1 and 2, $k_1 + m_1 = k_2 + m_2 = 1$ and $B = \pm C$, so $-pux = \pm vx$; cancelling $x \neq 0$ gives $pu = \mp v \in U(R_n)$, whence $p \in U(R_n)$.
+  \item In Cases 1 and 2, $k_1 + m_1 = k_2 + m_2 = 1$ and $B = -C$, so $-pux = -vx$; cancelling $x \neq 0$ gives $pu = v \in U(R_n)$, whence $p \in U(R_n)$.
   \item In Cases 3 and 4, $k_0 + m_0 = k_2 + m_2 = 1$ and $A = -C$, so $(1 + pq)x = -vx$; cancelling $x$ gives $1 + pq = -v \in U(R_n)$.
   \item In Cases 5 and 6, $k_0 + m_0 = k_1 + m_1 = 1$ and $A = C = B$, so $(1 + pq)x = -pux$; cancelling $x$ gives $1 + pq = -pu$, i.e., $p(-q - u) = 1$, whence $p \in U(R_n)$.
 \end{itemize}
