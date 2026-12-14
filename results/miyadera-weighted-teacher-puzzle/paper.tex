@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of Miyadera's Conjecture on Optimal Strategies Against Weighted Teachers}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture 8.1 of Ryohei Miyadera (arXiv:2612.00079v1, November 2026) on the weighted teacher true-false puzzle by constructing two explicit, strictly increasing nonnegative weight functions for which the conjectured asymptotically optimal strategy $(\mathrm{T}, \mathrm{T}, \mathrm{F}, \mathrm{T}, \dots, \mathrm{T}, \mathrm{F}, \mathrm{T}, \mathrm{T})$ fails infinitely often, and indeed for every sufficiently large $n$. First, for the super-exponential weight $w(d) = 2^{d^2}$ and every $m \ge 2$ ($n = 3m + 2$), the periodic sequence $(\mathrm{T}, \mathrm{T}, \mathrm{F}, \mathrm{T}, \mathrm{T}, \mathrm{F}, \dots, \mathrm{T}, \mathrm{T})$ is the unique admissible key maximizing surplus ($d = m + 2$), while every other admissible key has surplus at most $m$. Since $2^{(m+2)^2} > 2^{3m+2} \cdot 2^{m^2}$, the weighted correlation sum satisfies $D_i^w(3m+2) < 0$ for every $3 \mid i$ and $D_i^w(3m+2) > 0$ for every $3 \nmid i$; for every $m \ge 3$ ($n = 3m + 2 \ge 11$), position $6 < n - 2$ has $D_6^w(n) < 0$ and the unique optimal strategy has $m \ge 3$ False entries. Second, for the exponential weight $w(d) = 10^d$, we prove that $D_6^w(n) < 0$ for every integer $n \ge 16$ across all three residue classes modulo $3$, using an exact $4 \times 4$ integer transfer matrix $A$ and an explicit $A^3$-invariant rational polyhedral cone. Both theorems are formally verified end-to-end in pure Lean 4 (v4.36.0) with zero external dependencies and standard axioms only.
+\end{abstract}
+
+\section{Introduction}
+
+Let $n \ge 1$, and let $A_n \subseteq \{+1, -1\}^n$ be the set of \emph{admissible} True/False answer keys of length $n$: sequences $\varepsilon = (\varepsilon_1, \dots, \varepsilon_n) \in \{+1, -1\}^n$ containing no three consecutive equal entries ($+1$ for True, $-1$ for False). Define the \emph{surplus} of $\varepsilon$ by $d(\varepsilon) = \sum_{j=1}^n \varepsilon_j$.
+
+In~\cite{Miy26} (Section~2.1), Miyadera introduces the \emph{$w$-teacher} model for any nonnegative weight function $w : \mathbb{Z}_{>0} \to \mathbb{R}_{\ge 0}$ that is not identically zero: the teacher selects $\varepsilon \in A_n$ with $d(\varepsilon) > 0$ with probability proportional to $w(d(\varepsilon))$. The student maximizes the expected number of correct answers by answering True at position $i$ if $D_i^w(n) > 0$ and False if $D_i^w(n) < 0$, where
+\begin{equation}\label{eq:Dw}
+D_i^w(n) = \sum_{\substack{\varepsilon \in A_n \\ d(\varepsilon) > 0}} \varepsilon_i \, w(d(\varepsilon)).
+\end{equation}
+For the uniform teacher ($w \equiv 1$, tracing back to Hujimura and Tamura and proved for $n \ge 7$ by Kohno; see~\cite{Miy26}) and for the proportional teacher ($w(d) = d$, Theorem~7.1 of~\cite{Miy26}), the unique optimal strategy for $n \ge 7$ is
+\begin{equation}\label{eq:strat1}
+\mathrm{T}, \mathrm{T}, \mathrm{F}, \mathrm{T}, \dots, \mathrm{T}, \mathrm{F}, \mathrm{T}, \mathrm{T},
+\end{equation}
+with False exclusively at positions $3$ and $n - 2$. In Section~8 of~\cite{Miy26}, Miyadera proposes the following general conjecture:
+
+\medskip
+\noindent\textbf{Conjecture 8.1 (\cite{Miy26}).} \emph{For every weight $w \ge 0$ which is not identically zero there is $n_0(w)$ such that the optimal strategy against the $w$-teacher is~\eqref{eq:strat1} for every $n \ge n_0(w)$ for which $D_i^w(n)$ is not identically zero in $i$.}
+\medskip
+
+In Remark~6.4 of~\cite{Miy26}, Miyadera notes that for $w(d) = d^2$ at $n = 11$, the optimal strategy differs from~\eqref{eq:strat1} at position $i = 6$, while expecting~\eqref{eq:strat1} to prevail for all sufficiently large $n$. In this note we show that Conjecture~8.1 is false: rapidly growing weights concentrate probability mass on high-surplus keys, which are forced by the no-three-in-a-row constraint to place False entries at regular period-$3$ intervals, keeping $D_6^w(n)$ strictly negative permanently.
+
+\begin{theorem}[Super-exponential refutation]\label{thm:superexp}
+Let $w(d) = 2^{d^2}$. For every integer $m \ge 2$ and $n = 3m + 2$, every $1 \le i \le n$ satisfies
+\[
+D_i^w(3m + 2) < 0 \quad\text{if } 3 \mid i, \qquad D_i^w(3m + 2) > 0 \quad\text{if } 3 \nmid i.
+\]
+In particular, for every $m \ge 3$ ($n = 3m + 2 \ge 11$), we have $6 < n - 2$, $D_6^w(n) < 0$, and $D_1^w(n) > 0$, so $D_i^w(n)$ is not identically zero and the unique optimal strategy has $m \ge 3$ False entries rather than~\eqref{eq:strat1}.
+\end{theorem}
+
+\begin{theorem}[Exponential refutation for every $n \ge 16$]\label{thm:exp10}
+Let $w(d) = 10^d$. For every integer $n \ge 16$ (across all three residue classes modulo $3$),
+\[
+D_6^w(n) < 0.
+\]
+In particular, $D_i^w(n)$ is not identically zero in $i$, and since $6 \notin \{3, n - 2\}$ for all $n \ge 16$, the optimal strategy against the $10^d$-teacher is never~\eqref{eq:strat1} for any $n \ge 16$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:superexp}}
+
+\begin{lemma}[Unique maximum-surplus key]\label{lem:unique-max}
+For every $m \ge 0$, let $n = 3m + 2$ and let $\varepsilon^* \in A_n$ be the periodic sequence
+\[
+\varepsilon^* = (\mathrm{T}, \mathrm{T}, \underbrace{\mathrm{F}, \mathrm{T}, \mathrm{T}}_{1}, \dots, \underbrace{\mathrm{F}, \mathrm{T}, \mathrm{T}}_{m}).
+\]
+Then $d(\varepsilon^*) = m + 2$, $\varepsilon^*_i = -1$ iff $3 \mid i$, and every $\varepsilon \in A_n \setminus \{\varepsilon^*\}$ satisfies $d(\varepsilon) \le m$.
+\end{lemma}
+
+\begin{proof}
+Partition $\{1, \dots, 3m + 2\}$ into $\{1, 2\}$ and $m$ consecutive blocks $\{3r, 3r+1, 3r+2\}$ ($1 \le r \le m$). Since $\varepsilon \in A_n$ has no three consecutive $+1$s, each block sums to at most $+1$ and $\{1, 2\}$ sums to at most $+2$, giving $d(\varepsilon) \le m + 2$. Equality forces $\varepsilon_1 = \varepsilon_2 = +1$ and every block to sum to $+1$. By induction on $r = 1, \dots, m$, having $\varepsilon_{3r-2} = \varepsilon_{3r-1} = +1$ forces $\varepsilon_{3r} = -1$ by admissibility, and block sum $+1$ then forces $\varepsilon_{3r+1} = \varepsilon_{3r+2} = +1$. Thus $\varepsilon^*$ is the unique maximizer. For any $\varepsilon \in A_n \setminus \{\varepsilon^*\}$, we have $d(\varepsilon) \le m + 1$; since $d(\varepsilon) \equiv n \equiv m + 2 \pmod 2$, parity forces $d(\varepsilon) \le m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:superexp}]
+Let $n = 3m + 2$ with $m \ge 2$, and split off $\varepsilon^*$ from~\eqref{eq:Dw}:
+\[
+D_i^w(n) = \varepsilon^*_i \, 2^{(m+2)^2} + \sum_{\substack{\varepsilon \in A_n \setminus \{\varepsilon^*\} \\ d(\varepsilon) > 0}} \varepsilon_i \, w(d(\varepsilon)).
+\]
+By Lemma~\ref{lem:unique-max}, every term in the remaining sum has $d(\varepsilon) \le m$ and hence $w(d(\varepsilon)) \le 2^{m^2}$. Since $|A_n \setminus \{\varepsilon^*\}| < |A_n| \le 2^n = 2^{3m+2}$, the remaining sum has absolute value strictly bounded by
+\[
+2^{3m+2} \cdot 2^{m^2} = 2^{m^2 + 3m + 2} < 2^{m^2 + 4m + 4} = 2^{(m+2)^2}.
+\]
+Hence $D_i^w(n)$ has the exact sign of $\varepsilon^*_i$ for all $1 \le i \le n$. For $m \ge 3$, $n = 3m + 2 \ge 11$ satisfies $6 < n - 2$, $D_6^w(n) < 0$, and $D_1^w(n) > 0$. (At $m = 2$, $n = 8$, we have $6 = n - 2$ and $\varepsilon^*$ coincides with~\eqref{eq:strat1}.)
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:exp10}}
+
+Let $w(d) = 10^d$. For $n \ge 1$, split $D_6^w(n) = S_6(10, n) - R_6(10, n)$, where
+\[
+S_6(10, n) = \sum_{\varepsilon \in A_n} \varepsilon_6 \, 10^{d(\varepsilon)}, \qquad
+R_6(10, n) = \sum_{\substack{\varepsilon \in A_n \\ d(\varepsilon) \le 0}} \varepsilon_6 \, 10^{d(\varepsilon)}.
+\]
+Since $10^{d(\varepsilon)} \le 1$ whenever $d(\varepsilon) \le 0$, we have the elementary remainder bound
+\begin{equation}\label{eq:rem}
+|R_6(10, n)| \le |A_n| \le 2^n.
+\end{equation}
+
+Multiply $S_6(10, n)$ by $10^n$ so that each entry contributes the integer factor $10^{1 + \varepsilon_j} \in \{100, 1\}$ ($100$ for $+1$, $1$ for $-1$). Let the four run-length automaton states after reading at least one entry be $s_0 = (+, 1)$, $s_1 = (+, 2)$, $s_2 = (-, 1)$, and $s_3 = (-, 2)$. For $k \ge 0$, let $U_k = (u_0, u_1, u_2, u_3)^\top \in \mathbb{N}^4$ be the vector whose $j$-th entry is $\sum_t 10^{|t| + d(t)}$ summed over all admissible continuations $t$ of length $k$ starting after state $s_j$. Then $U_0 = (1, 1, 1, 1)^\top$ and $U_{k+1} = A U_k$, where
+\[
+A = \begin{pmatrix}
+0 & 100 & 1 & 0 \\
+0 & 0 & 1 & 0 \\
+100 & 0 & 0 & 1 \\
+100 & 0 & 0 & 0
+\end{pmatrix}, \qquad
+A^3 = \begin{pmatrix}
+10100 & 10000 & 100 & 100 \\
+100 & 10000 & 100 & 0 \\
+10000 & 10000 & 10100 & 100 \\
+10000 & 0 & 10000 & 100
+\end{pmatrix}.
+\]
+
+\begin{lemma}[Exact length-$6$ prefix collapse]\label{lem:prefix6}
+For every $k \ge 0$,
+\[
+10^{k+6} S_6(10, k + 6) = 10000 \cdot (v_6 \cdot U_k),
+\]
+where $v_6 = (20501,\; 30200,\; -10502,\; -203)$.
+\end{lemma}
+
+\begin{proof}
+Expanding the first $6$ transitions of the automaton produces the $26$ admissible prefixes of length $6$. Weighting each prefix by $\varepsilon_6 \cdot 10^{6 + d(\text{prefix})}$ and summing by the ending state at position $6$ yields $10000 \cdot (20501 u_0 + 30200 u_1 - 10502 u_2 - 203 u_3)$.
+\end{proof}
+
+Define the rational polyhedral cone $\mathcal{K} \subseteq \mathbb{N}^4$ by
+\[
+\mathcal{K} = \bigl\{ u \in \mathbb{N}^4 : u_2 \le 10 u_0,\; 25 u_0 \le 9 u_2,\; 200 u_1 \le 17 u_2,\; 4 u_2 \le 5 u_3,\; u_3 \le u_2 \bigr\}.
+\]
+
+\begin{lemma}[Cone invariance, growth, and sign bound]\label{lem:cone}
+For every $u \in \mathcal{K}$,
+\begin{enumerate}
+\item $A^3 u \in \mathcal{K}$,
+\item $(A^3 u)_2 \ge 8000 \, u_2 = 20^3 u_2$, and
+\item $v_6 \cdot u \le -700 \, u_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $w = A^3 u$. Each inequality is an exact linear consequence of the five defining inequalities of $\mathcal{K}$:
+\begin{itemize}
+\item $10 w_0 - w_2 = 91000 u_0 + 90000 u_1 - 9100 u_2 + 900 u_3 \ge 9100(10 u_0 - u_2) \ge 0$.
+\item $9 w_2 - 25 w_0 = -162500 u_0 - 160000 u_1 + 88400 u_2 - 1600 u_3$. Using $u_0 \le \frac{9}{25} u_2$, $u_1 \le \frac{17}{200} u_2$, and $u_3 \le u_2$ gives $9 w_2 - 25 w_0 \ge (-58500 - 13600 + 88400 - 1600) u_2 = 14700 u_2 \ge 0$.
+\item $17 w_2 - 200 w_1 = 150000 u_0 - 1830000 u_1 + 151700 u_2 + 1700 u_3 \ge (15000 - 155550 + 151700 + 1360) u_2 = 12510 u_2 \ge 0$.
+\item $5 w_3 - 4 w_2 = 10000 u_0 - 40000 u_1 + 9600 u_2 + 100 u_3 \ge (1000 - 3400 + 9600 + 80) u_2 = 7280 u_2 \ge 0$.
+\item $w_2 - w_3 = 10000 u_1 + 100 u_2 \ge 0$.
+\item $w_2 = 10000 u_0 + 10000 u_1 + 10100 u_2 + 100 u_3 \ge (1000 + 10100 + 80) u_2 = 11180 u_2 \ge 8000 u_2$.
+\item $v_6 \cdot u \le (20501 \cdot \frac{9}{25} + 30200 \cdot \frac{17}{200} - 10502 - 203 \cdot \frac{4}{5}) u_2 = -\frac{17926}{25} u_2 \le -700 u_2$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp10}]
+Direct exact integer evaluation of $U_k = A^k (1, 1, 1, 1)^\top$ at the three base cases $k \in \{10, 11, 12\}$ gives Table~\ref{tab:bases}, verifying $U_k \in \mathcal{K}$ and $6400 \cdot 20^k < 700 (U_k)_2$ for $k = 10, 11, 12$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $n$ & $(U_k)_0$ & $(U_k)_1$ & $(U_k)_2$ & $\frac{700(U_k)_2}{6400 \cdot 20^k}$ \\
+\midrule
+$10$ & $16$ & $126{,}714{,}204{,}000{,}000$ & $10{,}423{,}304{,}000{,}000$ & $442{,}712{,}601{,}000{,}000$ & $4.73$ \\
+$11$ & $17$ & $1{,}485{,}043{,}001{,}000{,}000$ & $442{,}712{,}601{,}000{,}000$ & $13{,}104{,}841{,}400{,}000{,}000$ & $7.00$ \\
+$12$ & $18$ & $57{,}376{,}101{,}500{,}000{,}000$ & $13{,}104{,}841{,}400{,}000{,}000$ & $161{,}175{,}720{,}500{,}000{,}000$ & $4.30$ \\
+\bottomrule
+\end{tabular}
+\caption{Base-case vectors $U_k$ for $k \in \{10, 11, 12\}$ (with $(U_k)_3 = 433{,}421{,}000{,}000{,}000$, $12{,}671{,}420{,}400{,}000{,}000$, and $148{,}504{,}300{,}100{,}000{,}000$ respectively). All three lie in $\mathcal{K}$.}
+\label{tab:bases}
+\end{table}
+
+Since $20^3 = 8000$, three-step induction $k \mapsto k + 3$ via Lemma~\ref{lem:cone}(1)–(2) implies $U_k \in \mathcal{K}$ and $6400 \cdot 20^k < 700 (U_k)_2$ for every integer $k \ge 10$. Hence for every $n = k + 6 \ge 16$, Lemma~\ref{lem:prefix6}, Lemma~\ref{lem:cone}(3), and~\eqref{eq:rem} yield
+\[
+10^{k+6} S_6(10, k+6) = 10000 (v_6 \cdot U_k) \le -10000 \cdot 700 (U_k)_2 < -10000 \cdot 6400 \cdot 20^k = -2^{k+6} 10^{k+6},
+\]
+and therefore
+\[
+10^{k+6} D_6^w(n) = 10^{k+6} S_6(10, n) - 10^{k+6} R_6(10, n) < -2^{k+6} 10^{k+6} + 2^{k+6} 10^{k+6} = 0.
+\]
+Dividing by $10^{k+6} > 0$ gives $D_6^w(n) < 0$ for every $n \ge 16$.
+\end{proof}
+
+\begin{remark}[Exponential phase transition]\label{rem:threshold}
+For the general exponential weight $w(d) = \lambda^d$ ($\lambda > 1$), the unscaled transfer matrix $M(\lambda) = \lambda^{-1} A(\lambda)$ has characteristic polynomial $x^4 - x^2 - (\lambda + \lambda^{-1}) x - 1 = 0$, and the leading Perron--Frobenius coefficient $c_6(\lambda)$ of $S_6(\lambda, n)$ changes sign at $\lambda_c \approx 3.548594534914$ ($c_6(3.5) \approx +0.0907$, $c_6(4.0) \approx -1.0224$). Thus Conjecture~8.1 fails for every exponential weight $w(d) = \lambda^d$ with $\lambda > \lambda_c$.
+\end{remark}
+
+\begin{remark}[Scope of Lean 4 formalization]
+\sloppy
+The accompanying file \texttt{WeightedTeacherCounterexample.lean} (pure Lean~4 v4.36.0 core, zero Mathlib dependencies, zero \texttt{sorry}) formally verifies Theorems~\ref{thm:superexp} and~\ref{thm:exp10} end-to-end from the run-length automaton enumeration \texttt{admissibleList} of $A_n$ (proved duplicate-free in \texttt{admissibleList\_nodup}) and the exact weighted sum \texttt{weightedD}: specifically, \texttt{theorem1\_superexp\_signs}, \texttt{corollary1\_superexp\_refutation}, \texttt{theorem2\_exp10\_neg}, and \texttt{theorem2\_not\_identically\_zero}. All four depend only on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Remark~\ref{rem:threshold} is numerical and not formalized in Lean.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Miy26}
+R.~Miyadera, \emph{A habit of a teacher: an exact formula for a weighted version and a computer-assisted proof of the original puzzle}, arXiv:2612.00079v1, November 30, 2026.
+\end{thebibliography}
+
+\end{document}

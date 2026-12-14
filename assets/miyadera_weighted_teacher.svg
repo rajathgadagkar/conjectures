@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#131a2e"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17223b"/>
+      <stop offset="100%" stop-color="#121a2e"/>
+    </linearGradient>
+    <linearGradient id="accentRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="958" height="518" rx="15" fill="none" stroke="#243152" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="44" fill="#f8fafc" font-size="21" font-weight="700">Disproof of Miyadera Conjecture 8.1 (Weighted Teacher Puzzle)</text>
+  <text x="36" y="68" fill="#94a3b8" font-size="13">arXiv:2612.00079v1 · Two Explicit Refutations: Super-Exponential w(d) = 2^(d²) &amp; Exponential w(d) = 10^d (Every n ≥ 16)</text>
+
+  <!-- Left Panel: Theorem 1 -->
+  <rect x="28" y="90" width="444" height="260" rx="12" fill="url(#card1)" stroke="#2a3a60" stroke-width="1.2"/>
+  <rect x="28" y="90" width="444" height="4" rx="2" fill="url(#accentRed)"/>
+  <text x="46" y="118" fill="#fda4af" font-size="14" font-weight="700">THEOREM 1 · Super-Exponential Weight w(d) = 2^(d²)</text>
+  <text x="46" y="138" fill="#cbd5e1" font-size="12">Unique max-surplus key ε* ∈ A_{3m+2} has d(ε*) = m + 2 (all others ≤ m)</text>
+
+  <!-- Conjectured Strategy (1) at n = 11 -->
+  <text x="46" y="166" fill="#94a3b8" font-size="11.5" font-weight="600">Conjectured Strategy (1) at n = 11 (False only at i = 3, 9):</text>
+  <g transform="translate(46, 175)">
+    <!-- 11 tiles -->
+    <rect x="0" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="16" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="37" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="53" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="74" y="0" width="32" height="28" rx="5" fill="#4c1d2e" stroke="#f43f5e" stroke-width="1"/>
+    <text x="90" y="19" fill="#fecdd3" font-size="12" font-weight="700" text-anchor="middle">F</text>
+    <rect x="111" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="127" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="148" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="164" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="185" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="201" y="19" fill="#fef3c7" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="222" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="238" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="259" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="275" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="296" y="0" width="32" height="28" rx="5" fill="#4c1d2e" stroke="#f43f5e" stroke-width="1"/>
+    <text x="312" y="19" fill="#fecdd3" font-size="12" font-weight="700" text-anchor="middle">F</text>
+    <rect x="333" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="349" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="370" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="386" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+  </g>
+
+  <!-- Actual Optimal Strategy ε* at n = 11 -->
+  <text x="46" y="226" fill="#fda4af" font-size="11.5" font-weight="600">Actual Optimal Strategy ε* at n = 11 (False at i = 3, 6, 9):</text>
+  <g transform="translate(46, 235)">
+    <rect x="0" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="16" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="37" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="53" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="74" y="0" width="32" height="28" rx="5" fill="#4c1d2e" stroke="#f43f5e" stroke-width="1"/>
+    <text x="90" y="19" fill="#fecdd3" font-size="12" font-weight="700" text-anchor="middle">F</text>
+    <rect x="111" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="127" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="148" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="164" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="185" y="0" width="32" height="28" rx="5" fill="#881337" stroke="#fbbf24" stroke-width="2"/>
+    <text x="201" y="19" fill="#fef3c7" font-size="12" font-weight="700" text-anchor="middle">F</text>
+    <rect x="222" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="238" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="259" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="275" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="296" y="0" width="32" height="28" rx="5" fill="#4c1d2e" stroke="#f43f5e" stroke-width="1"/>
+    <text x="312" y="19" fill="#fecdd3" font-size="12" font-weight="700" text-anchor="middle">F</text>
+    <rect x="333" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="349" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <rect x="370" y="0" width="32" height="28" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+    <text x="386" y="19" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">T</text>
+    <!-- index label i=6 -->
+    <text x="201" y="44" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">i = 6: D₆ &lt; 0</text>
+  </g>
+
+  <rect x="46" y="294" width="408" height="42" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="313" fill="#e2e8f0" font-size="12" font-weight="600">Dominance Gap: 2^((m+2)²) = 2^(m²+4m+4) &gt; 2^(3m+2) · 2^(m²)</text>
+  <text x="60" y="329" fill="#94a3b8" font-size="11">Forces D_i^w(3m+2) &lt; 0 iff 3 | i for every m ≥ 3 (m False entries ≠ 2)</text>
+
+  <!-- Right Panel: Theorem 2 -->
+  <rect x="488" y="90" width="444" height="260" rx="12" fill="url(#card1)" stroke="#2a3a60" stroke-width="1.2"/>
+  <rect x="488" y="90" width="444" height="4" rx="2" fill="url(#accentCyan)"/>
+  <text x="506" y="118" fill="#67e8f9" font-size="14" font-weight="700">THEOREM 2 · Exponential Weight w(d) = 10^d (All n ≥ 16)</text>
+  <text x="506" y="138" fill="#cbd5e1" font-size="12">Exact 4×4 integer transfer matrix A = 10·M(10) &amp; A³-invariant cone K</text>
+
+  <rect x="506" y="152" width="408" height="58" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="520" y="172" fill="#38bdf8" font-size="12" font-weight="700">Length-6 Prefix Collapse (k = n − 6 ≥ 10):</text>
+  <text x="520" y="191" fill="#e2e8f0" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10^(k+6)·S₆(10,k+6) = 10000 · (v₆ · U_k)</text>
+  <text x="520" y="205" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">v₆ = (20501, 30200, −10502, −203),  U_k = A^k(1,1,1,1)ᵀ</text>
+
+  <rect x="506" y="220" width="408" height="62" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="520" y="240" fill="#34d399" font-size="12" font-weight="700">A³-Invariant Polyhedral Cone K (Linear Certificate):</text>
+  <text x="520" y="258" fill="#e2e8f0" font-size="11.5">• A³(K) ⊆ K    • (A³u)₂ ≥ 11180·u₂ &gt; 8000·u₂ = 20³·u₂</text>
+  <text x="520" y="274" fill="#e2e8f0" font-size="11.5">• v₆ · u ≤ −717.04·u₂ &lt; −700·u₂    • |R₆| ≤ |A_n| ≤ 2^n</text>
+
+  <rect x="506" y="294" width="408" height="42" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="520" y="313" fill="#e2e8f0" font-size="12" font-weight="600">3-Step Induction from k ∈ {10, 11, 12} (Margins 4.73×, 7.00×, 4.30×)</text>
+  <text x="520" y="329" fill="#94a3b8" font-size="11">10^n·D₆^w(n) &lt; −2^n·10^n + 2^n·10^n = 0 for EVERY n ≥ 16</text>
+
+  <!-- Bottom Panel: Exponential Phase Transition -->
+  <rect x="28" y="366" width="904" height="128" rx="12" fill="url(#card1)" stroke="#2a3a60" stroke-width="1.2"/>
+  <rect x="28" y="366" width="904" height="4" rx="2" fill="url(#accentAmber)"/>
+  <text x="46" y="394" fill="#fcd34d" font-size="14" font-weight="700">EXPONENTIAL PHASE TRANSITION · w(d) = λ^d  (x⁴ − x² − (λ + λ⁻¹)x − 1 = 0)</text>
+
+  <!-- Number line bar -->
+  <line x1="66" y1="440" x2="894" y2="440" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <!-- Safe region lambda < lambda_c -->
+  <line x1="66" y1="440" x2="340" y2="440" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Refutation region lambda > lambda_c -->
+  <line x1="340" y1="440" x2="894" y2="440" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Ticks -->
+  <circle cx="66" cy="440" r="6" fill="#38bdf8"/>
+  <text x="66" y="464" fill="#cbd5e1" font-size="11.5" text-anchor="middle">λ = 1</text>
+  <text x="66" y="480" fill="#94a3b8" font-size="10.5" text-anchor="middle">(Uniform)</text>
+
+  <circle cx="340" cy="440" r="7" fill="#fbbf24" stroke="#0b1020" stroke-width="2"/>
+  <text x="340" y="422" fill="#fcd34d" font-size="12" font-weight="700" text-anchor="middle">λ_c ≈ 3.5486</text>
+  <text x="340" y="464" fill="#fcd34d" font-size="11" text-anchor="middle">c₆(λ) changes sign</text>
+
+  <circle cx="400" cy="440" r="5" fill="#fb7185"/>
+  <text x="400" y="480" fill="#fda4af" font-size="10.5" text-anchor="middle">λ = 4 (c₆ = −1.02)</text>
+
+  <circle cx="780" cy="440" r="7" fill="#34d399" stroke="#0b1020" stroke-width="2"/>
+  <text x="780" y="422" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">λ = 10 (Theorem 2 · Lean 4 Certified)</text>
+  <text x="780" y="464" fill="#a7f3d0" font-size="11" text-anchor="middle">D₆^w(n) &lt; 0 for every n ≥ 16</text>
+
+  <text x="200" y="424" fill="#7dd3fc" font-size="11.5" font-weight="600" text-anchor="middle">c₆(λ) &gt; 0</text>
+  <text x="580" y="424" fill="#fda4af" font-size="11.5" font-weight="600" text-anchor="middle">c₆(λ) &lt; 0  →  Conjecture 8.1 Fails</text>
+</svg>
