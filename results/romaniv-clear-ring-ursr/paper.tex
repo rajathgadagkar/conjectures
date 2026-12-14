@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\ursr}{ursr}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Id}{Id}
+
+\title{A Commutative $2$-Good Domain of Stable Range One\\
+without Unit-Regular Stable Range One}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Question 2.4 of Oleh Romaniv (arXiv:2612.09557v1, Section 2) in the negative by constructing a countable commutative integral domain $R$ (a $\mathbb{Q}$-algebra obtained as an ascending union of countable unique factorization domains starting from $R_0 = \mathbb{Q}[p, q]$) which is $2$-good (hence clear), satisfies stable range one ($\sr(R) = 1$), and fails unit-regular stable range one ($\ursr(R) \neq 1$). The construction alternates two elementary UFD extensions: adjoining $t, t^{-1}, (x - t)^{-1}$ to represent a nonzero element $x$ as a sum of two units, and adjoining $z, (a + bz)^{-1}$ to unitize a unimodular pair $(a, b)$. Because $R$ is an integral domain, $U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$, and the unimodular pair $(a_0, b_0) = (1 + pq, -p)$ witnesses $\ursr(R) \neq 1$ provided the invariant $p \notin U(R_n)$, $1 + pq \notin U(R_n)$, and $1 + p(q - u) \notin U(R_n)$ for all $u \in U(R_n)$ is preserved at every stage. Preservation under the $2$-good extension reduces via a six-case characteristic-zero polynomial trinomial classification to $p \in U(R_n)$ or $1 + pq \in U(R_n)$, while preservation under the stable-range-one extension follows from linear independence of $1$ and $(a + bz)^k$ in $\Frac(R_n)[a + bz, (a + bz)^{-1}]$. All domain, polynomial, six-case classification, Laurent-binomial, and ascending-union steps are formally verified in pure Lean 4 core (zero Mathlib, zero sorry, standard axioms only), and independently checked in Python 3.
+\end{abstract}
+
+\section{Introduction}
+
+Let $R$ be an associative ring with identity $1 \neq 0$, with unit group $U(R)$ and set of unit-regular elements
+\[
+  U_{\mathrm{reg}}(R) = \{ r \in R : \exists v \in U(R),\; rvr = r \}.
+\]
+Following Zabavsky, Domsha, and Romaniv~\cite{ZDR21}, an element $a \in R$ is called \emph{clear} if $a = r + u$ for some $r \in U_{\mathrm{reg}}(R)$ and $u \in U(R)$, and $R$ is a \emph{clear ring} if every element of $R$ is clear. In particular, every \emph{$2$-good} ring in the sense of V\'amos~\cite{Vam05} (every element is a sum of two units) is clear, since $U(R) \subseteq U_{\mathrm{reg}}(R)$.
+
+Recall that $R$ has \emph{stable range one} ($\sr(R) = 1$, cf.~\cite{Vas84}) if whenever $Ra + Rb = R$ ($a, b \in R$), there exists $z \in R$ with $a + bz \in U(R)$. Similarly, $R$ has \emph{unit-regular stable range one} ($\ursr(R) = 1$; left-right symmetric by~\cite[Theorem~2.5]{Rom26}) if whenever $Ra + Rb = R$, there exists $r \in U_{\mathrm{reg}}(R)$ such that $a + br \in U(R)$. In~\cite{Rom26}, Romaniv proves that $C([0,1], \mathbb{R})$ is a commutative $2$-good (hence clear) ring with $\ursr(R) \neq 1$ (where $\sr(R) = 2$), proves that every commutative semilocal clear ring satisfies $\ursr(R) = 1$ (\cite[Theorem~2.2]{Rom26}), and poses the following open problem:
+
+\medskip
+\noindent\textbf{Question 2.4} (\cite[Section~2]{Rom26}). \emph{Does every commutative clear ring $R$ of stable range one satisfy $\ursr(R) = 1$?}
+\medskip
+
+In this note we answer Question~2.4 in the negative by proving a stronger separation:
+
+\begin{theorem}\label{thm:main}
+There exists a countable commutative integral domain $R$ (a $\mathbb{Q}$-algebra obtained as an ascending union of countable unique factorization domains) such that:
+\begin{enumerate}
+  \item $R$ is $2$-good (every element of $R$ is a sum of two units), and therefore clear;
+  \item $\sr(R) = 1$; and
+  \item $\ursr(R) \neq 1$.
+\end{enumerate}
+\end{theorem}
+
+The algebraic core of the proof---specifically, the characterization $U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$ in any integral domain, the implication $2$-good $\Rightarrow$ clear, the witness criterion for $\ursr(R) \neq 1$ on $(1 + pq, -p)$, the characteristic-zero trinomial lemma, the complete six-case Step~A Laurent classification, the Step~B Laurent binomial impossibility, the irreducibility and non-associativity lemmas for the linear localizing elements, the base-case non-unitness in $K[p][q]$, and the ascending-union assembly theorem---is formally verified in pure Lean~4 core (\texttt{ClearRingURSR.lean}, zero Mathlib, zero \texttt{sorry}, standard axioms only), while the standard UFD theorems (Gauss's Lemma and the unit group of a localization of a UFD at primes) are invoked at the paper level (see Remark~\ref{rem:lean}).
+
+\section{Domain Reduction and Characteristic-Zero Polynomial Obstruction}
+
+\begin{lemma}\label{lem:domain}
+Let $R$ be a commutative integral domain.
+\begin{enumerate}
+  \item $U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$.
+  \item For any $p, q \in R$, the pair $(a_0, b_0) = (1 + pq, -p)$ is unimodular: $1 \cdot a_0 + q \cdot b_0 = 1$. If $1 + pq \notin U(R)$ and $1 + p(q - u) \notin U(R)$ for every $u \in U(R)$, then $\ursr(R) \neq 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Clearly $0 = 0 \cdot 1 \cdot 0 \in U_{\mathrm{reg}}(R)$ and every $u \in U(R)$ satisfies $u u^{-1} u = u \in U_{\mathrm{reg}}(R)$. Conversely, if $r \in U_{\mathrm{reg}}(R)$ with $rvr = r$ for some $v \in U(R)$, then $r(rv - 1) = 0$; since $R$ is a domain, either $r = 0$ or $rv = 1$, so $r \in U(R)$.
+
+(2) We have $1 \cdot (1 + pq) + q \cdot (-p) = 1$, so $Ra_0 + Rb_0 = R$. For any $r \in U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$, either $r = 0$ (giving $a_0 + b_0 r = 1 + pq \notin U(R)$) or $r = u \in U(R)$ (giving $a_0 + b_0 u = 1 + p(q - u) \notin U(R)$). Hence $\ursr(R) \neq 1$.
+\end{proof}
+
+\begin{lemma}[Characteristic-Zero Trinomial Lemma]\label{lem:trinomial}
+Let $K$ be a field of characteristic $0$, let $c_1, c_2, c_3 \in K^\times$, and let $d, e \in \mathbb{Z}_{\ge 0}$. If
+\[
+  c_1 + c_2 s^d = c_3 (1 - s)^e \quad \text{in } K[s],
+\]
+then either $(d, e) = (0, 0)$ or $(d, e) = (1, 1)$.
+\end{lemma}
+
+\begin{proof}
+The coefficients of $s^0, s^1, s^2$ in $c_3 (1 - s)^e$ are $c_3$, $-e c_3$, and $\binom{e}{2} c_3$. If $e \ge 2$, all three are nonzero because $\operatorname{char}(K) = 0$ and $c_3 \neq 0$; however, $c_1 + c_2 s^d$ has coefficient $0$ at $s^1$ if $d \neq 1$ and at $s^2$ if $d = 1$, a contradiction. If $e = 0$, comparing coefficients at $s^d$ forces $d = 0$ (as $c_2 \neq 0$). If $e = 1$, the $s^1$-coefficient $-c_3$ on the right is nonzero, forcing $d = 1$.
+\end{proof}
+
+\begin{lemma}[Six-Case Laurent Classification]\label{lem:sixcase}
+Let $K$ be a field of characteristic $0$, let $A, B, C \in K^\times$, and let $k, m, a, b \in \mathbb{Z}$ with $(k, m) \neq (0, 0)$. Suppose
+\[
+  A + B s^k (1 - s)^m = C s^a (1 - s)^b \quad \text{in } K(s).
+\]
+Set $d_0 = \min(0, k, a)$ and $e_0 = \min(0, m, b)$, and write $(k_0, k_1, k_2) = (-d_0, k - d_0, a - d_0)$ and $(m_0, m_1, m_2) = (-e_0, m - e_0, b - e_0)$. Then $(k, m, a, b)$ and $(A, B, C)$ fall into one of the six cases in Table~\ref{tab:sixcase}.
+\end{lemma}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Case & $(k, m, a, b)$ & $(k_0, m_0;\; k_1, m_1;\; k_2, m_2)$ & Coefficient relations \\
+\midrule
+1 & $(1, 0, 0, 1)$ & $(0,0;\; 1,0;\; 0,1)$ & $A = C,\; B = -C$ \\
+2 & $(0, 1, 1, 0)$ & $(0,0;\; 0,1;\; 1,0)$ & $A = -B,\; C = -B$ \\
+3 & $(-1, 0, -1, 1)$ & $(1,0;\; 0,0;\; 0,1)$ & $B = C,\; A = -C$ \\
+4 & $(0, -1, 1, -1)$ & $(0,1;\; 0,0;\; 1,0)$ & $B = -A,\; C = -A$ \\
+5 & $(1, -1, 0, -1)$ & $(0,1;\; 1,0;\; 0,0)$ & $A = C,\; B = C$ \\
+6 & $(-1, 1, -1, 0)$ & $(1,0;\; 0,1;\; 0,0)$ & $A = C,\; B = C$ \\
+\bottomrule
+\end{tabular}
+\caption{The six solutions of $A + B s^k (1 - s)^m = C s^a (1 - s)^b$ over a characteristic-zero field $K(s)$ with $(k, m) \neq (0, 0)$.}
+\label{tab:sixcase}
+\end{table}
+
+\begin{proof}
+Multiplying by $s^{-d_0}(1 - s)^{-e_0}$ gives the polynomial identity
+\[
+  A s^{k_0}(1 - s)^{m_0} + B s^{k_1}(1 - s)^{m_1} = C s^{k_2}(1 - s)^{m_2} \quad \text{in } K[s],
+\]
+where $\min(k_0, k_1, k_2) = \min(m_0, m_1, m_2) = 0$ and not all six exponents vanish (since $(k, m) \neq (0, 0)$). Evaluating at $s = 0$ kills every term with $k_i > 0$ and leaves the scalar coefficient of every term with $k_i = 0$; since $A, B, C \neq 0$, at least two of $k_0, k_1, k_2$ must vanish. Symmetrically, evaluating at $s = 1$ shows that at least two of $m_0, m_1, m_2$ must vanish.
+
+If two of the three terms were constants (e.g., $k_0 = m_0 = k_1 = m_1 = 0$) while the third had $(k_2, m_2) \neq (0, 0)$, then evaluating at $s = 0$ (if $k_2 > 0$) or $s = 1$ (if $m_2 > 0$) would force $A + B = 0$, whence $C s^{k_2}(1 - s)^{m_2} = 0$, contradicting $C \neq 0$ (whose $s^{k_2}$-coefficient is $C$). The other two constant-pair cases are identical.
+
+Consequently, the unique positive $k_i$ and the unique positive $m_j$ occur at two distinct indices $i \neq j$, leaving $3 \times 2 = 6$ placements. Rearranging each placement into the form $c_1 + c_2 s^d = c_3 (1 - s)^e$ with $(d, e) \neq (0, 0)$ and applying Lemma~\ref{lem:trinomial} forces $d = e = 1$; comparing coefficients of $1$ and $s$ yields Table~\ref{tab:sixcase}.
+\end{proof}
+
+\section{Two Invariant-Preserving UFD Extensions}
+
+For any integral domain $D \supseteq \mathbb{Q}[p, q]$, we say that $D$ satisfies the \emph{stage invariant} $\mathcal{I}(D)$ if:
+\begin{equation}\label{eq:inv}
+  p \notin U(D), \qquad 1 + pq \notin U(D), \qquad \text{and} \qquad 1 + p(q - u) \notin U(D) \quad \text{for all } u \in U(D).
+\end{equation}
+For $R_0 = \mathbb{Q}[p, q]$, $U(R_0) = \mathbb{Q}^\times$. Clearly $p, 1 + pq \notin \mathbb{Q}^\times$, and for every $u \in \mathbb{Q}^\times$ the polynomial $1 + p(q - u) = (1 - pu) + pq$ has degree $1$ in $q$ with nonzero leading coefficient $p$, hence is not a unit in $\mathbb{Q}[p][q]$. Thus $R_0$ is a countable UFD satisfying $\mathcal{I}(R_0)$.
+
+Recall that if $D$ is a UFD and $S \subset D \setminus \{0\}$ is the multiplicative subset generated by pairwise non-associated prime elements $\pi_1, \dots, \pi_\ell \in D$, then $S^{-1} D$ is a UFD whose unit group is $U(S^{-1} D) = \{ u \prod_{i=1}^\ell \pi_i^{e_i} : u \in U(D),\; e_i \in \mathbb{Z} \}$.
+
+\begin{proposition}[$2$-Good Extension Step]\label{prop:stepA}
+Let $R_n \supseteq \mathbb{Q}[p, q]$ be a countable UFD satisfying $\mathcal{I}(R_n)$, and let $x \in R_n \setminus \{0\}$. For a new indeterminate $t$, set $R_{n+1} := R_n[t, t^{-1}, (x - t)^{-1}]$. Then:
+\begin{enumerate}
+  \item $R_{n+1}$ is a countable UFD containing $R_n$, and $x = t + (x - t) \in U(R_{n+1}) + U(R_{n+1})$;
+  \item $U(R_{n+1}) = \{ u t^k (x - t)^m : u \in U(R_n),\; k, m \in \mathbb{Z} \}$ and $U(R_{n+1}) \cap R_n = U(R_n)$;
+  \item $R_{n+1}$ satisfies $\mathcal{I}(R_{n+1})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Gauss's Lemma, $R_n[t]$ is a countable UFD with $U(R_n[t]) = U(R_n)$. Both $t$ and $x - t$ have degree $1$ in $t$ with unit leading coefficients ($\pm 1$), hence are irreducible (and thus prime) in $R_n[t]$. They are non-associated because $x - t = u t$ ($u \in U(R_n)$) yields $x = 0$ at $t = 0$. Therefore $R_{n+1}$ is a countable UFD with unit group as stated, and $U(R_{n+1}) \cap R_n = U(R_n)$.
+
+In particular, $p \notin U(R_{n+1})$ and $1 + pq \notin U(R_{n+1})$. Let $w = u t^k (x - t)^m \in U(R_{n+1})$ and suppose for contradiction that $1 + p(q - w) = v t^a (x - t)^b$ for some $v \in U(R_n)$ and $a, b \in \mathbb{Z}$. If $(k, m) = (0, 0)$, then $1 + p(q - u) \in U(R_{n+1}) \cap R_n = U(R_n)$, contradicting $\mathcal{I}(R_n)$. If $(k, m) \neq (0, 0)$, pass to $K(s)$ with $K = \Frac(R_n)$ (of characteristic $0$) via $t = xs$, $x - t = x(1 - s)$. Clearing denominators by $s^{-d_0}(1 - s)^{-e_0}$ (with $d_0 = \min(0, k, a)$, $e_0 = \min(0, m, b)$) yields
+\[
+  A s^{k_0}(1 - s)^{m_0} + B s^{k_1}(1 - s)^{m_1} = C s^{k_2}(1 - s)^{m_2},
+\]
+where $A = (1 + pq) x^{k_0 + m_0}$, $B = (-pu) x^{k_1 + m_1}$, and $C = v x^{k_2 + m_2}$ are all nonzero in $K$. By Lemma~\ref{lem:sixcase}:
+\begin{itemize}
+  \item In Cases 1 and 2, $k_1 + m_1 = k_2 + m_2 = 1$ and $B = \pm C$, so $-pux = \pm vx$; cancelling $x \neq 0$ gives $pu = \mp v \in U(R_n)$, whence $p \in U(R_n)$.
+  \item In Cases 3 and 4, $k_0 + m_0 = k_2 + m_2 = 1$ and $A = -C$, so $(1 + pq)x = -vx$; cancelling $x$ gives $1 + pq = -v \in U(R_n)$.
+  \item In Cases 5 and 6, $k_0 + m_0 = k_1 + m_1 = 1$ and $A = C = B$, so $(1 + pq)x = -pux$; cancelling $x$ gives $1 + pq = -pu$, i.e., $p(-q - u) = 1$, whence $p \in U(R_n)$.
+\end{itemize}
+Every case contradicts $\mathcal{I}(R_n)$. Thus $\mathcal{I}(R_{n+1})$ holds.
+\end{proof}
+
+\begin{proposition}[Stable-Range-One Extension Step]\label{prop:stepB}
+Let $R_n \supseteq \mathbb{Q}[p, q]$ be a countable UFD satisfying $\mathcal{I}(R_n)$, and let $a, b \in R_n$ satisfy $R_n a + R_n b = R_n$ with $b \neq 0$. For a new indeterminate $z$, set $R_{n+1} := R_n[z, (a + bz)^{-1}]$. Then:
+\begin{enumerate}
+  \item $R_{n+1}$ is a countable UFD containing $R_n$, and $a + bz \in U(R_{n+1})$;
+  \item $U(R_{n+1}) = \{ u (a + bz)^k : u \in U(R_n),\; k \in \mathbb{Z} \}$ and $U(R_{n+1}) \cap R_n = U(R_n)$;
+  \item $R_{n+1}$ satisfies $\mathcal{I}(R_{n+1})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $b \neq 0$, $\deg_z(a + bz) = 1$. If $a + bz = f(z) g(z)$ in $R_n[z]$, one factor is a constant $c \in R_n$ dividing both $a$ and $b$, say $a = ca', b = cb'$. Writing $ra + sb = 1$ ($r, s \in R_n$) gives $c(ra' + sb') = 1$, so $c \in U(R_n)$. Hence $a + bz$ is irreducible (thus prime) in the countable UFD $R_n[z]$, yielding (1) and (2).
+
+In particular, $p, 1 + pq \notin U(R_{n+1})$. Suppose $w = u(a + bz)^k \in U(R_{n+1})$ satisfies $(1 + pq) - pu(a + bz)^k = v(a + bz)^m$ for some $v \in U(R_n)$ and $m \in \mathbb{Z}$. If $k = 0$, then $1 + p(q - u) \in U(R_{n+1}) \cap R_n = U(R_n)$, contradicting $\mathcal{I}(R_n)$. If $k \neq 0$, let $T = a + bz \in K(z)$ where $K = \Frac(R_n)$. Because $b \neq 0$, $T$ is transcendental over $K$, so $(1 + pq)T^0 - (pu)T^k = vT^m$ in $K[T, T^{-1}]$ is impossible: the left-hand side has two distinct nonzero terms ($1 + pq \neq 0$, $pu \neq 0$, $k \neq 0$), whereas the right-hand side has only one. Thus $\mathcal{I}(R_{n+1})$ holds.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start from $R_0 = \mathbb{Q}[p, q]$ and inductively build an ascending chain of countable UFDs $R_0 \subseteq R_1 \subseteq R_2 \subseteq \cdots$ satisfying $\mathcal{I}(R_n)$ at every stage by standard dovetailing: as each countable ring $R_i$ is constructed, fix an enumeration of $R_i$, and fix a schedule visiting every element index $(i, j) \in \mathbb{N}^2$ at an even stage $n = 2m \ge i$ and every pair index $(i, j, k) \in \mathbb{N}^3$ at an odd stage $n = 2m + 1 \ge i$.
+\begin{itemize}
+  \item At an even stage $n = 2m$ with scheduled element $x \in R_i \subseteq R_n$: if $x = 0$, set $R_{n+1} = R_n$; if $x \neq 0$, apply Proposition~\ref{prop:stepA} to $x$ to form $R_{n+1} = R_n[t_n, t_n^{-1}, (x - t_n)^{-1}]$.
+  \item At an odd stage $n = 2m + 1$ with scheduled pair $(a, b) \in R_i \times R_i \subseteq R_n \times R_n$: if $R_n a + R_n b = R_n$ and $b \neq 0$, apply Proposition~\ref{prop:stepB} to $(a, b)$ to form $R_{n+1} = R_n[z_n, (a + b z_n)^{-1}]$; otherwise set $R_{n+1} = R_n$.
+\end{itemize}
+Let $R := \bigcup_{n=0}^{\infty} R_n$. As a countable ascending union of countable integral domains containing $\mathbb{Q}$, $R$ is a countable commutative integral domain and $\mathbb{Q}$-algebra.
+
+\emph{$2$-good and clear.} If $x = 0$, then $0 = 1 + (-1) \in U(R) + U(R)$. If $x \in R \setminus \{0\}$, then $x \in R_i$ for some $i$, so at its scheduled even stage $n \ge i$ we have $x = t_n + (x - t_n) \in U(R_{n+1}) + U(R_{n+1}) \subseteq U(R) + U(R)$. Hence $R$ is $2$-good, and therefore clear.
+
+\emph{Stable range one.} Let $a, b \in R$ with $Ra + Rb = R$, so $ra + sb = 1$ for some $r, s \in R$. Choose $i$ with $a, b, r, s \in R_i$, so $R_i a + R_i b = R_i$. If $b = 0$, then $a \in U(R)$ and $a + b \cdot 0 \in U(R)$. If $b \neq 0$, then at the scheduled odd stage $n \ge i$ for $(a, b)$ we still have $R_n a + R_n b = R_n$, so $a + b z_n \in U(R_{n+1}) \subseteq U(R)$. Thus $\sr(R) = 1$.
+
+\emph{Failure of $\ursr(R) = 1$.} If $1 + pq \in U(R)$, then $1 + pq$ and its inverse lie in some $R_N$, contradicting $\mathcal{I}(R_N)$. Similarly, if $u \in U(R)$ satisfies $1 + p(q - u) \in U(R)$, then $u, u^{-1}, 1 + p(q - u)$, and $(1 + p(q - u))^{-1}$ all lie in some $R_N$, so $u \in U(R_N)$ and $1 + p(q - u) \in U(R_N)$, contradicting $\mathcal{I}(R_N)$. By Lemma~\ref{lem:domain}(2), $\ursr(R) \neq 1$.
+\end{proof}
+
+\begin{remark}\label{rem:usr}
+Because $R$ is an integral domain, $U_{\mathrm{reg}}(R) = \{0\} \cup U(R)$, so $R$ also fails unit $1$-stable range (cf.~\cite{GM88}). In contrast to Romaniv's Theorem~2.2~\cite{Rom26} for semilocal clear rings, $R$ necessarily has infinitely many maximal ideals (and in fact $2 \in U(R)$, so $R$ has no $\mathbb{F}_2$-quotient). Note also that starting in characteristic $0$ ($R_0 = \mathbb{Q}[p, q]$) avoids prime-characteristic Frobenius identities $(1 - s)^p = 1 - s^p$ in Lemma~\ref{lem:trinomial}.
+\end{remark}
+
+\begin{remark}[Formal and Computational Verification]\label{rem:lean}
+The algebraic core of the proof is formally verified in pure Lean~4 core (\texttt{ClearRingURSR.lean}, \texttt{leanprover/lean4:v4.36.0}, zero Mathlib, zero \texttt{sorry}, standard axioms \texttt{propext} and \texttt{Quot.sound} only):
+\begin{itemize}
+  \item Lemma~\ref{lem:domain} (\texttt{domain\_unitReg\_iff}, \texttt{twoGood\_imp\_clear}, \texttt{witness\_not\_ursr1});
+  \item Lemma~\ref{lem:trinomial} (\texttt{binomial\_eq\_oneMinusXPow}) and Lemma~\ref{lem:sixcase} (\texttt{cleared\_three\_term\_classification});
+  \item the six-case Step~A unit-forcing deduction (\texttt{stepA\_laurent\_forces\_unit}), the Step~B Laurent binomial impossibility (\texttt{stepB\_laurent\_impossible}), the irreducibility and non-associativity lemmas (\texttt{linear\_primitive\_unit\_factor}, \texttt{t\_not\_assoc\_x\_minus\_t}), and the base-case non-unitness (\texttt{linear\_poly\_not\_unit});
+  \item the ascending-union assembly theorem (\texttt{ascending\_union\_counterexample}).
+\end{itemize}
+The standard UFD facts (Gauss's Lemma for $R_n[t]$ and the unit group of a localization of a UFD at finitely many primes) and the countable dovetailing schedule are proved on paper above. An independent zero-dependency Python~3 script (\texttt{verify.py}) exhaustively verifies the six-case classification over $[-4, 4]^4$ ($6{,}480$ tuples), Step~B over $[-6, 6]^2$ ($156$ tuples), and a concrete three-stage birational simulation $R_0 \subset R_1 \subset R_2 \subset R_3$ over $3{,}125$ unit exponent vectors.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{GM88}
+K.~R. Goodearl and P.~Menal,
+\emph{Stable range one for rings with many units},
+J. Pure Appl. Algebra \textbf{54} (1988), no.~2--3, 261--287.
+
+\bibitem{Rom26}
+O.~M. Romaniv,
+\emph{Clear Rings, Unit-Regular Stable Range One, and Peirce--Schur Decompositions},
+preprint, \texttt{arXiv:2612.09557v1} (2026).
+
+\bibitem{Vam05}
+P.~V\'amos,
+\emph{$2$-good rings},
+Q. J. Math. \textbf{56} (2005), no.~3, 417--430.
+
+\bibitem{Vas84}
+L.~N. Vaserstein,
+\emph{Bass's first stable range condition},
+J. Pure Appl. Algebra \textbf{34} (1984), no.~2--3, 319--330.
+
+\bibitem{ZDR21}
+B.~V. Zabavsky, O.~V. Domsha, and O.~M. Romaniv,
+\emph{Clear rings and clear elements},
+Mat. Stud. \textbf{55} (2021), no.~1, 3--9.
+
+\end{thebibliography}
+
+\end{document}
