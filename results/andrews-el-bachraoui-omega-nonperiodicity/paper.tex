@@ -43,7 +43,7 @@ A sequence $(a(n))_{n \ge 1}$ is \emph{eventually periodic modulo $m$} if there 
 For every integer $m \ge 2$, the sequence $(a(n) \bmod m)_{n \ge 1}$ is not eventually periodic.
 \end{theorem}
 
-The proof requires neither mock modular forms nor Dirichlet's theorem on $L$-functions: it combines Watson's classical identity for $(q^2; q^2)_\infty \, q\omega(q)$ \cite{Wat36,Fin88}, Euler's pentagonal number theorem, elementary cyclotomic polynomials for primes $q \equiv 1 \pmod Q$, and a four-line pigeonhole/minimality argument on multiplicative approximations to $1/3 < q_1^x q_2^y < 1$. All algebraic, combinatorial, and telescoping components are formalized in pure Lean~4 core (\texttt{MockThetaOmegaNonperiodicity.lean}, Lean~v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms only) and independently verified in Python~3 (\texttt{verify.py}).
+The proof requires neither mock modular forms nor Dirichlet's theorem on $L$-functions: it combines Watson's classical Appell--Lerch identity for $(q^2; q^2)_\infty \, \omega(q)$ \cite[pp.~64--66]{Wat36}, Euler's pentagonal number theorem, elementary cyclotomic polynomials for primes $q \equiv 1 \pmod Q$, and a four-line pigeonhole/minimality argument on multiplicative approximations to $1/3 < q_1^x q_2^y < 1$. Independently, Correia \cite{Cor26} also proved Conjecture~1 for odd primes via Watson's identity and the divisor-sum coefficients $8\sigma_1(r)$ at even exponents $2r$ ($r$ odd); our proof uses a different mechanism (pentagonal-gap midpoints $M_k = 3k^2+3k+1$, $\chi_{-4}$-cancellation, and minimal-pair witnesses) and unifies $p = 2$. The core algebraic, combinatorial, and index-shift lemmas (the Watson exponent-to-divisor bijection, exact cancellation, pentagonal gap bounds, $2T$-periodicity and index-shift congruences, minimal-pair uniqueness, and the final modular contradictions) are formalized in pure Lean~4 core (\texttt{MockThetaOmegaNonperiodicity.lean}, Lean~v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms only), while the power-series identities, the reduction from eventual periodicity to \eqref{eq:diff} and its assembly into Theorem~\ref{thm:main}, cyclotomic prime existence, and pigeonhole nonemptiness are proved on paper and independently checked in Python~3 (\texttt{verify.py}); see Remark~\ref{rem:scope}.
 
 \section{Divisor-Sum Representation and Exact Cancellation}
 
@@ -62,13 +62,13 @@ c(M) = \sum_{\substack{d \mid (4M - 1) \\ 3d^2 < 4M - 1}} 2\chi_{-4}(d)
 \end{lemma}
 
 \begin{proof}
-By Watson's classical Appell--Lerch identity for $\omega(q)$ \cite[p.~66]{Wat36} (see also \cite[eq.~(26.86)]{Fin88}),
+By Watson's classical Appell--Lerch identity for $(q^2; q^2)_\infty \, \omega(q)$ \cite[pp.~64--66]{Wat36},
 \[
-(q^2; q^2)_\infty \, q\omega(q)
-= \sum_{n=-\infty}^{\infty} \frac{(-1)^n q^{3n^2 + 3n + 1}}{1 - q^{2n+1}}
-= \sum_{n=0}^{\infty} (-1)^n q^{3n^2 + 3n + 1} \frac{1 + q^{2n+1}}{1 - q^{2n+1}},
+(q^2; q^2)_\infty \, \omega(q)
+= \sum_{n=-\infty}^{\infty} \frac{(-1)^n q^{3n^2 + 3n}}{1 - q^{2n+1}}
+= \sum_{n=0}^{\infty} (-1)^n q^{3n^2 + 3n} \frac{1 + q^{2n+1}}{1 - q^{2n+1}},
 \]
-where the second equality pairs each negative index $n = -r - 1$ ($r \ge 0$) with $r$. Expanding $\frac{1 + q^{2n+1}}{1 - q^{2n+1}} = 1 + 2\sum_{k=1}^{\infty} q^{k(2n+1)}$ gives
+where the second equality pairs each negative index $n = -r - 1$ ($r \ge 0$) with $r$. Multiplying both sides by $q$ and expanding $\frac{1 + q^{2n+1}}{1 - q^{2n+1}} = 1 + 2\sum_{k=1}^{\infty} q^{k(2n+1)}$ gives
 \[
 c(M) = \sum_{\substack{n \ge 0 \\ 3n^2 + 3n + 1 = M}} (-1)^n
      + 2\sum_{\substack{n \ge 0,\; k \ge 1 \\ 3n^2 + 3n + 1 + k(2n+1) = M}} (-1)^n.
@@ -122,8 +122,8 @@ M_k - e(-k) = 2k + 1 = e(k+1) - M_k.
 \begin{lemma}[Telescoping periodicity modulo $p$]\label{lem:telescope}
 Suppose $(a(n) \bmod p)_{n \ge 1}$ is eventually periodic modulo a prime $p$ with period $T \ge 1$ and preperiod $N_0 \ge 1$, and set $D := N_0 + T - 1$. Then:
 \begin{enumerate}
-\item For all integers $k_1, k_2 > D/2$ with $k_1 \equiv k_2 \pmod{2pT}$, we have $c(M_{k_1}) \equiv c(M_{k_2}) \pmod p$.
-\item For every integer $k$ with $2k + 1 > D + T$, we have $c(M_k + T) \equiv c(M_k) \pmod p$.
+\item For all integers $k_1, k_2 \ge 0$ with $2k_1 + 1 > D$, $2k_2 + 1 > D$, and $k_1 \equiv k_2 \pmod{2pT}$, we have $c(M_{k_1}) \equiv c(M_{k_2}) \pmod p$.
+\item For every integer $k \ge 0$ with $2k + 1 > D + T$, we have $c(M_k + T) \equiv c(M_k) \pmod p$.
 \end{enumerate}
 \end{lemma}
 
@@ -165,7 +165,7 @@ so $w_r(j + 2T) = w_r(j)$. Hence shifting $k \mapsto k + 2pT$ adds two contiguou
 = \sum_{j=k+1}^{k+2pT} w_r(j) + \sum_{j=-(k+2pT)}^{-(k+1)} w_r(j)
 = 2p \sum_{j=0}^{2T-1} w_r(j) \equiv 0 \pmod p.
 \]
-Moreover, $M_{k + 2pT} - M_k = 6pT(2k + 2pT + 1) \equiv 0 \pmod T$, so $M_{k + 2pT} \equiv M_k \pmod T$. Thus $c(M_{k + 2pT}) \equiv c(M_k) \pmod p$ for all $k > D/2$, and induction yields part~(1).
+Moreover, $M_{k + 2pT} - M_k = 6pT(2k + 2pT + 1) \equiv 0 \pmod T$, so $M_{k + 2pT} \equiv M_k \pmod T$. Thus $c(M_{k + 2pT}) \equiv c(M_k) \pmod p$ for all $k \ge 0$ with $2k + 1 > D$, and induction yields part~(1).
 \end{proof}
 
 \section{Minimal-Pair Construction and Proof of Theorem~\ref{thm:main}}
@@ -213,9 +213,9 @@ Assume for contradiction that $(a(n) \bmod m)_{n \ge 1}$ is eventually periodic 
 \[
 q_1 \equiv q_2 \equiv 1 \pmod{4pT}.
 \]
-First, take $N_1 := q_1$ and $k_1 := (q_1 - 1)/2$. Then $k_1 > D/2$, $k_1 \equiv 0 \pmod{2pT}$, and $q_1 \equiv 1 \pmod 4$, so Lemma~\ref{lem:cancel} gives $c(M_{k_1}) = 1$.
+First, take $N_1 := q_1$ and $k_1 := (q_1 - 1)/2$. Then $2k_1 + 1 = q_1 > D$, $k_1 \equiv 0 \pmod{2pT}$, and $q_1 \equiv 1 \pmod 4$, so Lemma~\ref{lem:cancel} gives $c(M_{k_1}) = 1$.
 
-Second, let $(x_0, y_0) \in \mathcal{S}$ minimize $|x| + |y|$ for $(q_1, q_2)$, with $a = |x_0| \ge 1$ and $b = |y_0| \ge 1$ as in Lemma~\ref{lem:minpair}(2). Set $N_2 := q_1^a q_2^b$ and $k_2 := (N_2 - 1)/2$. Then $N_2 > q_1 > D$ (so $k_2 > D/2$), $N_2 \equiv 1 \pmod{4pT}$ (so $k_2 \equiv 0 \pmod{2pT}$), and $3 \nmid N_2$. Every positive divisor $u \mid N_2^2$ has the unique form $u = q_1^{a+x} q_2^{b+y}$ with $(x, y) \in [-a, a] \times [-b, b]$ and satisfies $\chi_{-4}(u) = 1$. Furthermore,
+Second, let $(x_0, y_0) \in \mathcal{S}$ minimize $|x| + |y|$ for $(q_1, q_2)$, with $a = |x_0| \ge 1$ and $b = |y_0| \ge 1$ as in Lemma~\ref{lem:minpair}(2). Set $N_2 := q_1^a q_2^b$ and $k_2 := (N_2 - 1)/2$. Then $2k_2 + 1 = N_2 > q_1 > D$, $N_2 \equiv 1 \pmod{4pT}$ (so $k_2 \equiv 0 \pmod{2pT}$), and $3 \nmid N_2$. Every positive divisor $u \mid N_2^2$ has the unique form $u = q_1^{a+x} q_2^{b+y}$ with $(x, y) \in [-a, a] \times [-b, b]$ and satisfies $\chi_{-4}(u) = 1$. Furthermore,
 \[
 \frac{N_2}{3} < u < N_2 \iff \frac{1}{3} < q_1^x q_2^y < 1 \iff (x, y) \in \mathcal{S} \cap \bigl([-a, a] \times [-b, b]\bigr).
 \]
@@ -223,7 +223,7 @@ By Lemma~\ref{lem:minpair}(2), this intersection equals $\{(x_0, y_0)\}$, so Lem
 \[
 c(M_{k_2}) = \chi_{-4}(N_2) + 2 \cdot 1 = 3.
 \]
-Since $k_1, k_2 > D/2$ and $k_1 \equiv k_2 \equiv 0 \pmod{2pT}$, Lemma~\ref{lem:telescope}(1) yields
+Since $2k_1 + 1 > D$, $2k_2 + 1 > D$, and $k_1 \equiv k_2 \equiv 0 \pmod{2pT}$, Lemma~\ref{lem:telescope}(1) yields
 \[
 1 = c(M_{k_1}) \equiv c(M_{k_2}) = 3 \pmod p,
 \]
@@ -248,31 +248,31 @@ $11$ & $1$ & $44$ & $89$ & $353$ & $(4, 3)$ & $(-4, 3)$ & $2759841511795457$ & $
 \end{tabular}
 \end{table}
 
-\begin{remark}[Scope of Formalization]
-The Lean~4 module \texttt{MockThetaOmegaNonperiodicity.lean} (Lean~v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) formally proves the Watson exponent-to-divisor bijection (\texttt{watson\_exp\_to\_divisor}, \texttt{divisor\_to\_watson\_exp}), the exact cancellation identity (\texttt{cDiv\_eq\_cCancel}, \texttt{cCancel\_prime\_eq\_one}), the pentagonal gap bounds (\texttt{pentExp\_lt\_Mval\_of\_le}, \texttt{pentExp\_gt\_Mval\_of\_gt}), the $2T$-periodicity and telescoping shift congruence (\texttt{pentExp\_shift\_mod}, \texttt{Mval\_shift\_mod}, \texttt{symSum\_shift\_mod}), the minimal-pair uniqueness lemma (\texttt{minimal\_pair\_unique}), the $p = 2$ gap exclusion (\texttt{Mval\_add\_T\_not\_Mval}), and the odd-modulus contradiction (\texttt{one\_ne\_three\_mod\_odd}). The classical power-series identities (Watson's identity and Euler's pentagonal number theorem), cyclotomic existence of primes $q \equiv 1 \pmod Q$, and pigeonhole nonemptiness of $\mathcal{S}$ are proved on paper above and independently checked in Python~3 (\texttt{verify.py}, stdlib only), including Watson's identity and the divisor-sum formula for all $M = 1, \dots, 500$, exact cancellation for all odd $N \le 400$ ($3 \nmid N$), telescoping periodicity on synthetic periodic models, and all six rows of Table~\ref{tab:witnesses}.
+\begin{remark}[Scope of Formalization]\label{rem:scope}
+The Lean~4 module \texttt{MockThetaOmegaNonperiodicity.lean} (Lean~v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) formally proves the Watson exponent-to-divisor bijection (\texttt{watson\_exp\_to\_divisor}, \texttt{divisor\_to\_watson\_exp}), the exact cancellation identity (\texttt{cDiv\_eq\_cCancel}, \texttt{cCancel\_prime\_eq\_one}), the pentagonal gap bounds (\texttt{pentExp\_lt\_Mval\_of\_le}, \texttt{pentExp\_gt\_Mval\_of\_gt}), the $2T$-periodicity and index-shift congruences (\texttt{pentExp\_shift\_mod}, \texttt{Mval\_shift\_mod}, \texttt{symSum\_shift\_mod}), the minimal-pair uniqueness lemma (\texttt{minimal\_pair\_unique}), the $p = 2$ gap exclusion (\texttt{Mval\_add\_T\_not\_Mval}), and the odd-modulus contradiction (\texttt{one\_ne\_three\_mod\_odd}). The classical power-series identities (Watson's identity and Euler's pentagonal number theorem), the reduction from eventual periodicity to \eqref{eq:diff} and its assembly into Theorem~\ref{thm:main}, cyclotomic existence of primes $q \equiv 1 \pmod Q$, and pigeonhole nonemptiness of $\mathcal{S}$ are proved on paper above and independently checked in Python~3 (\texttt{verify.py}, stdlib only), including Watson's identity and the divisor-sum formula for all $M = 1, \dots, 500$, exact cancellation for all odd $N \le 400$ ($3 \nmid N$), telescoping periodicity on synthetic periodic models, and all six rows of Table~\ref{tab:witnesses}.
 \end{remark}
 
 \begin{thebibliography}{9}
 
 \bibitem{AK15}
 S. Ahlgren and B. Kim,
-\emph{Mock theta functions and their congruences},
-in: \emph{Ramanujan 125}, Contemp. Math. \textbf{627}, Amer. Math. Soc. (2014), 1--11.
+\emph{Mock theta functions and weakly holomorphic modular forms modulo 2 and 3},
+Math. Proc. Cambridge Philos. Soc. \textbf{158} (2015), 111--129.
 
 \bibitem{And14}
 N. Andersen,
-\emph{Congruences for Watson's third-order mock theta functions},
-Proc. Amer. Math. Soc. \textbf{142} (2014), 3369--3381.
+\emph{Classification of congruences for mock theta functions and weakly holomorphic modular forms},
+Q. J. Math. \textbf{65} (2014), no.~3, 781--805.
 
 \bibitem{AEB26}
 G. E. Andrews and M. El Bachraoui,
 \emph{Periodicity of two-color partitions and their limits},
 arXiv:2612.08279v1 [math.NT], December 4, 2026.
 
-\bibitem{Fin88}
-N. J. Fine,
-\emph{Basic Hypergeometric Series and Applications},
-Mathematical Surveys and Monographs \textbf{27}, Amer. Math. Soc., Providence, RI, 1988.
+\bibitem{Cor26}
+T. Correia,
+\emph{No eventual periodicity modulo any odd prime for the coefficients of Ramanujan's $q\omega(q)$},
+aiXiv:2612.03053 (Zenodo 24970912), December 8, 2026.
 
 \bibitem{Wat36}
 G. N. Watson,

@@ -19,7 +19,7 @@
   - `pentExp_shift_mod`, `Mval_shift_mod`, `symSum_shift_mod` ($2T$-periodicity of weights and exact telescoping shift $S(k + 2pT) \equiv S(k) \pmod p$)
   - `minimal_pair_unique` ($a, b \ge 1$ and uniqueness of the $L^1$-minimal pair $(x_0, y_0)$ in $[-a, a] \times [-b, b]$)
   - `one_ne_three_mod_odd`, `Mval_add_T_not_Mval` (final odd-prime and $p = 2$ contradictions)
-- **Paper-Only Steps (Transparently Scoped):** Watson's classical Appell–Lerch identity (Watson 1936, p. 66; Fine 1988, eq. (26.86)), Euler's pentagonal number theorem, elementary cyclotomic existence of infinitely many primes $q \equiv 1 \pmod Q$, and the pigeonhole nonemptiness of $\mathcal{S} = \{(x, y) \in \mathbb{Z}^2 : 1/3 < q_1^x q_2^y < 1\}$ are proved on paper in `proof.md` / `paper.tex` and independently checked in `verify.py`.
+- **Paper-Only Steps (Transparently Scoped):** Watson's classical Appell–Lerch identity for $(q^2; q^2)_\infty \omega(q)$ (Watson 1936, pp. 64–66), Euler's pentagonal number theorem, the reduction from eventual periodicity to the difference equation and its assembly into Theorem 1, elementary cyclotomic existence of infinitely many primes $q \equiv 1 \pmod Q$, and the pigeonhole nonemptiness of $\mathcal{S} = \{(x, y) \in \mathbb{Z}^2 : 1/3 < q_1^x q_2^y < 1\}$ are proved on paper in `proof.md` / `paper.tex` and independently checked in `verify.py`.
 
 ## 3. Independent Python 3 Verification Audit
 

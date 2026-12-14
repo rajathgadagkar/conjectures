@@ -33,9 +33,9 @@ with $c(M) := 0$ for $M \le 0$. Then for every integer $M \ge 1$,
 $$c(M) = \sum_{\substack{d \mid (4M - 1) \\ 3d^2 < 4M - 1}} 2\chi_{-4}(d) + \sum_{\substack{d \mid (4M - 1) \\ 3d^2 = 4M - 1}} \chi_{-4}(d),$$
 where $\chi_{-4}(d) = (-1)^{(d-1)/2}$ for odd $d \ge 1$.
 
-*Proof.* By Watson's classical Appell–Lerch identity for $\omega(q)$ (Watson, *J. London Math. Soc.* 11 (1936), p. 66; Fine, *Basic Hypergeometric Series and Applications* (1988), eq. (26.86)),
-$$(q^2; q^2)_\infty \, q\omega(q) = \sum_{n=-\infty}^{\infty} \frac{(-1)^n q^{3n^2 + 3n + 1}}{1 - q^{2n+1}} = \sum_{n=0}^{\infty} (-1)^n q^{3n^2 + 3n + 1} \frac{1 + q^{2n+1}}{1 - q^{2n+1}}.$$
-Expanding $\frac{1 + q^{2n+1}}{1 - q^{2n+1}} = 1 + 2\sum_{k=1}^{\infty} q^{k(2n+1)}$ yields
+*Proof.* By Watson's classical Appell–Lerch identity for $(q^2; q^2)_\infty \, \omega(q)$ (Watson, *J. London Math. Soc.* 11 (1936), pp. 64–66),
+$$(q^2; q^2)_\infty \, \omega(q) = \sum_{n=-\infty}^{\infty} \frac{(-1)^n q^{3n^2 + 3n}}{1 - q^{2n+1}} = \sum_{n=0}^{\infty} (-1)^n q^{3n^2 + 3n} \frac{1 + q^{2n+1}}{1 - q^{2n+1}}.$$
+Multiplying both sides by $q$ and expanding $\frac{1 + q^{2n+1}}{1 - q^{2n+1}} = 1 + 2\sum_{k=1}^{\infty} q^{k(2n+1)}$ yields
 $$c(M) = \sum_{\substack{n \ge 0 \\ 3n^2 + 3n + 1 = M}} (-1)^n + 2 \sum_{\substack{n \ge 0,\; k \ge 1 \\ 3n^2 + 3n + 1 + k(2n+1) = M}} (-1)^n.$$
 We claim that $(n, k) \mapsto d = 2n + 1$ is a bijection between pairs $(n, k) \in \mathbb{Z}_{\ge 0}^2$ solving $3n^2 + 3n + 1 + k(2n+1) = M$ and positive divisors $d \mid (4M - 1)$ satisfying $3d^2 \le 4M - 1$, with $k = 0 \iff 3d^2 = 4M - 1$:
 
@@ -67,7 +67,7 @@ Every strict divisor of the form $3u < N$ satisfies $u < N/3$ and hence belongs 
 ### Lemma 3 (Pentagonal Gap Midpoints and Telescoping Periodicity Modulo $p$)
 
 Suppose $(a(n) \bmod p)_{n \ge 1}$ is eventually periodic modulo a prime $p$ with period $T \ge 1$ and preperiod $N_0 \ge 1$, meaning $a(n + T) \equiv a(n) \pmod p$ for all $n \ge N_0$. Let $D := N_0 + T - 1$. Then:
-1. For every $k_1, k_2 > D/2$ with $k_1 \equiv k_2 \pmod{2pT}$, we have $c(M_{k_1}) \equiv c(M_{k_2}) \pmod p$.
+1. For every $k_1, k_2 \ge 0$ with $2k_1 + 1 > D$, $2k_2 + 1 > D$, and $k_1 \equiv k_2 \pmod{2pT}$, we have $c(M_{k_1}) \equiv c(M_{k_2}) \pmod p$.
 2. For every $k$ with $2k + 1 > D + T$, we have $c(M_k + T) \equiv c(M_k) \pmod p$.
 
 *Proof.* By eventual periodicity, setting $a(n) = 0$ for $n \le 0$, the formal power series
@@ -125,12 +125,12 @@ so $M_k + T$ is not of the form $M_n$, whence $c(M_k + T) \equiv 0 \pmod 2$, a c
 
 **Case 2: $p \ge 3$ is an odd prime.** By Lemma 4(1), choose two distinct primes $q_1, q_2 > \max(3, D)$ satisfying
 $$q_1 \equiv q_2 \equiv 1 \pmod{4pT}.$$
-1. Set $N_1 := q_1$ and $k_1 := (q_1 - 1)/2$. Then $k_1 > D/2$, $k_1 \equiv 0 \pmod{2pT}$, and $q_1 \equiv 1 \pmod 4$, so Lemma 2 gives
+1. Set $N_1 := q_1$ and $k_1 := (q_1 - 1)/2$. Then $2k_1 + 1 = q_1 > D$, $k_1 \equiv 0 \pmod{2pT}$, and $q_1 \equiv 1 \pmod 4$, so Lemma 2 gives
    $$c(M_{k_1}) = 1.$$
-2. By Lemma 4(2), let $(x_0, y_0) \in \mathcal{S}$ minimize $|x| + |y|$ for $(q_1, q_2)$, with $a = |x_0| \ge 1$ and $b = |y_0| \ge 1$. Set $N_2 := q_1^a q_2^b$ and $k_2 := (N_2 - 1)/2$. Then $N_2 > q_1 > D$ (so $k_2 > D/2$), $N_2 \equiv 1^a \cdot 1^b = 1 \pmod{4pT}$ (so $k_2 \equiv 0 \pmod{2pT}$), and $3 \nmid N_2$. Every divisor $u \mid N_2^2$ has the unique form $u = q_1^{a+x} q_2^{b+y}$ with $(x, y) \in [-a, a] \times [-b, b]$, and satisfies $\chi_{-4}(u) = 1$ (since $q_1 \equiv q_2 \equiv 1 \pmod 4$). Moreover,
+2. By Lemma 4(2), let $(x_0, y_0) \in \mathcal{S}$ minimize $|x| + |y|$ for $(q_1, q_2)$, with $a = |x_0| \ge 1$ and $b = |y_0| \ge 1$. Set $N_2 := q_1^a q_2^b$ and $k_2 := (N_2 - 1)/2$. Then $2k_2 + 1 = N_2 > q_1 > D$, $N_2 \equiv 1^a \cdot 1^b = 1 \pmod{4pT}$ (so $k_2 \equiv 0 \pmod{2pT}$), and $3 \nmid N_2$. Every divisor $u \mid N_2^2$ has the unique form $u = q_1^{a+x} q_2^{b+y}$ with $(x, y) \in [-a, a] \times [-b, b]$, and satisfies $\chi_{-4}(u) = 1$ (since $q_1 \equiv q_2 \equiv 1 \pmod 4$). Moreover,
    $$\frac{N_2}{3} < u < N_2 \iff \frac{1}{3} < q_1^x q_2^y < 1 \iff (x, y) \in \mathcal{S} \cap \bigl([-a, a] \times [-b, b]\bigr).$$
    By Lemma 4(2), this intersection consists of the single pair $\{(x_0, y_0)\}$, so Lemma 2 yields
    $$c(M_{k_2}) = \chi_{-4}(N_2) + 2 \cdot 1 = 3.$$
-3. Since $k_1, k_2 > D/2$ and $k_1 \equiv k_2 \equiv 0 \pmod{2pT}$, Lemma 3(1) gives
+3. Since $2k_1 + 1 > D$, $2k_2 + 1 > D$, and $k_1 \equiv k_2 \equiv 0 \pmod{2pT}$, Lemma 3(1) gives
    $$1 = c(M_{k_1}) \equiv c(M_{k_2}) = 3 \pmod p,$$
    forcing $p \mid 2$, which contradicts that $p$ is an odd prime. $\square$
