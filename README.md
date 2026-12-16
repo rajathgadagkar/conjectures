@@ -42,6 +42,7 @@ This repository collects self-contained resolutions of open problems across math
 | 28 | Number Theory / Partitions | [Andrews–El Bachraoui, Section 6, Conjecture 1 (Nonperiodicity of `q ω(q)` Modulo Every `m ≥ 2`)](results/andrews-el-bachraoui-omega-nonperiodicity/) | [arXiv:2612.08279](https://arxiv.org/abs/2612.08279) (Dec 2026) | [aiXiv:2612.04411](https://aixiv.online/abs/2612.04411) | **Proved Unconditionally (Every Integer `m ≥ 2`, independent of Correia)** — completely elementary proof via Watson's identity + divisor-sum bijection for `c(M) = [q^M](q²;q²)∞ qω(q)`, exact `χ_{-4}` cancellation at pentagonal-gap midpoints `M_k = 3k²+3k+1`, telescoping periodicity `c(M_{k_1}) ≡ c(M_{k_2}) (mod p)`, and a minimal-pair `N_1 = q_1, N_2 = q_1^a q_2^b` witness forcing `1 ≡ 3 (mod p)` | [Proof](results/andrews-el-bachraoui-omega-nonperiodicity/proof.md) · [Audit](results/andrews-el-bachraoui-omega-nonperiodicity/audit.md) · [PDF](results/andrews-el-bachraoui-omega-nonperiodicity/paper.pdf) · [Lean 4](results/andrews-el-bachraoui-omega-nonperiodicity/MockThetaOmegaNonperiodicity.lean) · [Python](results/andrews-el-bachraoui-omega-nonperiodicity/verify.py) |
 | 29 | Ring Theory / Commutative Algebra | [Romaniv, Question 2.4 (Clear Rings of Stable Range One without `ursr = 1`)](results/romaniv-clear-ring-ursr/) | [arXiv:2612.09557](https://arxiv.org/abs/2612.09557) (Dec 2026) | [aiXiv:2612.04429](https://aixiv.online/abs/2612.04429) | **Refuted (Stronger `2`-Good Domain Counterexample)** — constructs a countable commutative integral domain `R = ⋃ R_n` (a `ℚ`-algebra ascending union of countable UFDs from `R_0 = ℚ[p, q]`) that is `2`-good (hence clear) and has `sr(R) = 1`, yet fails `ursr(R) = 1` at `(1 + pq, -p)` via a 6-case characteristic-0 Laurent trinomial obstruction (`Step A`) and Laurent binomial independence (`Step B`) | [Proof](results/romaniv-clear-ring-ursr/proof.md) · [Audit](results/romaniv-clear-ring-ursr/audit.md) · [PDF](results/romaniv-clear-ring-ursr/paper.pdf) · [Lean 4](results/romaniv-clear-ring-ursr/ClearRingURSR.lean) · [Python](results/romaniv-clear-ring-ursr/verify.py) |
 | 30 | Combinatorics | [Miyadera, Conjecture 8.1 (Optimal Strategies Against Weighted Teachers)](results/miyadera-weighted-teacher-puzzle/) | [arXiv:2612.00079](https://arxiv.org/abs/2612.00079) (Nov 2026) | [aiXiv:2612.04432](https://aixiv.online/abs/2612.04432) | **Refuted Unconditionally (Two Explicit Weights)** — for `w(d) = 2^{d²}` (`n = 3m+2 ≥ 11`), unique max-surplus key `ε* = (T,T,F,...)` forces `D_i^w(n) < 0` iff `3 ∣ i` (`m ≥ 3` False entries); for exponential `w(d) = 10^d`, an exact `4 × 4` integer transfer matrix `A` and `A³`-invariant cone `K` prove `D_6^w(n) < 0` for **every** `n ≥ 16` across all residue classes mod `3` | [Proof](results/miyadera-weighted-teacher-puzzle/proof.md) · [Audit](results/miyadera-weighted-teacher-puzzle/audit.md) · [PDF](results/miyadera-weighted-teacher-puzzle/paper.pdf) · [Lean 4](results/miyadera-weighted-teacher-puzzle/WeightedTeacherCounterexample.lean) · [Python](results/miyadera-weighted-teacher-puzzle/verify.py) |
+| 31 | Combinatorics / Ramsey Theory | [Gaiser–Zavhorodko, Open Problem 5.1 (Off-Diagonal Rado Numbers for Unit Fractions)](results/gaiser-zavhorodko-off-diagonal-rado/) | [arXiv:2612.02949](https://arxiv.org/html/2612.02949v1) (Dec 2026) | Pending | **Proved Unconditionally (`f(L_k, U_ℓ) ≤ (k+1)ℓ`)** — proves `f(L_k, U_ℓ) ≤ (k+1)ℓ` for **every** `k ≥ 2` and **every** `ℓ ≥ k³ + 12k² + 10` using only 1-term and 2-term `U_ℓ` identities (Symmetric Shift, Unified 2-Term, and `b = 2` Even-Straddle Lemma), pinning `f(L_k, U_ℓ) ∈ [kℓ + k - 1, (k+1)ℓ]` | [Proof](results/gaiser-zavhorodko-off-diagonal-rado/proof.md) · [Audit](results/gaiser-zavhorodko-off-diagonal-rado/audit.md) · [PDF](results/gaiser-zavhorodko-off-diagonal-rado/paper.pdf) · [Lean 4](results/gaiser-zavhorodko-off-diagonal-rado/OffDiagonalRadoUnitFractions.lean) · [Python](results/gaiser-zavhorodko-off-diagonal-rado/verify.py) |
 
 ---
 
@@ -287,6 +288,14 @@ In *A habit of a teacher: an exact formula for a weighted version and a computer
   <img src="assets/miyadera_weighted_teacher.svg" alt="Disproof of Miyadera Conjecture 8.1 via Super-Exponential and Exponential Weights" width="880" />
 </p>
 
+### 31. Unconditional Proof of Gaiser–Zavhorodko Open Problem 5.1 (`arXiv:2612.02949v1`)
+
+In *Off-diagonal Rado numbers for equations with unit fractions* (`arXiv:2612.02949v1`, December 2, 2026), Collier Gaiser and Mykyta Zavhorodko prove that the off-diagonal Rado number `f(ℒ_k, 𝒰_ℓ)` for `x₁ + … + x_k = y` (Red) versus `1/x₁ + … + 1/x_ℓ = 1/y` (Blue) satisfies `f(ℒ_k, 𝒰_ℓ) ≥ kℓ + k - 1` for `2 ≤ k ≤ ℓ` (Theorem 4.1) and `f(ℒ_k, 𝒰_ℓ) ≤ 3kℓ` for `k ≥ 4, ℓ ≥ k²` (Theorem 4.4), and ask in **Open Problem 5.1** whether `f(ℒ_k, 𝒰_ℓ) ≤ (k + 1)ℓ` for every `k ≥ 2` and all sufficiently large `ℓ`. We **answer Open Problem 5.1 in the affirmative unconditionally** by proving `f(ℒ_k, 𝒰_ℓ) ≤ (k + 1)ℓ` for every `k ≥ 2` and every `ℓ ≥ k³ + 12k² + 10`, pinning `f(ℒ_k, 𝒰_ℓ)` inside `[kℓ + k - 1, (k + 1)ℓ]`. Remarkably, every contradiction uses only 1-term and 2-term `𝒰_ℓ` identities: a Symmetric Shift Lemma (`(ℓ - m)/(2b(ℓ - m)) + (ℓ + m)/(2b(ℓ + m)) = 1/b`), a Unified 2-Term Identity (`ua/(qv(u+v)a) + (ℓ - ua)/(q(u+v)(ℓ - ua)) = 1/(qv)`), and a `b = 2` Doubling / Even-Straddle Lemma (`(x - ℓ)/x + (2ℓ - x)/(2x) = 1/2`), verified end-to-end in pure Lean 4 core.
+
+<p align="center">
+  <img src="assets/gaiser_zavhorodko_off_diagonal_rado.svg" alt="Proof Architecture for Gaiser-Zavhorodko Open Problem 5.1" width="880" />
+</p>
+
 ---
 
 ## Repository Structure
@@ -297,7 +306,7 @@ conjectures/
 ├── assets/                        # Diagrams and visual summaries
 ├── lean-toolchain                 # Pinned Lean 4 toolchain (leanprover/lean4:v4.36.0)
 ├── results/
-│   └── <slug>/                        # 30 self-contained results (one per conjecture)
+│   └── <slug>/                        # 31 self-contained results (one per conjecture)
 │       ├── README.md                  # Problem summary, proof overview & diagram
 │       ├── proof.md                   # Complete human-readable mathematical proof
 │       ├── audit.md                   # Statement fidelity, Lean axiom & Python audit

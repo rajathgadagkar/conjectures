@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{Affirmative Resolution of the Gaiser--Zavhorodko Problem on Off-Diagonal Rado Numbers for Unit Fractions}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Open Problem 5.1 of Collier Gaiser and Mykyta Zavhorodko (arXiv:2612.02949v1, Section 5) in the affirmative for every integer $k \ge 2$. Let $\mathcal{L}_k$ denote the linear equation $x_1 + \dots + x_k = x_{k+1}$, let $\mathcal{U}_\ell$ denote the unit-fraction equation $1/x_1 + \dots + 1/x_\ell = 1/x_{\ell+1}$, and let $f(\mathcal{L}_k, \mathcal{U}_\ell)$ be the least positive integer $n$ such that every $2$-coloring of $[1, n]$ contains a monochromatic Red solution to $\mathcal{L}_k$ or a monochromatic Blue solution to $\mathcal{U}_\ell$. Gaiser and Zavhorodko established the lower bound $f(\mathcal{L}_k, \mathcal{U}_\ell) \ge k\ell + k - 1$ for $k \le \ell$ and the upper bound $f(\mathcal{L}_k, \mathcal{U}_\ell) \le 3k\ell$ for $k \ge 4$ and $\ell \ge k^2$, and asked whether $f(\mathcal{L}_k, \mathcal{U}_\ell) \le (k+1)\ell$ holds for every $k \ge 2$ and all sufficiently large $\ell$. We prove unconditionally that $f(\mathcal{L}_k, \mathcal{U}_\ell) \le (k+1)\ell$ for every integer $k \ge 2$ and every integer $\ell \ge k^3 + 12k^2 + 10$. The proof is completely elementary, uses only $1$-term and $2$-term unit-fraction identities (a symmetric shift around $b\ell$, a unified divisor-splitting family, and a doubling identity at $b = 2$ yielding an even-straddle obstruction), and is formally verified end-to-end in pure Lean 4 core (v4.36.0) with zero Mathlib dependencies and zero \texttt{sorry}.
+\end{abstract}
+
+\section{Introduction}
+
+For integers $k, \ell \ge 2$, consider the generalized Schur equation and the unit-fraction equation
+\[
+\mathcal{L}_k : x_1 + x_2 + \dots + x_k = x_{k+1}, \qquad
+\mathcal{U}_\ell : \frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_\ell} = \frac{1}{x_{\ell+1}},
+\]
+over the positive integers $\mathbb{N} = \{1, 2, \dots\}$, where variables are not required to be distinct. Following Gaiser and Zavhorodko \cite{GZ26} (see also \cite{BR91,Gai24,LR14,RS01}), the off-diagonal Rado number $f(\mathcal{L}_k, \mathcal{U}_\ell)$ is the smallest positive integer $n$ such that every $2$-coloring $\Delta : [1, n] \to \{R, B\}$ admits either a Red solution to $\mathcal{L}_k$ or a Blue solution to $\mathcal{U}_\ell$.
+
+In \cite{GZ26}, Gaiser and Zavhorodko proved the general lower bound
+\[
+f(\mathcal{L}_k, \mathcal{U}_\ell) \ge k\ell + k - 1 \qquad (2 \le k \le \ell)
+\]
+(Theorem~4.1, strengthened to $k\ell + k$ when $k\ell + k - 1$ is prime) and the upper bound
+\[
+f(\mathcal{L}_k, \mathcal{U}_\ell) \le 3k\ell \qquad (k \ge 4,\ \ell \ge k^2)
+\]
+(Theorem~4.4). Based on exact computations for $k \in \{2, 3\}$ and $2 \le \ell \le 10$ (Tables~4 and~5 of \cite{GZ26}), they posed the following open problem in Section~5:
+
+\medskip
+\noindent\textbf{Open Problem 5.1 (\cite{GZ26}).} \emph{Let $k \in \mathbb{N} \setminus \{1\}$. Is it true that $f(\mathcal{L}_k, \mathcal{U}_\ell) \le (k+1)\ell$ for all sufficiently large $\ell$?}
+\medskip
+
+Our main result answers Open Problem~5.1 affirmatively with an explicit cubic threshold in $k$.
+
+\begin{theorem}\label{thm:main}
+For every integer $k \ge 2$ and every integer $\ell \ge k^3 + 12k^2 + 10$,
+\[
+f(\mathcal{L}_k, \mathcal{U}_\ell) \le (k+1)\ell.
+\]
+\end{theorem}
+
+\begin{corollary}
+For every fixed integer $k \ge 2$ and every $\ell \ge k^3 + 12k^2 + 10$,
+\[
+k\ell + k - 1 \le f(\mathcal{L}_k, \mathcal{U}_\ell) \le (k+1)\ell.
+\]
+\end{corollary}
+
+The key obstacle in lowering the bound from $3k\ell$ to $(k+1)\ell$ is that for a Blue integer $b \le k$, the upper headroom $(k+1)\ell - b\ell = (k+1-b)\ell$ can be as small as $\ell$ (when $b = k$), which prevents naive doubling $2b\ell$ from staying inside $[1, (k+1)\ell]$. Our proof overcomes this using only $1$-term and $2$-term $\mathcal{U}_\ell$ identities:
+\begin{enumerate}
+\item A \emph{Symmetric Shift Lemma} around $b\ell$, which requires only $b(\ell + m) \le (k+1)\ell$ and immediately eliminates every minimal Blue element $b \ge 3$ except the two finite pairs $(k, b) \in \{(3, 3), (5, 3)\}$.
+\item A \emph{Unified $2$-Term Identity} for $b = qv$, which links small multiples $qv(u+v)a$ directly to upper-range elements $q(u+v)(\ell - ua) \le (k+1)\ell$.
+\item A \emph{Doubling Identity} at $b = 2$ linking $x \in (\ell, 2\ell)$ to $2x \le (k+1)\ell$, which combines with $1 \in R$ to give an \emph{Even-Straddle Lemma} ruling out an entire parity class of Red integers in $[2\ell + k + 1, \min((k+1)\ell, 4\ell) - (k-1)]$.
+\end{enumerate}
+
+\section{Elementary Unit-Fraction Lemmas}
+
+Throughout the paper, fix integers $k \ge 2$ and $\ell \ge k^3 + 12k^2 + 10$, set $N = (k+1)\ell$, and assume for contradiction that $\Delta : [1, N] \to \{R, B\}$ is an avoiding $2$-coloring (no Red $\mathcal{L}_k$ and no Blue $\mathcal{U}_\ell$ in $[1, N]$). We write $x \in R$ for $\Delta(x) = R$ and $x \in B$ for $\Delta(x) = B$.
+
+\begin{lemma}[1-Term Identity]\label{lem:1term}
+If $1 \le b$ and $b\ell \le N$, then $b$ and $b\ell$ cannot both be Blue.
+\end{lemma}
+\begin{proof}
+Taking all $\ell$ left-hand denominators equal to $b\ell$ gives $\sum_{i=1}^\ell \frac{1}{b\ell} = \frac{1}{b}$.
+\end{proof}
+
+\begin{lemma}[Symmetric Shift Lemma]\label{lem:symshift}
+Let $b, m \ge 1$ satisfy $m < \ell$, $m \equiv \ell \pmod 2$, $b(\ell + m) \le N$, and $b \in B$.
+\begin{enumerate}
+\item[(a)] The integers $b(\ell - m)$ and $b(\ell + m)$ cannot both be Blue.
+\item[(b)] There do not exist $k - 1$ Red integers $r_1, \dots, r_{k-1} \in [1, N]$ with $r_1 + \dots + r_{k-1} = b m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $m \equiv \ell \pmod 2$ and $1 \le m < \ell$, both $c_1 = (\ell - m)/2$ and $c_2 = (\ell + m)/2$ are positive integers summing to $\ell$, and
+\[
+\frac{c_1}{b(\ell - m)} + \frac{c_2}{b(\ell + m)} = \frac{1}{2b} + \frac{1}{2b} = \frac{1}{b}.
+\]
+Thus $b(\ell - m), b(\ell + m) \in B$ would produce a Blue $\mathcal{U}_\ell$ in $[1, N]$.
+
+(b) By Lemma~\ref{lem:1term}, $b \in B$ implies $b\ell \in R$. If $r_1 + \dots + r_{k-1} = b m$ with $r_i \in R$, then the equations $b(\ell - m) + r_1 + \dots + r_{k-1} = b\ell$ and $b\ell + r_1 + \dots + r_{k-1} = b(\ell + m)$ force both $b(\ell - m) \in B$ and $b(\ell + m) \in B$, contradicting (a).
+\end{proof}
+
+\begin{lemma}[Unified $2$-Term Identity]\label{lem:unified}
+Let $q, v, u, a \ge 1$ be integers satisfying $ua < \ell$, $qv(u+v)a \le N$, and $q(u+v)(\ell - ua) \le N$. If $qv \in B$, then $qv(u+v)a$ and $q(u+v)(\ell - ua)$ cannot both be Blue.
+\end{lemma}
+\begin{proof}
+Set $c_1 = ua \ge 1$ and $c_2 = \ell - ua \ge 1$, so $c_1 + c_2 = \ell$. Then
+\[
+\frac{c_1}{qv(u+v)a} + \frac{c_2}{q(u+v)(\ell - ua)}
+= \frac{u}{qv(u+v)} + \frac{v}{qv(u+v)} = \frac{1}{qv},
+\]
+yielding a Blue $\mathcal{U}_\ell$ in $[1, N]$ if both denominators are Blue.
+\end{proof}
+
+\begin{lemma}[Doubling Identity and Even-Straddle Lemma]\label{lem:straddle}
+Assume $1 \in R$ and $2 \in B$.
+\begin{enumerate}
+\item[(a)] For every integer $x$ with $\ell < x < 2\ell$ and $2x \le N$, $x$ and $2x$ cannot both be Blue.
+\item[(b)] For every integer $R_0$ satisfying $2\ell + k + 1 \le R_0$, $R_0 + (k - 1) \le N$, $R_0 + (k - 1) < 4\ell$, and $R_0 \equiv k - 1 \pmod 2$, we have $R_0 \in B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Set $c_1 = x - \ell \ge 1$ and $c_2 = 2\ell - x \ge 1$, so $c_1 + c_2 = \ell$. Then
+\[
+\frac{c_1}{x} + \frac{c_2}{2x} = \frac{2(x-\ell) + (2\ell - x)}{2x} = \frac{x}{2x} = \frac{1}{2}.
+\]
+(b) Suppose for contradiction that $R_0 \in R$. Since $1 \in R$, the $\mathcal{L}_k$ equations $(k-1)\cdot 1 + (R_0 - (k-1)) = R_0$ and $(k-1)\cdot 1 + R_0 = R_0 + (k-1)$ force both $R_0 - (k-1)$ and $R_0 + (k-1)$ to be Blue. Since $R_0 \equiv k - 1 \pmod 2$, both are even; write $R_0 - (k-1) = 2x_1$ and $R_0 + (k-1) = 2x_2$. From $2\ell + k + 1 \le R_0$ and $R_0 + (k-1) < 4\ell$ we obtain $\ell < x_1 < x_2 < 2\ell$ and $2x_1, 2x_2 \le N$. Part (a) forces $x_1 \in R$ and $x_2 \in R$. Since $x_2 - x_1 = k - 1$, the equation $(k-1)\cdot 1 + x_1 = x_2$ is a Red $\mathcal{L}_k$, a contradiction.
+\end{proof}
+
+\section{Case 1: $\Delta(1) = B$}
+
+Assume $1 \in B$. By Lemma~\ref{lem:1term}, $\ell \in R$; hence $k\ell = k \cdot \ell \in B$, which by Lemma~\ref{lem:1term} forces $k \in R$, and therefore $k^2 = k \cdot k \in B$.
+
+\medskip
+\noindent\textbf{Subcase 1A ($\ell$ even).}
+Set $m = (k-1)k$. Then $m$ is even, $1 \le m < k^2 < \ell$, and $1 \cdot (\ell + m) < 2\ell < N$. Applying Lemma~\ref{lem:symshift}(b) at $b = 1$ with $k - 1$ copies of $k \in R$ gives a contradiction.
+
+\medskip
+\noindent\textbf{Subcase 1B ($\ell$ odd, $k$ odd).}
+For any even $r \in [1, \ell - k^2]$, the sum $m = (k-2)k + r$ of $k - 2$ copies of $k$ and $r$ is odd and satisfies $1 \le m < \ell$. By Lemma~\ref{lem:symshift}(b) at $b = 1$, every even integer in $[1, \ell - k^2]$ is Blue. In particular, $2 \in B$, so $2\ell \in R$ by Lemma~\ref{lem:1term}. Setting $a = (k-1)k/2 \ge 1$, we have $2a = (k-1)k \le \ell - k^2$, so $2a \in B$. Applying Lemma~\ref{lem:unified} with $(q, v, u) = (1, 1, 1)$ gives $2(\ell - a) \in R$. Then $(k-1)k + 2(\ell - a) = 2\ell$ is a Red $\mathcal{L}_k$, a contradiction.
+
+\medskip
+\noindent\textbf{Subcase 1C ($\ell$ odd, $k$ even).}
+For any odd $r \in [1, \ell - k^2]$, the sum $m = (k-2)k + r$ is odd and satisfies $1 \le m < \ell$, so Lemma~\ref{lem:symshift}(b) at $b = 1$ forces every odd integer in $[1, \ell - k^2]$ to be Blue. In particular, $3 \in B$, so $3\ell \in R$ by Lemma~\ref{lem:1term} (note $3\ell \le (k+1)\ell = N$). Moreover, for every odd $a \ge 1$ with $3a \le \ell - k^2$, $3a$ is odd and hence Blue, so Lemma~\ref{lem:unified} with $(q, v, u) = (1, 1, 2)$ yields
+\begin{equation}\label{eq:c1c-red}
+3(\ell - 2a) \in R \qquad (a \ge 1 \text{ odd},\ 3a \le \ell - k^2).
+\end{equation}
+
+We next exhibit $r_0 \in R$ with $1 \le r_0 \le 2k^2$ and $6 \mid (k-1)r_0$. If $6 \mid (k-1)k$ (i.e., $k \equiv 0$ or $4 \pmod 6$), take $r_0 = k$. Otherwise $k \equiv 2 \pmod 6$. Since $k^2 \in B$ is even, $m_1 = \ell - k^2$ is odd and satisfies $1 \le m_1 < \ell$, so Lemma~\ref{lem:symshift}(a) at $b = 1$ forces $2\ell - k^2 \in R$. Subtracting $(k-1)k$ via $\mathcal{L}_k$ forces $2\ell - (2k^2 - k) \in B$. Setting $r_0 = 2k^2 - k$ (which is even and $< \ell$), $m_2 = \ell - r_0$ is odd, so a second application of Lemma~\ref{lem:symshift}(a) at $b = 1$ forces $r_0 \in R$. Because $k \equiv 2 \pmod 6$, $2k - 1 \equiv 0 \pmod 3$ and $k$ is even, so $6 \mid r_0$ and hence $6 \mid (k-1)r_0$.
+
+Write $S = (k-1)r_0 = 6q$. Since $S \le 2k^3$, we have $3(q + 1) + k^2 \le k^3 + k^2 + 3 \le \ell$.
+\begin{itemize}
+\item If $q$ is odd, then \eqref{eq:c1c-red} gives $3(\ell - 2q) \in R$, and $(k-1)r_0 + 3(\ell - 2q) = 3\ell$ is a Red $\mathcal{L}_k$.
+\item If $q$ is even, set $a = q + 1$ (odd); then \eqref{eq:c1c-red} gives $3(\ell - 2) \in R$ and $3(\ell - 2a) \in R$, and $(k-1)r_0 + 3(\ell - 2a) = 3(\ell - 2)$ is a Red $\mathcal{L}_k$.
+\end{itemize}
+This completes Case~1.
+
+\section{Case 2: $\Delta(1) = R$}
+
+Assume $1 \in R$. Then $k = k \cdot 1 \in B$, so the minimal Blue integer
+\[
+b = \min\{x \ge 1 : \Delta(x) = B\}
+\]
+satisfies $2 \le b \le k$, and $\{1, 2, \dots, b-1\} \subseteq R$.
+
+\subsection{Subcase 2A: $b \ge 3$}
+
+Because every element of $[1, b-1]$ is Red, sums of $k - 1$ elements from $[1, b-1]$ realize every integer in the interval $[k - 1, (k - 1)(b - 1)]$. If there exists $m \ge 1$ with $m \equiv \ell \pmod 2$ and $k - 1 \le bm \le (k - 1)(b - 1)$, then $m < k$, $bm \le k^2 < \ell$, and $b(\ell + m) \le k\ell + \ell = N$, so Lemma~\ref{lem:symshift}(b) gives an immediate contradiction.
+
+Let $m_1 = \lceil (k-1)/b \rceil \ge 1$. If $b(m_1 + 1) \le (k-1)(b-1)$, then one of $m_1$ or $m_1 + 1$ has the same parity as $\ell$ and satisfies $k - 1 \le bm \le (k-1)(b-1)$, giving a contradiction. Otherwise, using $bm_1 \le k + b - 2$, we obtain
+\[
+(k - 1)(b - 1) < b(m_1 + 1) \le k + 2b - 2.
+\]
+For $b \ge 5$ (and $k \ge b \ge 5$), we have $(k-1)(b-1) \ge 4(k-1)$ and $(k-1)(b-1) \ge 4(b-1)$, whence $2(k-1)(b-1) \ge 4k + 4b - 8 \ge 2(k + 2b - 2)$, impossible. For $b = 4$, $3(k-1) < k + 6$ forces $k = 4$. For $b = 3$, $2(k-1) < k + 4$ forces $k \in \{3, 4, 5, 6\}$.
+\begin{itemize}
+\item For $(k, b) \in \{(4, 4), (4, 3), (6, 3)\}$, the interval $[k-1, (k-1)(b-1)]$ explicitly contains multiples $bm$ of both parities ($m \in \{1, 2\}$ when $k = 4$, and $m \in \{2, 3\}$ when $(k, b) = (6, 3)$), so Lemma~\ref{lem:symshift}(b) applies directly.
+\item For $(k, b) = (3, 3)$ ($1, 2 \in R$, $3 \in B$, $N = 4\ell$): applying Lemma~\ref{lem:unified} with $(q, v, u) = (1, 3, 1)$ at $b = 3$ shows that $12a$ and $4(\ell - a)$ cannot both be Blue for $1 \le a \le 4$. Now $1 + 1 + 2 = 4 \in B \implies 4\ell \in R$ (Lemma~\ref{lem:1term}); $2 + 2 + 4(\ell - 1) = 4\ell \implies 4(\ell - 1) \in B \implies 12 \in R$; $12 + 12 + 12 = 36 \in B \implies 4(\ell - 3) \in R$; $2 + 2 + 4(\ell - 3) = 4(\ell - 2) \in B \implies 24 \in R$; and $2 + 2 + 4(\ell - 4) = 4(\ell - 3) \implies 4(\ell - 4) \in B \implies 48 \in R$. Then $12 + 12 + 24 = 48$ is a Red $\mathcal{L}_3$, a contradiction.
+\item For $(k, b) = (5, 3)$ ($1, 2 \in R$, $3 \in B$, $N = 6\ell$): we have $1 + 1 + 1 + 1 + 2 = 6 \in B \implies 6\ell \in R$ (Lemma~\ref{lem:1term}), and $1 + 1 + 2 + 2 + 6(\ell - 1) = 6\ell \implies 6(\ell - 1) \in B$. Applying Lemma~\ref{lem:unified} with $(q, v, u, a) = (3, 1, 1, 1)$ at $b = 3$ yields the Blue $\mathcal{U}_\ell$ identity $\frac{1}{6} + \frac{\ell - 1}{6(\ell - 1)} = \frac{1}{3}$, a contradiction.
+\end{itemize}
+
+\subsection{Subcase 2B: $b = 2$ ($1 \in R$, $2 \in B$)}
+
+For any integer $r \in [1, \ell - k]$ satisfying $k - 2 + r \equiv 2\ell \pmod 4$, writing $k - 2 + r = 2m$ gives $m \equiv \ell \pmod 2$, $1 \le m < \ell$, and $2(\ell + m) < 3\ell \le N$, so Lemma~\ref{lem:symshift}(b) at $b = 2$ with $k - 2$ copies of $1$ plus $r$ forces $r \in B$. Furthermore, applying Lemma~\ref{lem:unified} with $(q, v, u) = (1, 2, 1)$ at $b = 2$ shows that for every $1 \le a < \ell$ with $6a \le N$, $6a$ and $3(\ell - a)$ cannot both be Blue.
+
+\medskip
+\noindent\textbf{Case $k$ even.}
+Choose $p_0 \in \{0, 1\}$ such that $k - 2 + 6p_0 \equiv 2\ell \pmod 4$. Then for every integer $a \ge 1$ with $a \equiv p_0 \pmod 2$ and $6a + k \le \ell$, we have $k - 2 + 6a \equiv 2\ell \pmod 4$, hence $6a \in B$, and therefore
+\begin{equation}\label{eq:b2-even-red}
+3(\ell - a) \in R \qquad (a \ge 1,\ a \equiv p_0 \pmod 2,\ 6a + k \le \ell).
+\end{equation}
+\begin{itemize}
+\item If $\ell - p_0$ is odd, pick $a \in \{k, k + 1\}$ with $a \equiv p_0 \pmod 2$. Then $R_0 = 3(\ell - a)$ is Red by \eqref{eq:b2-even-red}, odd (hence $\equiv k - 1 \pmod 2$), and satisfies $2\ell + k + 1 \le R_0$ and $R_0 + (k-1) \le 3\ell \le N$, contradicting Lemma~\ref{lem:straddle}(b).
+\item If $\ell - p_0$ is even, pick $a_0 \in \{k, k + 1\}$ with $a_0 \not\equiv p_0 \pmod 2$ and $a_1 \in \{1, 2\}$ with $a_1 \equiv p_0 \pmod 2$. Then $\ell - a_0$ is odd, so $3(\ell - a_0)$ is odd and lies in $[2\ell + k + 1, 3\ell - (k-1)]$; hence $3(\ell - a_0) \in B$ by Lemma~\ref{lem:straddle}(b), which forces $6a_0 \in R$ via Lemma~\ref{lem:unified} with $(q, v, u) = (1, 2, 1)$. Set $a_2 = a_1 + 2(k-1)a_0$. Then $a_2 \equiv a_1 \equiv p_0 \pmod 2$ and
+\[
+6a_2 + k \le 12 + 12(k-1)(k+1) + k = 12k^2 + k \le k^3 + 12k^2 + 10 \le \ell,
+\]
+so \eqref{eq:b2-even-red} gives both $3(\ell - a_1) \in R$ and $3(\ell - a_2) \in R$. Then $(k-1)(6a_0) + 3(\ell - a_2) = 3(\ell - a_1)$ is a Red $\mathcal{L}_k$, a contradiction.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case $k$ odd.}
+Here $k \ge 3$, so $4\ell \le (k+1)\ell = N$ and $k - 1$ is even.
+\begin{itemize}
+\item If $(k-1)/2 \equiv \ell \pmod 2$, then setting $m = (k-1)/2$ and applying Lemma~\ref{lem:symshift}(b) at $b = 2$ with $k - 1$ copies of $1 \in R$ gives an immediate contradiction.
+\item If $(k-1)/2 \not\equiv \ell \pmod 2$ and $\ell$ is even, then $k - 2 + 3 = k + 1 \equiv 2\ell \pmod 4$, so $3 \in B$, whence $3\ell \in R$ by Lemma~\ref{lem:1term}. Since $3\ell$ is even ($\equiv k - 1 \pmod 2$) and $3\ell + (k-1) < 4\ell \le N$, this contradicts Lemma~\ref{lem:straddle}(b).
+\item If $(k-1)/2 \not\equiv \ell \pmod 2$ and $\ell$ is odd, then both $3(\ell - 1)$ and $3(\ell - k)$ are even and satisfy $2\ell + k + 1 \le 3(\ell - k) < 3(\ell - 1) < 4\ell - (k-1)$. By Lemma~\ref{lem:straddle}(b), both $3(\ell - 1) \in B$ and $3(\ell - k) \in B$. Applying Lemma~\ref{lem:unified} with $(q, v, u) = (1, 2, 1)$ at $a = 1$ and $a = k$ forces $6 \in R$ and $6k \in R$. Then $6 + 6 + \dots + 6 = 6k$ ($k$ summands) is a Red $\mathcal{L}_k$, a contradiction.
+\end{itemize}
+
+This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Formal Verification}
+
+Theorem~\ref{thm:main} is formalized end-to-end in pure Lean 4 core (version 4.36.0, zero Mathlib dependencies, zero \texttt{sorry}) in the companion file \texttt{OffDiagonalRadoUnitFractions.lean}. The formalization defines exact rational unit-fraction sums recursively on lists of positive integers, proves the general $1$-term and $2$-term unit-fraction criteria, and proves the main theorem \texttt{open\_problem\_5\_1} depending solely on the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}. An independent zero-dependency Python~3 script \texttt{verify.py} checks every arithmetic identity, interval bound, and parity branch across $2 \le k \le 15$ and all residue classes of $\ell \bmod 12$ above the threshold, and independently confirms small instances against Tables~4--5 of \cite{GZ26} using a direct DPLL solver restricted to $1$-term and $2$-term $\mathcal{U}_\ell$ identities.
+
+\begin{thebibliography}{9}
+
+\bibitem{BR91}
+T.~C.~Brown and V.~R\"odl,
+\emph{Monochromatic solutions to equations with unit fractions},
+Bull.\ Aust.\ Math.\ Soc.\ \textbf{43} (1991), 387--392.
+
+\bibitem{Gai24}
+C.~Gaiser,
+\emph{On Rado numbers for equations with unit fractions},
+Discrete Math.\ \textbf{347} (2024), no.~11, 114156.
+
+\bibitem{GZ26}
+C.~Gaiser and M.~Zavhorodko,
+\emph{Off-diagonal Rado numbers for equations with unit fractions},
+preprint, arXiv:2612.02949v1 (December 2026).
+
+\bibitem{LR14}
+B.~M.~Landman and A.~Robertson,
+\emph{Ramsey Theory on the Integers}, 2nd ed.,
+American Mathematical Society, Providence, RI, 2014.
+
+\bibitem{RS01}
+A.~Robertson and D.~Schaal,
+\emph{Off-diagonal generalized Schur numbers},
+Adv.\ in Appl.\ Math.\ \textbf{26} (2001), 252--257.
+
+\end{thebibliography}
+
+\end{document}
