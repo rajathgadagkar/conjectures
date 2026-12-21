@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{Improved Wildcard Density Bounds and Linear Asymptotic Growth for Fibonacci MSTD Sets}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Question~3.3 in the negative and establish the asymptotic growth order in Question~3.4 of H\`ung Vi\d{\^e}t Chu (arXiv:2612.25432v1, Section~3). Let $\mathcal{F} = \{0, 1, 2, 3, 5, 8, \dots\}$ be the set of Fibonacci numbers. Chu proved that every sequence $(A_n)$ of finite MSTD (sum-dominant, $|A_n + A_n| > |A_n - A_n|$) sets with $|A_n| \to \infty$ satisfies $\liminf_{n \to \infty} |A_n \setminus \mathcal{F}|/|A_n| \ge 1 - \alpha_0 = 0.4030317168\ldots$, where $\alpha_0 = 0.5969682832\ldots$ is the unique root in $(0, 1)$ of $\alpha^2(2 - \alpha) = 1/2$, and asked in Question~3.3 whether the infimal wildcard density $\beta(\mathcal{F})$ equals $1 - \alpha_0$. By proving an elementary Zeckendorf-free multiplicity bound (every integer has at most $3$ positive Fibonacci summands in a two-term sum) and a symmetry-collision trade-off $6|B - B| + 7|U| + 6 \le 6\binom{|A|+1}{2}$ for $B = (A \cap \mathcal{F}) \setminus \{0\}$ and $U = (W - B) \setminus (B - B)$, we show that $\beta(\mathcal{F}) \ge 1 - \alpha_1 = 0.4209252841\ldots > 1 - \alpha_0$, where $\alpha_1 = 0.5790747159\ldots$ is the unique root in $(0, 1)$ of $\alpha^2(13 - 7\alpha) = 3$. For Question~3.4, let $M(r) = \max\{|A \cap \mathcal{F}| : A \text{ is MSTD and } |A \setminus \mathcal{F}| = r\}$. Combining our upper bound $\limsup_{r \to \infty} M(r)/r \le \alpha_1/(1 - \alpha_1) = 1.3757185364\ldots$ (and $M(r) \le 3r + 10$ for all $r \ge 3$) with an explicit construction using the $18$-fold base-$29$ tensor power of Hegarty's $8$-element MSTD set tensored with a powers-of-$3$ Sidon set and shifted into $\mathbb{Z}_{< 0}$, we prove $M(r) = \Theta(r)$ with $M(r) \ge \lfloor r/10^{10} \rfloor$ for all $r \ge 10^{10} \cdot 8^{18}$ (while noting that determining the exact finite value $M(3)$ remains open). All core combinatorial lemmas, exact rational root separations, and the explicit linear lower and upper bounds are formally verified in pure Lean~4 core (v4.36.0) with zero Mathlib dependencies and zero \texttt{sorry}.
+\end{abstract}
+
+\section{Introduction}
+
+A finite nonempty set $A \subset \mathbb{Z}$ is called \emph{MSTD} (\emph{more sums than differences}, or \emph{sum-dominant}) if $|A + A| > |A - A|$, where $A + A = \{a + b : a, b \in A\}$ and $A - A = \{a - b : a, b \in A\}$. Let $\mathcal{F} = \{F_0, F_1, F_2, \dots\} = \{0, 1, 2, 3, 5, 8, \dots\}$ denote the Fibonacci numbers ($F_0 = 0, F_1 = 1, F_{n+2} = F_{n+1} + F_n$), and write $f_i = F_{i+1}$ for $i \ge 1$ ($f_1 = 1, f_2 = 2, f_3 = 3, \dots$) for the positive Fibonacci numbers.
+
+It is known that no finite subset of $\mathcal{F}$ is MSTD \cite{CMMXZ18}, and in fact any MSTD set must contain at least three non-Fibonacci elements (``wildcards''), as achieved by $A = \{1, 3, 5, 8, 13, 4, 12, 15\}$ (Example~2.1 of \cite{Chu26}). In Theorem~1.4 of \cite{Chu26}, Chu established a quantitative asymptotic lower bound on the wildcard proportion: for every sequence $(A_n)$ of finite MSTD sets with $|A_n| \to \infty$,
+\[
+\liminf_{n \to \infty} \frac{|A_n \setminus \mathcal{F}|}{|A_n|} \ge 1 - \alpha_0 = 0.4030317168\ldots,
+\]
+where $\alpha_0 = 0.5969682832\ldots$ is the unique root in $(0, 1)$ of $\alpha^2(2 - \alpha) = \frac{1}{2}$. In Section~3 of \cite{Chu26}, Chu posed two open questions:
+
+\medskip
+\noindent\textbf{Question 3.3 (\cite{Chu26}).} \emph{Define $\beta(\mathcal{F}) := \inf_{(A_n)} \liminf_{n \to \infty} \frac{|A_n \setminus \mathcal{F}|}{|A_n|}$ over all sequences of MSTD sets with $|A_n| \to \infty$. Is $\beta(\mathcal{F}) = 1 - \alpha_0$?}
+
+\medskip
+\noindent\textbf{Question 3.4 (\cite{Chu26}).} \emph{What is the largest possible number of Fibonacci numbers in an MSTD set containing exactly three wildcards? More generally, for each integer $r \ge 3$, determine $M(r) := \max\{|A \cap \mathcal{F}| : A \text{ is MSTD and } |A \setminus \mathcal{F}| = r\}$, whenever the collection of such sets is nonempty. How does $M(r)$ grow as $r \to \infty$?}
+\medskip
+
+Our two main results answer Question~3.3 in the negative and determine the asymptotic growth order of $M(r)$ in Question~3.4 (the exact finite value $M(3)$ remains open).
+
+\begin{theorem}[Negative Answer to Question~3.3]\label{thm:q33}
+Let $\alpha_1 = 0.5790747159\ldots$ be the unique root in $(0, 1)$ of $\alpha^2(13 - 7\alpha) = 3$. Then
+\[
+\beta(\mathcal{F}) \ge 1 - \alpha_1 = 0.4209252841\ldots > 0.4030317168\ldots = 1 - \alpha_0.
+\]
+In particular, $\beta(\mathcal{F}) \neq 1 - \alpha_0$.
+\end{theorem}
+
+\begin{theorem}[Asymptotic Growth in Question~3.4]\label{thm:q34}
+As $r \to \infty$, $M(r) = \Theta(r)$. Specifically:
+\begin{enumerate}
+\item[(a)] $\limsup_{r \to \infty} \frac{M(r)}{r} \le \frac{\alpha_1}{1 - \alpha_1} = 1.3757185364\ldots$ (tightening Chu's $\frac{\alpha_0}{1 - \alpha_0} = 1.4811943041\ldots$), and unconditionally $M(r) \le 3r + 10$ for every $r \ge 3$ ($|A \cap (\mathcal{F} \setminus \{0\})| \le 3r + 6$ when $0 \notin A$).
+\item[(b)] For every integer $r \ge 10^{10} \cdot 8^{18}$, $M(r) \ge \lfloor r / 10^{10} \rfloor$, and asymptotically
+\[
+\liminf_{r \to \infty} \frac{M(r)}{r} \ge \sqrt{1 + \frac{26^{18} - 2 \cdot 25^{18}}{2 \cdot 8^{36}}} - 1 \approx 2.894131 \times 10^{-10}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Symmetry-Collision Trade-Off and Proof of Theorem~\ref{thm:q33}}
+
+The bound $\alpha^2(2 - \alpha) \le 1/2$ in \cite{Chu26} uses the one-sided difference bound $|A - A| \ge |B - B| + |U|$, where $B = (A \cap \mathcal{F}) \setminus \{0\}$, $W = A \setminus B$, and $U = (W - B) \setminus (B - B)$. However, because $B - B$ is symmetric ($-(B - B) = B - B$), both $U$ and $-U$ are disjoint from $B - B$ and contained in $A - A$. If $U$ and $-U$ overlap heavily, then many pairs $(x, y) \in W \times W$ must satisfy $x + y \in B + B$, which creates collisions inside $A + A$ and shrinks $|A + A|$ below $\binom{|A|+1}{2}$. Quantifying this trade-off requires only an upper bound on the sum-summand multiplicity of $B$.
+
+\begin{lemma}[Positive Fibonacci Sum-Summand Multiplicity]\label{lem:fib-mult}
+For every integer $s$, there are at most $3$ distinct elements $a \in \mathcal{F} \setminus \{0\}$ such that $s - a \in \mathcal{F} \setminus \{0\}$.
+\end{lemma}
+\begin{proof}
+Suppose $f_i + f_j = f_k + f_\ell$ with $1 \le i \le j$, $1 \le k \le \ell$, and $j < \ell$. If $i < j$, then $i \le j - 1$, so
+\[
+f_i + f_j \le f_{j-1} + f_j = f_{j+1} \le f_\ell < f_k + f_\ell,
+\]
+a contradiction; hence $i = j$. Next, if $\ell \ge j + 2$, then $f_\ell \ge f_{j+2} = f_{j+1} + f_j > 2f_j = f_i + f_j$, a contradiction; hence $\ell = j + 1$.
+
+Consider all ordered pairs $(u, v)$ with $1 \le u \le v$ and $f_u + f_v = s$. If all such pairs share the same larger index $v$, then $f_u = s - f_v$ is unique, so there are at most $2$ distinct summands $a \in \{f_u, f_v\}$. Otherwise, there exist two pairs with distinct larger indices $v_1 < v_2$. By the observation above, $v_2 = v_1 + 1$, no third larger index can occur, the pair with larger index $v_1$ must be the double $(v_1, v_1)$ (contributing $1$ summand $f_{v_1}$), and the pair with larger index $v_2 = v_1 + 1$ has unique $u_2$ (contributing at most $2$ summands $f_{u_2}, f_{v_1+1}$). Thus at most $1 + 2 = 3$ distinct summands occur.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:fib-mult} is sharp: for every $j \ge 2$, the sum $s = 2f_j = f_{j-2} + f_{j+1}$ (with $f_0 = 1$ at $j = 2$ giving $4 = 2 + 2 = 1 + 3$, $6 = 3 + 3 = 1 + 5$, $10 = 5 + 5 = 2 + 8$, etc.) attains exactly $3$ distinct positive Fibonacci summands.
+\end{remark}
+
+\begin{lemma}[Symmetry-Collision Trade-Off]\label{lem:tradeoff}
+Let $B, W \subset \mathbb{Z}$ be finite disjoint sets such that every integer $s$ has at most $c \ge 1$ elements $a \in B$ with $s - a \in B$. Set $A = B \cup W$, $k = |A|$, $U = (W - B) \setminus (B - B)$, and $Q = \{\{x, y\} \subseteq W : x + y \in B + B\}$ (unordered pairs, allowing $x = y$). If $A$ is MSTD, then
+\[
+2c |B - B| + (2c + 1)|U| + 2c \le 2c \binom{k + 1}{2}.
+\]
+In particular, when $B \subseteq \mathcal{F} \setminus \{0\}$ ($c = 3$),
+\[
+6 |B - B| + 7 |U| + 6 \le 6 \binom{k + 1}{2}.
+\]
+\end{lemma}
+\begin{proof}
+We combine four elementary bounds:
+\begin{enumerate}
+\item Every unordered pair $\{x, y\} \in Q$ has sum $x + y \in B + B$, which is already attained by an unordered pair in $B$ (disjoint from $Q$ since $B \cap W = \emptyset$). Thus removing $Q$ from the $\binom{k+1}{2}$ unordered pairs of $A$ still covers $A + A$, giving
+\[
+|A + A| + |Q| \le \binom{k + 1}{2}.
+\]
+\item Let $U_{\mathrm{sym}} = U \cap (-U)$. Each $d \in U_{\mathrm{sym}}$ satisfies $d = x - a$ and $-d = y - b$ for some $x, y \in W$ and $a, b \in B$, whence $x + y = a + b \in B + B$ and $\{x, y\} \in Q$. For a fixed $\{x, y\} \in Q$ with $s = x + y$, there are at most $c$ choices of $a \in B$ with $s - a \in B$, and at most $2$ choices of $x \in \{x, y\}$, so at most $2c$ values of $d = x - a$. Therefore
+\[
+|U_{\mathrm{sym}}| \le 2c |Q|.
+\]
+\item Since $B - B$ and $U$ are disjoint subsets of $A - A$,
+\[
+|B - B| + |U| \le |A - A|.
+\]
+\item Because $B - B$ is symmetric, both $U$ and $-U$ are disjoint from $B - B$ and contained in $A - A$, and $|U \cup (-U)| = 2|U| - |U_{\mathrm{sym}}|$. Thus
+\[
+|B - B| + 2|U| \le |A - A| + |U_{\mathrm{sym}}|.
+\]
+\end{enumerate}
+Since $A$ is MSTD, $|A - A| + 1 \le |A + A|$, so $|A - A| + 1 + |Q| \le \binom{k+1}{2}$. Adding $(2c - 1)$ times (3) to $1$ times (4) and applying (2) and (1) gives
+\[
+2c|B - B| + (2c + 1)|U| \le 2c|A - A| + |U_{\mathrm{sym}}| \le 2c(|A - A| + |Q|) \le 2c\left(\binom{k+1}{2} - 1\right).
+\]
+Rearranging yields the first inequality; specializing $c = 3$ via Lemma~\ref{lem:fib-mult} gives the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q33}]
+Let $(A_n)$ be any sequence of finite MSTD sets with $k_n = |A_n| \to \infty$. Passing to a subsequence, we may assume $\alpha := \lim_{n \to \infty} |A_n \cap \mathcal{F}| / k_n$ exists. Set $B_n = (A_n \cap \mathcal{F}) \setminus \{0\}$ and $W_n = A_n \setminus B_n$, so $|B_n| = (\alpha + o(1)) k_n$ and $|W_n| = (1 - \alpha + o(1)) k_n$.
+
+By Proposition~2.1 and the proof of Theorem~1.4 in \cite{Chu26}, we have $|B_n - B_n| \ge |B_n|^2 - 3|B_n| + 3 = (\alpha^2 + o(1)) k_n^2$ and $\liminf_{n \to \infty} |U_n| / k_n^2 \ge (1 - \alpha)\alpha^2$, where $U_n = (W_n - B_n) \setminus (B_n - B_n)$. Dividing Lemma~\ref{lem:tradeoff} ($6|B_n - B_n| + 7|U_n| + 6 \le 6\binom{k_n+1}{2}$) by $k_n^2$ and taking $\liminf_{n \to \infty}$ gives
+\[
+6\alpha^2 + 7(1 - \alpha)\alpha^2 \le 3 \iff \alpha^2(13 - 7\alpha) \le 3.
+\]
+Let $g(\alpha) = \alpha^2(13 - 7\alpha)$ and $f_0(\alpha) = \alpha^2(2 - \alpha)$. On $(0, 1)$, $g'(\alpha) = \alpha(26 - 21\alpha) > 0$ and $f_0'(\alpha) = \alpha(4 - 3\alpha) > 0$, with $g(0) = 0 < 3 < 6 = g(1)$. Thus $g(\alpha) = 3$ has a unique root $\alpha_1 = 0.5790747159\ldots \in (0, 1)$, and $\alpha \le \alpha_1$. Exact integer arithmetic gives
+\[
+58^2(1300 - 7 \cdot 58) = 3{,}007{,}416 > 3{,}000{,}000, \qquad 59^2(200 - 59) = 490{,}821 < 500{,}000,
+\]
+so $\alpha_1 < 58/100 < 59/100 < \alpha_0$. Consequently,
+\[
+\beta(\mathcal{F}) \ge 1 - \alpha_1 = 0.4209252841\ldots > 0.4030317168\ldots = 1 - \alpha_0,
+\]
+answering Question~3.3 in the negative.
+\end{proof}
+
+\section{Linear Asymptotic Growth of \texorpdfstring{$M(r)$}{M(r)} and Proof of Theorem~\ref{thm:q34}}
+
+\begin{lemma}[Base-$M$ Tensor Product]\label{lem:tensor}
+Let $X, Y \subset \mathbb{Z}$ be finite sets with $X \subseteq [0, R]$ ($R \ge 0$), and let $M > 2R$ be an integer. Set $X + M \cdot Y := \{x + My : x \in X,\ y \in Y\}$. Then
+\begin{align*}
+|X + M \cdot Y| &= |X|\,|Y|, \\
+|(X + M \cdot Y) + (X + M \cdot Y)| &= |X + X|\,|Y + Y|, \\
+|(X + M \cdot Y) - (X + M \cdot Y)| &= |X - X|\,|Y - Y|.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For any $u_1, u_2 \in X + X \subseteq [0, 2R]$ (respectively $X - X \subseteq [-R, R]$, or $X \subseteq [0, R]$), we have $|u_1 - u_2| \le 2R < M$. Hence $u_1 + M v_1 = u_2 + M v_2$ implies $M \mid (u_1 - u_2)$, forcing $u_1 = u_2$ and $v_1 = v_2$. Thus the map $(u, v) \mapsto u + Mv$ is a bijection on $X \times Y$, $(X + X) \times (Y + Y)$, and $(X - X) \times (Y - Y)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q34}]
+\textbf{Part (a) (Upper bounds).} If $A_r$ is MSTD with $|A_r \setminus \mathcal{F}| = r$ and $|A_r \cap \mathcal{F}| = M(r)$, then $|A_r| = M(r) + r \to \infty$, so Theorem~\ref{thm:q33} gives $\liminf_{r \to \infty} r / (M(r) + r) \ge 1 - \alpha_1$, i.e.,
+\[
+\limsup_{r \to \infty} \frac{M(r)}{r} \le \frac{\alpha_1}{1 - \alpha_1} = 1.3757185364\ldots.
+\]
+For the non-asymptotic bound, let $A$ be any MSTD set with $|A \cap \mathcal{F}| = m$ and $|A \setminus \mathcal{F}| = r$, and set $B = (A \cap \mathcal{F}) \setminus \{0\}$ of size $m' \in \{m - 1, m\}$. Using $|B - B| \ge m'^2 - 3m' + 3 \ge m^2 - 5m + 7$ (and $m^2 - 3m + 3$ when $0 \notin A$), we have
+\[
+m^2 - 5m + 7 \le |B - B| \le |A - A| < |A + A| \le \frac{(m + r)(m + r + 1)}{2}.
+\]
+Multiplying by $2$ gives $m^2 - (2r + 11)m + 14 < r^2 + r$. If $m \ge 3r + 11$, then $m(m - 2r - 11) \ge (3r + 11)r = 3r^2 + 11r > r^2 + r - 14$, a contradiction. Thus $M(r) \le 3r + 10$ for all $r \ge 3$ (and $|A \cap (\mathcal{F} \setminus \{0\})| \le 3r + 6$ when $0 \notin A$).
+
+\medskip
+\noindent\textbf{Part (b) (Explicit linear lower bound).} Start from Hegarty's $8$-element MSTD set $H = \{0, 2, 3, 4, 7, 11, 12, 14\} \subseteq [0, 14]$ \cite{Heg07}, which satisfies $|H| = 8$, $|H + H| = 26$, and $|H - H| = 25$ (see also \cite{Ruz92} for earlier tensor constructions). Iterating Lemma~\ref{lem:tensor} $k = 18$ times with base $29 > 2 \cdot 14$ produces $H_0 = \bigoplus_{j=0}^{17} 29^j H \subseteq [0, (29^{18} - 1)/2]$ with
+\begin{align*}
+h_0 &= |H_0| = 8^{18} = 18{,}014{,}398{,}509{,}481{,}984, \\
+s_0 &= |H_0 + H_0| = 26^{18} = 29{,}479{,}510{,}200{,}013{,}918{,}864{,}408{,}576, \\
+d_0 &= |H_0 - H_0| = 25^{18} = 14{,}551{,}915{,}228{,}366{,}851{,}806{,}640{,}625.
+\end{align*}
+Here $k = 18$ is minimal such that $s_0 > 2 d_0$, giving the positive doubling surplus
+\[
+\delta_0 := s_0 - 2 d_0 = 375{,}679{,}743{,}280{,}215{,}251{,}127{,}326 > 0.
+\]
+For any integer $q \ge 1$, let $S_q = \{3^0, 3^1, \dots, 3^{q-1}\}$. Because $2 \cdot 3^{j-1} < 3^j$, every unordered pair in $S_q$ has a distinct sum, so $|S_q + S_q| = q(q + 1)/2$, while $|S_q - S_q| \le q(q - 1) + 1 = q^2 - q + 1$. Setting $M = 29^{18} > 2 \cdot (29^{18} - 1)/2$, Lemma~\ref{lem:tensor} applied to $W_q = H_0 + M \cdot S_q$ yields $|W_q| = q h_0$ and
+\[
+2(|W_q + W_q| - |W_q - W_q|) \ge q(q + 1)s_0 - 2(q^2 - q + 1)d_0 \ge q^2(s_0 - 2d_0) = \delta_0 q^2.
+\]
+
+Now let $r \ge 10^{10} h_0$, and write $r = q h_0 + \rho$ with $q = \lfloor r / h_0 \rfloor \ge 10^{10}$ and $0 \le \rho < h_0$. Translate $W_q$ by $-T$ ($T = \max(W_q) + 1$) to obtain $W_q^{\mathrm{neg}} \subset \mathbb{Z}_{< 0}$ with the same sumset and diffset cardinalities. Append $\rho$ distinct negative integers $P$ strictly below $\min(W_q^{\mathrm{neg}})$ to form $W = W_q^{\mathrm{neg}} \cup P \subset \mathbb{Z}_{< 0}$ of size $|W| = r$. Since $\mathcal{F} \subseteq \mathbb{Z}_{\ge 0}$, $W$ is disjoint from $\mathcal{F}$.
+
+For any $m \ge 1$, let $B = \{f_1, \dots, f_m\} \subset \mathcal{F} \setminus \{0\}$ and $A = W \cup B = W_q^{\mathrm{neg}} \cup (P \cup B)$, so $|A \cap \mathcal{F}| = m$ and $|A \setminus \mathcal{F}| = r$. Appending $Y = P \cup B$ (of size $E = \rho + m$) to $W_q^{\mathrm{neg}}$ cannot shrink the sumset ($|A + A| \ge |W_q + W_q|$) and increases the difference set by at most $E^2 + 2 q h_0 E$. Taking $m = \lfloor r / 10^{10} \rfloor$ and $K = 20 \cdot 10^{10}$, we have $K E \le 41 q h_0$, whence
+\[
+K^2 \cdot 2(E^2 + 2 q h_0 E) \le (3362 + 164 K) q^2 h_0^2 < K^2 \delta_0 q^2 \le K^2 \cdot 2(|W_q + W_q| - |W_q - W_q|),
+\]
+where the strict inequality $(3362 + 164 K) h_0^2 < K^2 \delta_0$ holds by exact integer arithmetic. Dividing by $2 K^2$ yields $|A - A| < |A + A|$, so $A$ is MSTD and $M(r) \ge \lfloor r / 10^{10} \rfloor$. More generally, setting $m = \lfloor c r \rfloor$ and dividing $E^2 + 2 q h_0 E < \frac{1}{2}\delta_0 q^2$ by $r^2 = (q h_0 + \rho)^2$ as $r \to \infty$ shows that any $0 < c < \sqrt{1 + \delta_0 / (2 h_0^2)} - 1 \approx 2.894131 \times 10^{-10}$ works for all sufficiently large $r$.
+\end{proof}
+
+\section{Formal Verification}
+
+The file \texttt{FibonacciMSTDDiscrepancy.lean} formally verifies all core combinatorial and arithmetic results in pure Lean~4 core (version~4.36.0, zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}), depending solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}:
+\begin{itemize}
+\item Lemma~\ref{lem:fib-mult} (\texttt{pfib\_sum\_summands\_le\_three}) and Lemma~\ref{lem:tradeoff} (\texttt{mstd\_symmetry\_collision\_bound}, \texttt{mstd\_fibonacci\_six\_seven\_bound});
+\item the exact rational separation $\alpha_1 < 58/100 < 59/100 < \alpha_0$ (\texttt{root\_separation\_exact});
+\item the Base-$M$ Tensor Product Lemma, $k$-fold Hegarty power induction (\texttt{hegartyPow\_props}, \texttt{hegarty\_pow18\_doubling\_gap}), and the Sidon sumset identity (\texttt{sidon3\_sumset\_length});
+\item the explicit linear lower bound $M(r) \ge \lfloor r/10^{10}\rfloor$ for all $r \ge 10^{10}\cdot 8^{18}$ (\texttt{linear\_lower\_bound\_M}) and the non-asymptotic upper bounds $m \le 3r + 6$ ($0 \notin A$, \texttt{linear\_upper\_bound\_M}) and $M(r) \le 3r + 10$ (general $A$, \texttt{linear\_upper\_bound\_M\_with\_zero}).
+\end{itemize}
+An independent zero-dependency Python~3 script \texttt{verify.py} confirms Lemma~\ref{lem:fib-mult} up to $f_{30}$, checks Lemma~\ref{lem:tradeoff} on Chu's Example~2.1 and $19$ additional MSTD sets, verifies high-precision roots $\alpha_0, \alpha_1$, and validates the tensor-Sidon construction on $H^2 + S_4$ and $k = 18$.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chu26}
+H.~V.~Chu,
+\emph{When Undergraduates Become Discoverers: Finite Reduction, MSTD Sets, and Fibonacci Numbers},
+preprint, arXiv:2612.25432v1 (December 2026).
+
+\bibitem{CMMXZ18}
+H.~V.~Chu, N.~McNew, S.~J.~Miller, V.~Xu, and S.~Zhang,
+\emph{When sets can and cannot have sum-dominant subsets},
+J.\ Integer Seq.\ \textbf{21} (2018), 16~pp.
+
+\bibitem{Heg07}
+P.~Hegarty,
+\emph{Some explicit constructions of sets with more sums than differences},
+Acta Arith.\ \textbf{130} (2007), 61--77.
+
+\bibitem{Ruz92}
+I.~Z.~Ruzsa,
+\emph{On the number of sums and differences},
+Acta Math.\ Hungar.\ \textbf{59} (1992), 439--447.
+
+\end{thebibliography}
+
+\end{document}
