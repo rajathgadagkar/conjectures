@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Nzero}{\mathbb{N}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Super-Polynomial Sparsity and Infinite Surjective Families for Quadratic Base Representations}
+\author{Rajath Gadagkar}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve two complementary regimes of Problem 4 in Mikuláš Zindulka's preprint (arXiv:2612.06707v1), which asks to characterize the quadratic integers $\beta > 1$ such that the base-$\beta$ representation counting function $b_\beta(\mathbb{N}_0[\beta])$ equals $\mathbb{N}$. First, for every quadratic integer $\beta > 1$ with minimal polynomial $x^2 - ax + b = 0$ and negative Galois conjugate $-\beta \le \beta' < 0$ (that is, $a \ge 0$ and $q = -b \ge 1$), we prove that $b_\beta(\mathbb{N}_0[\beta])$ is super-polynomially sparse: $\#(b_\beta(\mathbb{N}_0[\beta]) \cap [1, x]) \le B^{10}\exp(4\sqrt{\log B \cdot \log x}) = o(x^\varepsilon)$ for every $\varepsilon > 0$, where $B = a + q + 1$ (and $B = q$ when $a = 0$), via a balanced-pair reduction $u \le qv$, $v \le (a+q)u$ and an elementary geometric-sum box lower bound. In particular, $b_\beta(\mathbb{N}_0[\beta]) \neq \mathbb{N}$ across the entire negative-conjugate regime, with explicit omissions $5 \notin b_\phi(\mathbb{N}_0[\phi])$ for the golden ratio $\phi$, $12 \notin b_{1+\sqrt{2}}(\mathbb{N}_0[1+\sqrt{2}])$, and $3 \notin b_{\sqrt{2}}(\mathbb{N}_0[\sqrt{2}])$. Second, inside the previously open regime $0 < \beta' < 1$, we construct the first infinite two-parameter surjective family: for every $b \ge 3$ and every $b + 2 \le a \le 2b - 1$, we prove $0 < \beta' < b/(b+1) < 1 < \beta$, establish a unique-representation lemma $b_\beta(\sum_{k=1}^n \beta^k) = 1$, and show that $\alpha_n = b + \sum_{k=2}^{n+1} \beta^k \in \mathbb{N}_0[\beta]$ has exactly $n + 1$ representations for all $n \ge 1$, proving $b_\beta(\mathbb{N}_0[\beta]) = \mathbb{N}$. We also show that the upper boundary $a = 2b - 1$ is sharp for this telescoping chain, since $b_\beta(\alpha_3) = 5 > 4$ at $a = 2b$. All core algebraic, combinatorial, and root-bracketing theorems are formally verified in pure Lean 4 core (v4.36.0) with zero Mathlib dependencies and zero sorry.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\beta > 1$ be a real quadratic integer with minimal polynomial $f(x) = x^2 - ax + b = 0$ ($a, b \in \Z$, $\Delta = a^2 - 4b > 0$ non-square) and Galois conjugate $\beta' = a - \beta$. Denote $\N = \{1, 2, 3, \dots\}$ and $\Nzero = \{0, 1, 2, \dots\}$. For each element $\alpha \in \Nzero[\beta] = \{\sum_{k=0}^m c_k \beta^k : c_k \in \Nzero\}$, let $b_\beta(\alpha)$ denote the number of distinct representations $\alpha = \sum_{k=0}^m c_k \beta^k$ with $c_k \in \Nzero$ (normalized without trailing zeros).
+
+In Section~6, Problem~4 of \cite{Zindulka2026}, Mikul\'a\v{s} Zindulka asks to characterize all quadratic integers $\beta > 1$ such that $b_\beta(\Nzero[\beta]) = \N$. Previously, Kala and Zindulka \cite{KalaZindulka2024} proved that $b_\beta(\Nzero[\beta]) = \N$ holds whenever $\beta, \beta' > 1$ and $\min(\beta, \beta') < 2$ (by showing $b_\beta(a\beta^n) = n + 1$), while the regimes $-\beta \le \beta' < 0$, $0 < \beta' < 1$, and $\beta' > 2$ were left open.
+
+In this note we resolve two complementary regimes unconditionally:
+\begin{enumerate}
+    \item \textbf{Theorem~\ref{thm:sparsity} (Negative-conjugate regime $-\beta \le \beta' < 0$):} For \emph{every} quadratic integer $\beta > 1$ with $a \ge 0$ and $b < 0$, the image $b_\beta(\Nzero[\beta])$ has super-polynomial sparsity $o(x^\varepsilon)$ for every $\varepsilon > 0$ and is therefore never equal to $\N$.
+    \item \textbf{Theorem~\ref{thm:surjective} (First infinite surjective family in $0 < \beta' < 1$):} For \emph{every} $b \ge 3$ and $b + 2 \le a \le 2b - 1$, we have $0 < \beta' < \frac{b}{b+1} < 1 < \beta$ and $b_\beta(\Nzero[\beta]) = \N$, witnessed explicitly by $b_\beta(1) = 1$ and $b_\beta(b + \sum_{k=2}^{n+1} \beta^k) = n + 1$ for all $n \ge 1$.
+\end{enumerate}
+
+All main lemmas and theorems are formally verified in pure Lean~4 core (v4.36.0, zero Mathlib, zero \texttt{sorry}, standard axioms only) alongside an independent zero-dependency Python~3 verifier.
+
+\section{Super-Polynomial Sparsity for $-\beta \le \beta' < 0$}
+
+Let $\beta > 1$ satisfy $\beta^2 = a\beta + q$ with $a \ge 0$, $q = -b \ge 1$, and $a^2 + 4q$ non-square. Define $(c_k, d_k) \in \Nzero^2$ by $(c_0, d_0) = (1, 0)$ and $(c_{k+1}, d_{k+1}) = (q d_k, c_k + a d_k)$, so $\beta^k = c_k + d_k \beta$ for all $k \ge 0$. Since $c_k, d_k \ge 0$, we have $\Nzero[\beta] = \{u + v\beta : u, v \in \Nzero\}$, and a representation $\sum_{k=0}^m e_k \beta^k = u + v\beta$ is uniquely determined by the tail $(e_2, e_3, \dots)$ satisfying
+\begin{equation}\label{eq:tail}
+    \sum_{k \ge 2} e_k c_k \le u \qquad \text{and} \qquad \sum_{k \ge 2} e_k d_k \le v,
+\end{equation}
+with $e_0 = u - \sum_{k \ge 2} e_k c_k$ and $e_1 = v - \sum_{k \ge 2} e_k d_k$. In particular, $b_\beta(u + v\beta)$ is non-decreasing in both $u$ and $v$.
+
+\begin{lemma}[Balanced-Pair Reduction]\label{lem:balanced}
+Suppose $a \ge 1$ and $q \ge 1$. Then for every $k \ge 2$, $c_k \le q d_k$ and $d_k \le (a + q) c_k$. Consequently, for all $u, v \in \Nzero$,
+\[
+    b_\beta(u + v\beta) = b_\beta\bigl(\min(u, qv) + \min(v, (a+q)u)\beta\bigr).
+\]
+In particular, every element of $b_\beta(\Nzero[\beta])$ is attained at a balanced pair $(u, v)$ satisfying $u \le qv$ and $v \le (a + q)u$.
+\end{lemma}
+
+\begin{proof}
+Since $d_{k+2} = a d_{k+1} + q d_k$ and $a \ge 1$, the sequence $(d_k)_{k \ge 0}$ is non-decreasing. Hence for all $k \ge 2$,
+\[
+    c_k = q d_{k-1} \le q d_k
+    \qquad \text{and} \qquad
+    d_k = a d_{k-1} + q d_{k-2} \le (a+q) d_{k-1} \le (a+q) q d_{k-1} = (a+q) c_k.
+\]
+Multiplying by $e_k \ge 0$ and summing over $k \ge 2$ shows that \eqref{eq:tail} holds if and only if $\sum_{k \ge 2} e_k c_k \le \min(u, qv)$ and $\sum_{k \ge 2} e_k d_k \le \min(v, (a+q)u)$.
+\end{proof}
+
+\begin{lemma}[Geometric-Sum Box Bound]\label{lem:box}
+For every integer $B \ge 2$ and $m \ge 1$,
+\[
+    (B^{m-1} - 1) \sum_{j=1}^m B^j < B^{2m}.
+\]
+Consequently:
+\begin{enumerate}
+    \item If $a \ge 1, q \ge 1$, and $B = a + q + 1$, then $\min(u, v) \ge B^{2m}$ implies $b_\beta(u + v\beta) \ge B^{m(m-1)}$.
+    \item If $a = 0$ and $q = d \ge 2$ (so $\beta = \sqrt{d}$), then $n \ge d^{2m}$ implies $b_d(n) \ge d^{m(m-1)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+From $(B - 1)\sum_{j=1}^m B^j + B = B^{m+1}$ and $B \ge 2$, we have $\sum_{j=1}^m B^j < B^{m+1}$, so $(B^{m-1} - 1)\sum_{j=1}^m B^j < B^{m-1} B^{m+1} = B^{2m}$.
+
+For (1), induction gives $d_k \le B^{k-1}$ for $k \ge 1$ ($d_{k+1} = a d_k + q d_{k-1} \le (a+q) d_k \le B^k$) and hence $c_k = q d_{k-1} \le B^{k-1}$ for $k \ge 2$. Every $m$-tuple $(e_2, \dots, e_{m+1}) \in \{0, \dots, B^{m-1} - 1\}^m$ satisfies $\sum_{k=2}^{m+1} e_k c_k < B^{2m}$ and $\sum_{k=2}^{m+1} e_k d_k < B^{2m}$, giving $B^{m(m-1)}$ distinct valid tails. For (2), every $m$-tuple $(e_1, \dots, e_m) \in \{0, \dots, d^{m-1} - 1\}^m$ satisfies $\sum_{k=1}^m e_k d^k < d^{2m}$.
+\end{proof}
+
+\begin{theorem}[Super-Polynomial Sparsity]\label{thm:sparsity}
+Let $\beta > 1$ satisfy $\beta^2 = a\beta + q$ with $a \ge 0$, $q \ge 1$, and $a^2 + 4q$ non-square. Then for every $x \ge 1$:
+\begin{enumerate}
+    \item If $a \ge 1$ and $B = a + q + 1$, then $\#(b_\beta(\Nzero[\beta]) \cap [1, x]) \le B^{10} \exp\bigl(4\sqrt{\log B \cdot \log x}\bigr)$.
+    \item If $a = 0$ and $q = d \ge 2$, then $\#(b_{\sqrt{d}}(\Nzero[\sqrt{d}]) \cap [1, x]) \le d^8 \exp\bigl(4\sqrt{\log d \cdot \log x}\bigr)$.
+\end{enumerate}
+In particular, $\#(b_\beta(\Nzero[\beta]) \cap [1, x]) = o(x^\varepsilon)$ for every $\varepsilon > 0$, so $b_\beta(\Nzero[\beta]) \neq \N$.
+\end{theorem}
+
+\begin{proof}
+For (1), let $m \ge 1$ be the least integer with $B^{m(m-1)} > x$. Then $(m - 1)(m - 2) \le \log_B x$, so $m \le 2 + \sqrt{\log_B x}$. By Lemma~\ref{lem:balanced}, every value in $b_\beta(\Nzero[\beta]) \cap [1, x]$ is attained at a balanced pair $(u, v)$ with $u \le qv < Bv$ and $v \le (a+q)u < Bu$. By Lemma~\ref{lem:box}(1), $\min(u, v) < B^{2m}$, so $\max(u, v) < B^{2m+1}$. The number of such pairs $(u, v)$ is at most $B^{4m+2} \le B^{10} B^{4\sqrt{\log_B x}} = B^{10} \exp(4\sqrt{\log B \cdot \log x})$.
+
+For (2), $\beta^{2k} = d^k$ and $\beta^{2k+1} = d^k\sqrt{d}$ decouple into $b_{\sqrt{d}}(u + v\sqrt{d}) = b_d(u) b_d(v)$. Choosing the least $m \ge 1$ with $d^{m(m-1)} > x$ gives $m \le 2 + \sqrt{\log_d x}$, and $b_d(u) b_d(v) \le x$ forces $b_d(u) \le x$ and $b_d(v) \le x$, hence $u, v < d^{2m}$ by Lemma~\ref{lem:box}(2). Thus at most $d^{4m} \le d^8 \exp(4\sqrt{\log d \cdot \log x})$ pairs occur.
+\end{proof}
+
+\begin{proposition}[Explicit Omissions]\label{prop:omissions}
+We have $5 \notin b_\phi(\Nzero[\phi])$ for $\phi = \frac{1+\sqrt{5}}{2}$, $12 \notin b_{1+\sqrt{2}}(\Nzero[1+\sqrt{2}])$, and $3 \notin b_{\sqrt{2}}(\Nzero[\sqrt{2}])$.
+\end{proposition}
+
+\begin{proof}
+For $\beta = \sqrt{2}$, $b_2(0) = b_2(1) = 1$, $b_2(2) = b_2(3) = 2$, and $b_2(n) \ge b_2(4) = 4$ for $n \ge 4$, so $b_2(u)b_2(v) \neq 3$ for all $u, v \in \Nzero$.
+
+For $\beta = \phi$ ($a = q = 1$), $(c_2, d_2) = (1, 1)$, $(c_3, d_3) = (1, 2)$, $(c_4, d_4) = (2, 3)$, and $c_k \ge 2, d_k \ge 3$ for all $k \ge 4$. If $u \le 1$, any valid tail has $e_k = 0$ ($k \ge 4$) and $e_2 + e_3 \le 1$, giving at most $3$ tails (`[]`, `[1]`, `[0, 1]`). If $v \le 2$, any valid tail has $e_k = 0$ ($k \ge 4$) and $e_2 + 2e_3 \le 2$, giving at most $4$ tails (`[]`, `[1]`, `[2]`, `[0, 1]`). If $u \ge 2$ and $v \ge 3$, the $6$ distinct tails `[]`, `[1]`, `[2]`, `[0, 1]`, `[1, 1]`, `[0, 0, 1]` are all valid, so $b_\phi(u + v\phi) \ge 6$. Hence $5 \notin b_\phi(\Nzero[\phi])$. The omission $12 \notin b_{1+\sqrt{2}}(\Nzero[1+\sqrt{2}])$ is checked identically on the finite box $u \le 10, v \le 20$.
+\end{proof}
+
+\section{First Infinite Surjective Family in $0 < \beta' < 1$}
+
+Now let $a, b \in \Z$ satisfy $b \ge 3$ and $b + 2 \le a \le 2b - 1$, and let $\beta > 1$ be the larger root of $f(x) = x^2 - ax + b = 0$.
+
+\begin{lemma}[Root Bracketing and Conjugate Series Bound]\label{lem:bracket}
+For $b \ge 3$ and $a \ge b + 2$, we have $0 < \beta' < \frac{b}{b+1} < 1 < b < \beta$. Moreover, for every $n \ge 0$,
+\[
+    \sum_{k=1}^n (\beta')^k < b \qquad \text{and} \qquad \sum_{k=2}^{n+1} (\beta')^k < b.
+\]
+\end{lemma}
+
+\begin{proof}
+We evaluate $f(0) = b > 0$, $(b+1)^2 f\!\left(\frac{b}{b+1}\right) = b\bigl(b + (b+1)(b+1-a)\bigr) \le -b < 0$, $f(1) = 1 - a + b \le -1 < 0$, $f(b) = b(b + 1 - a) \le -b < 0$, and $\Delta = a^2 - 4b \ge b^2 + 4 > 0$. Thus $0 < \beta' < \frac{b}{b+1} < 1 < b < \beta$. Writing $S_n = \sum_{k=1}^n (\beta')^k$, induction gives $S_0 = 0 < b$ and $S_{n+1} = \beta'(1 + S_n) < \beta'(1 + b) < b$. Finally, $\sum_{k=2}^{n+1} (\beta')^k = \beta' S_n < \beta' b < b$.
+\end{proof}
+
+Because $\beta^2 = a\beta - b$, multiplication by $\beta$ on $\Z[\beta] = \Z \oplus \Z\beta$ sends $u + v\beta \mapsto (-bv) + (u + av)\beta$, which is injective since $b \neq 0$, and every representation $\sum_{k=0}^m c_k \beta^k = u + v\beta$ satisfies $u \equiv c_0 \pmod b$.
+
+\begin{lemma}[Unique-Representation Lemma]\label{lem:unique}
+Under the hypotheses of Lemma~\ref{lem:bracket}, $b_\beta\!\left(\sum_{k=1}^n \beta^k\right) = 1$ for every $n \ge 0$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$. For $n = 0$, $\sum c_k (\beta')^k = 0$ with $\beta' > 0$ and $c_k \ge 0$ forces all $c_k = 0$. For $n = r + 1 \ge 1$, let $\sum_{k \ge 0} c_k \beta^k = \sum_{k=1}^{r+1} \beta^k$. Applying the Galois conjugate gives $c_0 \le S_{r+1} < b$ by Lemma~\ref{lem:bracket}; since $c_0 \equiv 0 \pmod b$ and $c_0 \ge 0$, we obtain $c_0 = 0$. Canceling $\beta$ gives $\sum_{k \ge 0} c_{k+1} \beta^k = 1 + \sum_{k=1}^r \beta^k$. Applying the conjugate yields $c_1 \le 1 + S_r < 1 + b$, while $c_1 \equiv 1 \pmod b$ and $c_1 \ge 0$ force $c_1 = 1$. Subtracting $1$ leaves $\sum_{k \ge 1} c_{k+1} \beta^k = \sum_{k=1}^r \beta^k$, and the induction hypothesis completes the proof.
+\end{proof}
+
+\begin{theorem}[Surjective Family in $0 < \beta' < 1$]\label{thm:surjective}
+Let $b \ge 3$ and $b + 2 \le a \le 2b - 1$, and let $\beta > 1$ be the larger root of $x^2 - ax + b = 0$. For every $n \ge 1$, define $\alpha_n := b + \sum_{k=2}^{n+1} \beta^k \in \Nzero[\beta]$. Then the normalized representations of $\alpha_n$ are \emph{precisely} the $n + 1$ pairwise distinct digit lists:
+\begin{align*}
+    R(n, 0) &= [b, 0, \underbrace{1, \dots, 1}_{n}], \\
+    R(n, j) &= [0, \underbrace{a - b, \dots, a - b}_{j - 1}, a, 0, \underbrace{1, \dots, 1}_{n - j}] \qquad (1 \le j \le n - 1), \\
+    R(n, n) &= [0, \underbrace{a - b, \dots, a - b}_{n - 1}, a].
+\end{align*}
+Consequently, $b_\beta(\alpha_n) = n + 1$ for every $n \ge 1$. Together with $b_\beta(1) = 1$, this proves $b_\beta(\Nzero[\beta]) = \N$.
+\end{theorem}
+
+\begin{proof}
+\emph{Validity and distinctness.} Using $b + \beta^2 = a\beta$, we have $\alpha_1 = b + \beta^2 = a\beta$ and, for $n \ge 2$,
+\[
+    \alpha_n = b + \beta^2 + \sum_{k=3}^{n+1} \beta^k = a\beta + \sum_{k=3}^{n+1} \beta^k = \beta\bigl((a - b) + \alpha_{n-1}\bigr).
+\]
+Induction on $n$ verifies that every $R(n, j)$ ($0 \le j \le n$) evaluates to $\alpha_n$. Since $b \ge 3$ and $a - b \neq a$, $R(n, 0)$ is the unique list with $c_0 = b > 0$, while for $1 \le j \le n$ the first index $i \ge 1$ with $c_i \neq a - b$ is $i = j$ (where $c_j = a$), so the $n + 1$ lists are pairwise distinct.
+
+\emph{Completeness.} Let $L = [c_0, c_1, \dots]$ be any normalized representation of $\alpha_n$. Then $c_0 \equiv b \equiv 0 \pmod b$, and Lemma~\ref{lem:bracket} gives $c_0 \le \alpha_n' = b + \sum_{k=2}^{n+1} (\beta')^k < 2b$, so $c_0 \in \{0, b\}$.
+\begin{itemize}
+    \item If $c_0 = b$, subtracting $b$ and canceling $\beta$ yields $\sum_{k \ge 1} c_k \beta^{k-1} = \sum_{k=1}^n \beta^k$, so Lemma~\ref{lem:unique} forces $L = R(n, 0)$.
+    \item If $c_0 = 0$, we induct on $n \ge 1$. Canceling $\beta$ from $\alpha_n = a\beta + \sum_{k=3}^{n+1} \beta^k$ gives $\sum_{k \ge 0} c_{k+1} \beta^k = a + \sum_{k=2}^n \beta^k$. Here $c_1 \equiv a \pmod b$ and Lemma~\ref{lem:bracket} gives $c_1 \le a + \sum_{k=2}^n (\beta')^k < a + b$. Because $b + 2 \le a \le 2b - 1$, we have $0 < a - b < b$, so the only nonnegative integers $< a + b$ congruent to $a \pmod b$ are $c_1 \in \{a, a - b\}$.
+    \begin{itemize}
+        \item If $c_1 = a$, subtracting $a$ and canceling $\beta$ yields $\sum_{k \ge 1} c_{k+1} \beta^{k-1} = \sum_{k=1}^{n-1} \beta^k$, so Lemma~\ref{lem:unique} forces $L = R(n, 1)$.
+        \item If $c_1 = a - b$, subtracting $a - b$ leaves $\sum_{k \ge 1} c_{k+1} \beta^k = b + \sum_{k=2}^n \beta^k$. When $n = 1$, this requires $\sum_{k \ge 1} c_{k+1} \beta^k = b$, impossible because $\beta > b$ (Lemma~\ref{lem:bracket}). When $n \ge 2$, $[0, c_2, c_3, \dots]$ is a normalized representation of $\alpha_{n-1}$, so the induction hypothesis gives $[0, c_2, c_3, \dots] = R(n - 1, j')$ for some $1 \le j' \le n - 1$, hence $L = R(n, j' + 1)$.
+    \end{itemize}
+\end{itemize}
+Finally, $b_\beta(1) = 1$ since $\beta > 1$, completing the proof that $b_\beta(\Nzero[\beta]) = \N$.
+\end{proof}
+
+\begin{remark}[Sharpness of $a \le 2b - 1$]
+At $a = 2b$ ($b \ge 3$), we have $a - b = b$, so $b\beta + \beta^3 = 2b\beta^2$ allows rewriting $R(3, 3) = [0, b, b, 2b]$ into a fifth valid representation $[0, 0, 3b, 2b - 1]$ of $\alpha_3$:
+\[
+    b\beta + b\beta^2 + 2b\beta^3 = (b\beta + \beta^3) + b\beta^2 + (2b - 1)\beta^3 = 3b\beta^2 + (2b - 1)\beta^3.
+\]
+Hence $b_\beta(\alpha_3) \ge 5 > 4$ at $a = 2b$, showing that the upper bound $a \le 2b - 1$ is sharp for the telescoping chain $\alpha_n$.
+\end{remark}
+
+\section{Formal Verification}
+
+All core theorems of Sections~2 and~3 (including Lemma~\ref{lem:balanced}, Lemma~\ref{lem:box}, Proposition~\ref{prop:omissions} for $\beta = \phi$ and $\beta = \sqrt{2}$, the integer root-bracketing inequalities of Lemma~\ref{lem:bracket}, Lemma~\ref{lem:unique}, and Theorem~\ref{thm:surjective}) are formally verified in pure Lean~4 core (\texttt{v4.36.0}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) in \texttt{QuadraticBaseSurjectivity.lean}, accompanied by an independent zero-dependency Python~3 checker \texttt{verify.py}.
+
+\begin{thebibliography}{9}
+\bibitem{KalaZindulka2024}
+V.~Kala and M.~Zindulka, \emph{Partitions into powers of an algebraic number}, Ramanujan J.\ \textbf{64} (2024), 537--551, \url{https://arxiv.org/abs/2305.16688}.
+
+\bibitem{Zindulka2026}
+M.~Zindulka, \emph{Counting representations in a rational base with unbounded digits}, arXiv:2612.06707v1 (2026), \url{https://arxiv.org/abs/2612.06707}.
+\end{thebibliography}
+
+\end{document}
