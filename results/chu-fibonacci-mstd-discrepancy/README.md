@@ -1,6 +1,7 @@
 # Negative Answer to Question 3.3 & Linear Growth $M(r) = \Theta(r)$ for Question 3.4 (`arXiv:2612.25432v1`)
 
 **Author:** Rajath Gadagkar  
+**aiXiv:** [aiXiv:2612.07855](https://aixiv.online/abs/2612.07855)  
 **Source Preprint:** Hùng Việt Chu, *When Undergraduates Become Discoverers: Finite Reduction, MSTD Sets, and Fibonacci Numbers*, [arXiv:2612.25432v1](https://arxiv.org/abs/2612.25432) [math.NT], December 15, 2026.
 
 ## Overview
